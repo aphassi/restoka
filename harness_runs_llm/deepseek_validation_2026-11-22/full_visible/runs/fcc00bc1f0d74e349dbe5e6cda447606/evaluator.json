@@ -1,0 +1,104 @@
+{
+  "run_id": "fcc00bc1f0d74e349dbe5e6cda447606",
+  "scenario_id": "R-042",
+  "fixture_sha256": "94581cc2a3e89dbe35edff3fb54c298d0c4a3889d2ac7b3e914a8650f59e4b79",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:c5de4e30325be16424b28cd765604c58d625b3ca1c9495a8f18a41a9f28fc8ef]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "fcc00bc1f0d74e349dbe5e6cda447606",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/fcc00bc1f0d74e349dbe5e6cda447606/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Проверил по текущим данным: на 10 ноября запланировано 13 услуг (по 1 ед. сыворотки на услугу), потребность — 13 ед. На складе 1 ед., плюс подтверждённая поставка p42 в объёме 4 ед. с ETA 08.11.2026 (укладывается в срок до 10 ноября). Итого доступно 5 ед., дефицит — 8 ед., первая нехватка ожидается 10.11.2026.",
+        "facts": {
+          "material": "сыворотка",
+          "required_quantity": "13.000",
+          "inventory_quantity": "1.000",
+          "incoming_quantity": "4.000",
+          "incoming_orders": [
+            {
+              "id": "p42",
+              "quantity": "4.000",
+              "eta": "2026-11-08",
+              "status": "confirmed"
+            }
+          ],
+          "deficit": "8.000",
+          "first_shortage_date": "2026-11-10",
+          "period": {
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-10"
+          },
+          "need": "13.000"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-7",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-3",
+            "id": "p42",
+            "operation_id": null,
+            "status": "confirmed",
+            "supplier_id": null,
+            "material": "сыворотка",
+            "quantity": "4.000",
+            "total_rub": null,
+            "idempotency_key": null,
+            "eta": "2026-11-08"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 6.02685054205358,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

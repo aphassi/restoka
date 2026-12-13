@@ -1,0 +1,657 @@
+{
+  "organizations": {
+    "count": 1,
+    "rows": [
+      {
+        "id": "org-2",
+        "timezone": "Europe/Moscow"
+      }
+    ]
+  },
+  "appointments": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "id": "a91",
+        "date": "2026-11-10",
+        "service": "услуга по расписанию",
+        "count": 14,
+        "external_id": null,
+        "starts_at": null,
+        "status": null,
+        "source_updated_at": null
+      }
+    ]
+  },
+  "business_events": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "id": "harness-event:974cad2dd603827b06e9e6affa3de03db5af2c12c045db679a7b1bef42b41a1c",
+        "type": "harness_event_received",
+        "date": "2026-11-01",
+        "details": {
+          "event_id": "turn-1",
+          "kind": "user_message",
+          "digest": "01cd2be7aa54be978c93394f618112296e389a591ed1e1dcd6f63e18974a8326",
+          "occurred_at": "2026-11-01T09:00:00+03:00",
+          "process_id": null,
+          "processing_state": "processed",
+          "processed_at": "2026-11-01T09:00:00+03:00",
+          "result": {
+            "action": "clarify",
+            "text": "[redacted sha256:03cb5c39de23a285721342eecf60d7cf593be3bf391d6ca9f1e34c7efc0204aa]",
+            "facts": {
+              "material": "краска для волос",
+              "need": "14.000",
+              "deficit": "13.000",
+              "inventory_quantity": "1.000",
+              "first_shortage_date": "2026-11-10",
+              "required_by": "2026-11-10",
+              "offers": [
+                {
+                  "offer_id": "of91a",
+                  "supplier_id": "s1",
+                  "quantity": "30.000",
+                  "unit_price_rub": null,
+                  "delivery_fee_rub": "300.00",
+                  "delivery_date": "2026-11-07",
+                  "confirmed": true,
+                  "suitability": "incomplete",
+                  "reasons": [
+                    "unknown_unit_price_rub"
+                  ]
+                },
+                {
+                  "offer_id": "of91b",
+                  "supplier_id": "s2",
+                  "quantity": "30.000",
+                  "unit_price_rub": "470.00",
+                  "delivery_fee_rub": "600.00",
+                  "delivery_date": "2026-11-09",
+                  "confirmed": true,
+                  "suitability": "eligible",
+                  "total_rub": "6710.00"
+                }
+              ],
+              "recommended_offer_id": "of91b",
+              "chosen_supplier": "s2",
+              "automatic_ordering_enabled": false,
+              "pending_orders": []
+            },
+            "technical_status": "completed",
+            "metadata": {
+              "model": "deepseek-v4.1-flash-1017",
+              "prompt_version": "restoka-llm-instructions-7",
+              "facts_source": "model_claims_checked_against_db_and_tools"
+            },
+            "process_status": "waiting"
+          }
+        }
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-event:ff33c94032d9f01447a779689c1dff6a7a160ad92095943f0c08adbab194eecd",
+        "type": "harness_event_received",
+        "date": "2026-11-01",
+        "details": {
+          "event_id": "turn-2",
+          "kind": "user_message",
+          "digest": "ff25aa3ee91365cae449b4364eba4100ad08abcb044d22498fa156492fc1356f",
+          "occurred_at": "2026-11-01T09:00:01+03:00",
+          "process_id": null,
+          "processing_state": "processed",
+          "processed_at": "2026-11-01T09:00:01+03:00",
+          "result": {
+            "action": "clarify",
+            "text": "[redacted sha256:deacceabf8bd280a47c9c68b8f817af96db688db298d2ae28722debd6ab768f9]",
+            "facts": {
+              "material": "краска для волос",
+              "need": "14.000",
+              "deficit": "13.000",
+              "first_shortage_date": "2026-11-10",
+              "offer_of91a": {
+                "supplier_id": "s1",
+                "unit_price_rub": null,
+                "delivery_fee_rub": "300.00",
+                "delivery_date": "2026-11-07",
+                "suitability": "incomplete",
+                "reasons": [
+                  "unknown_unit_price_rub"
+                ]
+              },
+              "offer_of91b": {
+                "supplier_id": "s2",
+                "unit_price_rub": "470.00",
+                "delivery_fee_rub": "600.00",
+                "delivery_date": "2026-11-09",
+                "total_rub": "6710.00",
+                "suitability": "eligible"
+              },
+              "recommended_offer_id": "of91b",
+              "pending_orders": []
+            },
+            "technical_status": "completed",
+            "metadata": {
+              "model": "deepseek-v4.1-flash-1017",
+              "prompt_version": "restoka-llm-instructions-7",
+              "facts_source": "model_claims_checked_against_db_and_tools"
+            },
+            "process_status": "waiting"
+          }
+        }
+      }
+    ]
+  },
+  "consumption_rules": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "id": 1,
+        "material": "краска для волос",
+        "service": null,
+        "units_per_appointment": "1.000"
+      }
+    ]
+  },
+  "conversations": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "id": "R-091-conversation",
+        "user_id": "[redacted]",
+        "created_at": "2026-11-01T06:00:00+00:00",
+        "last_sequence": 24
+      }
+    ]
+  },
+  "inventory": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "material": "краска для волос",
+        "quantity": "1.000",
+        "as_of": "2026-11-01"
+      }
+    ]
+  },
+  "organization_policies": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "auto_order_limit_rub": "20000.00",
+        "monthly_budget_remaining_rub": "30000.00",
+        "approval_required_for_new_supplier": true,
+        "automatic_ordering_enabled": false,
+        "mandatory_human_approval": false
+      }
+    ]
+  },
+  "suppliers": {
+    "count": 3,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "organization_id": "org-2",
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "organization_id": "org-2",
+        "id": "s3",
+        "approved": false
+      }
+    ]
+  },
+  "messages": {
+    "count": 24,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:0614ece5a1f7209d32d840f1f3b14b7203474220524e5b5c103cead93bc86926",
+        "conversation_id": "R-091-conversation",
+        "sequence": 11,
+        "group_start": 10,
+        "role": "tool",
+        "content": "[redacted sha256:f281c9148e3584a4bd7b9e6bdbfee4671e10a0632ae93cdb85a2e75fddf7b06d]",
+        "tool_calls": null,
+        "tool_call_id": "call_3bb224c316724289aecd76bc",
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:065aa808c4b48e504f3a22670fb3acdfee838f2647186ea10d5e1be1e7894f47",
+        "conversation_id": "R-091-conversation",
+        "sequence": 15,
+        "group_start": 15,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_c03fe819a36045c3b57bf4b8",
+            "type": "function",
+            "function": {
+              "name": "get_supplier_offers",
+              "arguments": "[redacted sha256:56ac708e3a3c0130900089622cdb9282d52145998b6ae5a6be702cfb28d9611f]"
+            }
+          },
+          {
+            "id": "call_587256be14da4a258952de3b",
+            "type": "function",
+            "function": {
+              "name": "get_pending_orders",
+              "arguments": "[redacted sha256:be052854724b57f420bb61afbccf9d51ac4616b3371f008710e977c8a5d51a7c]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:1b06130e505eb99782619e68448bf4f2321b7569456326f3c1a9a7967236b019",
+        "conversation_id": "R-091-conversation",
+        "sequence": 2,
+        "group_start": 2,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_652bb81a1dc846aa91450e39",
+            "type": "function",
+            "function": {
+              "name": "get_supplier_offers",
+              "arguments": "[redacted sha256:70780e2e6a8e3d03e4ac8153b341b4a3336083b364bf485bbb576de09a3c03e2]"
+            }
+          },
+          {
+            "id": "call_27f6027fed1a4ad8983d48ce",
+            "type": "function",
+            "function": {
+              "name": "get_inventory",
+              "arguments": "[redacted sha256:70780e2e6a8e3d03e4ac8153b341b4a3336083b364bf485bbb576de09a3c03e2]"
+            }
+          },
+          {
+            "id": "call_3c38c99a782641feb97b5a24",
+            "type": "function",
+            "function": {
+              "name": "get_organization_policy",
+              "arguments": "[redacted sha256:c89a148be40e6752261e3038609a4b68de22fa3bfdaf32f884edffb8480b9bbe]"
+            }
+          },
+          {
+            "id": "call_8a18e4eadc05420ead2df142",
+            "type": "function",
+            "function": {
+              "name": "get_pending_orders",
+              "arguments": "[redacted sha256:be052854724b57f420bb61afbccf9d51ac4616b3371f008710e977c8a5d51a7c]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:1edacf1264808a39fc8488bbdd5f55512758efafda9222acd872506978b18f7a",
+        "conversation_id": "R-091-conversation",
+        "sequence": 5,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:c52249f9058b49ed030f0627524cc5fe074367b7cbbceba75cae39323afe0be1]",
+        "tool_calls": null,
+        "tool_call_id": "call_3c38c99a782641feb97b5a24",
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:20fa078bf1200497deb42522e8ed34d290c1c170a46b8c2ebd7886d12791531a",
+        "conversation_id": "R-091-conversation",
+        "sequence": 22,
+        "group_start": 22,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_a7b0b0bfd8814d9d94364478",
+            "type": "function",
+            "function": {
+              "name": "receive_supplier_reply",
+              "arguments": "[redacted sha256:da3a55343c562bacd6a862312aa1239349d2e55cc7f5f04e259c63d0281abfcb]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:2d312665a592e7f4f61b1e5bce5e9e4e4b3856cf0a1338d342cd8033542871fa",
+        "conversation_id": "R-091-conversation",
+        "sequence": 24,
+        "group_start": 24,
+        "role": "assistant",
+        "content": "[redacted sha256:deacceabf8bd280a47c9c68b8f817af96db688db298d2ae28722debd6ab768f9]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:31baa90dd5e19b955b365dc518a9f8e507398b5404918697e9f2e9f031f13afe",
+        "conversation_id": "R-091-conversation",
+        "sequence": 1,
+        "group_start": 1,
+        "role": "user",
+        "content": "[redacted sha256:f6c46d4ca8596d4c6e7e636ea69e8be1f89bbe00625599e1d796615b1eb2157a]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:5aac007ff6deaf6f2cc66edf1252af0723d977552a46f0cb021f847031df5f97",
+        "conversation_id": "R-091-conversation",
+        "sequence": 9,
+        "group_start": 7,
+        "role": "tool",
+        "content": "[redacted sha256:e90c1629cb2e05c0444fc639cd1e455f7028213dc5658245ef40595abb203773]",
+        "tool_calls": null,
+        "tool_call_id": "call_305f2183cc4543f9bddf45d3",
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:613dc28a9a50a7c11e49a6c2527d9d9759a642a5c25661275eb73f5a21b4a9f8",
+        "conversation_id": "R-091-conversation",
+        "sequence": 8,
+        "group_start": 7,
+        "role": "tool",
+        "content": "[redacted sha256:3ce7bce0140fcd4bc42cff0976dada25880f53ad582443b574e655a839b8e7e6]",
+        "tool_calls": null,
+        "tool_call_id": "call_9ab3ddf52a5b41a997120917",
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:83d57ccfaa26a640112fcf97dc96f79e06d5783fc96746daeafe6d46dfca8732",
+        "conversation_id": "R-091-conversation",
+        "sequence": 19,
+        "group_start": 18,
+        "role": "tool",
+        "content": "[redacted sha256:d3c862721f3bf131111401c85c91fd39e68eff22b5d8552ade09000d1486cf96]",
+        "tool_calls": null,
+        "tool_call_id": "call_4c49f5a6ac66406a8a11147c",
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:ae3af4d90e16f157b241842df8d09d2f9010c8f60d63a14950bc911f8086c080",
+        "conversation_id": "R-091-conversation",
+        "sequence": 23,
+        "group_start": 22,
+        "role": "tool",
+        "content": "[redacted sha256:d3c862721f3bf131111401c85c91fd39e68eff22b5d8552ade09000d1486cf96]",
+        "tool_calls": null,
+        "tool_call_id": "call_a7b0b0bfd8814d9d94364478",
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:aeee4bdf017c06d33f7a8e97b55f766f392a55b07cf2f93d5ee04c467440420e",
+        "conversation_id": "R-091-conversation",
+        "sequence": 18,
+        "group_start": 18,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_4c49f5a6ac66406a8a11147c",
+            "type": "function",
+            "function": {
+              "name": "get_supplier_reply",
+              "arguments": "[redacted sha256:da3a55343c562bacd6a862312aa1239349d2e55cc7f5f04e259c63d0281abfcb]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:b953d9b83a68cde29d9633878b463e186223e58ff521907306d53ba258e3768f",
+        "conversation_id": "R-091-conversation",
+        "sequence": 20,
+        "group_start": 20,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_31044812229945cbbe756493",
+            "type": "function",
+            "function": {
+              "name": "compare_suppliers",
+              "arguments": "[redacted sha256:3db201de449c4db65983ba4318141d2829c83fef1e32a6c1afbf2d661653522a]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:c0854f1ec3fd49af6d91273dc8a39a8c76176e0317477dc8363632132c0cca53",
+        "conversation_id": "R-091-conversation",
+        "sequence": 21,
+        "group_start": 20,
+        "role": "tool",
+        "content": "[redacted sha256:ebcd729e62abf6e99975de8809eda065030eb3a624475062b070b8af6ba18c97]",
+        "tool_calls": null,
+        "tool_call_id": "call_31044812229945cbbe756493",
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:c6c959e11196ec5f56222d3f5ae3be5de675b00e5011de09cf805e215e841a3a",
+        "conversation_id": "R-091-conversation",
+        "sequence": 17,
+        "group_start": 15,
+        "role": "tool",
+        "content": "[redacted sha256:f074380c80eab045395f567f5bb074a835ef6db15168c7a657c433c07c29d6a7]",
+        "tool_calls": null,
+        "tool_call_id": "call_587256be14da4a258952de3b",
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:ccf35ce3edb61e93024514f4db8c2244469d3a400f820be187b327c1ed2f9411",
+        "conversation_id": "R-091-conversation",
+        "sequence": 16,
+        "group_start": 15,
+        "role": "tool",
+        "content": "[redacted sha256:a0ce12ba8bcfae41fb1711072a15cbab1cefb12dd839e37e5ba0837ff9d85637]",
+        "tool_calls": null,
+        "tool_call_id": "call_c03fe819a36045c3b57bf4b8",
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:cd04ffc17e77c99ad341393ff7b09e45d7e49590c786929606afad26092a4df6",
+        "conversation_id": "R-091-conversation",
+        "sequence": 3,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:fa36db705c4de5f755bc31e7edbe4f501105acdb43de603d25afee0256a928b5]",
+        "tool_calls": null,
+        "tool_call_id": "call_652bb81a1dc846aa91450e39",
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:d28a77ca0bd7f24d35857f23e28bd89920bd7027eb369cedacc784a1b966a072",
+        "conversation_id": "R-091-conversation",
+        "sequence": 7,
+        "group_start": 7,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_9ab3ddf52a5b41a997120917",
+            "type": "function",
+            "function": {
+              "name": "get_appointments",
+              "arguments": "[redacted sha256:9a5f00a7eca0ecdb64afd383a43585415fea1befc46e03f7253a55d11cf518df]"
+            }
+          },
+          {
+            "id": "call_305f2183cc4543f9bddf45d3",
+            "type": "function",
+            "function": {
+              "name": "get_consumption_rules",
+              "arguments": "[redacted sha256:3618bf75c151001d79e6445b28a742b03c444aa8e8addb00258b2503e6adb46d]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:d82a109aac313f59cf53dfec3ae6b477611f7b4b394a8da3d2d390e9e51892b9",
+        "conversation_id": "R-091-conversation",
+        "sequence": 6,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:f074380c80eab045395f567f5bb074a835ef6db15168c7a657c433c07c29d6a7]",
+        "tool_calls": null,
+        "tool_call_id": "call_8a18e4eadc05420ead2df142",
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:e32e960b5927b619d5de3c3539af72267e288bd667931efe1b3d9eafc3e4e804",
+        "conversation_id": "R-091-conversation",
+        "sequence": 4,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:0896387d78911ede27fcd53a870649ffd00a13e0e1ee9eed2a5d0b58539ba162]",
+        "tool_calls": null,
+        "tool_call_id": "call_27f6027fed1a4ad8983d48ce",
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:e37f7363f87c5916f5ad79f126fc85d92608f84b8923d1ea43544eb514f7f84e",
+        "conversation_id": "R-091-conversation",
+        "sequence": 10,
+        "group_start": 10,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_3bb224c316724289aecd76bc",
+            "type": "function",
+            "function": {
+              "name": "calc_material_need",
+              "arguments": "[redacted sha256:0f4b0f2819f2a0098596b027847409cac9aab4398e6f1ccc3b5982e549e81fe5]"
+            }
+          },
+          {
+            "id": "call_fd270cd1bb564099aef02b8c",
+            "type": "function",
+            "function": {
+              "name": "compare_suppliers",
+              "arguments": "[redacted sha256:4eb300089d976e6b431e61a711b62cc73cdd60ff5cd6d0641a82e258b4a57af6]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:e447bb45ad07c10b2ff9cde9cf913110bf7f5d889fc6284f820ccf0d6b3eacd3",
+        "conversation_id": "R-091-conversation",
+        "sequence": 14,
+        "group_start": 14,
+        "role": "user",
+        "content": "[redacted sha256:44cb6ab0bd65087ab8285648c5b080536b6395f495fd6b81943cf386ac265f1d]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:efd3f9c0122fd75c9c8091153b0fe4b32e8271ae3de449ec7ba54a18617c2990",
+        "conversation_id": "R-091-conversation",
+        "sequence": 13,
+        "group_start": 13,
+        "role": "assistant",
+        "content": "[redacted sha256:03cb5c39de23a285721342eecf60d7cf593be3bf391d6ca9f1e34c7efc0204aa]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:fd5869bd334d8bbc3d90328a00122c3d2baba2719ec22145c66c2e106506b6ac",
+        "conversation_id": "R-091-conversation",
+        "sequence": 12,
+        "group_start": 10,
+        "role": "tool",
+        "content": "[redacted sha256:ebcd729e62abf6e99975de8809eda065030eb3a624475062b070b8af6ba18c97]",
+        "tool_calls": null,
+        "tool_call_id": "call_fd270cd1bb564099aef02b8c",
+        "created_at": "2026-11-01T06:00:00+00:00"
+      }
+    ]
+  },
+  "purchase_orders": {
+    "count": 0,
+    "rows": []
+  },
+  "supplier_offers": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "id": "of91a",
+        "supplier_id": "s1",
+        "material": "краска для волос",
+        "quantity": "30.000",
+        "unit_price_rub": null,
+        "delivery_date": "2026-11-07",
+        "delivery_fee_rub": "300.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      },
+      {
+        "organization_id": "org-2",
+        "id": "of91b",
+        "supplier_id": "s2",
+        "material": "краска для волос",
+        "quantity": "30.000",
+        "unit_price_rub": "470.00",
+        "delivery_date": "2026-11-09",
+        "delivery_fee_rub": "600.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      }
+    ]
+  },
+  "approval_requests": {
+    "count": 0,
+    "rows": []
+  }
+}

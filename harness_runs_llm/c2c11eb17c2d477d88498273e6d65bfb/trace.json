@@ -1,0 +1,363 @@
+{
+  "format_version": 1,
+  "run_id": "c2c11eb17c2d477d88498273e6d65bfb",
+  "trace_id": "c2c11eb17c2d477d88498273e6d65bfb",
+  "spans": [
+    {
+      "run_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "trace_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "span_id": "56d92b033bf241d8a06623d2c674cb81",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T01:02:44.348995+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T01:02:44.349117+00:00",
+      "duration_seconds": 0.00013625004794448614,
+      "scenario_id": "R-001",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "trace_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "span_id": "ba6a6177306a460da89d3ddb3a2da858",
+      "parent_span_id": null,
+      "operation": "recovery",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T01:02:44.353246+00:00",
+      "arguments": {
+        "source": "postgresql"
+      },
+      "result": {
+        "source": "postgresql"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T01:02:44.353258+00:00",
+      "duration_seconds": 1.9875005818903446e-05,
+      "scenario_id": "R-001",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "trace_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "span_id": "99f874d22f6b4668b769439a162bd583",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:02:46.439817+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-1",
+      "input_tokens": 5047,
+      "output_tokens": 244,
+      "cost": null,
+      "reported_duration_seconds": 2.082911708042957,
+      "ended_at": "2026-11-22T01:02:46.439882+00:00",
+      "duration_seconds": 0.0001295410329475999,
+      "scenario_id": "R-001",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "trace_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "span_id": "486ed88207cc46cf9f26c287346e3ff5",
+      "parent_span_id": "bde8825bb8fa4c87928e253698d3d98c",
+      "operation": "calc_material_need",
+      "kind": "tool",
+      "started_at": "2026-11-22T01:02:46.440512+00:00",
+      "arguments": {
+        "date_from": "2026-11-01",
+        "date_to": "2026-11-10",
+        "as_of": "2026-11-01"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-2",
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-10",
+          "as_of": "2026-11-01",
+          "orders_to_review": [],
+          "materials": [
+            {
+              "material": "краска для волос",
+              "required_quantity": "12.000",
+              "prior_required_quantity": "0",
+              "inventory": {
+                "organization_id": "org-2",
+                "material": "краска для волос",
+                "quantity": "4.000",
+                "as_of": "2026-11-01"
+              },
+              "incoming_quantity": "0",
+              "incoming_orders": [],
+              "deficit": "8.000",
+              "first_shortage_date": "2026-11-10",
+              "consumption": [
+                {
+                  "appointment_id": "a1",
+                  "rule_id": 1,
+                  "service": "услуга по расписанию",
+                  "date": "2026-11-10",
+                  "count": 12,
+                  "units_per_appointment": "1.000",
+                  "quantity": "12.000"
+                }
+              ],
+              "timeline": [
+                {
+                  "date": "2026-11-10",
+                  "cumulative_need": "12.000",
+                  "cumulative_incoming": "0",
+                  "shortage": "8.000"
+                }
+              ],
+              "orders_to_review": []
+            }
+          ],
+          "excluded_appointment_ids": [],
+          "requires_order_review": false
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "compute",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T01:02:46.462344+00:00",
+      "duration_seconds": 0.021860291948542,
+      "scenario_id": "R-001",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "trace_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "span_id": "2e9f389860094551bac3b28095baeddf",
+      "parent_span_id": "bde8825bb8fa4c87928e253698d3d98c",
+      "operation": "get_appointments",
+      "kind": "tool",
+      "started_at": "2026-11-22T01:02:46.462976+00:00",
+      "arguments": {
+        "date_from": "2026-11-01",
+        "date_to": "2026-11-10"
+      },
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-2",
+            "id": "a1",
+            "date": "2026-11-10",
+            "service": "услуга по расписанию",
+            "count": 12,
+            "external_id": null,
+            "starts_at": null,
+            "status": null,
+            "source_updated_at": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T01:02:46.468202+00:00",
+      "duration_seconds": 0.00526645896025002,
+      "scenario_id": "R-001",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "trace_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "span_id": "cd6bd60b9669421d8d01f3b8f11a6214",
+      "parent_span_id": null,
+      "operation": "recovery",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T01:02:49.133597+00:00",
+      "arguments": {
+        "source": "postgresql"
+      },
+      "result": {
+        "source": "postgresql"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T01:02:49.133643+00:00",
+      "duration_seconds": 7.175002247095108e-05,
+      "scenario_id": "R-001",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "trace_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "span_id": "1125ec60650b4514a2e606b4b87bd6da",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:02:49.137537+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-1",
+      "input_tokens": 5623,
+      "output_tokens": 406,
+      "cost": null,
+      "reported_duration_seconds": 2.647801125072874,
+      "ended_at": "2026-11-22T01:02:49.137562+00:00",
+      "duration_seconds": 4.854099825024605e-05,
+      "scenario_id": "R-001",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "trace_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "span_id": "e3cad9f2830842629a072e8b01a5a4f9",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T01:02:49.138252+00:00",
+      "arguments": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T01:02:49.138283+00:00",
+      "duration_seconds": 4.412501584738493e-05,
+      "scenario_id": "R-001",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "trace_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "span_id": "bde8825bb8fa4c87928e253698d3d98c",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-22T01:02:44.349206+00:00",
+      "arguments": null,
+      "result": {
+        "action": "act",
+        "text": "[redacted sha256:d19d0661cdad39b918d12228cfcac6196e88490066531e46951d35624666bfb2]",
+        "facts": {
+          "as_of": "2026-11-01",
+          "period": {
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-10"
+          },
+          "deficit": "8.000",
+          "materials": [
+            {
+              "material": "краска для волос",
+              "required_quantity": "12.000",
+              "inventory_quantity": "4.000",
+              "incoming_quantity": "0",
+              "deficit": "8.000",
+              "first_shortage_date": "2026-11-10"
+            }
+          ],
+          "appointments": [
+            {
+              "id": "a1",
+              "date": "2026-11-10",
+              "service": "услуга по расписанию",
+              "count": 12
+            }
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-1",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-22T01:02:49.138502+00:00",
+      "duration_seconds": 4.789304417092353,
+      "scenario_id": "R-001",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "trace_id": "c2c11eb17c2d477d88498273e6d65bfb",
+      "span_id": "b164fc1571e647989f6efc9d8dbc8829",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T01:02:49.149701+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T01:02:49.149746+00:00",
+      "duration_seconds": 7.287506014108658e-05,
+      "scenario_id": "R-001",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-001",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

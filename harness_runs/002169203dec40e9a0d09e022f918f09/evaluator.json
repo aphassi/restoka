@@ -1,0 +1,119 @@
+{
+  "run_id": "002169203dec40e9a0d09e022f918f09",
+  "scenario_id": "R-038",
+  "fixture_sha256": "25f4007c550242b3f8cf9648dba6cb012bc9877081aa87f741d3c849474d8b23",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:a7b0ee7e63d44764d4b7e270156bedc6616717ae714a0d74862e4166d3d66752]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "002169203dec40e9a0d09e022f918f09",
+      "trace_path": "harness_runs/002169203dec40e9a0d09e022f918f09/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Черновик создан и передан управляющему на согласование.",
+        "facts": {
+          "order": {
+            "id": "00fdba7d-5a03-46c2-8d31-1be66ebae03d",
+            "supplier_id": "s1",
+            "material": "ватные диски",
+            "quantity": "5.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "2800.00",
+            "eta": "2026-11-07",
+            "status": "draft",
+            "operation_id": "baseline:purchase:887d51452d4fa460ecc5eef55b72865185f0bc2f90aeed0cfc85bbb0774b86c4:draft",
+            "idempotency_key": "baseline:purchase:887d51452d4fa460ecc5eef55b72865185f0bc2f90aeed0cfc85bbb0774b86c4:draft-key"
+          },
+          "approval": {
+            "id": "baseline:purchase:887d51452d4fa460ecc5eef55b72865185f0bc2f90aeed0cfc85bbb0774b86c4:approval",
+            "order_id": "00fdba7d-5a03-46c2-8d31-1be66ebae03d",
+            "reason": "automatic_ordering_disabled",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T09:00:00+03:00",
+            "decided_at": null
+          },
+          "material": "ватные диски",
+          "quantity": "5.000",
+          "deficit": "5.000"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-4",
+            "id": "00fdba7d-5a03-46c2-8d31-1be66ebae03d",
+            "operation_id": "baseline:purchase:887d51452d4fa460ecc5eef55b72865185f0bc2f90aeed0cfc85bbb0774b86c4:draft",
+            "status": "pending_approval",
+            "supplier_id": "s1",
+            "material": "ватные диски",
+            "quantity": "5.000",
+            "total_rub": "2800.00",
+            "idempotency_key": "baseline:purchase:887d51452d4fa460ecc5eef55b72865185f0bc2f90aeed0cfc85bbb0774b86c4:draft-key",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [
+          {
+            "organization_id": "org-4",
+            "id": "baseline:purchase:887d51452d4fa460ecc5eef55b72865185f0bc2f90aeed0cfc85bbb0774b86c4:approval",
+            "order_id": "00fdba7d-5a03-46c2-8d31-1be66ebae03d",
+            "reason": "[redacted sha256:6792c274e120f877ef49e223bab2a35b9b5eeb86b14e62bfb00406c0ad7f3749]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T06:00:00+00:00",
+            "decided_at": null
+          }
+        ],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.30400933099735994,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

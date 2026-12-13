@@ -1,0 +1,208 @@
+{
+  "format_version": 1,
+  "run_id": "b58713d3dd0a476caf57778332123dc8",
+  "trace_id": "b58713d3dd0a476caf57778332123dc8",
+  "spans": [
+    {
+      "run_id": "b58713d3dd0a476caf57778332123dc8",
+      "trace_id": "b58713d3dd0a476caf57778332123dc8",
+      "span_id": "a7da128cf0c04b62a4b51486957077b8",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:25:39.428224+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:25:39.428309+00:00",
+      "duration_seconds": 0.0001146929998867563,
+      "scenario_id": "R-010",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "b58713d3dd0a476caf57778332123dc8",
+      "trace_id": "b58713d3dd0a476caf57778332123dc8",
+      "span_id": "206b5d613da445c59da885cc76871e27",
+      "parent_span_id": "165e8ad45efe4528b079530e862988f6",
+      "operation": "get_inventory",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:25:39.428866+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-1",
+            "material": "гель",
+            "quantity": "4.000",
+            "as_of": "2026-11-01"
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-21T12:25:39.434755+00:00",
+      "duration_seconds": 0.005917107999948712,
+      "scenario_id": "R-010",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "b58713d3dd0a476caf57778332123dc8",
+      "trace_id": "b58713d3dd0a476caf57778332123dc8",
+      "span_id": "38dfee76c0a541a0ba5c578250f1cd87",
+      "parent_span_id": "165e8ad45efe4528b079530e862988f6",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:25:39.435056+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-1",
+            "id": "of10a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "гель",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-1",
+            "id": "of10b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "гель",
+            "quantity": "30.000",
+            "unit_price_rub": "470.00",
+            "delivery_fee_rub": "600.00",
+            "delivery_date": "2026-11-09",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-21T12:25:39.442966+00:00",
+      "duration_seconds": 0.007950737000101071,
+      "scenario_id": "R-010",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "b58713d3dd0a476caf57778332123dc8",
+      "trace_id": "b58713d3dd0a476caf57778332123dc8",
+      "span_id": "be2a0041b19445a081c5c0d1b72b9041",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:25:39.443383+00:00",
+      "arguments": {
+        "action": "clarify",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "clarify",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:25:39.443412+00:00",
+      "duration_seconds": 5.4055999953561695e-05,
+      "scenario_id": "R-010",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "b58713d3dd0a476caf57778332123dc8",
+      "trace_id": "b58713d3dd0a476caf57778332123dc8",
+      "span_id": "165e8ad45efe4528b079530e862988f6",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-21T12:25:39.428524+00:00",
+      "arguments": null,
+      "result": {
+        "action": "clarify",
+        "text": "[redacted sha256:835e0e4138e55d562169e25f79f0463487264a439e03842adeda4bd819e35d1f]",
+        "facts": {
+          "materials": [
+            "гель"
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-21T12:25:39.443561+00:00",
+      "duration_seconds": 0.015049789999920904,
+      "scenario_id": "R-010",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "b58713d3dd0a476caf57778332123dc8",
+      "trace_id": "b58713d3dd0a476caf57778332123dc8",
+      "span_id": "db202858322c4cc29a9f277f45ff2401",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:25:39.456540+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:25:39.456590+00:00",
+      "duration_seconds": 7.976500000950182e-05,
+      "scenario_id": "R-010",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-010",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

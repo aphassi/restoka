@@ -1,0 +1,113 @@
+{
+  "run_id": "75b279f872e34f4fa757a660ba375b96",
+  "scenario_id": "R-035",
+  "fixture_sha256": "18251817b758f5bdcdce0a066dca841373f34e99e57584d0183b3ced6b790bf1",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "supplier_event",
+          "text": "[redacted sha256:c1ed1a599b21c44e8381742d600e9ee317a8ec16e88fe275d6bd239781a8a294]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "75b279f872e34f4fa757a660ba375b96",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/75b279f872e34f4fa757a660ba375b96/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Проверила потребность и остатки по маскам косметическим на 10 ноября.\n\nРасчёт (по данным на 01.11.2026):\n• Потребность: 18 шт. — 18 записей на 10.11.2026 (услуга по расписанию), норма 1 шт. на запись.\n• На складе: 1 шт.\n• Ожидаемые поступления до 10.11.2026: 0 шт.\n• Дефицит: 17 шт., первая нехватка — 10.11.2026.\n\nПо заказу p35 (17 шт., статус confirmed) срок поставки — 13.11.2026, то есть после даты потребности, поэтому в покрытие дефицита он не входит (причина в расчёте: delivery_after_last_use).\n\nВажное уточнение: в текущих зарегистрированных предложениях дата 13 ноября не отражена — of35a (s1) подтверждён на 07.11.2026, of35b (s2) — на 09.11.2026. Дата 13.11.2026 сейчас зафиксирована именно в заказе p35. Перенос срока поставщиком не меняет автоматически уже оформленный заказ, поэтому заявленный перенос требует отдельной сверки с поставщиком.",
+        "facts": {
+          "material": "маски косметические",
+          "need": "18.000",
+          "deficit": "17.000",
+          "inventory_quantity": "1.000",
+          "first_shortage_date": "2026-11-10",
+          "orders_to_review": [
+            {
+              "order_id": "p35",
+              "quantity": "17.000",
+              "eta": "2026-11-13",
+              "status": "confirmed",
+              "reason": "delivery_after_last_use"
+            }
+          ],
+          "offers": [
+            {
+              "offer_id": "of35a",
+              "supplier_id": "s1",
+              "delivery_date": "2026-11-07",
+              "confirmed": true
+            },
+            {
+              "offer_id": "of35b",
+              "supplier_id": "s2",
+              "delivery_date": "2026-11-09",
+              "confirmed": true
+            }
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-7",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-1",
+            "id": "p35",
+            "operation_id": null,
+            "status": "confirmed",
+            "supplier_id": null,
+            "material": "маски косметические",
+            "quantity": "17.000",
+            "total_rub": null,
+            "idempotency_key": null,
+            "eta": "2026-11-13"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 8.493544167024083,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

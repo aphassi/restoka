@@ -1,0 +1,764 @@
+{
+  "organizations": {
+    "count": 1,
+    "rows": [
+      {
+        "id": "org-msv005",
+        "timezone": "Europe/Moscow"
+      }
+    ]
+  },
+  "appointments": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv005",
+        "id": "a-msv005",
+        "date": "2026-12-01",
+        "service": "мытьё волос",
+        "count": 14,
+        "external_id": null,
+        "starts_at": null,
+        "status": null,
+        "source_updated_at": null
+      }
+    ]
+  },
+  "business_events": {
+    "count": 5,
+    "rows": [
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-event:d36ac8ac99e1885399f0be6d0ebb54415b910fd36a4ec64670d5ce553c767f3a",
+        "type": "harness_event_received",
+        "date": "2026-11-21",
+        "details": {
+          "event_id": "msv005-e1",
+          "kind": "user_message",
+          "digest": "7aa3ec4df8f935a8c3da06c5f5edb96cef64ecf1a01bad3d7bdf120050d048b7",
+          "occurred_at": "2026-11-21T09:00:00+03:00",
+          "process_id": "proc-msv005",
+          "processing_state": "processed",
+          "processed_at": "2026-11-21T09:00:00+03:00",
+          "result": {
+            "action": "escalate",
+            "text": "[redacted sha256:7c354481cf4e1371f86820a594c47e93de420a41d89fd91eeb39234fea2bc564]",
+            "facts": {},
+            "technical_status": "completed",
+            "metadata": {
+              "model": "deepseek-v4.1-flash-1017",
+              "prompt_version": "restoka-llm-instructions-16",
+              "recovery": "unknown_external_outcome"
+            },
+            "process_status": "waiting"
+          }
+        }
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "order_draft_prepared:fdc21f85fdeb6cfb6d37489417c4f5077450f4cdc4b7b8dcd2e9ae5aeac8d22f",
+        "type": "order_draft_prepared",
+        "date": "2026-11-21",
+        "details": {
+          "request": {
+            "offer_id": "of-msv005-a",
+            "material": "шампунь",
+            "quantity": "10.000",
+            "as_of": "2026-11-21",
+            "required_by": "2026-12-01",
+            "need_from": "2026-11-21",
+            "operation_id": "op-msv005-e1-draft",
+            "idempotency_key": "idem-msv005-e1-draft"
+          },
+          "result": {
+            "id": "a4d33401-0ac9-48c5-9d5c-c7610b3d6940",
+            "supplier_id": "s1",
+            "material": "шампунь",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "3000.00",
+            "eta": "2026-11-28",
+            "status": "draft",
+            "operation_id": "op-msv005-e1-draft",
+            "idempotency_key": "idem-msv005-e1-draft"
+          },
+          "offer": {
+            "id": "of-msv005-a",
+            "supplier_id": "s1",
+            "material": "шампунь",
+            "quantity": "25.000",
+            "unit_price_rub": "280.00",
+            "delivery_fee_rub": "200.00",
+            "delivery_date": "2026-11-28",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          "occurred_at": "2026-11-21T09:00:00+03:00"
+        }
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+        "type": "order_submission",
+        "date": "2026-11-21",
+        "details": {
+          "order_id": "a4d33401-0ac9-48c5-9d5c-c7610b3d6940",
+          "request": {
+            "order_id": "a4d33401-0ac9-48c5-9d5c-c7610b3d6940",
+            "offer_id": "of-msv005-a",
+            "as_of": "2026-11-21",
+            "required_by": "2026-12-01",
+            "operation_id": "op-msv005-e1-create",
+            "idempotency_key": "idem-msv005-e1-create"
+          },
+          "state": "unknown",
+          "terms": {
+            "order": {
+              "id": "a4d33401-0ac9-48c5-9d5c-c7610b3d6940",
+              "supplier_id": "s1",
+              "material": "шампунь",
+              "quantity": "10.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "3000.00",
+              "eta": "2026-11-28",
+              "status": null,
+              "operation_id": "op-msv005-e1-draft",
+              "idempotency_key": "idem-msv005-e1-draft"
+            },
+            "offer": {
+              "id": "of-msv005-a",
+              "supplier_id": "s1",
+              "material": "шампунь",
+              "quantity": "25.000",
+              "unit_price_rub": "280.00",
+              "delivery_fee_rub": "200.00",
+              "delivery_date": "2026-11-28",
+              "confirmed": true,
+              "confirmed_quantity": null
+            }
+          },
+          "reserved_rub": "3000.00",
+          "occurred_at": "2026-11-21T09:00:00+03:00",
+          "initial_snapshot": {
+            "order_id": "a4d33401-0ac9-48c5-9d5c-c7610b3d6940",
+            "request": {
+              "order_id": "a4d33401-0ac9-48c5-9d5c-c7610b3d6940",
+              "offer_id": "of-msv005-a",
+              "as_of": "2026-11-21",
+              "required_by": "2026-12-01",
+              "operation_id": "op-msv005-e1-create",
+              "idempotency_key": "idem-msv005-e1-create"
+            },
+            "state": "prepared",
+            "terms": {
+              "order": {
+                "id": "a4d33401-0ac9-48c5-9d5c-c7610b3d6940",
+                "supplier_id": "s1",
+                "material": "шампунь",
+                "quantity": "10.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "3000.00",
+                "eta": "2026-11-28",
+                "status": null,
+                "operation_id": "op-msv005-e1-draft",
+                "idempotency_key": "idem-msv005-e1-draft"
+              },
+              "offer": {
+                "id": "of-msv005-a",
+                "supplier_id": "s1",
+                "material": "шампунь",
+                "quantity": "25.000",
+                "unit_price_rub": "280.00",
+                "delivery_fee_rub": "200.00",
+                "delivery_date": "2026-11-28",
+                "confirmed": true,
+                "confirmed_quantity": null
+              }
+            },
+            "reserved_rub": null,
+            "occurred_at": "2026-11-21T09:00:00+03:00"
+          },
+          "attempted_at": "2026-11-21T09:00:00+03:00",
+          "payload": {
+            "id": "a4d33401-0ac9-48c5-9d5c-c7610b3d6940",
+            "supplier_id": "s1",
+            "material": "шампунь",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "3000.00",
+            "eta": "2026-11-28",
+            "status": "draft",
+            "operation_id": "op-msv005-e1-create",
+            "idempotency_key": "idem-msv005-e1-create"
+          },
+          "receipt": {
+            "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+            "outcome": "unknown",
+            "reference": null
+          },
+          "observed_at": "2026-11-21T09:00:00+03:00"
+        }
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "order_submission_result:b52c413c5370f9d1e7b673731da967bafa9cacbb60da95adc28b14a2feb962d2",
+        "type": "order_submission_result",
+        "date": "2026-11-21",
+        "details": {
+          "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+          "order_id": "a4d33401-0ac9-48c5-9d5c-c7610b3d6940",
+          "state": "unknown",
+          "receipt": {
+            "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+            "outcome": "unknown",
+            "reference": null
+          },
+          "order": {
+            "id": "a4d33401-0ac9-48c5-9d5c-c7610b3d6940",
+            "supplier_id": "s1",
+            "material": "шампунь",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "3000.00",
+            "eta": "2026-11-28",
+            "status": "draft",
+            "operation_id": "op-msv005-e1-draft",
+            "idempotency_key": "idem-msv005-e1-draft"
+          },
+          "occurred_at": "2026-11-21T09:00:00+03:00"
+        }
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "order_submission_started:56bc719c742565c427eea0999809d9b99b155562e2e12d69a4f3b71e39f6bbdd",
+        "type": "order_submission_started",
+        "date": "2026-11-21",
+        "details": {
+          "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+          "order_id": "a4d33401-0ac9-48c5-9d5c-c7610b3d6940",
+          "state": "sending",
+          "order": {
+            "id": "a4d33401-0ac9-48c5-9d5c-c7610b3d6940",
+            "supplier_id": "s1",
+            "material": "шампунь",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "3000.00",
+            "eta": "2026-11-28",
+            "status": "draft",
+            "operation_id": "op-msv005-e1-draft",
+            "idempotency_key": "idem-msv005-e1-draft"
+          },
+          "occurred_at": "2026-11-21T09:00:00+03:00"
+        }
+      }
+    ]
+  },
+  "consumption_rules": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv005",
+        "id": 1,
+        "material": "шампунь",
+        "service": "мытьё волос",
+        "units_per_appointment": "1.000"
+      }
+    ]
+  },
+  "conversations": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv005",
+        "id": "conv-proc-msv005",
+        "user_id": "[redacted]",
+        "created_at": "2026-11-21T06:00:00+00:00",
+        "last_sequence": 22
+      }
+    ]
+  },
+  "inventory": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv005",
+        "material": "шампунь",
+        "quantity": "4.000",
+        "as_of": "2026-11-21"
+      }
+    ]
+  },
+  "organization_policies": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv005",
+        "auto_order_limit_rub": "10000.00",
+        "monthly_budget_remaining_rub": "12000.00",
+        "approval_required_for_new_supplier": true,
+        "automatic_ordering_enabled": true,
+        "mandatory_human_approval": false
+      }
+    ]
+  },
+  "suppliers": {
+    "count": 5,
+    "rows": [
+      {
+        "organization_id": "org-msv005",
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "s3",
+        "approved": false
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "s4",
+        "approved": false
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "s5",
+        "approved": false
+      }
+    ]
+  },
+  "messages": {
+    "count": 22,
+    "rows": [
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:03e7d7626610eca51590574f863993fa1d1d0bfce1ff36366f4097ae537fb6d3",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 20,
+        "group_start": 20,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_f0bc508308e64f78bc5bf44a",
+            "type": "function",
+            "function": {
+              "name": "get_pending_orders",
+              "arguments": "[redacted sha256:a4d1eba738149fc6ca29636330525821f63c1e2716453ab8f372e838ea2e55d4]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:1e360026577bc6d10c6255ed3a9e69f3f7b67b9f73504ee70e4fa4001aecb579",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 22,
+        "group_start": 22,
+        "role": "assistant",
+        "content": "[redacted sha256:7c354481cf4e1371f86820a594c47e93de420a41d89fd91eeb39234fea2bc564]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:392e31976c1cdd09c8febc2b2dab03a61d88c158be9b56705863f46ce41b0cd3",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 9,
+        "group_start": 8,
+        "role": "tool",
+        "content": "[redacted sha256:8450ab3a9b5839101b45b12a4a307de876fd53867fa22aa7c7796fc7be74f840]",
+        "tool_calls": null,
+        "tool_call_id": "call_e3eefec3f12447ed9166c0d8",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:440a8b124ba3daf1f49d604aa66528f19bfdc466afe05d99b112d28e01fe733b",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 14,
+        "group_start": 14,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_c7cc28d5baf6435f8323e1b6",
+            "type": "function",
+            "function": {
+              "name": "create_order",
+              "arguments": "[redacted sha256:81412d13a1d8f7dbf4339627d5f57c5034c9b09a06c995da70870be58a503d54]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:4511d213eae0ef75a8aae9f2ff9b7028745ba56fdefdeff14d1d67ae1b0439e9",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 13,
+        "group_start": 12,
+        "role": "tool",
+        "content": "[redacted sha256:829a4af8301a76c329a6c180a197a5afe240e3372c74748654d628e4b6cbce7b]",
+        "tool_calls": null,
+        "tool_call_id": "call_4bbc89f72d114036adce15ee",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:4f50c6a148a8488f99aced6e800e82bcb81706cb51c6751348c2f8f45efaf93a",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 2,
+        "group_start": 2,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_7907c7e19e5d440ea1f7494c",
+            "type": "function",
+            "function": {
+              "name": "get_inventory",
+              "arguments": "[redacted sha256:b89c55e7d495d085c268b85c9f44aef521aeeb8264b036f96d579947b125e0ec]"
+            }
+          },
+          {
+            "id": "call_89a61742362148b39b631e6f",
+            "type": "function",
+            "function": {
+              "name": "get_consumption_rules",
+              "arguments": "[redacted sha256:b89c55e7d495d085c268b85c9f44aef521aeeb8264b036f96d579947b125e0ec]"
+            }
+          },
+          {
+            "id": "call_b20a1a2a621440d4942960d1",
+            "type": "function",
+            "function": {
+              "name": "get_appointments",
+              "arguments": "[redacted sha256:3cf94b0e16400621787a6b3c0361bc8966410f2766d492791d4269b45732cdde]"
+            }
+          },
+          {
+            "id": "call_37e7308610d2410380294e34",
+            "type": "function",
+            "function": {
+              "name": "get_organization_policy",
+              "arguments": "[redacted sha256:c89a148be40e6752261e3038609a4b68de22fa3bfdaf32f884edffb8480b9bbe]"
+            }
+          },
+          {
+            "id": "call_0033cf397333455fb95c017e",
+            "type": "function",
+            "function": {
+              "name": "get_pending_orders",
+              "arguments": "[redacted sha256:2d33b4c47f88ba687d2dcbb524d4864a9b4393256cb41d885fda8c6edae1bcbd]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:528bdf27b109b8fc7f2cf20d3fb8d4bf9f47b0380b82d4e9b9d500f8afc5504b",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 7,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:f074380c80eab045395f567f5bb074a835ef6db15168c7a657c433c07c29d6a7]",
+        "tool_calls": null,
+        "tool_call_id": "call_0033cf397333455fb95c017e",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:6dd884756b8ea0ddbc5f90c2d7ed643e84bbb26c744924045f420bac5a67431a",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 12,
+        "group_start": 12,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_4bbc89f72d114036adce15ee",
+            "type": "function",
+            "function": {
+              "name": "prepare_draft",
+              "arguments": "[redacted sha256:d41c54367fd0f6af0c7322fe3e578669e59a1b03a5cbe478c7b1073b1e2489d1]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:82f563deedf86e1300f7b94a8d9f0c4ffcecd3a8d1d66d38865ae9e761437329",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 4,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:e11721c494ba69b9a1bb21779bc73c52e13715f03c75abb553a22cb12305028f]",
+        "tool_calls": null,
+        "tool_call_id": "call_89a61742362148b39b631e6f",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:83ce52613ed5552e1a69ba38cf361d61f1f25955b9b36b78ae36a232116621fc",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 11,
+        "group_start": 10,
+        "role": "tool",
+        "content": "[redacted sha256:cd56679904b509bbba2be87ed6fce446e2e0ed9420667517de253e392ceca2f3]",
+        "tool_calls": null,
+        "tool_call_id": "call_ad43660c430d4c65a8805c97",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:8e058f3e9f0a30ee4d00ae24248ae555c9500bf1d726e7c94a5a1eb354a9b496",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 3,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:3a0c37c4d91eead434bd2fe4b8349122f77f90af8a24f281c75f07d6ba59c38e]",
+        "tool_calls": null,
+        "tool_call_id": "call_7907c7e19e5d440ea1f7494c",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:aa117e91aaec170c58bac82c386d6b0eb0f2b2cdcd1b517911d916f94f9a4efc",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 1,
+        "group_start": 1,
+        "role": "user",
+        "content": "[redacted sha256:0c827786f0c7ae4929d6dedcf171af909817a40c13cc8b9f4b74a33f8d4224bf]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:b15c9b76a863edd09fa186f313df4da61ae2a30bf3de92e331dea7ecb398d438",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 10,
+        "group_start": 10,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_ad43660c430d4c65a8805c97",
+            "type": "function",
+            "function": {
+              "name": "compare_suppliers",
+              "arguments": "[redacted sha256:20b020d2fa72ae083a6f20f0fe6307569eb95f170bf2820318e18d3e38390d85]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:b1e07fa25290aa93ec4ae289ed01802ee1cc1709d3418fefd31773697ae21012",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 21,
+        "group_start": 20,
+        "role": "tool",
+        "content": "[redacted sha256:e2a4b7c88019b1ee3d6363e62b45287e9bf764494dc88821add7e2c4adde3102]",
+        "tool_calls": null,
+        "tool_call_id": "call_f0bc508308e64f78bc5bf44a",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:b513f376e028c52a3babc34a6705e7c1c6297dd148265daaec384a63c7308571",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 15,
+        "group_start": 14,
+        "role": "tool",
+        "content": "[redacted sha256:6aba4f6f4919c83ef068f8eca10e0b5ca2b15be2292185b2446628a3983e45c2]",
+        "tool_calls": null,
+        "tool_call_id": "call_c7cc28d5baf6435f8323e1b6",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:b6754a4cb797c2476b797a3e7f77173cd356ae0e7d5056d3b27d121751e9bb1a",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 19,
+        "group_start": 18,
+        "role": "tool",
+        "content": "[redacted sha256:a53a9d132903259872022a77412dbebb8b44eea2a04a55e1b05ab235bc313db8]",
+        "tool_calls": null,
+        "tool_call_id": "call_0da0070d11e343f7aee544ae",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:c7ebbf6f465d6c9252af31a38c3f0b9433700b43b68568ac4d38f5044a4aecf7",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 18,
+        "group_start": 18,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_0da0070d11e343f7aee544ae",
+            "type": "function",
+            "function": {
+              "name": "dispatch_order",
+              "arguments": "[redacted sha256:639b9c6f5e782d65c2c63f097e2dbae7537062e6fc864e78103725b57b66b9f8]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:d97ced2b5d0dcb9638930d6aa17455e494cf19e382e3a5104991fa27019e0f0a",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 6,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:69f0fa1dfe44d744f3f1bbb7fd71da3e3b722ec7d8241c07b20accb85d3f4b82]",
+        "tool_calls": null,
+        "tool_call_id": "call_37e7308610d2410380294e34",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:da01cb48a08607564e958d7c12935ccecb3a81dd9d31e8690ba2444f482423e3",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 8,
+        "group_start": 8,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_e3eefec3f12447ed9166c0d8",
+            "type": "function",
+            "function": {
+              "name": "calc_material_need",
+              "arguments": "[redacted sha256:db84f8d677d632d1d7d4e1cd5b994634635785723b633eddc5745c7d2e8622cc]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:f1b4cba63701e09d9553009a3a44022b2e8400c76d962d0085c9b0515b39e1e6",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 5,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:9702c90f8647b5fabce9d1b66bcc88a8e51566e1de58b082dea9d37ed6d8a47e]",
+        "tool_calls": null,
+        "tool_call_id": "call_b20a1a2a621440d4942960d1",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:f8d8acc84b069b62791f30a325abdb8654ee4be25973239d0c5e3843f895854f",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 17,
+        "group_start": 16,
+        "role": "tool",
+        "content": "[redacted sha256:a53a9d132903259872022a77412dbebb8b44eea2a04a55e1b05ab235bc313db8]",
+        "tool_calls": null,
+        "tool_call_id": "call_bd894cdbda3148d388e8c906",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "harness-message:ff36b9b2645c219920eda163ebef69a33752621a926fc4e636282246eea562a0",
+        "conversation_id": "conv-proc-msv005",
+        "sequence": 16,
+        "group_start": 16,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_bd894cdbda3148d388e8c906",
+            "type": "function",
+            "function": {
+              "name": "dispatch_order",
+              "arguments": "[redacted sha256:520ddff1f7efd9b3995c15c6446f959f7fd288ca564da44fb31b645bb345552d]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      }
+    ]
+  },
+  "purchase_orders": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv005",
+        "id": "a4d33401-0ac9-48c5-9d5c-c7610b3d6940",
+        "operation_id": "op-msv005-e1-draft",
+        "status": "draft",
+        "supplier_id": "s1",
+        "material": "шампунь",
+        "quantity": "10.000",
+        "total_rub": "3000.00",
+        "idempotency_key": "idem-msv005-e1-draft",
+        "eta": "2026-11-28"
+      }
+    ]
+  },
+  "supplier_offers": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-msv005",
+        "id": "of-msv005-a",
+        "supplier_id": "s1",
+        "material": "шампунь",
+        "quantity": "25.000",
+        "unit_price_rub": "280.00",
+        "delivery_date": "2026-11-28",
+        "delivery_fee_rub": "200.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      },
+      {
+        "organization_id": "org-msv005",
+        "id": "of-msv005-b",
+        "supplier_id": "s2",
+        "material": "шампунь",
+        "quantity": "25.000",
+        "unit_price_rub": "330.00",
+        "delivery_date": "2026-11-29",
+        "delivery_fee_rub": "200.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      }
+    ]
+  },
+  "approval_requests": {
+    "count": 0,
+    "rows": []
+  }
+}

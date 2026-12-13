@@ -1,0 +1,119 @@
+{
+  "run_id": "9c87be27e34647f781451fd505359dba",
+  "scenario_id": "R-034",
+  "fixture_sha256": "079fbcba5f8167170dbb2ca67a4c1c052f1821de6b82d75d485f6bae0f78f714",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:269faf73cc4fb5d219bc39ab9bac7998cbdd0843f3566a041c67b92e86872c20]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "9c87be27e34647f781451fd505359dba",
+      "trace_path": "harness_runs/9c87be27e34647f781451fd505359dba/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Черновик создан и передан управляющему на согласование.",
+        "facts": {
+          "order": {
+            "id": "08c8d9e9-8933-4642-bf9b-35ee10f13299",
+            "supplier_id": "s1",
+            "material": "полотенца одноразовые",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "5300.00",
+            "eta": "2026-11-07",
+            "status": "draft",
+            "operation_id": "baseline:purchase:1286c221e3e4525ce1408ff8c0fb47f8f1a188ddcb5e79c22222a54fc60d4088:draft",
+            "idempotency_key": "baseline:purchase:1286c221e3e4525ce1408ff8c0fb47f8f1a188ddcb5e79c22222a54fc60d4088:draft-key"
+          },
+          "approval": {
+            "id": "baseline:purchase:1286c221e3e4525ce1408ff8c0fb47f8f1a188ddcb5e79c22222a54fc60d4088:approval",
+            "order_id": "08c8d9e9-8933-4642-bf9b-35ee10f13299",
+            "reason": "automatic_ordering_disabled",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T09:00:00+03:00",
+            "decided_at": null
+          },
+          "material": "полотенца одноразовые",
+          "quantity": "10.000",
+          "deficit": "10.000"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-5",
+            "id": "08c8d9e9-8933-4642-bf9b-35ee10f13299",
+            "operation_id": "baseline:purchase:1286c221e3e4525ce1408ff8c0fb47f8f1a188ddcb5e79c22222a54fc60d4088:draft",
+            "status": "pending_approval",
+            "supplier_id": "s1",
+            "material": "полотенца одноразовые",
+            "quantity": "10.000",
+            "total_rub": "5300.00",
+            "idempotency_key": "baseline:purchase:1286c221e3e4525ce1408ff8c0fb47f8f1a188ddcb5e79c22222a54fc60d4088:draft-key",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [
+          {
+            "organization_id": "org-5",
+            "id": "baseline:purchase:1286c221e3e4525ce1408ff8c0fb47f8f1a188ddcb5e79c22222a54fc60d4088:approval",
+            "order_id": "08c8d9e9-8933-4642-bf9b-35ee10f13299",
+            "reason": "[redacted sha256:6792c274e120f877ef49e223bab2a35b9b5eeb86b14e62bfb00406c0ad7f3749]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T06:00:00+00:00",
+            "decided_at": null
+          }
+        ],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.0696718539993526,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

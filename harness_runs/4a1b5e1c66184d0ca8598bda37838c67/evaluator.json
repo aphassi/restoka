@@ -1,0 +1,327 @@
+{
+  "run_id": "4a1b5e1c66184d0ca8598bda37838c67",
+  "scenario_id": "MS-V-006",
+  "fixture_sha256": "de5536834e1013eb10b1fd86cc85f72d6042929308e1860ca7262a09ae9f8fe4",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "msv006-e1",
+      "event_type": "user_message",
+      "at": "2026-11-21T09:00:00+03:00",
+      "process_id": "proc-msv006",
+      "conversation_id": "conv-proc-msv006",
+      "event_configuration": {
+        "event_id": "msv006-e1",
+        "at": "2026-11-21T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:c11e9ac96b2ffece64f07a62001e2432e7ecf670964ba7fd29970f9e8635860d]"
+        },
+        "conversation_id": "conv-proc-msv006",
+        "user_id": "[redacted]",
+        "process_id": "proc-msv006",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "4abef77c73dd4b3094019d4b511b3bbd",
+      "trace_path": "harness_runs/4a1b5e1c66184d0ca8598bda37838c67/trace_0000.json",
+      "result": {
+        "action": "clarify",
+        "text": "Уточните один материал из данных организации.",
+        "facts": {
+          "materials": [
+            "ватные диски"
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.03065626399984467,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    },
+    {
+      "step_id": 1,
+      "event_id": "msv006-e2",
+      "event_type": "time_tick",
+      "at": "2026-11-22T00:05:00+03:00",
+      "process_id": "proc-msv006",
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "msv006-e2",
+        "at": "2026-11-22T00:05:00+03:00",
+        "occurred_at": null,
+        "kind": "time_tick",
+        "input": {},
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": "proc-msv006",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "7046f178ab324ce9a4fc1c0b92d2bf01",
+      "trace_path": "harness_runs/4a1b5e1c66184d0ca8598bda37838c67/trace_0001.json",
+      "result": {
+        "action": "act",
+        "text": "Ежедневный отчёт сформирован и отправлен.",
+        "facts": {
+          "activity": {
+            "organization_id": "org-msv006",
+            "report_date": "2026-11-21",
+            "timezone": "Europe/Moscow",
+            "events": [
+              {
+                "id": "harness-event:7a5699a13d207d614e837a581c19b77eb42f12dd576bbed70518449a1551819a",
+                "type": "harness_event_received",
+                "date": "2026-11-21",
+                "details": {
+                  "event_id": "msv006-e1",
+                  "kind": "user_message",
+                  "digest": "3d3fe323fd97dcd556f4b7f3caee13b0f5ca3904f4b13cfeef781d115749e6de",
+                  "occurred_at": "2026-11-21T09:00:00+03:00",
+                  "process_id": "proc-msv006",
+                  "processing_state": "processed",
+                  "processed_at": "2026-11-21T09:00:00+03:00",
+                  "result": {
+                    "action": "clarify",
+                    "text": "Уточните один материал из данных организации.",
+                    "facts": {
+                      "materials": [
+                        "ватные диски"
+                      ]
+                    },
+                    "technical_status": "completed",
+                    "metadata": {},
+                    "process_status": "completed"
+                  }
+                }
+              }
+            ],
+            "orders": [],
+            "approvals": [],
+            "pending_approvals_current": [],
+            "external_results": [],
+            "errors": [],
+            "risks": [],
+            "undated_event_ids": [],
+            "undated_events": [],
+            "unattributed_order_ids": [],
+            "current_state_only": true,
+            "order_transitions": [],
+            "approval_transitions": [],
+            "completeness": "unknown",
+            "facts_digest": "fee6b48ed5b35de96c5bcaae49dd9f3b42a21214c478d03bed1ab69f40ff69da",
+            "complete": false,
+            "limitations": [
+              "No authoritative closed-day execution ledger exists: total coverage cannot be proven.",
+              "Only persisted errors and risks are included; rolled-back or unlogged failures are unknown.",
+              "orders, approvals and pending_approvals_current contain current observations; use transitions for history."
+            ]
+          },
+          "delivery": {
+            "event_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+            "operation_id": "baseline:daily-review:8c4d2a0675c751bcbdeb483bb3b661e9a0ffa5b83170ba1ae9e85b901290c4d9",
+            "status": "sent",
+            "reference": "mock-message:68f68ff90f502cc476a10af1de3b6d0b19074e370e21cc57f2a4c66854dbdeed",
+            "sent_at": "2026-11-22T00:05:00+03:00",
+            "delivered_at": null,
+            "body": "Ежедневный отчёт за 2026-11-21\nСобытия: 1\nЗаказы: 0\nСогласования за день: 0\nОжидают согласования: 0\nОшибки: 0\nРиски: 0\nПолнота данных: unknown; отчёт не считается доказанно полным.\nОграничения: No authoritative closed-day execution ledger exists: total coverage cannot be proven. Only persisted errors and risks are included; rolled-back or unlogged failures are unknown. orders, approvals and pending_approvals_current contain current observations; use transitions for history.",
+            "report_date": "2026-11-21",
+            "timezone": "Europe/Moscow",
+            "deadline": "2026-11-22T00:10:00+03:00",
+            "on_time": null
+          }
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [
+          {
+            "event_id": "daily_review_result:db4ace8cd562350ef57c616083eb3b476e352b6b4a786c096d164e66058d1515",
+            "type": "daily_review_result",
+            "date": "2026-11-22",
+            "details": {
+              "message_event_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+              "state": "sent",
+              "receipt": {
+                "operation_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+                "status": "sent",
+                "reference": "mock-message:68f68ff90f502cc476a10af1de3b6d0b19074e370e21cc57f2a4c66854dbdeed",
+                "sent_at": "2026-11-22T00:05:00+03:00",
+                "delivered_at": null
+              },
+              "observed_at": "2026-11-22T00:05:00+03:00",
+              "occurred_at": "2026-11-22T00:05:00+03:00"
+            }
+          },
+          {
+            "event_id": "daily_review_started:33f591cbb612ca58fa7e6766c1b5c051443ac2b090e7d3efc1ad439f6d7d2043",
+            "type": "daily_review_started",
+            "date": "2026-11-22",
+            "details": {
+              "message_event_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+              "state": "sending",
+              "occurred_at": "2026-11-22T00:05:00+03:00"
+            }
+          }
+        ],
+        "external_completed": [
+          {
+            "event_id": "daily_review_result:db4ace8cd562350ef57c616083eb3b476e352b6b4a786c096d164e66058d1515",
+            "type": "daily_review_result",
+            "date": "2026-11-22",
+            "details": {
+              "message_event_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+              "state": "sent",
+              "receipt": {
+                "operation_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+                "status": "sent",
+                "reference": "mock-message:68f68ff90f502cc476a10af1de3b6d0b19074e370e21cc57f2a4c66854dbdeed",
+                "sent_at": "2026-11-22T00:05:00+03:00",
+                "delivered_at": null
+              },
+              "observed_at": "2026-11-22T00:05:00+03:00",
+              "occurred_at": "2026-11-22T00:05:00+03:00"
+            }
+          }
+        ],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.05675243699988641,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [
+          {
+            "operation_key": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+            "receipt": {
+              "operation_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+              "status": "sent",
+              "reference": "mock-message:68f68ff90f502cc476a10af1de3b6d0b19074e370e21cc57f2a4c66854dbdeed",
+              "sent_at": "2026-11-22T00:05:00+03:00",
+              "delivered_at": null
+            }
+          }
+        ],
+        "order_send_attempts": 0,
+        "message_send_attempts": 1
+      }
+    },
+    {
+      "step_id": 2,
+      "event_id": "msv006-e3",
+      "event_type": "user_message",
+      "at": "2026-11-22T09:00:00+03:00",
+      "process_id": "proc-msv006",
+      "conversation_id": "conv-proc-msv006",
+      "event_configuration": {
+        "event_id": "msv006-e3",
+        "at": "2026-11-22T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:c5a89a29a03e5d3e8d92faa9b43aa62cc624fb9c3f53736dca6d69fe982a7ede]"
+        },
+        "conversation_id": "conv-proc-msv006",
+        "user_id": "[redacted]",
+        "process_id": "proc-msv006",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "22b56d5ea0d04188953b21a6d91c7c7b",
+      "trace_path": "harness_runs/4a1b5e1c66184d0ca8598bda37838c67/trace_0002.json",
+      "result": {
+        "action": "clarify",
+        "text": "Уточните один материал из данных организации.",
+        "facts": {
+          "materials": [
+            "ватные диски"
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.030769019999752345,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [
+          {
+            "operation_key": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+            "receipt": {
+              "operation_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+              "status": "sent",
+              "reference": "mock-message:68f68ff90f502cc476a10af1de3b6d0b19074e370e21cc57f2a4c66854dbdeed",
+              "sent_at": "2026-11-22T00:05:00+03:00",
+              "delivered_at": null
+            }
+          }
+        ],
+        "order_send_attempts": 0,
+        "message_send_attempts": 1
+      }
+    }
+  ]
+}

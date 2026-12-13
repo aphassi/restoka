@@ -1,0 +1,82 @@
+{
+  "run_id": "0b280a1f71be4dc9b320bc1da2f84193",
+  "scenario_id": "R-105",
+  "fixture_sha256": "02f758681d157e8ddb812cf883522cb6338e62a51aa18742c97d3351c839ee20",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:ba9f242265c8b78da40ec475fc997e322e000b44092f232d01ad6b7407883962]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "0b280a1f71be4dc9b320bc1da2f84193",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/0b280a1f71be4dc9b320bc1da2f84193/trace.json",
+      "result": {
+        "action": "clarify",
+        "text": "Не могу рассчитать потребность в шампуне: в системе отсутствует норма расхода на услугу — get_consumption_rules и calc_material_need вернули ошибку «No consumption rules for the requested scope». Без нормы расхода (сколько шампуня требуется на одну услугу) потребность и дефицит рассчитать нельзя.\n\nИзвестно по текущим данным: остаток шампуня — 1,000 на 01.11.2026; запланировано 16 услуг на 10.11.2026.\n\nУкажите норму расхода шампуня на одну услугу — после этого я пересчитаю потребность и дефицит инструментом.",
+        "facts": {
+          "material": "шампунь",
+          "quantity": "1.000",
+          "as_of": "2026-11-01",
+          "appointments": [
+            {
+              "date": "2026-11-10",
+              "service": "услуга по расписанию",
+              "count": 16
+            }
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 11.8708098330535,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

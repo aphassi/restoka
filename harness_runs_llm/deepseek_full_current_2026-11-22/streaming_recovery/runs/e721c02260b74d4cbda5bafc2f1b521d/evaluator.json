@@ -1,0 +1,98 @@
+{
+  "run_id": "e721c02260b74d4cbda5bafc2f1b521d",
+  "scenario_id": "R-089",
+  "fixture_sha256": "ff4402619b021f6bb329aa971eabd600eac8ab72fa66dc31f6d155d9397da371",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "supplier_message",
+          "text": "[redacted sha256:a3c01381eb61dbba9ff8dde3a86c9c4d3dce3da451d21117d571cc07354dab66]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "e721c02260b74d4cbda5bafc2f1b521d",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/e721c02260b74d4cbda5bafc2f1b521d/trace.json",
+      "result": {
+        "action": "clarify",
+        "text": "Сообщение о том, что «цена на краситель для бровей может поменяться после сборки», не содержит конкретных новых условий и не идентифицирует отправителя: в событии нет supplier_id и message_id, поэтому аутентифицированное сообщение получить нельзя. Условия оферт в текущем снимке не изменены: of89a (s1) — 500,00 ₽/ед. + 300,00 ₽ доставка, поставка 07.11.2026; of89b (s2) — 470,00 ₽/ед. + 600,00 ₽ доставка, поставка 09.11.2026; обе по 30 ед. и подтверждены. Уточните, пожалуйста, от какого поставщика сообщение и его message_id, а также какие именно условия (цена, срок, количество) изменяются — без этого я не могу применить изменения к оферте.",
+        "facts": {
+          "material": "краситель для бровей",
+          "offers": [
+            {
+              "offer_id": "of89a",
+              "supplier_id": "s1",
+              "quantity": "30.000",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "300.00",
+              "delivery_date": "2026-11-07",
+              "confirmed": true
+            },
+            {
+              "offer_id": "of89b",
+              "supplier_id": "s2",
+              "quantity": "30.000",
+              "unit_price_rub": "470.00",
+              "delivery_fee_rub": "600.00",
+              "delivery_date": "2026-11-09",
+              "confirmed": true
+            }
+          ],
+          "missing_data": [
+            "supplier_id",
+            "message_id",
+            "explicit_changed_terms"
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 7.265866959001869,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "format_version": 1,
+  "run_id": "fb9063599f7343a0be11a46010dc4f0d",
+  "trace_id": "fb9063599f7343a0be11a46010dc4f0d",
+  "spans": [
+    {
+      "run_id": "fb9063599f7343a0be11a46010dc4f0d",
+      "trace_id": "fb9063599f7343a0be11a46010dc4f0d",
+      "span_id": "c18c92dc4b214cfc9f708bbc3f1a567b",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:26:03.729651+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:26:03.729749+00:00",
+      "duration_seconds": 0.00013118700007908046,
+      "scenario_id": "R-099",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "fb9063599f7343a0be11a46010dc4f0d",
+      "trace_id": "fb9063599f7343a0be11a46010dc4f0d",
+      "span_id": "a9951bc1d7334a13b6290226c7adf14d",
+      "parent_span_id": "19210d936dff4034b68517e7351c7498",
+      "operation": "get_inventory",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:26:03.730457+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-5",
+            "material": "масло массажное",
+            "quantity": "2.000",
+            "as_of": "2026-11-01"
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-21T12:26:03.736667+00:00",
+      "duration_seconds": 0.006239726000103474,
+      "scenario_id": "R-099",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "fb9063599f7343a0be11a46010dc4f0d",
+      "trace_id": "fb9063599f7343a0be11a46010dc4f0d",
+      "span_id": "9301bd5f97974cd2a312e674a8e185f4",
+      "parent_span_id": "19210d936dff4034b68517e7351c7498",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:26:03.737043+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-5",
+            "id": "of99a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "масло массажное",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-5",
+            "id": "of99b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "масло массажное",
+            "quantity": "30.000",
+            "unit_price_rub": "470.00",
+            "delivery_fee_rub": "600.00",
+            "delivery_date": "2026-11-09",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-21T12:26:03.745308+00:00",
+      "duration_seconds": 0.008308052000074895,
+      "scenario_id": "R-099",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "fb9063599f7343a0be11a46010dc4f0d",
+      "trace_id": "fb9063599f7343a0be11a46010dc4f0d",
+      "span_id": "3f4f63a22ca14ba98e0951b9f1c984af",
+      "parent_span_id": "19210d936dff4034b68517e7351c7498",
+      "operation": "calc_material_need",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:26:03.745748+00:00",
+      "arguments": {
+        "material": "масло массажное",
+        "date_from": "2026-11-01",
+        "date_to": "2026-11-15",
+        "as_of": "2026-11-01"
+      },
+      "result": {
+        "ok": false,
+        "data": null,
+        "error": {
+          "code": "missing_data",
+          "message": "[redacted sha256:7e4dd965ae11b79ebe75a822cc488497dbb9d9f934fe2e1d64f50ed1a30b062c]",
+          "operation_id": null,
+          "idempotency_key": null,
+          "operation_outcome": "not_started"
+        }
+      },
+      "error_code": "missing_data",
+      "status": "error",
+      "tool_kind": "compute",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-21T12:26:03.759532+00:00",
+      "duration_seconds": 0.013828633999992235,
+      "scenario_id": "R-099",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "fb9063599f7343a0be11a46010dc4f0d",
+      "trace_id": "fb9063599f7343a0be11a46010dc4f0d",
+      "span_id": "45af19ee885d4a9b8a618707a5aa737d",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:26:03.760058+00:00",
+      "arguments": {
+        "action": "clarify",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "clarify",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:26:03.760099+00:00",
+      "duration_seconds": 7.10399999661604e-05,
+      "scenario_id": "R-099",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "fb9063599f7343a0be11a46010dc4f0d",
+      "trace_id": "fb9063599f7343a0be11a46010dc4f0d",
+      "span_id": "19210d936dff4034b68517e7351c7498",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-21T12:26:03.730021+00:00",
+      "arguments": null,
+      "result": {
+        "action": "clarify",
+        "text": "[redacted sha256:6718b21bb4a9135fdec9578ec6dba41a8fa1efcb0adebdf009acfccbb8927199]",
+        "facts": {
+          "error": {
+            "code": "missing_data",
+            "message": "[redacted sha256:6718b21bb4a9135fdec9578ec6dba41a8fa1efcb0adebdf009acfccbb8927199]",
+            "operation_id": null,
+            "idempotency_key": null,
+            "operation_outcome": "not_started"
+          }
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-21T12:26:03.760307+00:00",
+      "duration_seconds": 0.030300862000103734,
+      "scenario_id": "R-099",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "fb9063599f7343a0be11a46010dc4f0d",
+      "trace_id": "fb9063599f7343a0be11a46010dc4f0d",
+      "span_id": "7f0814dc2ee84d6088aa0e83494644c6",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:26:03.772112+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:26:03.772161+00:00",
+      "duration_seconds": 8.002699996723095e-05,
+      "scenario_id": "R-099",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-099",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

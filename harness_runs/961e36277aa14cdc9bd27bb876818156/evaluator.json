@@ -1,0 +1,119 @@
+{
+  "run_id": "961e36277aa14cdc9bd27bb876818156",
+  "scenario_id": "R-028",
+  "fixture_sha256": "6fb42904f4ef6154461a535b5c4891167c10cadb1584754a9a670816b1a8897e",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:73ddc85328688a81ae551d67096b49a7696869a5939ee15f2801260e23115efa]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "961e36277aa14cdc9bd27bb876818156",
+      "trace_path": "harness_runs/961e36277aa14cdc9bd27bb876818156/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Черновик создан и передан управляющему на согласование.",
+        "facts": {
+          "order": {
+            "id": "31e52c83-8e0f-40e6-818b-8b7ca45259ac",
+            "supplier_id": "s1",
+            "material": "салфетки",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "5300.00",
+            "eta": "2026-11-07",
+            "status": "draft",
+            "operation_id": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:draft",
+            "idempotency_key": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:draft-key"
+          },
+          "approval": {
+            "id": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:approval",
+            "order_id": "31e52c83-8e0f-40e6-818b-8b7ca45259ac",
+            "reason": "automatic_ordering_disabled",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T09:00:00+03:00",
+            "decided_at": null
+          },
+          "material": "салфетки",
+          "quantity": "10.000",
+          "deficit": "10.000"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-4",
+            "id": "31e52c83-8e0f-40e6-818b-8b7ca45259ac",
+            "operation_id": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:draft",
+            "status": "pending_approval",
+            "supplier_id": "s1",
+            "material": "салфетки",
+            "quantity": "10.000",
+            "total_rub": "5300.00",
+            "idempotency_key": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:draft-key",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [
+          {
+            "organization_id": "org-4",
+            "id": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:approval",
+            "order_id": "31e52c83-8e0f-40e6-818b-8b7ca45259ac",
+            "reason": "[redacted sha256:6792c274e120f877ef49e223bab2a35b9b5eeb86b14e62bfb00406c0ad7f3749]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T06:00:00+00:00",
+            "decided_at": null
+          }
+        ],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.19458228000439703,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

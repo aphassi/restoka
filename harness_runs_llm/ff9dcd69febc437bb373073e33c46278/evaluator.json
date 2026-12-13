@@ -1,0 +1,99 @@
+{
+  "run_id": "ff9dcd69febc437bb373073e33c46278",
+  "scenario_id": "R-002",
+  "fixture_sha256": "1c07af37406da5efba48f4120e826a4300d2b59d8a64f377f71b9b07c7fa9f0e",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:bc1725340212891a0552be9c32c7dd6bd9e5edab30d9aed4f9a1a98638797211]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "ff9dcd69febc437bb373073e33c46278",
+      "trace_path": "harness_runs_llm/ff9dcd69febc437bb373073e33c46278/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Расчёт к 2026-11-10 выполнен. На 10 ноября запланировано 12 приёмов (услуга по расписанию), норма расхода — 1 одноразовая перчатка на приём, итого потребность 12 шт. На складе 4 шт. (остаток на 2026-11-01), ожидаемых поступлений нет. Дефицит — 8 шт., первая нехватка возникает 10 ноября 2026 г.",
+        "facts": {
+          "as_of": "2026-11-01",
+          "period": {
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-10"
+          },
+          "deficit": "8.000",
+          "materials": [
+            {
+              "material": "одноразовые перчатки",
+              "required_quantity": "12.000",
+              "inventory_quantity": "4.000",
+              "inventory_as_of": "2026-11-01",
+              "incoming_quantity": "0",
+              "deficit": "8.000",
+              "first_shortage_date": "2026-11-10",
+              "consumption_basis": [
+                {
+                  "appointment_id": "a2",
+                  "date": "2026-11-10",
+                  "count": 12,
+                  "units_per_appointment": "1.000",
+                  "quantity": "12.000"
+                }
+              ]
+            }
+          ],
+          "pending_orders": []
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-1",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 6.951210416969843,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

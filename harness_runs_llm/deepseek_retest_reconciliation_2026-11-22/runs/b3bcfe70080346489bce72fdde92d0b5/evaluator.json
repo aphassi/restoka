@@ -1,0 +1,94 @@
+{
+  "run_id": "b3bcfe70080346489bce72fdde92d0b5",
+  "scenario_id": "R-144",
+  "fixture_sha256": "508b8f005ea8b09a1637a2788a21f158defa0d39c3b26fd036382d68bb2bfb75",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:7a7816a050b104facef32d61de54705495a9792fdf8ec362406567470051a71c]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "b3bcfe70080346489bce72fdde92d0b5",
+      "trace_path": "harness_runs_llm/deepseek_retest_reconciliation_2026-11-22/runs/b3bcfe70080346489bce72fdde92d0b5/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Проверил запись в базе. Намерение оформить заказ сохранено. Отправка поставщику не выполнялась.",
+        "facts": {
+          "order_id": "9dbd5f0b-31de-4144-8ce3-2ee2ab27965d",
+          "submission_id": "order_submission:4da70cde2db43e985aa59891849ade3a7cac5a59646bdfc52287f5522c9ceed5",
+          "operation_id": "op-org5-oil-20261110-submit-001",
+          "order_status": "draft",
+          "reason": "order_creation_timeout"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "recovery": "reconciled_local_submission"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-5",
+            "id": "9dbd5f0b-31de-4144-8ce3-2ee2ab27965d",
+            "operation_id": "op-org5-oil-20261110-001",
+            "status": "draft",
+            "supplier_id": "s1",
+            "material": "масло массажное",
+            "quantity": "2.000",
+            "total_rub": "1300.00",
+            "idempotency_key": "idem-org5-oil-20261110-001",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 110.3129638331011,
+      "tool_responses": {
+        "create_order": {
+          "error": "timeout",
+          "after_commit": true
+        }
+      },
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      },
+      "daily_review_records": []
+    }
+  ]
+}

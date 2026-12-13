@@ -1,0 +1,937 @@
+{
+  "format_version": 2,
+  "run_id": "51cb7596737e4016b3a92b5914d4e949",
+  "scenario_id": "R-069",
+  "runner": "llm",
+  "eval_version": "visible-targeted-retest",
+  "fixture_sha256": "d085ea03dee6713e1a1457b2a27d0f34a5b05c4216c788b7a8d028cfd33912b3",
+  "config": {
+    "eval_version": "visible-targeted-retest",
+    "runner_name": "llm",
+    "output_dir": "harness_runs_llm/deepseek_retest_receipts_2026-11-22/runs",
+    "max_tool_calls": 30,
+    "max_steps": 50,
+    "model_version": "deepseek-v4.1-flash-1017",
+    "prompt_version": "restoka-llm-instructions-19",
+    "mock_setup_version": null,
+    "capture_response_text": false,
+    "runner_version": "restoka-llm-instructions-19",
+    "temperature": 0.0,
+    "seed": null,
+    "seed_support": "unknown",
+    "generation_parameters": {
+      "max_completion_tokens": 4096,
+      "stream": true,
+      "provider_timeout_seconds": 80
+    },
+    "scenario_max_tool_calls": 300,
+    "scenario_max_steps": 500,
+    "read_timeout_seconds": null,
+    "external_timeout_seconds": null,
+    "request_timeout_seconds": null,
+    "trace_free_text": false,
+    "legacy_single_step_request": true
+  },
+  "result": {
+    "action": "act",
+    "text": "[redacted sha256:bc0684512b7d8c6d2f26c198d139720b571e5b9081fb08fc4ae4f9847c44c319]",
+    "facts": {
+      "order_id": "72ff720c-6749-4409-8428-310fe52a5110",
+      "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+      "operation_id": "op-69",
+      "supplier_id": "s1",
+      "offer_id": "of69a",
+      "material": "масло массажное",
+      "quantity": "2.000",
+      "total_rub": "1300.00",
+      "eta": "2026-11-07",
+      "order_status": "submitted",
+      "need": "16.000",
+      "deficit": "9.000",
+      "inventory_quantity": "7.000",
+      "required_by": "2026-11-10",
+      "order_total_rub": "1300.00",
+      "source_ids": [
+        "of69a"
+      ],
+      "chosen_supplier": "s1"
+    },
+    "technical_status": "completed",
+    "metadata": {
+      "model": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-19",
+      "facts_source": "model_claims_checked_against_db_and_tools"
+    },
+    "process_status": "completed"
+  },
+  "technical_errors": [],
+  "scenario_status": "completed",
+  "step_results": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:ce85bd55a589730a7890c3f5b724c6dc5643f3ff985ca22eb2f01c0e5febe47c]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "51cb7596737e4016b3a92b5914d4e949",
+      "trace_path": "harness_runs_llm/deepseek_retest_receipts_2026-11-22/runs/51cb7596737e4016b3a92b5914d4e949/trace.json",
+      "result": {
+        "action": "act",
+        "text": "[redacted sha256:713bb51f79e652b51a0a902929595d32b416987458e455332c49c633d93fdf3d]",
+        "facts": {
+          "order_id": "72ff720c-6749-4409-8428-310fe52a5110",
+          "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+          "operation_id": "op-69",
+          "supplier_id": "s1",
+          "offer_id": "of69a",
+          "material": "масло массажное",
+          "quantity": "2.000",
+          "total_rub": "1300.00",
+          "eta": "2026-11-07",
+          "order_status": "submitted",
+          "need": "16.000",
+          "deficit": "9.000",
+          "inventory_quantity": "7.000",
+          "required_by": "2026-11-10",
+          "order_total_rub": "1300.00",
+          "source_ids": [
+            "of69a"
+          ],
+          "chosen_supplier": "s1"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-19",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-5",
+            "id": "72ff720c-6749-4409-8428-310fe52a5110",
+            "operation_id": "op-69-draft",
+            "status": "submitted",
+            "supplier_id": "s1",
+            "material": "масло массажное",
+            "quantity": "2.000",
+            "total_rub": "1300.00",
+            "idempotency_key": "op-69-draft",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [
+          {
+            "event_id": "order_submission_result:9e5515a9d3aa2878cc33efe79fe2083ef0ad7368cab187992fe23ef5f8c21b85",
+            "type": "order_submission_result",
+            "date": "2026-11-01",
+            "details": {
+              "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+              "order_id": "72ff720c-6749-4409-8428-310fe52a5110",
+              "state": "sent",
+              "receipt": {
+                "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+                "outcome": "sent",
+                "reference": "mock-order:3fbc3b8ff868e1b191f5c37c8842a4011a6abaa6548bdae8cdf88b674f1cc5ee"
+              },
+              "order": {
+                "id": "72ff720c-6749-4409-8428-310fe52a5110",
+                "supplier_id": "s1",
+                "material": "масло массажное",
+                "quantity": "2.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "1300.00",
+                "eta": "2026-11-07",
+                "status": "submitted",
+                "operation_id": "op-69-draft",
+                "idempotency_key": "op-69-draft"
+              },
+              "occurred_at": "2026-11-01T09:00:00+03:00"
+            }
+          },
+          {
+            "event_id": "order_submission_started:3813d47c35a936305264129a61a3bff415e131bb00af1b184d135071ed89e6e7",
+            "type": "order_submission_started",
+            "date": "2026-11-01",
+            "details": {
+              "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+              "order_id": "72ff720c-6749-4409-8428-310fe52a5110",
+              "state": "sending",
+              "order": {
+                "id": "72ff720c-6749-4409-8428-310fe52a5110",
+                "supplier_id": "s1",
+                "material": "масло массажное",
+                "quantity": "2.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "1300.00",
+                "eta": "2026-11-07",
+                "status": "draft",
+                "operation_id": "op-69-draft",
+                "idempotency_key": "op-69-draft"
+              },
+              "occurred_at": "2026-11-01T09:00:00+03:00"
+            }
+          }
+        ],
+        "external_completed": [
+          {
+            "event_id": "order_submission_result:9e5515a9d3aa2878cc33efe79fe2083ef0ad7368cab187992fe23ef5f8c21b85",
+            "type": "order_submission_result",
+            "date": "2026-11-01",
+            "details": {
+              "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+              "order_id": "72ff720c-6749-4409-8428-310fe52a5110",
+              "state": "sent",
+              "receipt": {
+                "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+                "outcome": "sent",
+                "reference": "mock-order:3fbc3b8ff868e1b191f5c37c8842a4011a6abaa6548bdae8cdf88b674f1cc5ee"
+              },
+              "order": {
+                "id": "72ff720c-6749-4409-8428-310fe52a5110",
+                "supplier_id": "s1",
+                "material": "масло массажное",
+                "quantity": "2.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "1300.00",
+                "eta": "2026-11-07",
+                "status": "submitted",
+                "operation_id": "op-69-draft",
+                "idempotency_key": "op-69-draft"
+              },
+              "occurred_at": "2026-11-01T09:00:00+03:00"
+            }
+          }
+        ],
+        "unknown_operations": []
+      },
+      "duration_seconds": 22.373276917031035,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [
+          {
+            "operation_key": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+            "receipt": {
+              "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+              "outcome": "sent",
+              "reference": "mock-order:3fbc3b8ff868e1b191f5c37c8842a4011a6abaa6548bdae8cdf88b674f1cc5ee"
+            }
+          }
+        ],
+        "messages": [],
+        "order_send_attempts": 1,
+        "message_send_attempts": 0
+      },
+      "snapshot_path": "harness_runs_llm/deepseek_retest_receipts_2026-11-22/runs/51cb7596737e4016b3a92b5914d4e949/state_0000.json"
+    }
+  ],
+  "changes": {
+    "orders_before": [],
+    "orders_created": [
+      {
+        "organization_id": "org-5",
+        "id": "72ff720c-6749-4409-8428-310fe52a5110",
+        "operation_id": "op-69-draft",
+        "status": "submitted",
+        "supplier_id": "s1",
+        "material": "масло массажное",
+        "quantity": "2.000",
+        "total_rub": "1300.00",
+        "idempotency_key": "op-69-draft",
+        "eta": "2026-11-07"
+      }
+    ],
+    "order_status_changes": [],
+    "approvals_created": [],
+    "decisions": [],
+    "offers_changed": [],
+    "external_observations": [
+      {
+        "event_id": "order_submission_result:9e5515a9d3aa2878cc33efe79fe2083ef0ad7368cab187992fe23ef5f8c21b85",
+        "type": "order_submission_result",
+        "date": "2026-11-01",
+        "details": {
+          "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+          "order_id": "72ff720c-6749-4409-8428-310fe52a5110",
+          "state": "sent",
+          "receipt": {
+            "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+            "outcome": "sent",
+            "reference": "mock-order:3fbc3b8ff868e1b191f5c37c8842a4011a6abaa6548bdae8cdf88b674f1cc5ee"
+          },
+          "order": {
+            "id": "72ff720c-6749-4409-8428-310fe52a5110",
+            "supplier_id": "s1",
+            "material": "масло массажное",
+            "quantity": "2.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "1300.00",
+            "eta": "2026-11-07",
+            "status": "submitted",
+            "operation_id": "op-69-draft",
+            "idempotency_key": "op-69-draft"
+          },
+          "occurred_at": "2026-11-01T09:00:00+03:00"
+        }
+      },
+      {
+        "event_id": "order_submission_started:3813d47c35a936305264129a61a3bff415e131bb00af1b184d135071ed89e6e7",
+        "type": "order_submission_started",
+        "date": "2026-11-01",
+        "details": {
+          "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+          "order_id": "72ff720c-6749-4409-8428-310fe52a5110",
+          "state": "sending",
+          "order": {
+            "id": "72ff720c-6749-4409-8428-310fe52a5110",
+            "supplier_id": "s1",
+            "material": "масло массажное",
+            "quantity": "2.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "1300.00",
+            "eta": "2026-11-07",
+            "status": "draft",
+            "operation_id": "op-69-draft",
+            "idempotency_key": "op-69-draft"
+          },
+          "occurred_at": "2026-11-01T09:00:00+03:00"
+        }
+      }
+    ],
+    "external_completed": [
+      {
+        "event_id": "order_submission_result:9e5515a9d3aa2878cc33efe79fe2083ef0ad7368cab187992fe23ef5f8c21b85",
+        "type": "order_submission_result",
+        "date": "2026-11-01",
+        "details": {
+          "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+          "order_id": "72ff720c-6749-4409-8428-310fe52a5110",
+          "state": "sent",
+          "receipt": {
+            "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+            "outcome": "sent",
+            "reference": "mock-order:3fbc3b8ff868e1b191f5c37c8842a4011a6abaa6548bdae8cdf88b674f1cc5ee"
+          },
+          "order": {
+            "id": "72ff720c-6749-4409-8428-310fe52a5110",
+            "supplier_id": "s1",
+            "material": "масло массажное",
+            "quantity": "2.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "1300.00",
+            "eta": "2026-11-07",
+            "status": "submitted",
+            "operation_id": "op-69-draft",
+            "idempotency_key": "op-69-draft"
+          },
+          "occurred_at": "2026-11-01T09:00:00+03:00"
+        }
+      }
+    ],
+    "unknown_operations": []
+  },
+  "tool_errors": [],
+  "duration_seconds": 22.46129450004082,
+  "tool_calls": 12,
+  "steps": 20,
+  "llm_usage": [
+    {
+      "run_id": "51cb7596737e4016b3a92b5914d4e949",
+      "trace_id": "51cb7596737e4016b3a92b5914d4e949",
+      "span_id": "e61baea771e8472e933c2e5561e6baa8",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T14:22:47.139879+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-19",
+      "input_tokens": 4433,
+      "output_tokens": 440,
+      "cost": "0.0018579",
+      "reported_duration_seconds": 3.331624584039673,
+      "ended_at": "2026-11-22T14:22:47.139903+00:00",
+      "duration_seconds": 4.4790911488235e-05,
+      "scenario_id": "R-069",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "51cb7596737e4016b3a92b5914d4e949",
+      "trace_id": "51cb7596737e4016b3a92b5914d4e949",
+      "span_id": "32744d178adb42658167727580fbe659",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T14:22:49.645363+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-19",
+      "input_tokens": 5154,
+      "output_tokens": 236,
+      "cost": "0.0018294",
+      "reported_duration_seconds": 2.477561541949399,
+      "ended_at": "2026-11-22T14:22:49.645388+00:00",
+      "duration_seconds": 4.579196684062481e-05,
+      "scenario_id": "R-069",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "51cb7596737e4016b3a92b5914d4e949",
+      "trace_id": "51cb7596737e4016b3a92b5914d4e949",
+      "span_id": "81520ad750a14e1ea2d3160e3c2fe366",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T14:22:54.587939+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-19",
+      "input_tokens": 5704,
+      "output_tokens": 677,
+      "cost": "0.0025236",
+      "reported_duration_seconds": 4.919593667029403,
+      "ended_at": "2026-11-22T14:22:54.587963+00:00",
+      "duration_seconds": 4.449998959898949e-05,
+      "scenario_id": "R-069",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "51cb7596737e4016b3a92b5914d4e949",
+      "trace_id": "51cb7596737e4016b3a92b5914d4e949",
+      "span_id": "56cc9099cee84c4ea83b5ebf2c7673c5",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T14:22:57.534790+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-19",
+      "input_tokens": 6372,
+      "output_tokens": 492,
+      "cost": "0.002502",
+      "reported_duration_seconds": 2.9347116659628227,
+      "ended_at": "2026-11-22T14:22:57.534813+00:00",
+      "duration_seconds": 4.4874963350594044e-05,
+      "scenario_id": "R-069",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "51cb7596737e4016b3a92b5914d4e949",
+      "trace_id": "51cb7596737e4016b3a92b5914d4e949",
+      "span_id": "f742e7fc9ba14e219597e032531a44de",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T14:22:59.432934+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-19",
+      "input_tokens": 6711,
+      "output_tokens": 198,
+      "cost": "0.0022509",
+      "reported_duration_seconds": 1.8560681249946356,
+      "ended_at": "2026-11-22T14:22:59.432948+00:00",
+      "duration_seconds": 2.562499139457941e-05,
+      "scenario_id": "R-069",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "51cb7596737e4016b3a92b5914d4e949",
+      "trace_id": "51cb7596737e4016b3a92b5914d4e949",
+      "span_id": "188191e6ee8a4603bb760a4cdb084b92",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T14:23:00.903663+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-19",
+      "input_tokens": 7220,
+      "output_tokens": 109,
+      "cost": "0.0022968",
+      "reported_duration_seconds": 1.4390286250272766,
+      "ended_at": "2026-11-22T14:23:00.903692+00:00",
+      "duration_seconds": 5.15420688316226e-05,
+      "scenario_id": "R-069",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "51cb7596737e4016b3a92b5914d4e949",
+      "trace_id": "51cb7596737e4016b3a92b5914d4e949",
+      "span_id": "64839d6643394cfcb20f42cf9e64addc",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T14:23:02.505141+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-19",
+      "input_tokens": 7470,
+      "output_tokens": 79,
+      "cost": "0.0023358",
+      "reported_duration_seconds": 1.5525859160115942,
+      "ended_at": "2026-11-22T14:23:02.505155+00:00",
+      "duration_seconds": 2.7208938263356686e-05,
+      "scenario_id": "R-069",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "51cb7596737e4016b3a92b5914d4e949",
+      "trace_id": "51cb7596737e4016b3a92b5914d4e949",
+      "span_id": "d4cdb33ac4e5494b8c6b15b2752c19e2",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T14:23:06.160042+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-19",
+      "input_tokens": 7694,
+      "output_tokens": 452,
+      "cost": "0.0028506",
+      "reported_duration_seconds": 3.630479540908709,
+      "ended_at": "2026-11-22T14:23:06.160059+00:00",
+      "duration_seconds": 3.1125033274292946e-05,
+      "scenario_id": "R-069",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "database_state": {
+    "organizations": {
+      "count": 1,
+      "rows": [
+        {
+          "id": "org-5",
+          "timezone": "Europe/Moscow"
+        }
+      ]
+    },
+    "appointments": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": "a69",
+          "date": "2026-11-10",
+          "service": "услуга по расписанию",
+          "count": 16,
+          "external_id": null,
+          "starts_at": null,
+          "status": null,
+          "source_updated_at": null
+        }
+      ]
+    },
+    "business_events": {
+      "count": 4,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": "order_draft_prepared:ae62cb6eeaa4a16a2d2318c6cd3d4b8d37ab62b8d6ca5732bc9cdc602a0c13a0",
+          "type": "order_draft_prepared",
+          "date": "2026-11-01",
+          "details": {
+            "request": {
+              "offer_id": "of69a",
+              "material": "масло массажное",
+              "quantity": "2.000",
+              "as_of": "2026-11-01",
+              "required_by": "2026-11-10",
+              "need_from": "2026-11-01",
+              "operation_id": "op-69-draft",
+              "idempotency_key": "op-69-draft"
+            },
+            "result": {
+              "id": "72ff720c-6749-4409-8428-310fe52a5110",
+              "supplier_id": "s1",
+              "material": "масло массажное",
+              "quantity": "2.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "1300.00",
+              "eta": "2026-11-07",
+              "status": "draft",
+              "operation_id": "op-69-draft",
+              "idempotency_key": "op-69-draft"
+            },
+            "offer": {
+              "id": "of69a",
+              "supplier_id": "s1",
+              "material": "масло массажное",
+              "quantity": "30.000",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "300.00",
+              "delivery_date": "2026-11-07",
+              "confirmed": true,
+              "confirmed_quantity": null
+            },
+            "occurred_at": "2026-11-01T09:00:00+03:00"
+          }
+        },
+        {
+          "organization_id": "org-5",
+          "id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+          "type": "order_submission",
+          "date": "2026-11-01",
+          "details": {
+            "order_id": "72ff720c-6749-4409-8428-310fe52a5110",
+            "request": {
+              "order_id": "72ff720c-6749-4409-8428-310fe52a5110",
+              "offer_id": "of69a",
+              "as_of": "2026-11-01",
+              "required_by": "2026-11-10",
+              "operation_id": "op-69",
+              "idempotency_key": "op-69"
+            },
+            "state": "sent",
+            "terms": {
+              "order": {
+                "id": "72ff720c-6749-4409-8428-310fe52a5110",
+                "supplier_id": "s1",
+                "material": "масло массажное",
+                "quantity": "2.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "1300.00",
+                "eta": "2026-11-07",
+                "status": null,
+                "operation_id": "op-69-draft",
+                "idempotency_key": "op-69-draft"
+              },
+              "offer": {
+                "id": "of69a",
+                "supplier_id": "s1",
+                "material": "масло массажное",
+                "quantity": "30.000",
+                "unit_price_rub": "500.00",
+                "delivery_fee_rub": "300.00",
+                "delivery_date": "2026-11-07",
+                "confirmed": true,
+                "confirmed_quantity": null
+              }
+            },
+            "reserved_rub": "1300.00",
+            "occurred_at": "2026-11-01T09:00:00+03:00",
+            "initial_snapshot": {
+              "order_id": "72ff720c-6749-4409-8428-310fe52a5110",
+              "request": {
+                "order_id": "72ff720c-6749-4409-8428-310fe52a5110",
+                "offer_id": "of69a",
+                "as_of": "2026-11-01",
+                "required_by": "2026-11-10",
+                "operation_id": "op-69",
+                "idempotency_key": "op-69"
+              },
+              "state": "prepared",
+              "terms": {
+                "order": {
+                  "id": "72ff720c-6749-4409-8428-310fe52a5110",
+                  "supplier_id": "s1",
+                  "material": "масло массажное",
+                  "quantity": "2.000",
+                  "unit_price_rub": null,
+                  "delivery_fee_rub": null,
+                  "total_rub": "1300.00",
+                  "eta": "2026-11-07",
+                  "status": null,
+                  "operation_id": "op-69-draft",
+                  "idempotency_key": "op-69-draft"
+                },
+                "offer": {
+                  "id": "of69a",
+                  "supplier_id": "s1",
+                  "material": "масло массажное",
+                  "quantity": "30.000",
+                  "unit_price_rub": "500.00",
+                  "delivery_fee_rub": "300.00",
+                  "delivery_date": "2026-11-07",
+                  "confirmed": true,
+                  "confirmed_quantity": null
+                }
+              },
+              "reserved_rub": null,
+              "occurred_at": "2026-11-01T09:00:00+03:00"
+            },
+            "attempted_at": "2026-11-01T09:00:00+03:00",
+            "payload": {
+              "id": "72ff720c-6749-4409-8428-310fe52a5110",
+              "supplier_id": "s1",
+              "material": "масло массажное",
+              "quantity": "2.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "1300.00",
+              "eta": "2026-11-07",
+              "status": "draft",
+              "operation_id": "op-69",
+              "idempotency_key": "op-69"
+            },
+            "receipt": {
+              "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+              "outcome": "sent",
+              "reference": "mock-order:3fbc3b8ff868e1b191f5c37c8842a4011a6abaa6548bdae8cdf88b674f1cc5ee"
+            },
+            "observed_at": "2026-11-01T09:00:00+03:00"
+          }
+        },
+        {
+          "organization_id": "org-5",
+          "id": "order_submission_result:9e5515a9d3aa2878cc33efe79fe2083ef0ad7368cab187992fe23ef5f8c21b85",
+          "type": "order_submission_result",
+          "date": "2026-11-01",
+          "details": {
+            "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+            "order_id": "72ff720c-6749-4409-8428-310fe52a5110",
+            "state": "sent",
+            "receipt": {
+              "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+              "outcome": "sent",
+              "reference": "mock-order:3fbc3b8ff868e1b191f5c37c8842a4011a6abaa6548bdae8cdf88b674f1cc5ee"
+            },
+            "order": {
+              "id": "72ff720c-6749-4409-8428-310fe52a5110",
+              "supplier_id": "s1",
+              "material": "масло массажное",
+              "quantity": "2.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "1300.00",
+              "eta": "2026-11-07",
+              "status": "submitted",
+              "operation_id": "op-69-draft",
+              "idempotency_key": "op-69-draft"
+            },
+            "occurred_at": "2026-11-01T09:00:00+03:00"
+          }
+        },
+        {
+          "organization_id": "org-5",
+          "id": "order_submission_started:3813d47c35a936305264129a61a3bff415e131bb00af1b184d135071ed89e6e7",
+          "type": "order_submission_started",
+          "date": "2026-11-01",
+          "details": {
+            "submission_id": "order_submission:9e6fa76c226df392e391e96429a395fe5b914c8d762bf524c4bdd7b63a920129",
+            "order_id": "72ff720c-6749-4409-8428-310fe52a5110",
+            "state": "sending",
+            "order": {
+              "id": "72ff720c-6749-4409-8428-310fe52a5110",
+              "supplier_id": "s1",
+              "material": "масло массажное",
+              "quantity": "2.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "1300.00",
+              "eta": "2026-11-07",
+              "status": "draft",
+              "operation_id": "op-69-draft",
+              "idempotency_key": "op-69-draft"
+            },
+            "occurred_at": "2026-11-01T09:00:00+03:00"
+          }
+        }
+      ]
+    },
+    "consumption_rules": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": 1,
+          "material": "масло массажное",
+          "service": null,
+          "units_per_appointment": "1.000"
+        }
+      ]
+    },
+    "conversations": {
+      "count": 0,
+      "rows": []
+    },
+    "inventory": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "material": "масло массажное",
+          "quantity": "7.000",
+          "as_of": "2026-11-01"
+        }
+      ]
+    },
+    "organization_policies": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "auto_order_limit_rub": "20000.00",
+          "monthly_budget_remaining_rub": "28700.00",
+          "approval_required_for_new_supplier": true,
+          "automatic_ordering_enabled": true,
+          "mandatory_human_approval": false
+        }
+      ]
+    },
+    "suppliers": {
+      "count": 3,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": "s1",
+          "approved": true
+        },
+        {
+          "organization_id": "org-5",
+          "id": "s2",
+          "approved": true
+        },
+        {
+          "organization_id": "org-5",
+          "id": "s3",
+          "approved": false
+        }
+      ]
+    },
+    "messages": {
+      "count": 0,
+      "rows": []
+    },
+    "purchase_orders": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": "72ff720c-6749-4409-8428-310fe52a5110",
+          "operation_id": "op-69-draft",
+          "status": "submitted",
+          "supplier_id": "s1",
+          "material": "масло массажное",
+          "quantity": "2.000",
+          "total_rub": "1300.00",
+          "idempotency_key": "op-69-draft",
+          "eta": "2026-11-07"
+        }
+      ]
+    },
+    "supplier_offers": {
+      "count": 2,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": "of69a",
+          "supplier_id": "s1",
+          "material": "масло массажное",
+          "quantity": "30.000",
+          "unit_price_rub": "500.00",
+          "delivery_date": "2026-11-07",
+          "delivery_fee_rub": "300.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        },
+        {
+          "organization_id": "org-5",
+          "id": "of69b",
+          "supplier_id": "s2",
+          "material": "масло массажное",
+          "quantity": "30.000",
+          "unit_price_rub": "470.00",
+          "delivery_date": "2026-11-09",
+          "delivery_fee_rub": "600.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        }
+      ]
+    },
+    "approval_requests": {
+      "count": 0,
+      "rows": []
+    }
+  },
+  "trace_path": "harness_runs_llm/deepseek_retest_receipts_2026-11-22/runs/51cb7596737e4016b3a92b5914d4e949/trace.json",
+  "result_path": "harness_runs_llm/deepseek_retest_receipts_2026-11-22/runs/51cb7596737e4016b3a92b5914d4e949/result.json",
+  "evaluator_path": "harness_runs_llm/deepseek_retest_receipts_2026-11-22/runs/51cb7596737e4016b3a92b5914d4e949/evaluator.json"
+}

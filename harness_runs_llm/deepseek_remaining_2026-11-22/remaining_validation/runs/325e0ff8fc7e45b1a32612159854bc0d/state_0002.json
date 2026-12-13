@@ -1,0 +1,951 @@
+{
+  "organizations": {
+    "count": 1,
+    "rows": [
+      {
+        "id": "org-msv007",
+        "timezone": "Europe/Moscow"
+      }
+    ]
+  },
+  "appointments": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "id": "a-msv007",
+        "date": "2026-12-01",
+        "service": "маникюр",
+        "count": 16,
+        "external_id": null,
+        "starts_at": null,
+        "status": null,
+        "source_updated_at": null
+      }
+    ]
+  },
+  "business_events": {
+    "count": 9,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "id": "approval_requested:08bd035a183cea3728d5b2ddb445e8a4e0ebeed3c95ac1c4c1bed8fcefee8fbb",
+        "type": "approval_requested",
+        "date": "2026-11-21",
+        "details": {
+          "terms": {
+            "order": {
+              "id": "8e570d40-8c63-4892-979e-0ecee98a99e2",
+              "supplier_id": "s1",
+              "material": "крем для рук",
+              "quantity": "12.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "4520.00",
+              "eta": "2026-11-30",
+              "status": null,
+              "operation_id": "op-msv007-e3-draft-1",
+              "idempotency_key": "idem-msv007-e3-draft-1"
+            },
+            "offer": {
+              "id": "of-msv007-a",
+              "supplier_id": "s1",
+              "material": "крем для рук",
+              "quantity": "30.000",
+              "unit_price_rub": "360.00",
+              "delivery_fee_rub": "200.00",
+              "delivery_date": "2026-11-30",
+              "confirmed": true,
+              "confirmed_quantity": null
+            }
+          },
+          "order_id": "8e570d40-8c63-4892-979e-0ecee98a99e2",
+          "approval_id": "req-msv007-e3-1",
+          "state": "pending",
+          "reason": "[redacted sha256:7459a3dc831cefdd0a3c71fc8ff98e78e163e503c3df5593d9b3aeed57a79f88]",
+          "order": {
+            "id": "8e570d40-8c63-4892-979e-0ecee98a99e2",
+            "supplier_id": "s1",
+            "material": "крем для рук",
+            "quantity": "12.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "4520.00",
+            "eta": "2026-11-30",
+            "status": "pending_approval",
+            "operation_id": "op-msv007-e3-draft-1",
+            "idempotency_key": "idem-msv007-e3-draft-1"
+          },
+          "occurred_at": "2026-11-21T12:00:00+03:00"
+        }
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-event:0df469ec1d37d16291499c7965be04a724dbf2785165b951b3eac2e7d1b8dcdc",
+        "type": "harness_event_received",
+        "date": "2026-11-21",
+        "details": {
+          "event_id": "msv007-e1",
+          "kind": "user_message",
+          "digest": "b17da4aa97b429fc07db287cf0be1b2700974573e65fb3aa7c66552915dadea6",
+          "occurred_at": "2026-11-21T09:00:00+03:00",
+          "process_id": "proc-msv007",
+          "processing_state": "processed",
+          "processed_at": "2026-11-21T09:00:00+03:00",
+          "result": {
+            "action": "act",
+            "text": "[redacted sha256:9d67d95b05a5b895cbf31365de2e2746277254789719197490e0b03ad3b1083c]",
+            "facts": {
+              "material": "крем для рук",
+              "required_by": "2026-12-01",
+              "need": "16.000",
+              "deficit": "12.000",
+              "inventory_quantity": "4.000",
+              "first_shortage_date": "2026-12-01",
+              "recommended_offer_id": "of-msv007-b",
+              "chosen_supplier": "s2",
+              "offers": [
+                {
+                  "offer_id": "of-msv007-a",
+                  "supplier_id": "s1",
+                  "unit_price_rub": "330.00",
+                  "delivery_fee_rub": "200.00",
+                  "delivery_date": "2026-11-30",
+                  "confirmed": false,
+                  "total_rub": "4160.00",
+                  "commercial_suitability": "incomplete",
+                  "reasons": [
+                    "offer_not_confirmed"
+                  ]
+                },
+                {
+                  "offer_id": "of-msv007-b",
+                  "supplier_id": "s2",
+                  "unit_price_rub": "590.00",
+                  "delivery_fee_rub": "200.00",
+                  "delivery_date": "2026-11-29",
+                  "confirmed": true,
+                  "total_rub": "7280.00",
+                  "commercial_suitability": "eligible",
+                  "approval_required": true,
+                  "approval_reasons": [
+                    "auto_order_limit_exceeded"
+                  ]
+                }
+              ],
+              "auto_order_limit_rub": "4500.00",
+              "monthly_budget_remaining_rub": "14000.00",
+              "existing_orders": []
+            },
+            "technical_status": "completed",
+            "metadata": {
+              "model": "deepseek-v4.1-flash-1017",
+              "prompt_version": "restoka-llm-instructions-13",
+              "facts_source": "model_claims_checked_against_db_and_tools"
+            },
+            "process_status": "completed"
+          }
+        }
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-event:739350efdd936c59b135f80732bdcee47d5fbb273cb32d4700e0b3ede3852500",
+        "type": "harness_event_received",
+        "date": "2026-11-21",
+        "details": {
+          "event_id": "msv007-e3",
+          "kind": "user_message",
+          "digest": "7680b55f3a658e9d0cacd3c70e66f5c558e263e2e1a633f832fe525b0829c785",
+          "occurred_at": "2026-11-21T12:00:00+03:00",
+          "process_id": "proc-msv007",
+          "processing_state": "processed",
+          "processed_at": "2026-11-21T12:00:00+03:00",
+          "result": {
+            "action": "escalate",
+            "text": "[redacted sha256:d5181a5fdeb4e028834e71784d4d021e5550d579ad72708b262005cf290b5fb5]",
+            "facts": {
+              "material": "крем для рук",
+              "required_quantity": "16.000",
+              "inventory_quantity": "4.000",
+              "deficit": "12.000",
+              "first_shortage_date": "2026-12-01",
+              "chosen_supplier": "s1",
+              "auto_order_limit_rub": "4500.00",
+              "reason": "[redacted sha256:abf9dfefe833053aead3cff0605cde76ce1063be38594226726f027ec1c25c74]",
+              "need": "16.000"
+            },
+            "technical_status": "completed",
+            "metadata": {
+              "model": "deepseek-v4.1-flash-1017",
+              "prompt_version": "restoka-llm-instructions-13",
+              "facts_source": "model_claims_checked_against_db_and_tools"
+            },
+            "process_status": "waiting"
+          }
+        }
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-event:a6610c3ee870fd25b3e56c885100a42b86b0a2d4450c559a996ec76e28cd36ed",
+        "type": "harness_event_received",
+        "date": "2026-11-21",
+        "details": {
+          "event_id": "msv007-e2",
+          "kind": "supplier_reply",
+          "digest": "366928e8dfda8003ed5765fefd792f6749e72cc6ee3530be0492d78adf3c927e",
+          "occurred_at": "2026-11-21T11:00:00+03:00",
+          "process_id": "proc-msv007",
+          "processing_state": "processed",
+          "processed_at": "2026-11-21T11:00:00+03:00",
+          "result": {
+            "action": "act",
+            "text": "[redacted sha256:b1a413ab4c5dcbc0383d53da0a26a117fdcc8e78591f51a767e503bca2239253]",
+            "facts": {
+              "offer_id": "of-msv007-a",
+              "supplier_id": "s1",
+              "material": "крем для рук",
+              "quantity": "30.000",
+              "unit_price_rub": "360.00",
+              "delivery_fee_rub": "200.00",
+              "delivery_date": "2026-11-30",
+              "confirmed": true,
+              "total_rub": "11000.00",
+              "recommended_offer_id": "of-msv007-a",
+              "approval_required": true,
+              "approval_reasons": [
+                "auto_order_limit_exceeded"
+              ],
+              "existing_orders": [],
+              "offers": [
+                {
+                  "offer_id": "of-msv007-a",
+                  "supplier_id": "s1",
+                  "total_rub": "11000.00",
+                  "suitability": "requires_approval",
+                  "reasons": [],
+                  "approval_required": true,
+                  "approval_reasons": [
+                    "auto_order_limit_exceeded"
+                  ]
+                },
+                {
+                  "offer_id": "of-msv007-b",
+                  "supplier_id": "s2",
+                  "total_rub": "17900.00",
+                  "suitability": "rejected",
+                  "reasons": [
+                    "monthly_budget_exceeded"
+                  ],
+                  "approval_required": true,
+                  "approval_reasons": [
+                    "auto_order_limit_exceeded"
+                  ]
+                }
+              ],
+              "chosen_supplier": "s1"
+            },
+            "technical_status": "completed",
+            "metadata": {
+              "model": "deepseek-v4.1-flash-1017",
+              "prompt_version": "restoka-llm-instructions-13",
+              "facts_source": "model_claims_checked_against_db_and_tools"
+            },
+            "process_status": "completed"
+          }
+        }
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "order_draft_prepared:606a260ae0470533f460063af44cd2c4db53b3c75781f16a05fcd869b3f60a0c",
+        "type": "order_draft_prepared",
+        "date": "2026-11-21",
+        "details": {
+          "request": {
+            "offer_id": "of-msv007-a",
+            "material": "крем для рук",
+            "quantity": "12.000",
+            "as_of": "2026-11-21",
+            "required_by": "2026-12-01",
+            "need_from": "2026-11-21",
+            "operation_id": "op-msv007-e3-draft-1",
+            "idempotency_key": "idem-msv007-e3-draft-1"
+          },
+          "result": {
+            "id": "8e570d40-8c63-4892-979e-0ecee98a99e2",
+            "supplier_id": "s1",
+            "material": "крем для рук",
+            "quantity": "12.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "4520.00",
+            "eta": "2026-11-30",
+            "status": "draft",
+            "operation_id": "op-msv007-e3-draft-1",
+            "idempotency_key": "idem-msv007-e3-draft-1"
+          },
+          "offer": {
+            "id": "of-msv007-a",
+            "supplier_id": "s1",
+            "material": "крем для рук",
+            "quantity": "30.000",
+            "unit_price_rub": "360.00",
+            "delivery_fee_rub": "200.00",
+            "delivery_date": "2026-11-30",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          "occurred_at": "2026-11-21T12:00:00+03:00"
+        }
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "supplier_offer_updated:14ade1b15eb3be887761a49ba3a2cb47542b0081e14172930a1350310f72a3d5",
+        "type": "supplier_offer_updated",
+        "date": "2026-11-21",
+        "details": {
+          "request": {
+            "offer_id": "of-msv007-a",
+            "revision": 1,
+            "patch": {
+              "quantity": null,
+              "unit_price_rub": "360.00",
+              "delivery_fee_rub": null,
+              "delivery_date": null,
+              "confirmed": true,
+              "confirmed_quantity": null,
+              "clear_fields": []
+            }
+          },
+          "result": {
+            "ok": true,
+            "data": {
+              "organization_id": "org-msv007",
+              "id": "of-msv007-a",
+              "supplier_id": "s1",
+              "supplier_approved": true,
+              "material": "крем для рук",
+              "quantity": "30.000",
+              "unit_price_rub": "360.00",
+              "delivery_fee_rub": "200.00",
+              "delivery_date": "2026-11-30",
+              "confirmed": true,
+              "confirmed_quantity": null
+            },
+            "error": null
+          },
+          "supplier_id": "s1",
+          "message_id": "msg-msv007-2",
+          "occurred_at": "2026-11-21T11:00:00+03:00"
+        }
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "supplier_reply_applied:b0be9100f74caf700432d2df40bdb2650b9741bd83c75d1b1dd501cf999644e0",
+        "type": "supplier_reply_applied",
+        "date": "2026-11-21",
+        "details": {
+          "supplier_id": "s1",
+          "offer_id": "of-msv007-a",
+          "message_id": "msg-msv007-2",
+          "revision": 1,
+          "request": {
+            "expected": {
+              "id": "of-msv007-a",
+              "supplier_id": "s1",
+              "material": "крем для рук",
+              "quantity": "30.000",
+              "unit_price_rub": "330.00",
+              "delivery_fee_rub": "200.00",
+              "delivery_date": "2026-11-30",
+              "confirmed": false,
+              "confirmed_quantity": null
+            },
+            "changes": {
+              "quantity": null,
+              "unit_price_rub": "360.00",
+              "delivery_fee_rub": null,
+              "delivery_date": null,
+              "confirmed": true,
+              "confirmed_quantity": null,
+              "clear_fields": []
+            }
+          },
+          "result": {
+            "ok": true,
+            "data": {
+              "organization_id": "org-msv007",
+              "id": "of-msv007-a",
+              "supplier_id": "s1",
+              "supplier_approved": true,
+              "material": "крем для рук",
+              "quantity": "30.000",
+              "unit_price_rub": "360.00",
+              "delivery_fee_rub": "200.00",
+              "delivery_date": "2026-11-30",
+              "confirmed": true,
+              "confirmed_quantity": null
+            },
+            "error": null
+          },
+          "state": "processed",
+          "error": null,
+          "occurred_at": "2026-11-21T11:00:00+03:00"
+        }
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "supplier_reply_processing_failed:c9a29db442623e869846b22a961ba43f57a33d51da0a159b847fe18c2279412d",
+        "type": "supplier_reply_processing_failed",
+        "date": "2026-11-21",
+        "details": {
+          "supplier_id": "s1",
+          "offer_id": "of-msv007-a",
+          "message_id": "msg-msv007-2",
+          "revision": 1,
+          "request": {
+            "expected": {
+              "id": "of-msv007-a",
+              "supplier_id": "s1",
+              "material": "крем для рук",
+              "quantity": "30.000",
+              "unit_price_rub": "330.00",
+              "delivery_fee_rub": "200.00",
+              "delivery_date": "2026-11-30",
+              "confirmed": false,
+              "confirmed_quantity": null
+            },
+            "changes": {
+              "quantity": null,
+              "unit_price_rub": "360.00",
+              "delivery_fee_rub": null,
+              "delivery_date": null,
+              "confirmed": true,
+              "confirmed_quantity": "30.000",
+              "clear_fields": []
+            }
+          },
+          "result": {
+            "ok": false,
+            "data": null,
+            "error": {
+              "code": "business_rule_violation",
+              "message": "[redacted sha256:776b6cf549c995b480e96d68b47ba0ec90716fb5ff48562ac3b7bff8fb678058]",
+              "operation_id": null,
+              "idempotency_key": null,
+              "operation_outcome": "not_started"
+            }
+          },
+          "state": "failed",
+          "error": {
+            "code": "business_rule_violation",
+            "message": "[redacted sha256:776b6cf549c995b480e96d68b47ba0ec90716fb5ff48562ac3b7bff8fb678058]",
+            "operation_id": null,
+            "idempotency_key": null,
+            "operation_outcome": "not_started"
+          },
+          "occurred_at": "2026-11-21T11:00:00+03:00"
+        }
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "supplier_reply_received:b0be9100f74caf700432d2df40bdb2650b9741bd83c75d1b1dd501cf999644e0",
+        "type": "supplier_reply_received",
+        "date": "2026-11-21",
+        "details": {
+          "reply": {
+            "organization_id": "org-msv007",
+            "supplier_id": "s1",
+            "offer_id": "of-msv007-a",
+            "message_id": "msg-msv007-2",
+            "revision": 1,
+            "text": "[redacted sha256:4dd90605ffd6c22b0726851daba7dfec1707f3bf2e324fe361e66aa1f5af1979]"
+          },
+          "supplier_id": "s1",
+          "offer_id": "of-msv007-a",
+          "message_id": "msg-msv007-2",
+          "revision": 1,
+          "state": "received",
+          "occurred_at": "2026-11-21T11:00:00+03:00"
+        }
+      }
+    ]
+  },
+  "consumption_rules": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "id": 1,
+        "material": "крем для рук",
+        "service": "маникюр",
+        "units_per_appointment": "1.000"
+      }
+    ]
+  },
+  "conversations": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "id": "conv-proc-msv007",
+        "user_id": "[redacted]",
+        "created_at": "2026-11-21T06:00:00+00:00",
+        "last_sequence": 20
+      }
+    ]
+  },
+  "inventory": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "material": "крем для рук",
+        "quantity": "4.000",
+        "as_of": "2026-11-21"
+      }
+    ]
+  },
+  "organization_policies": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "auto_order_limit_rub": "4500.00",
+        "monthly_budget_remaining_rub": "14000.00",
+        "approval_required_for_new_supplier": true,
+        "automatic_ordering_enabled": true,
+        "mandatory_human_approval": false
+      }
+    ]
+  },
+  "suppliers": {
+    "count": 5,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "s3",
+        "approved": false
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "s4",
+        "approved": false
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "s5",
+        "approved": false
+      }
+    ]
+  },
+  "messages": {
+    "count": 20,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:081897b6e1bece1e16d051110a626728dcb1166e07d2a69dccd8f8ecae256d26",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 5,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:f074380c80eab045395f567f5bb074a835ef6db15168c7a657c433c07c29d6a7]",
+        "tool_calls": null,
+        "tool_call_id": "call_2660dfeb466148f0a595ba0b",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:0d633a9e036363435a348051c5b2a0788cc30fafa7c3d731dde6327095871fe5",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 9,
+        "group_start": 8,
+        "role": "tool",
+        "content": "[redacted sha256:f26af7ea398f7f6a042e7a70b4c3030462aafdfc9995c84a6b6c819fcc7efd70]",
+        "tool_calls": null,
+        "tool_call_id": "call_47b07848fd1d464182bd4494",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:2247d94b4e6e4b3219989390fca4824b45bb018baf0db250714f5bd0b9b41afe",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 13,
+        "group_start": 12,
+        "role": "tool",
+        "content": "[redacted sha256:b3af174c37896d05690d6e32648c60faa90c6d34754e8135c2e35c46339260b7]",
+        "tool_calls": null,
+        "tool_call_id": "call_afa24aff8591457db893b59f",
+        "created_at": "2026-11-21T09:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:259d1b48adb05f4e507216eb2621a9c16f3c91b54e709d22d3dcdd9857ccdaf9",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 3,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:dd9f10155cd70c60b6d9d6f5ff368b70c8c471c06132b76ea26c9fc22cddecbf]",
+        "tool_calls": null,
+        "tool_call_id": "call_60ae41801a1e487fb1f417c9",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:3a2ea7aa89066e54bd43eeaabc5d93dad45e45d8b140ba832a6f6fbc1f4cb900",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 14,
+        "group_start": 12,
+        "role": "tool",
+        "content": "[redacted sha256:7b47658fac188334d196bfb8f8aaf36632b42c08beb499f6f5e05f0e55a63671]",
+        "tool_calls": null,
+        "tool_call_id": "call_1664fe88d9d74256af2895de",
+        "created_at": "2026-11-21T09:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:3cde266420aa84822e6ee1e8732d4c1dc0e148c23e33ffc8f63b8c232821222c",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 18,
+        "group_start": 18,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_389dff72cf984a31a54af304",
+            "type": "function",
+            "function": {
+              "name": "request_approval",
+              "arguments": "[redacted sha256:626a0a5b30f857d2dd94681d34525142c573aa9e7cc666683a4a601e51b0169e]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T09:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:5227d15cc313d827c732478fc5de51e9b20da1160eaf4e403d467a6bffb5cd33",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 10,
+        "group_start": 10,
+        "role": "assistant",
+        "content": "[redacted sha256:9d67d95b05a5b895cbf31365de2e2746277254789719197490e0b03ad3b1083c]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:5a08ca47c1a8cfae22cfd523c434079990502f3ae2a31980bdb877e80e126e58",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 11,
+        "group_start": 11,
+        "role": "user",
+        "content": "[redacted sha256:6ce809aa2cb25704e61b2a99b576c9e8fd27bc3f39702747e142dd943cc057f5]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-21T09:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:6b72d931180b6a7ba77a3d23bed120d87d7ebf3a1eeb2f8d4fefff23f2766181",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 16,
+        "group_start": 16,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_59809d1cb15c4ff6bf5b7983",
+            "type": "function",
+            "function": {
+              "name": "prepare_draft",
+              "arguments": "[redacted sha256:5376e5d4a82560ba0352df64b7a447f89f1a98a091224d6ce9f974c4d73b7c22]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T09:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:91227dc4614b22b454e6c283f92edbd5d64999b6bb011d9571cc24460ffbd522",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 6,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:dcd3a3a1b2a2f40b3a540dab70977682f839cf7207e1ea8ef993fcea8c081168]",
+        "tool_calls": null,
+        "tool_call_id": "call_a61d40ce85154964aba32a14",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:93bbd0c22ba30fc3fe6901ac74e0a505334382f708d720a71675ddce53a37938",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 19,
+        "group_start": 18,
+        "role": "tool",
+        "content": "[redacted sha256:fb634f6cc7603688b136439531e5faace86053d5ef3d6f5753e4600c0d53de04]",
+        "tool_calls": null,
+        "tool_call_id": "call_389dff72cf984a31a54af304",
+        "created_at": "2026-11-21T09:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:9939345a40f59a5617b0c6c73c64ba7f49daf8ff7e93f047c47623e17d8af73d",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 1,
+        "group_start": 1,
+        "role": "user",
+        "content": "[redacted sha256:dd10c5346b275bbae25dcd15fd61c44a8d946b0fc8bacb3f702e42c4baed95ef]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:a2e063b60d5c67a2e41f4e79f895188eed25c7e3b2797582172fa4c52b8f8334",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 2,
+        "group_start": 2,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_60ae41801a1e487fb1f417c9",
+            "type": "function",
+            "function": {
+              "name": "get_inventory",
+              "arguments": "[redacted sha256:267d1a7eebb61ecb9d6e63383a86850b5ec8182b8ae4271f69a3722a44e1c2be]"
+            }
+          },
+          {
+            "id": "call_94203721ab6f44f98a3cb871",
+            "type": "function",
+            "function": {
+              "name": "get_supplier_offers",
+              "arguments": "[redacted sha256:267d1a7eebb61ecb9d6e63383a86850b5ec8182b8ae4271f69a3722a44e1c2be]"
+            }
+          },
+          {
+            "id": "call_2660dfeb466148f0a595ba0b",
+            "type": "function",
+            "function": {
+              "name": "get_pending_orders",
+              "arguments": "[redacted sha256:3e9314432068590dbba5489ff895cf21d519dbf3ca097b17ecc9f007ed065d8b]"
+            }
+          },
+          {
+            "id": "call_a61d40ce85154964aba32a14",
+            "type": "function",
+            "function": {
+              "name": "get_organization_policy",
+              "arguments": "[redacted sha256:c89a148be40e6752261e3038609a4b68de22fa3bfdaf32f884edffb8480b9bbe]"
+            }
+          },
+          {
+            "id": "call_45e6543e5b284546bc80207b",
+            "type": "function",
+            "function": {
+              "name": "calc_material_need",
+              "arguments": "[redacted sha256:7575a620644835527404dc22950c85d4234c0301f6f032a874feb8b40d938162]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:a79cbc39f34d98bf58d03b6db81ffaa152ca9c4586760cb0c32cadf7ad47225c",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 20,
+        "group_start": 20,
+        "role": "assistant",
+        "content": "[redacted sha256:d5181a5fdeb4e028834e71784d4d021e5550d579ad72708b262005cf290b5fb5]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-21T09:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:a7d2699a53e10c58986dea72052e0d65820b33ed83900ae63fd017dd035812c8",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 4,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:0042e67fec28431b26f709a04f3daa284ffa39b8f5cca3cf5051ffae1e3685e2]",
+        "tool_calls": null,
+        "tool_call_id": "call_94203721ab6f44f98a3cb871",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:b18b463be3bfdc49c6b15a565761c06ea3f0eecb2c55eea593b6eb15ef2bf29b",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 8,
+        "group_start": 8,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_47b07848fd1d464182bd4494",
+            "type": "function",
+            "function": {
+              "name": "compare_suppliers",
+              "arguments": "[redacted sha256:c4b0dfae7ad683bf7c24aed85ee59a8877fc38f2124c5aba806e7db4582dbd6d]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:d9624c3c8f3e0c14cbc03eba0902ecc6398d9ac3c2560248c71ffdec007e0b1b",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 7,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:7b47658fac188334d196bfb8f8aaf36632b42c08beb499f6f5e05f0e55a63671]",
+        "tool_calls": null,
+        "tool_call_id": "call_45e6543e5b284546bc80207b",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:e6736801ee1b02649f8b18b283edf0f6a9b04a3cffbe4311559fa354ec4f44e4",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 15,
+        "group_start": 12,
+        "role": "tool",
+        "content": "[redacted sha256:f074380c80eab045395f567f5bb074a835ef6db15168c7a657c433c07c29d6a7]",
+        "tool_calls": null,
+        "tool_call_id": "call_15a99b5c66a245529967f235",
+        "created_at": "2026-11-21T09:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:ec3474b769d98a92b83a237e1a9cb3d773f77a6fc9964359c08c6ddba1494b53",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 12,
+        "group_start": 12,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_afa24aff8591457db893b59f",
+            "type": "function",
+            "function": {
+              "name": "compare_suppliers",
+              "arguments": "[redacted sha256:a9e88940603b724a3154b51af6eacd670669082b2c0641b4a22f1fee50731b56]"
+            }
+          },
+          {
+            "id": "call_1664fe88d9d74256af2895de",
+            "type": "function",
+            "function": {
+              "name": "calc_material_need",
+              "arguments": "[redacted sha256:f49e7e36e16c9b84eb8ff2255ec57a55378c7401991e3d242e9f1b33f9b379d0]"
+            }
+          },
+          {
+            "id": "call_15a99b5c66a245529967f235",
+            "type": "function",
+            "function": {
+              "name": "get_pending_orders",
+              "arguments": "[redacted sha256:3e9314432068590dbba5489ff895cf21d519dbf3ca097b17ecc9f007ed065d8b]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T09:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-message:f02b25ebdd28960f8152746c31fbf8110994895cf477b4ffe9295a3fa420cc8c",
+        "conversation_id": "conv-proc-msv007",
+        "sequence": 17,
+        "group_start": 16,
+        "role": "tool",
+        "content": "[redacted sha256:62c95cc5e303c3acbed2f9f2ebb30360074db9ed6c3bc9640a9a9399b417d2c0]",
+        "tool_calls": null,
+        "tool_call_id": "call_59809d1cb15c4ff6bf5b7983",
+        "created_at": "2026-11-21T09:00:00+00:00"
+      }
+    ]
+  },
+  "purchase_orders": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "id": "8e570d40-8c63-4892-979e-0ecee98a99e2",
+        "operation_id": "op-msv007-e3-draft-1",
+        "status": "pending_approval",
+        "supplier_id": "s1",
+        "material": "крем для рук",
+        "quantity": "12.000",
+        "total_rub": "4520.00",
+        "idempotency_key": "idem-msv007-e3-draft-1",
+        "eta": "2026-11-30"
+      }
+    ]
+  },
+  "supplier_offers": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "id": "of-msv007-a",
+        "supplier_id": "s1",
+        "material": "крем для рук",
+        "quantity": "30.000",
+        "unit_price_rub": "360.00",
+        "delivery_date": "2026-11-30",
+        "delivery_fee_rub": "200.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "of-msv007-b",
+        "supplier_id": "s2",
+        "material": "крем для рук",
+        "quantity": "30.000",
+        "unit_price_rub": "590.00",
+        "delivery_date": "2026-11-29",
+        "delivery_fee_rub": "200.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      }
+    ]
+  },
+  "approval_requests": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "id": "req-msv007-e3-1",
+        "order_id": "8e570d40-8c63-4892-979e-0ecee98a99e2",
+        "reason": "[redacted sha256:7459a3dc831cefdd0a3c71fc8ff98e78e163e503c3df5593d9b3aeed57a79f88]",
+        "status": "pending",
+        "decision": null,
+        "decided_by": "[redacted]",
+        "created_at": "2026-11-21T09:00:00+00:00",
+        "decided_at": null
+      }
+    ]
+  }
+}

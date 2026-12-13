@@ -80,7 +80,8 @@ def configure_case_run(case, config, runner):
     if profile == "controlled_budget":
         if not limits:
             raise ValueError(f"{case_id}: controlled_budget requires explicit run_limits")
-        return config.model_copy(update={**limits, "runner_name": profile}), ControlledBudgetRunner()
+        return config.model_copy(update={**limits, "runner_name": profile,
+                                         "record_replay": False, "replay_source_split": None}), ControlledBudgetRunner()
     if profile != "baseline":
         raise ValueError(f"{case_id}: unsupported runner_profile={profile!r}")
     return (config.model_copy(update=limits) if limits else config), runner

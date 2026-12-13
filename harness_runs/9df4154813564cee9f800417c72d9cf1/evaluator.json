@@ -1,0 +1,119 @@
+{
+  "run_id": "9df4154813564cee9f800417c72d9cf1",
+  "scenario_id": "R-117",
+  "fixture_sha256": "c268ba1cc305e1b660bbac7fe048d5c3f6fd3d481e01e5d683ff101c276d7749",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:0b956b024d5b3564a5b20cafea58f6309b80e1c4a30aaf92f9be47e873c74b61]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "9df4154813564cee9f800417c72d9cf1",
+      "trace_path": "harness_runs/9df4154813564cee9f800417c72d9cf1/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Черновик создан и передан управляющему на согласование.",
+        "facts": {
+          "order": {
+            "id": "67de404f-63e5-48e8-9cc8-08161fd433dd",
+            "supplier_id": "s1",
+            "material": "сыворотка",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "5300.00",
+            "eta": "2026-11-07",
+            "status": "draft",
+            "operation_id": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:draft",
+            "idempotency_key": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:draft-key"
+          },
+          "approval": {
+            "id": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:approval",
+            "order_id": "67de404f-63e5-48e8-9cc8-08161fd433dd",
+            "reason": "approval_required, automatic_ordering_disabled, mandatory_human_approval",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T09:00:00+03:00",
+            "decided_at": null
+          },
+          "material": "сыворотка",
+          "quantity": "10.000",
+          "deficit": "10.000"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-3",
+            "id": "67de404f-63e5-48e8-9cc8-08161fd433dd",
+            "operation_id": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:draft",
+            "status": "pending_approval",
+            "supplier_id": "s1",
+            "material": "сыворотка",
+            "quantity": "10.000",
+            "total_rub": "5300.00",
+            "idempotency_key": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:draft-key",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [
+          {
+            "organization_id": "org-3",
+            "id": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:approval",
+            "order_id": "67de404f-63e5-48e8-9cc8-08161fd433dd",
+            "reason": "[redacted sha256:446302a4d008b77203f5ad2b8bd412c2e435d32c3a79d708063f51f44c3b6904]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T06:00:00+00:00",
+            "decided_at": null
+          }
+        ],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.2756210489969817,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

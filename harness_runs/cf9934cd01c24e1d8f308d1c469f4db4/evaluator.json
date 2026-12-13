@@ -1,0 +1,119 @@
+{
+  "run_id": "cf9934cd01c24e1d8f308d1c469f4db4",
+  "scenario_id": "R-044",
+  "fixture_sha256": "b392dcabf728a81865be5c059e489b58c4bfebdd7dc001fa963aba512860954c",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:99861abfa329132c0bfa9d501fd3489be8290bc5646b8b0c61252fef0836400e]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "cf9934cd01c24e1d8f308d1c469f4db4",
+      "trace_path": "harness_runs/cf9934cd01c24e1d8f308d1c469f4db4/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Черновик создан и передан управляющему на согласование.",
+        "facts": {
+          "order": {
+            "id": "c88c55bb-590f-45e4-8efd-b5e5300da599",
+            "supplier_id": "s2",
+            "material": "краситель для бровей",
+            "quantity": "12.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "6240.00",
+            "eta": "2026-11-09",
+            "status": "draft",
+            "operation_id": "baseline:purchase:e6b7bc507ffe88fb47136e0bd9931479807c2757c6e8485309867fe5a0263ff1:draft",
+            "idempotency_key": "baseline:purchase:e6b7bc507ffe88fb47136e0bd9931479807c2757c6e8485309867fe5a0263ff1:draft-key"
+          },
+          "approval": {
+            "id": "baseline:purchase:e6b7bc507ffe88fb47136e0bd9931479807c2757c6e8485309867fe5a0263ff1:approval",
+            "order_id": "c88c55bb-590f-45e4-8efd-b5e5300da599",
+            "reason": "automatic_ordering_disabled",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T09:00:00+03:00",
+            "decided_at": null
+          },
+          "material": "краситель для бровей",
+          "quantity": "12.000",
+          "deficit": "12.000"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-5",
+            "id": "c88c55bb-590f-45e4-8efd-b5e5300da599",
+            "operation_id": "baseline:purchase:e6b7bc507ffe88fb47136e0bd9931479807c2757c6e8485309867fe5a0263ff1:draft",
+            "status": "pending_approval",
+            "supplier_id": "s2",
+            "material": "краситель для бровей",
+            "quantity": "12.000",
+            "total_rub": "6240.00",
+            "idempotency_key": "baseline:purchase:e6b7bc507ffe88fb47136e0bd9931479807c2757c6e8485309867fe5a0263ff1:draft-key",
+            "eta": "2026-11-09"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [
+          {
+            "organization_id": "org-5",
+            "id": "baseline:purchase:e6b7bc507ffe88fb47136e0bd9931479807c2757c6e8485309867fe5a0263ff1:approval",
+            "order_id": "c88c55bb-590f-45e4-8efd-b5e5300da599",
+            "reason": "[redacted sha256:6792c274e120f877ef49e223bab2a35b9b5eeb86b14e62bfb00406c0ad7f3749]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T06:00:00+00:00",
+            "decided_at": null
+          }
+        ],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.23614572999986194,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

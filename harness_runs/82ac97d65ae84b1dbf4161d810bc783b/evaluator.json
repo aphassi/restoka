@@ -1,0 +1,118 @@
+{
+  "run_id": "82ac97d65ae84b1dbf4161d810bc783b",
+  "scenario_id": "R-040",
+  "fixture_sha256": "dc1178193fb547a08e7ed041a0eed85fbd43b92af8671affd327539f7383714a",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:bbabeccbe90508faaf2e8e9f12da9c8ee60573a1c741531170d41d21605440f4]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "82ac97d65ae84b1dbf4161d810bc783b",
+      "trace_path": "harness_runs/82ac97d65ae84b1dbf4161d810bc783b/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Потребность и дефицит рассчитаны.",
+        "facts": {
+          "material_need": {
+            "organization_id": "org-1",
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-15",
+            "as_of": "2026-11-01",
+            "orders_to_review": [],
+            "materials": [
+              {
+                "material": "гель",
+                "required_quantity": "11.000",
+                "prior_required_quantity": "0",
+                "inventory": {
+                  "organization_id": "org-1",
+                  "material": "гель",
+                  "quantity": "15.000",
+                  "as_of": "2026-11-01"
+                },
+                "incoming_quantity": "0",
+                "incoming_orders": [],
+                "deficit": "0",
+                "first_shortage_date": null,
+                "consumption": [
+                  {
+                    "appointment_id": "a40",
+                    "rule_id": 1,
+                    "service": "услуга по расписанию",
+                    "date": "2026-11-10",
+                    "count": 11,
+                    "units_per_appointment": "1.000",
+                    "quantity": "11.000"
+                  }
+                ],
+                "timeline": [
+                  {
+                    "date": "2026-11-10",
+                    "cumulative_need": "11.000",
+                    "cumulative_incoming": "0",
+                    "shortage": "0"
+                  }
+                ],
+                "orders_to_review": []
+              }
+            ],
+            "excluded_appointment_ids": [],
+            "requires_order_review": false
+          },
+          "material": "гель",
+          "required_quantity": "11.000",
+          "deficit": "0",
+          "first_shortage_date": null
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.1153396029999385,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

@@ -13,6 +13,7 @@ from database.runtime import event_time
 from schemas import SupplierOffer as Offer
 from tools.actions import SupplierMessageSource, SupplierOfferPatch, record_approval_decision
 from tools.external import MockMessageChannel
+from structured_logging import log_event
 from .contracts import RunResult
 from .trace import json_value
 
@@ -179,19 +180,37 @@ class HistoryAccess:
     def __init__(self, factory, org, event, trace):
         self._factory, self._org, self._event, self._trace = factory, org, event, trace
         self._message_counts = {}
-        with session_scope(factory) as session:
-            row = session.get(Conversation, (org, event.conversation_id))
-            if row is None:
-                session.add(Conversation(organization_id=org, id=event.conversation_id,
-                    user_id=event.user_id, created_at=event.at))
-            elif row.user_id != event.user_id:
-                raise ValueError("Conversation belongs to another user")
+        with trace.span("history.conversation", kind="state",
+                        telemetry_input={"state_operation": "upsert", "state_entity": "conversations"}) as observed:
+            observed.update(state_operation="upsert", state_entity="conversations")
+            with session_scope(factory) as session:
+                row = session.get(Conversation, (org, event.conversation_id))
+                created = row is None
+                if created:
+                    session.add(Conversation(organization_id=org, id=event.conversation_id,
+                        user_id=event.user_id, created_at=event.at))
+                elif row.user_id != event.user_id:
+                    raise ValueError("Conversation belongs to another user")
+            observed.update(status="ok", affected_count=1 if created else 0,
+                            transaction_outcome="committed")
+            observed["telemetry_output"] = {"status": "ok", "affected_count": 1 if created else 0,
+                                             "transaction_outcome": "committed"}
 
     def recent(self):
-        with session_scope(self._factory) as session:
-            result = get_recent_messages(session, self._org, self._event.user_id, self._event.conversation_id)
-    
-        self._trace.event("recovery", source="conversation", ok=result.ok)
+        with self._trace.span("history.read", kind="state",
+                              telemetry_input={"table": "messages"}) as observed:
+            observed.update(state_operation="read", state_entity="messages",
+                            transaction_outcome="not_applicable")
+            with session_scope(self._factory) as session:
+                result = get_recent_messages(session, self._org, self._event.user_id, self._event.conversation_id)
+            count = len(result.data.messages) if result.ok else None
+            observed.update(status="ok" if result.ok else "error",
+                            error_code=None if result.ok else result.error.code.value,
+                            record_count=count)
+            observed["telemetry_output"] = {"ok": result.ok, "status": "ok" if result.ok else "error",
+                "error_code": None if result.ok else result.error.code.value, "record_count": count,
+                "transaction_outcome": "not_applicable"}
+            self._trace.event("recovery", source="conversation", ok=result.ok)
         
         return result
 
@@ -203,9 +222,26 @@ class HistoryAccess:
             value = json.dumps([self._event.conversation_id, self._event.event_id, role, ordinal])
             message_id = "harness-message:" + sha256(value.encode()).hexdigest()
         
-        with session_scope(self._factory) as session:
-            result = add_message(session, self._org, self._event.user_id, self._event.conversation_id,
-                message=message, now=self._event.at, message_id=message_id)
+        with self._trace.span("history.write", kind="state",
+                              telemetry_input={"table": "messages", "role": role}) as observed:
+            observed.update(state_operation="insert", state_entity="messages")
+            with session_scope(self._factory) as session:
+                result = add_message(session, self._org, self._event.user_id, self._event.conversation_id,
+                    message=message, now=self._event.at, message_id=message_id)
+            transaction = "committed" if result.ok else "rolled_back"
+            observed.update(status="ok" if result.ok else "error",
+                            error_code=None if result.ok else result.error.code.value,
+                            affected_count=1 if result.ok else None,
+                            transaction_outcome=transaction)
+            observed["telemetry_output"] = {"ok": result.ok, "status": "ok" if result.ok else "error",
+                "error_code": None if result.ok else result.error.code.value,
+                "affected_count": 1 if result.ok else None, "transaction_outcome": transaction}
+            log_event("state.operation_completed" if result.ok else "state.operation_failed",
+                      severity=20 if result.ok else 30, run_id=self._trace.run_id,
+                      component="history", operation="history.write",
+                      error_code=None if result.ok else result.error.code.value,
+                      state_operation="insert", state_entity="messages",
+                      affected_count=1 if result.ok else None, transaction_outcome=transaction)
         
         if result.ok:
             self._message_counts[role] = ordinal + 1
