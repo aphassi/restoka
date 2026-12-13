@@ -1,0 +1,113 @@
+{
+  "run_id": "7bd6086972f74045a7fffa4b4a908166",
+  "scenario_id": "R-120",
+  "fixture_sha256": "d50da9be83ae0b8c20f16989379b061e9fc9f76314a582b4796c90abf0e85fea",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:02b641639b888b9479e4012962558aa479e5150e2bc16695ae1bc52b05f22801]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "7bd6086972f74045a7fffa4b4a908166",
+      "trace_path": "harness_runs_llm/deepseek_retest_approvals_2026-11-22/runs/7bd6086972f74045a7fffa4b4a908166/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Проверил потребность и оформил черновик заказа на шампунь, но отправить его нельзя без решения менеджера.\n\nЧто подтверждено:\n• Остаток на 01.11.2026: 2 шт.\n• Потребность по записям (7 приёмов 10.11.2026, 1 шт. на приём): 7 шт.\n• Дефицит: 5 шт., первая нехватка 10.11.2026.\n• Сравнение предложений на 5 шт. к 10.11.2026: s1 (of120a) — 2 800,00 ₽ с доставкой, поставка 07.11.2026; s2 (of120b) — 2 950,00 ₽, поставка 09.11.2026. Рекомендован of120a.\n\nСоздан черновик (локально, не отправлен): шампунь 5 шт, поставщик s1, 2 800,00 ₽ с доставкой, срок 07.11.2026. По политике организации требуется одобрение менеджера на каждый заказ — заявка на одобрение создана и ожидает решения.\n\nОбратите внимание: в приложенном proposed_order указана сумма 5 000 ₽ у поставщика s1, что не соответствует подтверждённому дефициту 5 шт. (2 800 ₽ с доставкой). Я оформил черновик по фактической потребности; если нужен другой объём, уточните количество — черновик придётся переоформить.",
+        "facts": {
+          "material": "шампунь",
+          "need": "7.000",
+          "deficit": "5.000",
+          "inventory_quantity": "2.000",
+          "required_by": "2026-11-10",
+          "chosen_supplier": "s1",
+          "recommended_offer_id": "of120a",
+          "order_id": "1dae29f9-b36b-4b47-9fd8-ae32a8a6476c",
+          "total_rub": "2800.00",
+          "approval_request_id": "req-approval-shampoo-20261101-01",
+          "approval_status": "pending",
+          "reason": "approval_required_by_policy",
+          "source_ids": [
+            "of120a"
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-20",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-1",
+            "id": "1dae29f9-b36b-4b47-9fd8-ae32a8a6476c",
+            "operation_id": "op-draft-shampoo-20261101-01",
+            "status": "pending_approval",
+            "supplier_id": "s1",
+            "material": "шампунь",
+            "quantity": "5.000",
+            "total_rub": "2800.00",
+            "idempotency_key": "idem-draft-shampoo-20261101-01",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [
+          {
+            "organization_id": "org-1",
+            "id": "req-approval-shampoo-20261101-01",
+            "order_id": "1dae29f9-b36b-4b47-9fd8-ae32a8a6476c",
+            "reason": "[redacted sha256:85e3676285bb553f93b04aed941b77b60adee1fffbaadb8cfc3476b7ded1fcb3]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T06:00:00+00:00",
+            "decided_at": null
+          }
+        ],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 119.14402279094793,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      },
+      "daily_review_records": []
+    }
+  ]
+}

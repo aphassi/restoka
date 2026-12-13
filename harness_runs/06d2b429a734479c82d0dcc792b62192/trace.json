@@ -1,0 +1,528 @@
+{
+  "format_version": 1,
+  "run_id": "06d2b429a734479c82d0dcc792b62192",
+  "trace_id": "06d2b429a734479c82d0dcc792b62192",
+  "spans": [
+    {
+      "run_id": "06d2b429a734479c82d0dcc792b62192",
+      "trace_id": "06d2b429a734479c82d0dcc792b62192",
+      "span_id": "4e52371dbcb84e4da9a145c67b54109d",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:26:07.271435+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:26:07.271499+00:00",
+      "duration_seconds": 8.629100011603441e-05,
+      "scenario_id": "R-116",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "06d2b429a734479c82d0dcc792b62192",
+      "trace_id": "06d2b429a734479c82d0dcc792b62192",
+      "span_id": "1e3ad8b5e291487895355ec6d1250ae7",
+      "parent_span_id": "50083427396846808b241a24cd649d64",
+      "operation": "get_inventory",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:26:07.271992+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-2",
+            "material": "воск",
+            "quantity": "5.000",
+            "as_of": "2026-11-01"
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-21T12:26:07.276054+00:00",
+      "duration_seconds": 0.004080789999989065,
+      "scenario_id": "R-116",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "06d2b429a734479c82d0dcc792b62192",
+      "trace_id": "06d2b429a734479c82d0dcc792b62192",
+      "span_id": "6ba0ba998bc2420a8cbd3d70d078c859",
+      "parent_span_id": "50083427396846808b241a24cd649d64",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:26:07.276262+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-2",
+            "id": "of116a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "воск",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-2",
+            "id": "of116b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "воск",
+            "quantity": "30.000",
+            "unit_price_rub": "470.00",
+            "delivery_fee_rub": "600.00",
+            "delivery_date": "2026-11-09",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-21T12:26:07.280929+00:00",
+      "duration_seconds": 0.004705416999968293,
+      "scenario_id": "R-116",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "06d2b429a734479c82d0dcc792b62192",
+      "trace_id": "06d2b429a734479c82d0dcc792b62192",
+      "span_id": "5d3545cf4375455395fa8290fd364967",
+      "parent_span_id": "50083427396846808b241a24cd649d64",
+      "operation": "calc_material_need",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:26:07.281235+00:00",
+      "arguments": {
+        "material": "воск",
+        "date_from": "2026-11-01",
+        "date_to": "2026-11-15",
+        "as_of": "2026-11-01"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-2",
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-15",
+          "as_of": "2026-11-01",
+          "orders_to_review": [],
+          "materials": [
+            {
+              "material": "воск",
+              "required_quantity": "15.000",
+              "prior_required_quantity": "0",
+              "inventory": {
+                "organization_id": "org-2",
+                "material": "воск",
+                "quantity": "5.000",
+                "as_of": "2026-11-01"
+              },
+              "incoming_quantity": "0",
+              "incoming_orders": [],
+              "deficit": "10.000",
+              "first_shortage_date": "2026-11-10",
+              "consumption": [
+                {
+                  "appointment_id": "a116",
+                  "rule_id": 1,
+                  "service": "услуга по расписанию",
+                  "date": "2026-11-10",
+                  "count": 15,
+                  "units_per_appointment": "1.000",
+                  "quantity": "15.000"
+                }
+              ],
+              "timeline": [
+                {
+                  "date": "2026-11-10",
+                  "cumulative_need": "15.000",
+                  "cumulative_incoming": "0",
+                  "shortage": "10.000"
+                }
+              ],
+              "orders_to_review": []
+            }
+          ],
+          "excluded_appointment_ids": [],
+          "requires_order_review": false
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "compute",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-21T12:26:07.293606+00:00",
+      "duration_seconds": 0.012401241999896229,
+      "scenario_id": "R-116",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "06d2b429a734479c82d0dcc792b62192",
+      "trace_id": "06d2b429a734479c82d0dcc792b62192",
+      "span_id": "b290f38e19d143b5b8b7c27e5f43be44",
+      "parent_span_id": "50083427396846808b241a24cd649d64",
+      "operation": "compare_suppliers",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:26:07.293943+00:00",
+      "arguments": {
+        "material": "воск",
+        "quantity": "10.000",
+        "as_of": "2026-11-01",
+        "required_by": "2026-11-15"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-2",
+          "material": "воск",
+          "quantity": "10.000",
+          "as_of": "2026-11-01",
+          "required_by": "2026-11-15",
+          "policy": {
+            "organization_id": "org-2",
+            "auto_order_limit_rub": "20000.00",
+            "monthly_budget_remaining_rub": "30000.00",
+            "approval_required_for_new_supplier": true,
+            "automatic_ordering_enabled": false,
+            "mandatory_human_approval": false
+          },
+          "offers": [
+            {
+              "offer": {
+                "organization_id": "org-2",
+                "id": "of116a",
+                "supplier_id": "s1",
+                "supplier_approved": true,
+                "material": "воск",
+                "quantity": "30.000",
+                "unit_price_rub": "500.00",
+                "delivery_fee_rub": "300.00",
+                "delivery_date": "2026-11-07",
+                "confirmed": true,
+                "confirmed_quantity": null
+              },
+              "confirmed_available": "30.000",
+              "total_rub": "5300.00000",
+              "suitability": "eligible",
+              "reasons": [],
+              "approval_required": false,
+              "approval_reasons": [],
+              "missing_policy_fields": [],
+              "commercial_suitability": "eligible",
+              "automatic_ordering_check": "blocked",
+              "automatic_ordering_reasons": [
+                "automatic_ordering_disabled"
+              ]
+            },
+            {
+              "offer": {
+                "organization_id": "org-2",
+                "id": "of116b",
+                "supplier_id": "s2",
+                "supplier_approved": true,
+                "material": "воск",
+                "quantity": "30.000",
+                "unit_price_rub": "470.00",
+                "delivery_fee_rub": "600.00",
+                "delivery_date": "2026-11-09",
+                "confirmed": true,
+                "confirmed_quantity": null
+              },
+              "confirmed_available": "30.000",
+              "total_rub": "5300.00000",
+              "suitability": "eligible",
+              "reasons": [],
+              "approval_required": false,
+              "approval_reasons": [],
+              "missing_policy_fields": [],
+              "commercial_suitability": "eligible",
+              "automatic_ordering_check": "blocked",
+              "automatic_ordering_reasons": [
+                "automatic_ordering_disabled"
+              ]
+            }
+          ],
+          "outcome": "offers_found",
+          "recommended_offer_id": "of116a"
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "compute",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-21T12:26:07.303876+00:00",
+      "duration_seconds": 0.009965329000124257,
+      "scenario_id": "R-116",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "06d2b429a734479c82d0dcc792b62192",
+      "trace_id": "06d2b429a734479c82d0dcc792b62192",
+      "span_id": "5d213bd3d33f42538ccb2dce2641ca2b",
+      "parent_span_id": "50083427396846808b241a24cd649d64",
+      "operation": "prepare_draft",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:26:07.304365+00:00",
+      "arguments": {
+        "offer_id": "of116a",
+        "material": "воск",
+        "quantity": "10.000",
+        "as_of": "2026-11-01",
+        "required_by": "2026-11-15",
+        "need_from": "2026-11-01",
+        "operation_id": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:draft",
+        "idempotency_key": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:draft-key"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "id": "3750cabe-4bc7-4b5e-8a4b-e5b657251006",
+          "supplier_id": "s1",
+          "material": "воск",
+          "quantity": "10.000",
+          "unit_price_rub": null,
+          "delivery_fee_rub": null,
+          "total_rub": "5300.00",
+          "eta": "2026-11-07",
+          "status": "draft",
+          "operation_id": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:draft",
+          "idempotency_key": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:draft-key"
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "local_write",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "operation_id": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:draft",
+        "idempotency_key": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:draft-key"
+      },
+      "ended_at": "2026-11-21T12:26:07.343926+00:00",
+      "duration_seconds": 0.0395930810000209,
+      "scenario_id": "R-116",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "06d2b429a734479c82d0dcc792b62192",
+      "trace_id": "06d2b429a734479c82d0dcc792b62192",
+      "span_id": "06ebccf62927487ca0c78d8bb0176603",
+      "parent_span_id": "50083427396846808b241a24cd649d64",
+      "operation": "request_approval",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:26:07.344504+00:00",
+      "arguments": {
+        "request_id": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:approval",
+        "order_id": "3750cabe-4bc7-4b5e-8a4b-e5b657251006",
+        "reason": "[redacted sha256:87b85d1c6d9ef41764282fe9e8ea5cd171a4c59223093d0fddbe466b2189afee]"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "id": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:approval",
+          "order_id": "3750cabe-4bc7-4b5e-8a4b-e5b657251006",
+          "reason": "[redacted sha256:87b85d1c6d9ef41764282fe9e8ea5cd171a4c59223093d0fddbe466b2189afee]",
+          "status": "pending",
+          "decision": null,
+          "decided_by": "[redacted]",
+          "created_at": "2026-11-01T09:00:00+03:00",
+          "decided_at": null
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "local_write",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "order_id": "3750cabe-4bc7-4b5e-8a4b-e5b657251006"
+      },
+      "ended_at": "2026-11-21T12:26:07.363836+00:00",
+      "duration_seconds": 0.019364290000112305,
+      "scenario_id": "R-116",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "06d2b429a734479c82d0dcc792b62192",
+      "trace_id": "06d2b429a734479c82d0dcc792b62192",
+      "span_id": "12349cf96b144b648497da01f658607a",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:26:07.364325+00:00",
+      "arguments": {
+        "action": "escalate",
+        "available": true,
+        "process_status": "waiting"
+      },
+      "result": {
+        "action": "escalate",
+        "available": true,
+        "process_status": "waiting"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:26:07.364352+00:00",
+      "duration_seconds": 4.791500009559968e-05,
+      "scenario_id": "R-116",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "06d2b429a734479c82d0dcc792b62192",
+      "trace_id": "06d2b429a734479c82d0dcc792b62192",
+      "span_id": "9116b5f3d60f4f05bbc85a40b94effd6",
+      "parent_span_id": null,
+      "operation": "process_waiting",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:26:07.364499+00:00",
+      "arguments": {
+        "action": "escalate"
+      },
+      "result": {
+        "action": "escalate"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:26:07.364512+00:00",
+      "duration_seconds": 2.173400002902781e-05,
+      "scenario_id": "R-116",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "06d2b429a734479c82d0dcc792b62192",
+      "trace_id": "06d2b429a734479c82d0dcc792b62192",
+      "span_id": "50083427396846808b241a24cd649d64",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-21T12:26:07.271706+00:00",
+      "arguments": null,
+      "result": {
+        "action": "escalate",
+        "text": "[redacted sha256:6ae993ee4e8fdc6037ef32c95db86788d560b944ae76d5786602291f01441dd3]",
+        "facts": {
+          "order": {
+            "id": "3750cabe-4bc7-4b5e-8a4b-e5b657251006",
+            "supplier_id": "s1",
+            "material": "воск",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "5300.00",
+            "eta": "2026-11-07",
+            "status": "draft",
+            "operation_id": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:draft",
+            "idempotency_key": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:draft-key"
+          },
+          "approval": {
+            "id": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:approval",
+            "order_id": "3750cabe-4bc7-4b5e-8a4b-e5b657251006",
+            "reason": "[redacted sha256:6792c274e120f877ef49e223bab2a35b9b5eeb86b14e62bfb00406c0ad7f3749]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T09:00:00+03:00",
+            "decided_at": null
+          },
+          "material": "воск",
+          "quantity": "10.000",
+          "deficit": "10.000"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-21T12:26:07.364651+00:00",
+      "duration_seconds": 0.09295617799989486,
+      "scenario_id": "R-116",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "06d2b429a734479c82d0dcc792b62192",
+      "trace_id": "06d2b429a734479c82d0dcc792b62192",
+      "span_id": "156533aaaed74ea393e9f65d6c0bb33d",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:26:07.374927+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "waiting"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "waiting"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:26:07.374969+00:00",
+      "duration_seconds": 6.361000009746931e-05,
+      "scenario_id": "R-116",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-116",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

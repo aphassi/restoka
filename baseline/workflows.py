@@ -92,6 +92,29 @@ class BaselineWorkflows:
         return RunResult(action="act", text="Потребность и дефицит рассчитаны.",
                          facts=_material_need_facts(result.data, material))
 
+    def request_quote(self, supplier_id: str, material: str, quantity: Decimal,
+                      required_by: date, *, preview: bool = True) -> RunResult:
+        """Explicit operator request. The supplier and operation ID are not model output."""
+        inventory = self.context.tools.call("get_inventory")
+        if not inventory.ok:
+            return tool_error_result(inventory.error)
+        if not any(row["material"] == material for row in inventory.data):
+            return RunResult(action="clarify", text="Материал не найден на складе.")
+        if quantity <= 0 or required_by < local_date(self.context.now, self.context.timezone):
+            return RunResult(action="clarify", text="Проверьте количество и срок поставки.")
+        text = supplier_clarification(
+            ["delivery_date", "unit_price_rub", "delivery_fee_rub", "confirmation"],
+            material, quantity=quantity, required_by=required_by)
+        text += " В ответе повторите название материала и количество с единицей измерения."
+        payload = dict(supplier_id=supplier_id, text=text, operation_id=self.request.event_id)
+        if preview:
+            return RunResult(action="clarify", text=text, facts={"draft": payload})
+        sent = self.context.tools.call("send_supplier_message", payload)
+        if not sent.ok:
+            return tool_error_result(sent.error, waiting=True)
+        return RunResult(action="act", process_status="waiting",
+                         text="Запрос принят SMTP-сервером.", facts={"delivery": sent.data})
+
     def compare_suppliers(self, parsed: ParsedCommand) -> RunResult:
         scope = self._scope(parsed, require_material=True)
         if isinstance(scope, RunResult):

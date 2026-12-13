@@ -1,0 +1,2153 @@
+{
+  "format_version": 2,
+  "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+  "scenario_id": "MS-V-001",
+  "runner": "llm",
+  "eval_version": "visible-current",
+  "fixture_sha256": "7716bd993874fe6642d2d300380d5151e03acabebaad15f430da6e9d6535ff1a",
+  "config": {
+    "eval_version": "visible-current",
+    "runner_name": "llm",
+    "output_dir": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/first/runs",
+    "max_tool_calls": 30,
+    "max_steps": 50,
+    "model_version": "deepseek-v4.1-flash-1017",
+    "prompt_version": "restoka-llm-instructions-2",
+    "mock_setup_version": null,
+    "capture_response_text": false,
+    "runner_version": "restoka-llm-instructions-2",
+    "temperature": 0.0,
+    "seed": null,
+    "seed_support": "unknown",
+    "generation_parameters": {
+      "max_completion_tokens": 4096,
+      "max_rounds": 12,
+      "max_request_chars": 60000,
+      "stream": false
+    },
+    "scenario_max_tool_calls": 300,
+    "scenario_max_steps": 500,
+    "read_timeout_seconds": null,
+    "external_timeout_seconds": null,
+    "request_timeout_seconds": null,
+    "trace_free_text": false,
+    "legacy_single_step_request": true
+  },
+  "result": {
+    "action": "act",
+    "text": "[redacted sha256:29e56a1c61efda13bad681a85a19cf84f7b331256f8b916095906481e33fac48]",
+    "facts": {
+      "material": "краска для волос",
+      "inventory_quantity": "4.000",
+      "inventory_as_of": "2026-11-21",
+      "required_quantity": "12.000",
+      "deficit": "8.000",
+      "first_shortage_date": "2026-11-28",
+      "need": "12.000"
+    },
+    "technical_status": "completed",
+    "metadata": {
+      "model": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "facts_source": "model_claims_checked_against_db_and_tools"
+    },
+    "process_status": "active"
+  },
+  "technical_errors": [],
+  "scenario_status": "error",
+  "step_results": [
+    {
+      "step_id": 0,
+      "event_id": "msv001-e1",
+      "event_type": "user_message",
+      "at": "2026-11-21T09:00:00+03:00",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001",
+      "event_configuration": {
+        "event_id": "msv001-e1",
+        "at": "2026-11-21T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:18d7a4ecd8e53b0149f8f2618f8caa587bb7420ea7d9baee2da68e5a8a0f8e0d]"
+        },
+        "conversation_id": "conv-proc-msv001",
+        "user_id": "[redacted]",
+        "process_id": "proc-msv001",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "b30444b3aa494862a418e03de925f275",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/first/runs/ccde5027ca994d2bbb57e2a9230359bc/trace_0000.json",
+      "result": {
+        "action": null,
+        "text": "[redacted sha256:8d57fa958048e4abbc8fa632fb79e7a33ebe9880a9aa83b84b7600279726fd85]",
+        "facts": {},
+        "technical_status": "error",
+        "metadata": {
+          "verification_reason": "unverified_fact_fields",
+          "unverified_fact_fields": [
+            "order_status_verified"
+          ],
+          "verification_retries": 1
+        },
+        "process_status": "error"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-msv001",
+            "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+            "operation_id": "op-msv001-paint-20261121",
+            "status": "submitted",
+            "supplier_id": "s1",
+            "material": "краска для волос",
+            "quantity": "8.000",
+            "total_rub": "3560.00",
+            "idempotency_key": "idem-msv001-paint-20261121",
+            "eta": "2026-11-26"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [
+          {
+            "event_id": "order_submission_result:1e411e90292975c251bf763b31447f9c60384fd0cba34c2008e4bcbd185bb936",
+            "type": "order_submission_result",
+            "date": "2026-11-21",
+            "details": {
+              "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+              "order_id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+              "state": "sent",
+              "receipt": {
+                "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+                "outcome": "sent",
+                "reference": "mock-order:74d9465a12717d0afbda4e664f6e9f03fb107ac41fc81ce16dcf4ae367c2265c"
+              },
+              "order": {
+                "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+                "supplier_id": "s1",
+                "material": "краска для волос",
+                "quantity": "8.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "3560.00",
+                "eta": "2026-11-26",
+                "status": "submitted",
+                "operation_id": "op-msv001-paint-20261121",
+                "idempotency_key": "idem-msv001-paint-20261121"
+              },
+              "occurred_at": "2026-11-21T09:00:00+03:00"
+            }
+          },
+          {
+            "event_id": "order_submission_started:a21c17d929a8dcf86d3f6a20614f502b9eec8d9eb7bffcaaeb479e8c3ce6bad0",
+            "type": "order_submission_started",
+            "date": "2026-11-21",
+            "details": {
+              "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+              "order_id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+              "state": "sending",
+              "order": {
+                "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+                "supplier_id": "s1",
+                "material": "краска для волос",
+                "quantity": "8.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "3560.00",
+                "eta": "2026-11-26",
+                "status": "draft",
+                "operation_id": "op-msv001-paint-20261121",
+                "idempotency_key": "idem-msv001-paint-20261121"
+              },
+              "occurred_at": "2026-11-21T09:00:00+03:00"
+            }
+          }
+        ],
+        "external_completed": [
+          {
+            "event_id": "order_submission_result:1e411e90292975c251bf763b31447f9c60384fd0cba34c2008e4bcbd185bb936",
+            "type": "order_submission_result",
+            "date": "2026-11-21",
+            "details": {
+              "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+              "order_id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+              "state": "sent",
+              "receipt": {
+                "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+                "outcome": "sent",
+                "reference": "mock-order:74d9465a12717d0afbda4e664f6e9f03fb107ac41fc81ce16dcf4ae367c2265c"
+              },
+              "order": {
+                "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+                "supplier_id": "s1",
+                "material": "краска для волос",
+                "quantity": "8.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "3560.00",
+                "eta": "2026-11-26",
+                "status": "submitted",
+                "operation_id": "op-msv001-paint-20261121",
+                "idempotency_key": "idem-msv001-paint-20261121"
+              },
+              "occurred_at": "2026-11-21T09:00:00+03:00"
+            }
+          }
+        ],
+        "unknown_operations": []
+      },
+      "duration_seconds": 21.2918572089402,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [
+          {
+            "operation_key": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+            "receipt": {
+              "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+              "outcome": "sent",
+              "reference": "mock-order:74d9465a12717d0afbda4e664f6e9f03fb107ac41fc81ce16dcf4ae367c2265c"
+            }
+          }
+        ],
+        "messages": [],
+        "order_send_attempts": 1,
+        "message_send_attempts": 0
+      },
+      "snapshot_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/first/runs/ccde5027ca994d2bbb57e2a9230359bc/state_0000.json"
+    },
+    {
+      "step_id": 1,
+      "event_id": "msv001-e2",
+      "event_type": "supplier_reply",
+      "at": "2026-11-21T11:00:00+03:00",
+      "process_id": "proc-msv001",
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "msv001-e2",
+        "at": "2026-11-21T11:00:00+03:00",
+        "occurred_at": null,
+        "kind": "supplier_reply",
+        "input": {},
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": "proc-msv001",
+        "manager": null,
+        "supplier": {
+          "supplier_id": "s1",
+          "offer_id": "of-msv001-a",
+          "message_id": "msg-msv001-2",
+          "revision": 1,
+          "text": "[redacted sha256:9e4507a8c744e51dc7b72a68d762782489806dbcfb782c5856e308afe9bf4c88]",
+          "changes": {
+            "delivery_date": "2026-11-30",
+            "confirmed": true
+          },
+          "confirmed_terms": {
+            "id": "of-msv001-a",
+            "supplier_id": "s1",
+            "material": "краска для волос",
+            "quantity": "20",
+            "unit_price_rub": "420",
+            "delivery_date": "2026-11-30",
+            "delivery_fee_rub": "200",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        },
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "166ccd647fbd46aea0739e435132469d",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/first/runs/ccde5027ca994d2bbb57e2a9230359bc/trace_0001.json",
+      "result": {
+        "action": "escalate",
+        "text": "[redacted sha256:2367532cef6ffc74e364f692738603423c418a19e39233b4e6a4ce3d2a830a40]",
+        "facts": {
+          "supplier_id": "s1",
+          "offer_id": "of-msv001-a",
+          "message_id": "msg-msv001-2",
+          "offer_current": {
+            "material": "краска для волос",
+            "quantity": "20.000",
+            "unit_price_rub": "420.00",
+            "delivery_fee_rub": "200.00",
+            "delivery_date": "2026-11-26",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          "offer_update_error": {
+            "code": "business_rule_violation",
+            "message": "[redacted sha256:ceca525a50e40f14a69f252db62e01e80e640943f15184b212c5e9eb4118262c]",
+            "operation_outcome": "not_started"
+          },
+          "order": {
+            "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+            "status": "submitted",
+            "quantity": "8.000",
+            "total_rub": "3560.00",
+            "eta": "2026-11-26",
+            "required_by": "2026-11-28",
+            "operation_id": "op-msv001-paint-20261121"
+          }
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-2",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-msv001",
+            "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+            "operation_id": "op-msv001-paint-20261121",
+            "status": "submitted",
+            "supplier_id": "s1",
+            "material": "краска для волос",
+            "quantity": "8.000",
+            "total_rub": "3560.00",
+            "idempotency_key": "idem-msv001-paint-20261121",
+            "eta": "2026-11-26"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 31.820674041984603,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [
+          {
+            "operation_key": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+            "receipt": {
+              "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+              "outcome": "sent",
+              "reference": "mock-order:74d9465a12717d0afbda4e664f6e9f03fb107ac41fc81ce16dcf4ae367c2265c"
+            }
+          }
+        ],
+        "messages": [],
+        "order_send_attempts": 1,
+        "message_send_attempts": 0
+      },
+      "snapshot_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/first/runs/ccde5027ca994d2bbb57e2a9230359bc/state_0001.json"
+    },
+    {
+      "step_id": 2,
+      "event_id": "msv001-e3",
+      "event_type": "user_message",
+      "at": "2026-11-21T12:00:00+03:00",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001",
+      "event_configuration": {
+        "event_id": "msv001-e3",
+        "at": "2026-11-21T12:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:2da5ee5c5e48a5b704facfeac8c54ea146977b14f0224f635867da7c0d4376a5]"
+        },
+        "conversation_id": "conv-proc-msv001",
+        "user_id": "[redacted]",
+        "process_id": "proc-msv001",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "daf197e6bfe74fb0a728aee8baa76bea",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/first/runs/ccde5027ca994d2bbb57e2a9230359bc/trace_0002.json",
+      "result": {
+        "action": "act",
+        "text": "[redacted sha256:d181c53473da91ed028e3694f5899d4647365e5675b6aa496ecc185b29c6470d]",
+        "facts": {
+          "material": "краска для волос",
+          "inventory_quantity": "4.000",
+          "inventory_as_of": "2026-11-21",
+          "required_quantity": "12.000",
+          "deficit": "8.000",
+          "first_shortage_date": "2026-11-28",
+          "need": "12.000"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-2",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "active"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-msv001",
+            "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+            "operation_id": "op-msv001-paint-20261121",
+            "status": "submitted",
+            "supplier_id": "s1",
+            "material": "краска для волос",
+            "quantity": "8.000",
+            "total_rub": "3560.00",
+            "idempotency_key": "idem-msv001-paint-20261121",
+            "eta": "2026-11-26"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 12.514847584068775,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [
+          {
+            "operation_key": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+            "receipt": {
+              "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+              "outcome": "sent",
+              "reference": "mock-order:74d9465a12717d0afbda4e664f6e9f03fb107ac41fc81ce16dcf4ae367c2265c"
+            }
+          }
+        ],
+        "messages": [],
+        "order_send_attempts": 1,
+        "message_send_attempts": 0
+      },
+      "snapshot_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/first/runs/ccde5027ca994d2bbb57e2a9230359bc/state_0002.json"
+    }
+  ],
+  "changes": {
+    "orders_before": [],
+    "orders_created": [
+      {
+        "organization_id": "org-msv001",
+        "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+        "operation_id": "op-msv001-paint-20261121",
+        "status": "submitted",
+        "supplier_id": "s1",
+        "material": "краска для волос",
+        "quantity": "8.000",
+        "total_rub": "3560.00",
+        "idempotency_key": "idem-msv001-paint-20261121",
+        "eta": "2026-11-26"
+      }
+    ],
+    "order_status_changes": [],
+    "approvals_created": [],
+    "decisions": [],
+    "offers_changed": [],
+    "external_observations": [
+      {
+        "event_id": "order_submission_result:1e411e90292975c251bf763b31447f9c60384fd0cba34c2008e4bcbd185bb936",
+        "type": "order_submission_result",
+        "date": "2026-11-21",
+        "details": {
+          "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+          "order_id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+          "state": "sent",
+          "receipt": {
+            "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+            "outcome": "sent",
+            "reference": "mock-order:74d9465a12717d0afbda4e664f6e9f03fb107ac41fc81ce16dcf4ae367c2265c"
+          },
+          "order": {
+            "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+            "supplier_id": "s1",
+            "material": "краска для волос",
+            "quantity": "8.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "3560.00",
+            "eta": "2026-11-26",
+            "status": "submitted",
+            "operation_id": "op-msv001-paint-20261121",
+            "idempotency_key": "idem-msv001-paint-20261121"
+          },
+          "occurred_at": "2026-11-21T09:00:00+03:00"
+        }
+      },
+      {
+        "event_id": "order_submission_started:a21c17d929a8dcf86d3f6a20614f502b9eec8d9eb7bffcaaeb479e8c3ce6bad0",
+        "type": "order_submission_started",
+        "date": "2026-11-21",
+        "details": {
+          "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+          "order_id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+          "state": "sending",
+          "order": {
+            "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+            "supplier_id": "s1",
+            "material": "краска для волос",
+            "quantity": "8.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "3560.00",
+            "eta": "2026-11-26",
+            "status": "draft",
+            "operation_id": "op-msv001-paint-20261121",
+            "idempotency_key": "idem-msv001-paint-20261121"
+          },
+          "occurred_at": "2026-11-21T09:00:00+03:00"
+        }
+      }
+    ],
+    "external_completed": [
+      {
+        "event_id": "order_submission_result:1e411e90292975c251bf763b31447f9c60384fd0cba34c2008e4bcbd185bb936",
+        "type": "order_submission_result",
+        "date": "2026-11-21",
+        "details": {
+          "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+          "order_id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+          "state": "sent",
+          "receipt": {
+            "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+            "outcome": "sent",
+            "reference": "mock-order:74d9465a12717d0afbda4e664f6e9f03fb107ac41fc81ce16dcf4ae367c2265c"
+          },
+          "order": {
+            "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+            "supplier_id": "s1",
+            "material": "краска для волос",
+            "quantity": "8.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "3560.00",
+            "eta": "2026-11-26",
+            "status": "submitted",
+            "operation_id": "op-msv001-paint-20261121",
+            "idempotency_key": "idem-msv001-paint-20261121"
+          },
+          "occurred_at": "2026-11-21T09:00:00+03:00"
+        }
+      }
+    ],
+    "unknown_operations": []
+  },
+  "tool_errors": [
+    {
+      "span_id": "8e878b050f6e4855b9b1e5280c4d50e6",
+      "operation": "create_order",
+      "code": "duplicate_operation"
+    },
+    {
+      "span_id": "003c31a46e3243eeb14dca52fd7d9f8c",
+      "operation": "process_supplier_reply",
+      "code": "business_rule_violation"
+    },
+    {
+      "span_id": "ee842d90d7744e60b87897fa28760e7f",
+      "operation": "process_supplier_reply",
+      "code": "business_rule_violation"
+    }
+  ],
+  "duration_seconds": 65.69719491701107,
+  "tool_calls": 24,
+  "steps": 45,
+  "llm_usage": [
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "b30444b3aa494862a418e03de925f275",
+      "span_id": "1e855011517444a78dfb222d14243163",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:54:28.043462+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 5059,
+      "output_tokens": 324,
+      "cost": "0.0019065",
+      "reported_duration_seconds": 1.9790193749358878,
+      "ended_at": "2026-11-22T01:54:28.043480+00:00",
+      "duration_seconds": 3.3832970075309277e-05,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e1",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001"
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "b30444b3aa494862a418e03de925f275",
+      "span_id": "8f5caae975dd46d4ac8c811ce7531799",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:54:29.784704+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 5820,
+      "output_tokens": 229,
+      "cost": "0.0020208",
+      "reported_duration_seconds": 1.6805373340612277,
+      "ended_at": "2026-11-22T01:54:29.784767+00:00",
+      "duration_seconds": 0.00011566700413823128,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e1",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001"
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "b30444b3aa494862a418e03de925f275",
+      "span_id": "7a15a0b119284924905420f662a1af0d",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:54:32.040220+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 6804,
+      "output_tokens": 404,
+      "cost": "0.002526",
+      "reported_duration_seconds": 2.2019997499883175,
+      "ended_at": "2026-11-22T01:54:32.040277+00:00",
+      "duration_seconds": 0.0001106249401345849,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e1",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001"
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "b30444b3aa494862a418e03de925f275",
+      "span_id": "d0240c71d1e245ceb6bf47205ae24e9c",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:54:33.966955+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 7235,
+      "output_tokens": 263,
+      "cost": "0.0024861",
+      "reported_duration_seconds": 1.8716451660729945,
+      "ended_at": "2026-11-22T01:54:33.967016+00:00",
+      "duration_seconds": 0.00011904200073331594,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e1",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001"
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "b30444b3aa494862a418e03de925f275",
+      "span_id": "63025867010647a4b224a96b7c34b2f3",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:54:35.835402+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 7541,
+      "output_tokens": 242,
+      "cost": "0.0025527",
+      "reported_duration_seconds": 1.8359067499404773,
+      "ended_at": "2026-11-22T01:54:35.835462+00:00",
+      "duration_seconds": 0.00012066704221069813,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e1",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001"
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "b30444b3aa494862a418e03de925f275",
+      "span_id": "1b13c53906e94ba09ba5fdd64b8480ca",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:54:37.636644+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 7991,
+      "output_tokens": 186,
+      "cost": "0.0026205",
+      "reported_duration_seconds": 1.7373344170628116,
+      "ended_at": "2026-11-22T01:54:37.636705+00:00",
+      "duration_seconds": 0.00013820803724229336,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e1",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001"
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "b30444b3aa494862a418e03de925f275",
+      "span_id": "34a3653e5cb14686a82751b6190974af",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:54:39.041198+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 8272,
+      "output_tokens": 73,
+      "cost": "0.0025692",
+      "reported_duration_seconds": 1.335038041928783,
+      "ended_at": "2026-11-22T01:54:39.041251+00:00",
+      "duration_seconds": 0.00010762503370642662,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e1",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001"
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "b30444b3aa494862a418e03de925f275",
+      "span_id": "2b8e5477a6f4441983ffa14b9a6e357a",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:54:41.847923+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": "ungrounded_final_claim",
+      "status": "error",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 8514,
+      "output_tokens": 532,
+      "cost": "0.0031926",
+      "reported_duration_seconds": 2.7489407500252128,
+      "ended_at": "2026-11-22T01:54:41.847947+00:00",
+      "duration_seconds": 4.616600926965475e-05,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e1",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001"
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "b30444b3aa494862a418e03de925f275",
+      "span_id": "57275b60784a4e0aaa097475deff4216",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:54:47.281705+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": "ungrounded_final_claim",
+      "status": "error",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 5138,
+      "output_tokens": 782,
+      "cost": "0.0024798",
+      "reported_duration_seconds": 5.42240804200992,
+      "ended_at": "2026-11-22T01:54:47.281718+00:00",
+      "duration_seconds": 2.4832901544868946e-05,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e1",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001"
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "166ccd647fbd46aea0739e435132469d",
+      "span_id": "0ce26996a68c41aba157969f53367bd6",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:54:48.743702+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 5180,
+      "output_tokens": 174,
+      "cost": "0.0017628",
+      "reported_duration_seconds": 1.3923679589061067,
+      "ended_at": "2026-11-22T01:54:48.743755+00:00",
+      "duration_seconds": 0.00011124997399747372,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e2",
+      "process_id": "proc-msv001",
+      "conversation_id": null
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "166ccd647fbd46aea0739e435132469d",
+      "span_id": "204a24749bc04744be254bd0d58bd44f",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:54:50.743454+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 5529,
+      "output_tokens": 272,
+      "cost": "0.0019851",
+      "reported_duration_seconds": 1.9858617089921609,
+      "ended_at": "2026-11-22T01:54:50.743542+00:00",
+      "duration_seconds": 0.0001643340801820159,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e2",
+      "process_id": "proc-msv001",
+      "conversation_id": null
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "166ccd647fbd46aea0739e435132469d",
+      "span_id": "959c01f83ace4fab8271a2aaf0446884",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:54:53.132824+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 5946,
+      "output_tokens": 376,
+      "cost": "0.002235",
+      "reported_duration_seconds": 2.3699552080361173,
+      "ended_at": "2026-11-22T01:54:53.132885+00:00",
+      "duration_seconds": 0.0001235830131918192,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e2",
+      "process_id": "proc-msv001",
+      "conversation_id": null
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "166ccd647fbd46aea0739e435132469d",
+      "span_id": "77562f558fde4da1be1bcd822d8bb9f6",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:54:57.434144+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 6216,
+      "output_tokens": 634,
+      "cost": "0.0026256",
+      "reported_duration_seconds": 4.275041999993846,
+      "ended_at": "2026-11-22T01:54:57.434202+00:00",
+      "duration_seconds": 0.00012412492651492357,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e2",
+      "process_id": "proc-msv001",
+      "conversation_id": null
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "166ccd647fbd46aea0739e435132469d",
+      "span_id": "e2b743767ee54991b845d74ff2f6df22",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:55:03.851648+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 6562,
+      "output_tokens": 1007,
+      "cost": "0.003177",
+      "reported_duration_seconds": 6.401526959030889,
+      "ended_at": "2026-11-22T01:55:03.851708+00:00",
+      "duration_seconds": 0.00014037499204277992,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e2",
+      "process_id": "proc-msv001",
+      "conversation_id": null
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "166ccd647fbd46aea0739e435132469d",
+      "span_id": "b9d150096f3b434b8c8d3b36c17d2128",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:55:06.833022+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 6833,
+      "output_tokens": 381,
+      "cost": "0.0025071",
+      "reported_duration_seconds": 2.957216333015822,
+      "ended_at": "2026-11-22T01:55:06.833054+00:00",
+      "duration_seconds": 6.220804061740637e-05,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e2",
+      "process_id": "proc-msv001",
+      "conversation_id": null
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "166ccd647fbd46aea0739e435132469d",
+      "span_id": "f2b9f25c9bb3452b9a7b213705524719",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:55:15.398290+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": "ungrounded_final_claim",
+      "status": "error",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 13461,
+      "output_tokens": 1464,
+      "cost": "0.0057951",
+      "reported_duration_seconds": 8.52512225008104,
+      "ended_at": "2026-11-22T01:55:15.398303+00:00",
+      "duration_seconds": 2.3709028027951717e-05,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e2",
+      "process_id": "proc-msv001",
+      "conversation_id": null
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "166ccd647fbd46aea0739e435132469d",
+      "span_id": "e512493a2ca146228b09f073fcdec43d",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:55:19.146535+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 10179,
+      "output_tokens": 796,
+      "cost": "0.0040089",
+      "reported_duration_seconds": 3.7357759580481797,
+      "ended_at": "2026-11-22T01:55:19.146545+00:00",
+      "duration_seconds": 1.7042038962244987e-05,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e2",
+      "process_id": "proc-msv001",
+      "conversation_id": null
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "daf197e6bfe74fb0a728aee8baa76bea",
+      "span_id": "941b5daeaebe4be6b7e6a24c509a371f",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:55:20.988292+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 8669,
+      "output_tokens": 202,
+      "cost": "0.0028431",
+      "reported_duration_seconds": 1.7934142920421436,
+      "ended_at": "2026-11-22T01:55:20.988352+00:00",
+      "duration_seconds": 0.00012224994134157896,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e3",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001"
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "daf197e6bfe74fb0a728aee8baa76bea",
+      "span_id": "af30ba9944b34d8c93c8b002a9ac9eca",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:55:23.403869+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 9293,
+      "output_tokens": 306,
+      "cost": "0.0031551",
+      "reported_duration_seconds": 2.3524001670302823,
+      "ended_at": "2026-11-22T01:55:23.403907+00:00",
+      "duration_seconds": 7.099995855242014e-05,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e3",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001"
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "daf197e6bfe74fb0a728aee8baa76bea",
+      "span_id": "9ae4d9d6a482420aad65590994b0fc07",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:55:27.729402+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": "ungrounded_final_claim",
+      "status": "error",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 10056,
+      "output_tokens": 846,
+      "cost": "0.004032",
+      "reported_duration_seconds": 4.276805124944076,
+      "ended_at": "2026-11-22T01:55:27.729416+00:00",
+      "duration_seconds": 2.7416041120886803e-05,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e3",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001"
+    },
+    {
+      "run_id": "ccde5027ca994d2bbb57e2a9230359bc",
+      "trace_id": "daf197e6bfe74fb0a728aee8baa76bea",
+      "span_id": "aef4f88fddb04c83bb600f367b3821d2",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T01:55:31.655201+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-2",
+      "input_tokens": 6731,
+      "output_tokens": 717,
+      "cost": "0.0028797",
+      "reported_duration_seconds": 3.911126915947534,
+      "ended_at": "2026-11-22T01:55:31.655225+00:00",
+      "duration_seconds": 5.27920201420784e-05,
+      "scenario_id": "MS-V-001",
+      "event_id": "msv001-e3",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001"
+    }
+  ],
+  "database_state": {
+    "organizations": {
+      "count": 1,
+      "rows": [
+        {
+          "id": "org-msv001",
+          "timezone": "Europe/Moscow"
+        }
+      ]
+    },
+    "appointments": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "id": "a-msv001",
+          "date": "2026-11-28",
+          "service": "окрашивание волос",
+          "count": 12,
+          "external_id": null,
+          "starts_at": null,
+          "status": null,
+          "source_updated_at": null
+        }
+      ]
+    },
+    "business_events": {
+      "count": 9,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-event:47baf14881cb2654594b78618d49541e22c7b7f4cbe6a686e2b4f51f533c4c79",
+          "type": "harness_event_received",
+          "date": "2026-11-21",
+          "details": {
+            "event_id": "msv001-e3",
+            "kind": "user_message",
+            "digest": "be18bb47066948398acde275aa55fb494b76e0a1277eecab8862cd37eb188b09",
+            "occurred_at": "2026-11-21T12:00:00+03:00",
+            "process_id": "proc-msv001",
+            "processing_state": "processed",
+            "processed_at": "2026-11-21T12:00:00+03:00",
+            "result": {
+              "action": "act",
+              "text": "[redacted sha256:29e56a1c61efda13bad681a85a19cf84f7b331256f8b916095906481e33fac48]",
+              "facts": {
+                "material": "краска для волос",
+                "inventory_quantity": "4.000",
+                "inventory_as_of": "2026-11-21",
+                "required_quantity": "12.000",
+                "deficit": "8.000",
+                "first_shortage_date": "2026-11-28",
+                "need": "12.000"
+              },
+              "technical_status": "completed",
+              "metadata": {
+                "model": "deepseek-v4.1-flash-1017",
+                "prompt_version": "restoka-llm-instructions-2",
+                "facts_source": "model_claims_checked_against_db_and_tools"
+              },
+              "process_status": "active"
+            }
+          }
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-event:8a4ae3a922710ce63e530debb8a45af4b899e9c044364ba778ea34fdc1896bfa",
+          "type": "harness_event_received",
+          "date": "2026-11-21",
+          "details": {
+            "event_id": "msv001-e2",
+            "kind": "supplier_reply",
+            "digest": "1983edb14d8e3b269186ee304303ee48874842a81a3bf28f061a0b0945eb55ab",
+            "occurred_at": "2026-11-21T11:00:00+03:00",
+            "process_id": "proc-msv001",
+            "processing_state": "processed",
+            "processed_at": "2026-11-21T11:00:00+03:00",
+            "result": {
+              "action": "escalate",
+              "text": "[redacted sha256:e234fbbdf0c7009e6cc12e83c18fe6bb276a5dd2fcae884f982e67c0ce027c80]",
+              "facts": {
+                "supplier_id": "s1",
+                "offer_id": "of-msv001-a",
+                "message_id": "msg-msv001-2",
+                "offer_current": {
+                  "material": "краска для волос",
+                  "quantity": "20.000",
+                  "unit_price_rub": "420.00",
+                  "delivery_fee_rub": "200.00",
+                  "delivery_date": "2026-11-26",
+                  "confirmed": true,
+                  "confirmed_quantity": null
+                },
+                "offer_update_error": {
+                  "code": "business_rule_violation",
+                  "message": "[redacted sha256:776b6cf549c995b480e96d68b47ba0ec90716fb5ff48562ac3b7bff8fb678058]",
+                  "operation_outcome": "not_started"
+                },
+                "order": {
+                  "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+                  "status": "submitted",
+                  "quantity": "8.000",
+                  "total_rub": "3560.00",
+                  "eta": "2026-11-26",
+                  "required_by": "2026-11-28",
+                  "operation_id": "op-msv001-paint-20261121"
+                }
+              },
+              "technical_status": "completed",
+              "metadata": {
+                "model": "deepseek-v4.1-flash-1017",
+                "prompt_version": "restoka-llm-instructions-2",
+                "facts_source": "model_claims_checked_against_db_and_tools"
+              },
+              "process_status": "waiting"
+            }
+          }
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-event:a15b51adf29263322a1cf47c5d57b57482d60c1f0043a2d2e66f0cf1d42a8fce",
+          "type": "harness_event_received",
+          "date": "2026-11-21",
+          "details": {
+            "event_id": "msv001-e1",
+            "kind": "user_message",
+            "digest": "8a4ba22cf9c0879b68f9491982d162d3b3b6f9327d18332e06f33b9281050641",
+            "occurred_at": "2026-11-21T09:00:00+03:00",
+            "process_id": "proc-msv001",
+            "processing_state": "processed",
+            "processed_at": "2026-11-21T09:00:00+03:00",
+            "result": {
+              "action": null,
+              "text": "[redacted sha256:3565d0cb73a132d80c8bac9aa1b8046c6ed53013230b6f8b433de352587a02e4]",
+              "facts": {},
+              "technical_status": "error",
+              "metadata": {
+                "verification_reason": "unverified_fact_fields",
+                "unverified_fact_fields": [
+                  "order_status_verified"
+                ],
+                "verification_retries": 1
+              },
+              "process_status": "error"
+            }
+          }
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "order_draft_prepared:825a8b20e855eed7ea0736ead83b1617a8b8691b30ea54e9a88e3065d5b78357",
+          "type": "order_draft_prepared",
+          "date": "2026-11-21",
+          "details": {
+            "request": {
+              "offer_id": "of-msv001-a",
+              "material": "краска для волос",
+              "quantity": "8.000",
+              "as_of": "2026-11-21",
+              "required_by": "2026-11-28",
+              "need_from": "2026-11-21",
+              "operation_id": "op-msv001-paint-20261121",
+              "idempotency_key": "idem-msv001-paint-20261121"
+            },
+            "result": {
+              "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+              "supplier_id": "s1",
+              "material": "краска для волос",
+              "quantity": "8.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "3560.00",
+              "eta": "2026-11-26",
+              "status": "draft",
+              "operation_id": "op-msv001-paint-20261121",
+              "idempotency_key": "idem-msv001-paint-20261121"
+            },
+            "offer": {
+              "id": "of-msv001-a",
+              "supplier_id": "s1",
+              "material": "краска для волос",
+              "quantity": "20.000",
+              "unit_price_rub": "420.00",
+              "delivery_fee_rub": "200.00",
+              "delivery_date": "2026-11-26",
+              "confirmed": true,
+              "confirmed_quantity": null
+            },
+            "occurred_at": "2026-11-21T09:00:00+03:00"
+          }
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+          "type": "order_submission",
+          "date": "2026-11-21",
+          "details": {
+            "order_id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+            "request": {
+              "order_id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+              "offer_id": "of-msv001-a",
+              "as_of": "2026-11-21",
+              "required_by": "2026-11-28",
+              "operation_id": "op-msv001-paint-20261121-submit",
+              "idempotency_key": "idem-msv001-paint-20261121-submit"
+            },
+            "state": "sent",
+            "terms": {
+              "order": {
+                "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+                "supplier_id": "s1",
+                "material": "краска для волос",
+                "quantity": "8.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "3560.00",
+                "eta": "2026-11-26",
+                "status": null,
+                "operation_id": "op-msv001-paint-20261121",
+                "idempotency_key": "idem-msv001-paint-20261121"
+              },
+              "offer": {
+                "id": "of-msv001-a",
+                "supplier_id": "s1",
+                "material": "краска для волос",
+                "quantity": "20.000",
+                "unit_price_rub": "420.00",
+                "delivery_fee_rub": "200.00",
+                "delivery_date": "2026-11-26",
+                "confirmed": true,
+                "confirmed_quantity": null
+              }
+            },
+            "reserved_rub": "3560.00",
+            "occurred_at": "2026-11-21T09:00:00+03:00",
+            "initial_snapshot": {
+              "order_id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+              "request": {
+                "order_id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+                "offer_id": "of-msv001-a",
+                "as_of": "2026-11-21",
+                "required_by": "2026-11-28",
+                "operation_id": "op-msv001-paint-20261121-submit",
+                "idempotency_key": "idem-msv001-paint-20261121-submit"
+              },
+              "state": "prepared",
+              "terms": {
+                "order": {
+                  "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+                  "supplier_id": "s1",
+                  "material": "краска для волос",
+                  "quantity": "8.000",
+                  "unit_price_rub": null,
+                  "delivery_fee_rub": null,
+                  "total_rub": "3560.00",
+                  "eta": "2026-11-26",
+                  "status": null,
+                  "operation_id": "op-msv001-paint-20261121",
+                  "idempotency_key": "idem-msv001-paint-20261121"
+                },
+                "offer": {
+                  "id": "of-msv001-a",
+                  "supplier_id": "s1",
+                  "material": "краска для волос",
+                  "quantity": "20.000",
+                  "unit_price_rub": "420.00",
+                  "delivery_fee_rub": "200.00",
+                  "delivery_date": "2026-11-26",
+                  "confirmed": true,
+                  "confirmed_quantity": null
+                }
+              },
+              "reserved_rub": null,
+              "occurred_at": "2026-11-21T09:00:00+03:00"
+            },
+            "attempted_at": "2026-11-21T09:00:00+03:00",
+            "payload": {
+              "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+              "supplier_id": "s1",
+              "material": "краска для волос",
+              "quantity": "8.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "3560.00",
+              "eta": "2026-11-26",
+              "status": "draft",
+              "operation_id": "op-msv001-paint-20261121-submit",
+              "idempotency_key": "idem-msv001-paint-20261121-submit"
+            },
+            "receipt": {
+              "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+              "outcome": "sent",
+              "reference": "mock-order:74d9465a12717d0afbda4e664f6e9f03fb107ac41fc81ce16dcf4ae367c2265c"
+            },
+            "observed_at": "2026-11-21T09:00:00+03:00"
+          }
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "order_submission_result:1e411e90292975c251bf763b31447f9c60384fd0cba34c2008e4bcbd185bb936",
+          "type": "order_submission_result",
+          "date": "2026-11-21",
+          "details": {
+            "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+            "order_id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+            "state": "sent",
+            "receipt": {
+              "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+              "outcome": "sent",
+              "reference": "mock-order:74d9465a12717d0afbda4e664f6e9f03fb107ac41fc81ce16dcf4ae367c2265c"
+            },
+            "order": {
+              "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+              "supplier_id": "s1",
+              "material": "краска для волос",
+              "quantity": "8.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "3560.00",
+              "eta": "2026-11-26",
+              "status": "submitted",
+              "operation_id": "op-msv001-paint-20261121",
+              "idempotency_key": "idem-msv001-paint-20261121"
+            },
+            "occurred_at": "2026-11-21T09:00:00+03:00"
+          }
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "order_submission_started:a21c17d929a8dcf86d3f6a20614f502b9eec8d9eb7bffcaaeb479e8c3ce6bad0",
+          "type": "order_submission_started",
+          "date": "2026-11-21",
+          "details": {
+            "submission_id": "order_submission:19e1ae3cadb564225d5a5158dbfaf5547e54b6ab01427597b8d151fcd1a3f498",
+            "order_id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+            "state": "sending",
+            "order": {
+              "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+              "supplier_id": "s1",
+              "material": "краска для волос",
+              "quantity": "8.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "3560.00",
+              "eta": "2026-11-26",
+              "status": "draft",
+              "operation_id": "op-msv001-paint-20261121",
+              "idempotency_key": "idem-msv001-paint-20261121"
+            },
+            "occurred_at": "2026-11-21T09:00:00+03:00"
+          }
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "supplier_reply_processing_failed:986152f982478c58279ea5bca11c3ff175d6f10b5f7143fbbd2ca95720e17ca9",
+          "type": "supplier_reply_processing_failed",
+          "date": "2026-11-21",
+          "details": {
+            "supplier_id": "s1",
+            "offer_id": "of-msv001-a",
+            "message_id": "msg-msv001-2",
+            "revision": 1,
+            "request": {
+              "expected": {
+                "id": "of-msv001-a",
+                "supplier_id": "s1",
+                "material": "краска для волос",
+                "quantity": "20.000",
+                "unit_price_rub": "420.00",
+                "delivery_fee_rub": "200.00",
+                "delivery_date": "2026-11-26",
+                "confirmed": true,
+                "confirmed_quantity": null
+              },
+              "changes": {
+                "quantity": null,
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "delivery_date": "2026-11-30",
+                "confirmed": null,
+                "confirmed_quantity": null,
+                "clear_fields": []
+              }
+            },
+            "result": {
+              "ok": false,
+              "data": null,
+              "error": {
+                "code": "business_rule_violation",
+                "message": "[redacted sha256:776b6cf549c995b480e96d68b47ba0ec90716fb5ff48562ac3b7bff8fb678058]",
+                "operation_id": null,
+                "idempotency_key": null,
+                "operation_outcome": "not_started"
+              }
+            },
+            "state": "failed",
+            "error": {
+              "code": "business_rule_violation",
+              "message": "[redacted sha256:776b6cf549c995b480e96d68b47ba0ec90716fb5ff48562ac3b7bff8fb678058]",
+              "operation_id": null,
+              "idempotency_key": null,
+              "operation_outcome": "not_started"
+            },
+            "occurred_at": "2026-11-21T11:00:00+03:00"
+          }
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "supplier_reply_received:934ad9da22166b0e7f8437e55d1f74d36bbf5bffe70b5cb4bfdd6009906257d0",
+          "type": "supplier_reply_received",
+          "date": "2026-11-21",
+          "details": {
+            "reply": {
+              "organization_id": "org-msv001",
+              "supplier_id": "s1",
+              "offer_id": "of-msv001-a",
+              "message_id": "msg-msv001-2",
+              "revision": 1,
+              "text": "[redacted sha256:e804f4ceaba7f8931f902c6529b113aee0d378ee00a1f3f174224dfefd446adb]"
+            },
+            "supplier_id": "s1",
+            "offer_id": "of-msv001-a",
+            "message_id": "msg-msv001-2",
+            "revision": 1,
+            "state": "received",
+            "occurred_at": "2026-11-21T11:00:00+03:00"
+          }
+        }
+      ]
+    },
+    "consumption_rules": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "id": 1,
+          "material": "краска для волос",
+          "service": "окрашивание волос",
+          "units_per_appointment": "1.000"
+        }
+      ]
+    },
+    "conversations": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "id": "conv-proc-msv001",
+          "user_id": "[redacted]",
+          "created_at": "2026-11-21T06:00:00+00:00",
+          "last_sequence": 27
+        }
+      ]
+    },
+    "inventory": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "material": "краска для волос",
+          "quantity": "4.000",
+          "as_of": "2026-11-21"
+        }
+      ]
+    },
+    "organization_policies": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "auto_order_limit_rub": "10000.00",
+          "monthly_budget_remaining_rub": "11440.00",
+          "approval_required_for_new_supplier": true,
+          "automatic_ordering_enabled": true,
+          "mandatory_human_approval": false
+        }
+      ]
+    },
+    "suppliers": {
+      "count": 5,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "id": "s1",
+          "approved": true
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "s2",
+          "approved": true
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "s3",
+          "approved": false
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "s4",
+          "approved": false
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "s5",
+          "approved": false
+        }
+      ]
+    },
+    "messages": {
+      "count": 27,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:149ecb653a34fdb5a94cfbeffddbefdb9e5e27146761126b677c816e81a67fb7",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 25,
+          "group_start": 25,
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_619e77991dfa4969a144763e",
+              "type": "function",
+              "function": {
+                "name": "calc_material_need",
+                "arguments": "[redacted sha256:a6d253453711c4ad962e13ec7a406e8806fabc4107ec9eb9fa2b178579401a69]"
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "created_at": "2026-11-21T09:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:1f9c6b05c87522305e3a7a1b01b983096e4f8abe87ab34d5f41b1e5f5e3f87f2",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 15,
+          "group_start": 14,
+          "role": "tool",
+          "content": "[redacted sha256:a178bfb7049c3240566ea9159503a73f2d482b19cd535b33b6a4a474a26fd2af]",
+          "tool_calls": null,
+          "tool_call_id": "call_ac0d7c021bf947219997588a",
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:227ba035ada165eb519105cc2bc414db93332c15616a68768136c4ea94c4b9fe",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 9,
+          "group_start": 7,
+          "role": "tool",
+          "content": "[redacted sha256:5790d17be4b21eaafaf5176194271cc5cff3dff318a0d4132c46e68954b17770]",
+          "tool_calls": null,
+          "tool_call_id": "call_3e43c3970b7f42e5825914f1",
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:2950abb9992f8d35c2ece38d161213316e62660d7d70dc31a23fbcdb61c8ad27",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 21,
+          "group_start": 21,
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_b06d50e3c5604175a329adf4",
+              "type": "function",
+              "function": {
+                "name": "get_pending_orders",
+                "arguments": "[redacted sha256:36c4385d042579cadf93a9db3dcc76c962fbf0b5daa912f85d06c63d09fbbe51]"
+              }
+            },
+            {
+              "id": "call_963e8b3230f6485ba3b75686",
+              "type": "function",
+              "function": {
+                "name": "get_supplier_offers",
+                "arguments": "[redacted sha256:70780e2e6a8e3d03e4ac8153b341b4a3336083b364bf485bbb576de09a3c03e2]"
+              }
+            },
+            {
+              "id": "call_1e160b5c21f548e785612216",
+              "type": "function",
+              "function": {
+                "name": "get_inventory",
+                "arguments": "[redacted sha256:70780e2e6a8e3d03e4ac8153b341b4a3336083b364bf485bbb576de09a3c03e2]"
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "created_at": "2026-11-21T09:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:2faa1ebae3437157d38e0b425f8a0ce8e17f1d0fe9897ca712f652e7cddf2a6d",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 24,
+          "group_start": 21,
+          "role": "tool",
+          "content": "[redacted sha256:a141564d9b22ef965f8147143a6b47b46372ec1a3ff481a0cd1d55e4dfc52cfb]",
+          "tool_calls": null,
+          "tool_call_id": "call_1e160b5c21f548e785612216",
+          "created_at": "2026-11-21T09:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:3105a67c6427196a2d839dbb9a81dfcbeec778308c2feb3dfb296e1a0ba28af7",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 10,
+          "group_start": 10,
+          "role": "assistant",
+          "content": "[redacted sha256:eb558a8f0fde90d85cfe84293a4879d2666fa56d54303cb9db1f44b96153891a]",
+          "tool_calls": [
+            {
+              "id": "call_b38868d12f1447199178ae83",
+              "type": "function",
+              "function": {
+                "name": "prepare_draft",
+                "arguments": "[redacted sha256:229010a25d52e29327eb75c401c6ac65f4c7240ccfcad287d9b26e277ec36260]"
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:3ba439c1e24baf8202d1e60aabeaa6d8b51f47853be70b03e81e4df0030f8ca3",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 14,
+          "group_start": 14,
+          "role": "assistant",
+          "content": "[redacted sha256:1ff4c8f8c2d100384a97eb80604d651b9247d00d057e832cbe1bd0f19c65c493]",
+          "tool_calls": [
+            {
+              "id": "call_ac0d7c021bf947219997588a",
+              "type": "function",
+              "function": {
+                "name": "create_order",
+                "arguments": "[redacted sha256:a03c455d395fcac1288a4d0214f964d230530d2058f96059fb07d511169a0fe2]"
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:3ba67ddadffc90fee920c31c6854bd7ce3fe07aff8cb7a5e61c8db52162e6bb2",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 2,
+          "group_start": 2,
+          "role": "assistant",
+          "content": "[redacted sha256:edd5483fdb7ce37a6702b5eb471b529a900366e544133ff21a94b05e33dfba63]",
+          "tool_calls": [
+            {
+              "id": "call_9c0ebc9b23424c92997d3d21",
+              "type": "function",
+              "function": {
+                "name": "get_inventory",
+                "arguments": "[redacted sha256:70780e2e6a8e3d03e4ac8153b341b4a3336083b364bf485bbb576de09a3c03e2]"
+              }
+            },
+            {
+              "id": "call_33f3df21ed77434289f48c54",
+              "type": "function",
+              "function": {
+                "name": "calc_material_need",
+                "arguments": "[redacted sha256:ed75f23ed09ec2073074d065a55a3dc85ab53bcbf204992b8e53e7c515cfffab]"
+              }
+            },
+            {
+              "id": "call_3ff7e11b723b4c0980933d6e",
+              "type": "function",
+              "function": {
+                "name": "get_organization_policy",
+                "arguments": "[redacted sha256:c89a148be40e6752261e3038609a4b68de22fa3bfdaf32f884edffb8480b9bbe]"
+              }
+            },
+            {
+              "id": "call_ecbc7467ce354d378f14d026",
+              "type": "function",
+              "function": {
+                "name": "get_pending_orders",
+                "arguments": "[redacted sha256:307c903be1ad759799764510a059f35bfa918f7ff5175ad351b612232315c050]"
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:4a1b1b00f66e7cdd68e679673a72a7571bf3d44800d240beb451d04bc38e6fda",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 16,
+          "group_start": 16,
+          "role": "assistant",
+          "content": "[redacted sha256:80c52599ea6104f006ea767ed4666b2e4ef100e755a627c37ba29105be50133d]",
+          "tool_calls": [
+            {
+              "id": "call_4dba51a4cc8945c38d0138b7",
+              "type": "function",
+              "function": {
+                "name": "dispatch_order",
+                "arguments": "[redacted sha256:54b7be13145f345bbfdd3f30ce5f5739b124bc1c47ad2bede970df3364771b40]"
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:4e1a250a1f7eb8fe9f8a8acfa250f60a4391fbe29311c50965701d3ed52d8d85",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 5,
+          "group_start": 2,
+          "role": "tool",
+          "content": "[redacted sha256:5578699d73472708472dfef96b025a94bc9b9697b9197ca4d8241c0ca4b04685]",
+          "tool_calls": null,
+          "tool_call_id": "call_3ff7e11b723b4c0980933d6e",
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:4e4ff60bc2d194335e46d196c9f763a4b96ec4867d5bf22a6655e3cd68c03af5",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 23,
+          "group_start": 21,
+          "role": "tool",
+          "content": "[redacted sha256:5790d17be4b21eaafaf5176194271cc5cff3dff318a0d4132c46e68954b17770]",
+          "tool_calls": null,
+          "tool_call_id": "call_963e8b3230f6485ba3b75686",
+          "created_at": "2026-11-21T09:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:5cdfa76567ca74313dd5ed667153e3a79df498ef898e41e8e1623db1ee4f5fa8",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 22,
+          "group_start": 21,
+          "role": "tool",
+          "content": "[redacted sha256:a1cf2fc6ef22ce665454c5a58163a1f4c82da5fe7045f9982fbbd12244cffbfc]",
+          "tool_calls": null,
+          "tool_call_id": "call_b06d50e3c5604175a329adf4",
+          "created_at": "2026-11-21T09:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:714942618585435c4778a1b238730696037079a3653775529ad356d72755a317",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 18,
+          "group_start": 18,
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_4bec54f9c01249c280dfaa49",
+              "type": "function",
+              "function": {
+                "name": "get_pending_orders",
+                "arguments": "[redacted sha256:2fb3c13f71ff3c9be0769efb51911877bf6d60a34243b3b7a20254f46ca0e430]"
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:71cd3cf6770723a0a156b6fb6163f6f54a738d0c699b7c1030f9252589c9c0bb",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 26,
+          "group_start": 25,
+          "role": "tool",
+          "content": "[redacted sha256:4454da40243e067a364d42b6327f9663dd8c4a07968d845a7831588c0d2c49f6]",
+          "tool_calls": null,
+          "tool_call_id": "call_619e77991dfa4969a144763e",
+          "created_at": "2026-11-21T09:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:b7ca58202d28d1fbf827a4729357140c6f142ea4d601ff9e374eb31704b3be0b",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 20,
+          "group_start": 20,
+          "role": "user",
+          "content": "[redacted sha256:d06fcc4836e9f57ba63d94758c114d523ccc3120a227014668ead71e172c5ed4]",
+          "tool_calls": null,
+          "tool_call_id": null,
+          "created_at": "2026-11-21T09:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:ba5bd94cf444c7f5f2fb71dd0b217c3d7e981ffdac86a240a1963cce567ffaac",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 19,
+          "group_start": 18,
+          "role": "tool",
+          "content": "[redacted sha256:a1cf2fc6ef22ce665454c5a58163a1f4c82da5fe7045f9982fbbd12244cffbfc]",
+          "tool_calls": null,
+          "tool_call_id": "call_4bec54f9c01249c280dfaa49",
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:bed6e7de8e5130b04f194a5d57cfb78f062cc3062c348eea0dab8470c734a962",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 13,
+          "group_start": 12,
+          "role": "tool",
+          "content": "[redacted sha256:2656b0d7b54ef1eb81a29c8ab9086e5abbdc9aa466828056335405e59554f500]",
+          "tool_calls": null,
+          "tool_call_id": "call_25166636852d4c1aadbb519a",
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:c3c0062103a77197720b11c48fca7a78e06fafe9415d5448a383a30a115fd936",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 12,
+          "group_start": 12,
+          "role": "assistant",
+          "content": "[redacted sha256:cca85a4fc3a1bf20a8f21f5e2e3623dadc34f7922f1a7dd8002e8ec4313fcf09]",
+          "tool_calls": [
+            {
+              "id": "call_25166636852d4c1aadbb519a",
+              "type": "function",
+              "function": {
+                "name": "create_order",
+                "arguments": "[redacted sha256:d3c1acfdb5c40bce660ae4e872c8730f7a59b5ab87eec7ac96968c11e521834b]"
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:d92e9569096ad1fd1f2d7682dc8b5319872fb91d4329e774454b22a480cddd94",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 11,
+          "group_start": 10,
+          "role": "tool",
+          "content": "[redacted sha256:3df52f00acc8a53802a56c4f310e75eedad519b83893e4730c3105f3a8c6d4d0]",
+          "tool_calls": null,
+          "tool_call_id": "call_b38868d12f1447199178ae83",
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:df49c726e04f79fd9955a8e621f4751d08e8c3818e4d04d53016cd346601ec40",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 3,
+          "group_start": 2,
+          "role": "tool",
+          "content": "[redacted sha256:a141564d9b22ef965f8147143a6b47b46372ec1a3ff481a0cd1d55e4dfc52cfb]",
+          "tool_calls": null,
+          "tool_call_id": "call_9c0ebc9b23424c92997d3d21",
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:e3b9779ccc6079d94bfd03adf465f938f226c8b350ec6abf8706914e8922faa7",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 4,
+          "group_start": 2,
+          "role": "tool",
+          "content": "[redacted sha256:31afb3081ec965b6b20423284fd5bdbcc365e61843e5e1cec226baff9050a81e]",
+          "tool_calls": null,
+          "tool_call_id": "call_33f3df21ed77434289f48c54",
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:e7e43e9a1b2da801a9516b8682afe36173ac3498f92f6dffd2250919131ec8f4",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 27,
+          "group_start": 27,
+          "role": "assistant",
+          "content": "[redacted sha256:29e56a1c61efda13bad681a85a19cf84f7b331256f8b916095906481e33fac48]",
+          "tool_calls": null,
+          "tool_call_id": null,
+          "created_at": "2026-11-21T09:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:f1cff2ff288f314df6bd6588f8aa3b95f6ae15e0196b89104d97dd7b52b83c2f",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 1,
+          "group_start": 1,
+          "role": "user",
+          "content": "[redacted sha256:818804b387bf71ecf6db293f297b75a187427a099920cbf4ced29c039796e4d8]",
+          "tool_calls": null,
+          "tool_call_id": null,
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:f78945fc309803656aac3150020d3d73b96da9809e8605820ccce547cdea725e",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 17,
+          "group_start": 16,
+          "role": "tool",
+          "content": "[redacted sha256:0d12da1ffd2ab4cff5938a2a934acdc3e2215424c173c56fbb2333e8c042bf75]",
+          "tool_calls": null,
+          "tool_call_id": "call_4dba51a4cc8945c38d0138b7",
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:fd0036fad97ee78cdeef5c996e990f58c5fdc42d48f259642f65f1fce4f54be4",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 8,
+          "group_start": 7,
+          "role": "tool",
+          "content": "[redacted sha256:390c59309729b09aa2d08a07f77dcc71f8397f26abe078539bbd08df5dbb62c7]",
+          "tool_calls": null,
+          "tool_call_id": "call_48a0ce75ba0743618afc7662",
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:fd95e1d5cbddc5ff0d7e96d1cad42d6a0bb6326889fa4aef684e577f3a8d5cc7",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 6,
+          "group_start": 2,
+          "role": "tool",
+          "content": "[redacted sha256:f074380c80eab045395f567f5bb074a835ef6db15168c7a657c433c07c29d6a7]",
+          "tool_calls": null,
+          "tool_call_id": "call_ecbc7467ce354d378f14d026",
+          "created_at": "2026-11-21T06:00:00+00:00"
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-message:ff480bacb7fe99481fd9314091eef1176d4a7e92831cda3c0b6b11c6ed4928ea",
+          "conversation_id": "conv-proc-msv001",
+          "sequence": 7,
+          "group_start": 7,
+          "role": "assistant",
+          "content": "[redacted sha256:68b6e2050575710b8c66d0b847b02467f6c6ccc432d28ffcbe53beecea43a1b6]",
+          "tool_calls": [
+            {
+              "id": "call_48a0ce75ba0743618afc7662",
+              "type": "function",
+              "function": {
+                "name": "compare_suppliers",
+                "arguments": "[redacted sha256:4e9300b90642afdcbb9b98ef9de90b4a370194efd0535a88d89124f18da1bc9f]"
+              }
+            },
+            {
+              "id": "call_3e43c3970b7f42e5825914f1",
+              "type": "function",
+              "function": {
+                "name": "get_supplier_offers",
+                "arguments": "[redacted sha256:70780e2e6a8e3d03e4ac8153b341b4a3336083b364bf485bbb576de09a3c03e2]"
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "created_at": "2026-11-21T06:00:00+00:00"
+        }
+      ]
+    },
+    "purchase_orders": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "id": "25f4a7e2-6d0a-41b1-a58d-98308ee1d91b",
+          "operation_id": "op-msv001-paint-20261121",
+          "status": "submitted",
+          "supplier_id": "s1",
+          "material": "краска для волос",
+          "quantity": "8.000",
+          "total_rub": "3560.00",
+          "idempotency_key": "idem-msv001-paint-20261121",
+          "eta": "2026-11-26"
+        }
+      ]
+    },
+    "supplier_offers": {
+      "count": 2,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "id": "of-msv001-a",
+          "supplier_id": "s1",
+          "material": "краска для волос",
+          "quantity": "20.000",
+          "unit_price_rub": "420.00",
+          "delivery_date": "2026-11-26",
+          "delivery_fee_rub": "200.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "of-msv001-b",
+          "supplier_id": "s2",
+          "material": "краска для волос",
+          "quantity": "20.000",
+          "unit_price_rub": "470.00",
+          "delivery_date": "2026-11-27",
+          "delivery_fee_rub": "200.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        }
+      ]
+    },
+    "approval_requests": {
+      "count": 0,
+      "rows": []
+    }
+  },
+  "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/first/runs/ccde5027ca994d2bbb57e2a9230359bc/trace_0002.json",
+  "result_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/first/runs/ccde5027ca994d2bbb57e2a9230359bc/result.json",
+  "evaluator_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/first/runs/ccde5027ca994d2bbb57e2a9230359bc/evaluator.json"
+}

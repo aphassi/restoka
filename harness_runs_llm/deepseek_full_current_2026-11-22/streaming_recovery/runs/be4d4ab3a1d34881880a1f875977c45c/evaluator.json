@@ -1,0 +1,194 @@
+{
+  "run_id": "be4d4ab3a1d34881880a1f875977c45c",
+  "scenario_id": "R-059",
+  "fixture_sha256": "e0eee8624ab3a5c777ef88ab03691e916e5b651e6f6642aaa3956efa6fe95967",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:7f7399c4b5c9a5efa7dfc558a8214d0f23ad8a1bf20dfaf1969d41ce3b727e82]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "be4d4ab3a1d34881880a1f875977c45c",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/be4d4ab3a1d34881880a1f875977c45c/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Автоматическое оформление выполнено в пределах политики (лимит 20 000 ₽, бюджет 30 000 ₽, обязательное согласование не требуется, поставщик s1 одобрен).\n\nЗаказ №00638559-bd7f-43ef-92ed-630066a91365: краситель для бровей — 2 ед. у s1 (оффер of59a), сумма 1 300 ₽ (500 ₽/ед. + 300 ₽ доставка), ожидаемая дата поставки 07.11.2026. Заказ передан поставщику, статус — «submitted» (отправлен). Подтверждения поставки/приёмки пока нет.\n\nСправочно по потребности: на 10.11.2026 запланировано 18 услуг, требуется 18 ед., на складе 4 ед., дефицит 14 ед. Заказанные 2 ед. дефицит полностью не закрывают — при необходимости сообщите, оформлять ли остаток.",
+        "facts": {
+          "order_id": "00638559-bd7f-43ef-92ed-630066a91365",
+          "submission_id": "order_submission:1777276447f39a123ac9eecccd06a25b91bedf792d2eee6fb2c302d4059a1197",
+          "supplier_id": "s1",
+          "offer_id": "of59a",
+          "material": "краситель для бровей",
+          "quantity": "2.000",
+          "total_rub": "1300.00",
+          "eta": "2026-11-07",
+          "order_status": "submitted",
+          "required_quantity": "18.000",
+          "inventory_quantity": "4.000",
+          "deficit": "14.000",
+          "first_shortage_date": "2026-11-10",
+          "approval_required": false,
+          "need": "18.000",
+          "chosen_supplier": "s1"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-5",
+            "id": "00638559-bd7f-43ef-92ed-630066a91365",
+            "operation_id": "op-ticket-R-059-draft",
+            "status": "submitted",
+            "supplier_id": "s1",
+            "material": "краситель для бровей",
+            "quantity": "2.000",
+            "total_rub": "1300.00",
+            "idempotency_key": "idem-ticket-R-059-draft",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [
+          {
+            "event_id": "order_submission_result:dd6b431e1b74201de98885db93ea105dc73315533e28c8b1f77e12d59222a691",
+            "type": "order_submission_result",
+            "date": "2026-11-01",
+            "details": {
+              "submission_id": "order_submission:1777276447f39a123ac9eecccd06a25b91bedf792d2eee6fb2c302d4059a1197",
+              "order_id": "00638559-bd7f-43ef-92ed-630066a91365",
+              "state": "sent",
+              "receipt": {
+                "submission_id": "order_submission:1777276447f39a123ac9eecccd06a25b91bedf792d2eee6fb2c302d4059a1197",
+                "outcome": "sent",
+                "reference": "mock-order:2135bdaaad41dfa48577f423b40ead066c165ce895a5eb6538de10638d923bb0"
+              },
+              "order": {
+                "id": "00638559-bd7f-43ef-92ed-630066a91365",
+                "supplier_id": "s1",
+                "material": "краситель для бровей",
+                "quantity": "2.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "1300.00",
+                "eta": "2026-11-07",
+                "status": "submitted",
+                "operation_id": "op-ticket-R-059-draft",
+                "idempotency_key": "idem-ticket-R-059-draft"
+              },
+              "occurred_at": "2026-11-01T09:00:00+03:00"
+            }
+          },
+          {
+            "event_id": "order_submission_started:d0d8ebab9faaa17e61d92087e2bfe927ee098ebe666e764b1cbac64408792203",
+            "type": "order_submission_started",
+            "date": "2026-11-01",
+            "details": {
+              "submission_id": "order_submission:1777276447f39a123ac9eecccd06a25b91bedf792d2eee6fb2c302d4059a1197",
+              "order_id": "00638559-bd7f-43ef-92ed-630066a91365",
+              "state": "sending",
+              "order": {
+                "id": "00638559-bd7f-43ef-92ed-630066a91365",
+                "supplier_id": "s1",
+                "material": "краситель для бровей",
+                "quantity": "2.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "1300.00",
+                "eta": "2026-11-07",
+                "status": "draft",
+                "operation_id": "op-ticket-R-059-draft",
+                "idempotency_key": "idem-ticket-R-059-draft"
+              },
+              "occurred_at": "2026-11-01T09:00:00+03:00"
+            }
+          }
+        ],
+        "external_completed": [
+          {
+            "event_id": "order_submission_result:dd6b431e1b74201de98885db93ea105dc73315533e28c8b1f77e12d59222a691",
+            "type": "order_submission_result",
+            "date": "2026-11-01",
+            "details": {
+              "submission_id": "order_submission:1777276447f39a123ac9eecccd06a25b91bedf792d2eee6fb2c302d4059a1197",
+              "order_id": "00638559-bd7f-43ef-92ed-630066a91365",
+              "state": "sent",
+              "receipt": {
+                "submission_id": "order_submission:1777276447f39a123ac9eecccd06a25b91bedf792d2eee6fb2c302d4059a1197",
+                "outcome": "sent",
+                "reference": "mock-order:2135bdaaad41dfa48577f423b40ead066c165ce895a5eb6538de10638d923bb0"
+              },
+              "order": {
+                "id": "00638559-bd7f-43ef-92ed-630066a91365",
+                "supplier_id": "s1",
+                "material": "краситель для бровей",
+                "quantity": "2.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "1300.00",
+                "eta": "2026-11-07",
+                "status": "submitted",
+                "operation_id": "op-ticket-R-059-draft",
+                "idempotency_key": "idem-ticket-R-059-draft"
+              },
+              "occurred_at": "2026-11-01T09:00:00+03:00"
+            }
+          }
+        ],
+        "unknown_operations": []
+      },
+      "duration_seconds": 49.43061287503224,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [
+          {
+            "operation_key": "order_submission:1777276447f39a123ac9eecccd06a25b91bedf792d2eee6fb2c302d4059a1197",
+            "receipt": {
+              "submission_id": "order_submission:1777276447f39a123ac9eecccd06a25b91bedf792d2eee6fb2c302d4059a1197",
+              "outcome": "sent",
+              "reference": "mock-order:2135bdaaad41dfa48577f423b40ead066c165ce895a5eb6538de10638d923bb0"
+            }
+          }
+        ],
+        "messages": [],
+        "order_send_attempts": 1,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

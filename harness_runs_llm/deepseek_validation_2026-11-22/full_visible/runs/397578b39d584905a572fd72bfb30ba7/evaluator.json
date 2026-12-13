@@ -1,0 +1,102 @@
+{
+  "run_id": "397578b39d584905a572fd72bfb30ba7",
+  "scenario_id": "R-032",
+  "fixture_sha256": "7e756f5eb981269b9bd4b4de98c63e045f1d352a8e260770d341dbe80b3ec046",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:dc1e955923bd4c5677c56f9ae6838ae88653d7297deecbe2f05e62cff5823c26]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "397578b39d584905a572fd72bfb30ba7",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/397578b39d584905a572fd72bfb30ba7/trace.json",
+      "result": {
+        "action": "act",
+        "text": "С учётом подтверждённой поставки 4 ед. (заказ p32, ожидаемое поступление 08.11.2026) расчёт на период 01.11–10.11.2026 такой:\n\n• Потребность: 15 ед. (приём 10.11.2026, 15 услуг × 1 ед.)\n• Текущий остаток: 5 ед. (на 01.11.2026)\n• Ожидаемое поступление: 4 ед.\n• Дефицит: 6 ед., первая нехватка — 10.11.2026\n\nИтого дополнительно требуется 6 ед. одноразовых перчаток. Заказ не оформлялся — это только расчёт.",
+        "facts": {
+          "material": "одноразовые перчатки",
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-10",
+          "required_quantity": "15.000",
+          "inventory_quantity": "5.000",
+          "incoming_quantity": "4.000",
+          "deficit": "6.000",
+          "first_shortage_date": "2026-11-10",
+          "incoming_orders": [
+            {
+              "id": "p32",
+              "quantity": "4.000",
+              "eta": "2026-11-08",
+              "status": "confirmed"
+            }
+          ],
+          "need": "15.000"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-7",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-3",
+            "id": "p32",
+            "operation_id": null,
+            "status": "confirmed",
+            "supplier_id": null,
+            "material": "одноразовые перчатки",
+            "quantity": "4.000",
+            "total_rub": null,
+            "idempotency_key": null,
+            "eta": "2026-11-08"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 6.06358120799996,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

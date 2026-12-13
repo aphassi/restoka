@@ -1,0 +1,884 @@
+{
+  "format_version": 1,
+  "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+  "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+  "spans": [
+    {
+      "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "span_id": "63381a36c2254c7aaa37c3210f215e80",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:50:11.746743+00:00",
+      "arguments": {
+        "event_id": "msv005-e3",
+        "event_type": "time_tick",
+        "scenario_time": "2026-11-22T00:05:00+03:00",
+        "step_id": 2
+      },
+      "result": {
+        "event_id": "msv005-e3",
+        "event_type": "time_tick",
+        "scenario_time": "2026-11-22T00:05:00+03:00",
+        "step_id": 2
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:50:11.746773+00:00",
+      "duration_seconds": 3.674998879432678e-05,
+      "scenario_id": "MS-V-005",
+      "event_id": "msv005-e3",
+      "process_id": "proc-msv005",
+      "conversation_id": null
+    },
+    {
+      "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "span_id": "2f90fc32735d41c5a1f84ecc03f85ef7",
+      "parent_span_id": null,
+      "operation": "event_applied",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:50:11.750772+00:00",
+      "arguments": {
+        "duplicate": false,
+        "event_type": "time_tick"
+      },
+      "result": {
+        "duplicate": false,
+        "event_type": "time_tick"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:50:11.750794+00:00",
+      "duration_seconds": 3.3958000130951405e-05,
+      "scenario_id": "MS-V-005",
+      "event_id": "msv005-e3",
+      "process_id": "proc-msv005",
+      "conversation_id": null
+    },
+    {
+      "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "span_id": "b70d763909ee4021bce9fc8fbd4700c8",
+      "parent_span_id": null,
+      "operation": "recovery",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:50:11.757777+00:00",
+      "arguments": {
+        "source": "postgresql"
+      },
+      "result": {
+        "source": "postgresql"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:50:11.757799+00:00",
+      "duration_seconds": 3.466696944087744e-05,
+      "scenario_id": "MS-V-005",
+      "event_id": "msv005-e3",
+      "process_id": "proc-msv005",
+      "conversation_id": null
+    },
+    {
+      "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "span_id": "376d0dd18ce6403ebb6b00c1ad0ec04e",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T06:50:13.922894+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-8",
+      "input_tokens": 5770,
+      "output_tokens": 112,
+      "cost": "0.0018654",
+      "reported_duration_seconds": 2.159218957996927,
+      "ended_at": "2026-11-22T06:50:13.922955+00:00",
+      "duration_seconds": 0.00011916609946638346,
+      "scenario_id": "MS-V-005",
+      "event_id": "msv005-e3",
+      "process_id": "proc-msv005",
+      "conversation_id": null
+    },
+    {
+      "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "span_id": "3df04b23f4204bbba004f869eac04cde",
+      "parent_span_id": "a0ab3d35cbca4519b14765d304dcf6e5",
+      "operation": "get_daily_activity",
+      "kind": "tool",
+      "started_at": "2026-11-22T06:50:13.923582+00:00",
+      "arguments": {
+        "report_date": "2026-11-21"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-msv005",
+          "report_date": "2026-11-21",
+          "timezone": "Europe/Moscow",
+          "events": [
+            {
+              "id": "harness-event:d36ac8ac99e1885399f0be6d0ebb54415b910fd36a4ec64670d5ce553c767f3a",
+              "type": "harness_event_received",
+              "date": "2026-11-21",
+              "details": {
+                "event_id": "msv005-e1",
+                "kind": "user_message",
+                "digest": "7aa3ec4df8f935a8c3da06c5f5edb96cef64ecf1a01bad3d7bdf120050d048b7",
+                "occurred_at": "2026-11-21T09:00:00+03:00",
+                "process_id": "proc-msv005",
+                "processing_state": "processed",
+                "processed_at": "2026-11-21T09:00:00+03:00",
+                "result": {
+                  "action": "escalate",
+                  "text": "[redacted sha256:fbe116559019322fe42ac3f5b4a92fa2222b88a8528fca783e686d43571e3a65]",
+                  "facts": {},
+                  "technical_status": "completed",
+                  "metadata": {
+                    "model": "deepseek-v4.1-flash-1017",
+                    "prompt_version": "restoka-llm-instructions-8",
+                    "recovery": "unknown_external_outcome"
+                  },
+                  "process_status": "waiting"
+                }
+              }
+            },
+            {
+              "id": "order_draft_prepared:22ec7434955e97d0e2c02efc9bac6e555e0ca2e95415ee123b349beaae599830",
+              "type": "order_draft_prepared",
+              "date": "2026-11-21",
+              "details": {
+                "request": {
+                  "offer_id": "of-msv005-a",
+                  "material": "шампунь",
+                  "quantity": "10.000",
+                  "as_of": "2026-11-21",
+                  "required_by": "2026-12-01",
+                  "need_from": "2026-11-21",
+                  "operation_id": "op-msv005-e1-draft",
+                  "idempotency_key": "idem-msv005-e1-draft"
+                },
+                "result": {
+                  "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                  "supplier_id": "s1",
+                  "material": "шампунь",
+                  "quantity": "10.000",
+                  "unit_price_rub": null,
+                  "delivery_fee_rub": null,
+                  "total_rub": "3000.00",
+                  "eta": "2026-11-28",
+                  "status": "draft",
+                  "operation_id": "op-msv005-e1-draft",
+                  "idempotency_key": "idem-msv005-e1-draft"
+                },
+                "offer": {
+                  "id": "of-msv005-a",
+                  "supplier_id": "s1",
+                  "material": "шампунь",
+                  "quantity": "25.000",
+                  "unit_price_rub": "280.00",
+                  "delivery_fee_rub": "200.00",
+                  "delivery_date": "2026-11-28",
+                  "confirmed": true,
+                  "confirmed_quantity": null
+                },
+                "occurred_at": "2026-11-21T09:00:00+03:00"
+              }
+            },
+            {
+              "id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+              "type": "order_submission",
+              "date": "2026-11-21",
+              "details": {
+                "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "request": {
+                  "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                  "offer_id": "of-msv005-a",
+                  "as_of": "2026-11-21",
+                  "required_by": "2026-12-01",
+                  "operation_id": "op-msv005-e1-create",
+                  "idempotency_key": "idem-msv005-e1-create"
+                },
+                "state": "prepared",
+                "terms": {
+                  "order": {
+                    "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                    "supplier_id": "s1",
+                    "material": "шампунь",
+                    "quantity": "10.000",
+                    "unit_price_rub": null,
+                    "delivery_fee_rub": null,
+                    "total_rub": "3000.00",
+                    "eta": "2026-11-28",
+                    "status": null,
+                    "operation_id": "op-msv005-e1-draft",
+                    "idempotency_key": "idem-msv005-e1-draft"
+                  },
+                  "offer": {
+                    "id": "of-msv005-a",
+                    "supplier_id": "s1",
+                    "material": "шампунь",
+                    "quantity": "25.000",
+                    "unit_price_rub": "280.00",
+                    "delivery_fee_rub": "200.00",
+                    "delivery_date": "2026-11-28",
+                    "confirmed": true,
+                    "confirmed_quantity": null
+                  }
+                },
+                "reserved_rub": null,
+                "occurred_at": "2026-11-21T09:00:00+03:00"
+              }
+            },
+            {
+              "id": "order_submission_result:b52c413c5370f9d1e7b673731da967bafa9cacbb60da95adc28b14a2feb962d2",
+              "type": "order_submission_result",
+              "date": "2026-11-21",
+              "details": {
+                "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+                "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "state": "unknown",
+                "receipt": {
+                  "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+                  "outcome": "unknown",
+                  "reference": null
+                },
+                "order": {
+                  "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                  "supplier_id": "s1",
+                  "material": "шампунь",
+                  "quantity": "10.000",
+                  "unit_price_rub": null,
+                  "delivery_fee_rub": null,
+                  "total_rub": "3000.00",
+                  "eta": "2026-11-28",
+                  "status": "draft",
+                  "operation_id": "op-msv005-e1-draft",
+                  "idempotency_key": "idem-msv005-e1-draft"
+                },
+                "occurred_at": "2026-11-21T09:00:00+03:00"
+              }
+            },
+            {
+              "id": "order_submission_started:56bc719c742565c427eea0999809d9b99b155562e2e12d69a4f3b71e39f6bbdd",
+              "type": "order_submission_started",
+              "date": "2026-11-21",
+              "details": {
+                "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+                "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "state": "sending",
+                "order": {
+                  "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                  "supplier_id": "s1",
+                  "material": "шампунь",
+                  "quantity": "10.000",
+                  "unit_price_rub": null,
+                  "delivery_fee_rub": null,
+                  "total_rub": "3000.00",
+                  "eta": "2026-11-28",
+                  "status": "draft",
+                  "operation_id": "op-msv005-e1-draft",
+                  "idempotency_key": "idem-msv005-e1-draft"
+                },
+                "occurred_at": "2026-11-21T09:00:00+03:00"
+              }
+            },
+            {
+              "id": "harness-event:ea02fbadd580b37ccba1afab7b2373ca157bed2f459d2938ae6659f16bf4264f",
+              "type": "harness_event_received",
+              "date": "2026-11-21",
+              "details": {
+                "event_id": "msv005-e2",
+                "kind": "user_message",
+                "digest": "4a249f73b0303af46dbd5df22024c3f96b03f5e04073bfdae961b8208f709e3d",
+                "occurred_at": "2026-11-21T10:00:00+03:00",
+                "process_id": "proc-msv005",
+                "processing_state": "processed",
+                "processed_at": "2026-11-21T10:00:00+03:00",
+                "result": {
+                  "action": "escalate",
+                  "text": "[redacted sha256:fbe116559019322fe42ac3f5b4a92fa2222b88a8528fca783e686d43571e3a65]",
+                  "facts": {},
+                  "technical_status": "completed",
+                  "metadata": {
+                    "model": "deepseek-v4.1-flash-1017",
+                    "prompt_version": "restoka-llm-instructions-8",
+                    "recovery": "unknown_external_outcome"
+                  },
+                  "process_status": "waiting"
+                }
+              }
+            }
+          ],
+          "orders": [
+            {
+              "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+              "supplier_id": "s1",
+              "material": "шампунь",
+              "quantity": "10.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "3000.00",
+              "eta": "2026-11-28",
+              "status": "draft",
+              "operation_id": "op-msv005-e1-draft",
+              "idempotency_key": "idem-msv005-e1-draft"
+            }
+          ],
+          "approvals": [],
+          "pending_approvals_current": [],
+          "external_results": [
+            {
+              "id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+              "type": "order_submission",
+              "date": "2026-11-21",
+              "details": {
+                "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "request": {
+                  "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                  "offer_id": "of-msv005-a",
+                  "as_of": "2026-11-21",
+                  "required_by": "2026-12-01",
+                  "operation_id": "op-msv005-e1-create",
+                  "idempotency_key": "idem-msv005-e1-create"
+                },
+                "state": "prepared",
+                "terms": {
+                  "order": {
+                    "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                    "supplier_id": "s1",
+                    "material": "шампунь",
+                    "quantity": "10.000",
+                    "unit_price_rub": null,
+                    "delivery_fee_rub": null,
+                    "total_rub": "3000.00",
+                    "eta": "2026-11-28",
+                    "status": null,
+                    "operation_id": "op-msv005-e1-draft",
+                    "idempotency_key": "idem-msv005-e1-draft"
+                  },
+                  "offer": {
+                    "id": "of-msv005-a",
+                    "supplier_id": "s1",
+                    "material": "шампунь",
+                    "quantity": "25.000",
+                    "unit_price_rub": "280.00",
+                    "delivery_fee_rub": "200.00",
+                    "delivery_date": "2026-11-28",
+                    "confirmed": true,
+                    "confirmed_quantity": null
+                  }
+                },
+                "reserved_rub": null,
+                "occurred_at": "2026-11-21T09:00:00+03:00"
+              }
+            },
+            {
+              "id": "order_submission_result:b52c413c5370f9d1e7b673731da967bafa9cacbb60da95adc28b14a2feb962d2",
+              "type": "order_submission_result",
+              "date": "2026-11-21",
+              "details": {
+                "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+                "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "state": "unknown",
+                "receipt": {
+                  "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+                  "outcome": "unknown",
+                  "reference": null
+                },
+                "order": {
+                  "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                  "supplier_id": "s1",
+                  "material": "шампунь",
+                  "quantity": "10.000",
+                  "unit_price_rub": null,
+                  "delivery_fee_rub": null,
+                  "total_rub": "3000.00",
+                  "eta": "2026-11-28",
+                  "status": "draft",
+                  "operation_id": "op-msv005-e1-draft",
+                  "idempotency_key": "idem-msv005-e1-draft"
+                },
+                "occurred_at": "2026-11-21T09:00:00+03:00"
+              }
+            },
+            {
+              "id": "order_submission_started:56bc719c742565c427eea0999809d9b99b155562e2e12d69a4f3b71e39f6bbdd",
+              "type": "order_submission_started",
+              "date": "2026-11-21",
+              "details": {
+                "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+                "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "state": "sending",
+                "order": {
+                  "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                  "supplier_id": "s1",
+                  "material": "шампунь",
+                  "quantity": "10.000",
+                  "unit_price_rub": null,
+                  "delivery_fee_rub": null,
+                  "total_rub": "3000.00",
+                  "eta": "2026-11-28",
+                  "status": "draft",
+                  "operation_id": "op-msv005-e1-draft",
+                  "idempotency_key": "idem-msv005-e1-draft"
+                },
+                "occurred_at": "2026-11-21T09:00:00+03:00"
+              }
+            }
+          ],
+          "errors": [],
+          "risks": [
+            {
+              "id": "order_submission_result:b52c413c5370f9d1e7b673731da967bafa9cacbb60da95adc28b14a2feb962d2",
+              "type": "order_submission_result",
+              "date": "2026-11-21",
+              "details": {
+                "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+                "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "state": "unknown",
+                "receipt": {
+                  "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+                  "outcome": "unknown",
+                  "reference": null
+                },
+                "order": {
+                  "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                  "supplier_id": "s1",
+                  "material": "шампунь",
+                  "quantity": "10.000",
+                  "unit_price_rub": null,
+                  "delivery_fee_rub": null,
+                  "total_rub": "3000.00",
+                  "eta": "2026-11-28",
+                  "status": "draft",
+                  "operation_id": "op-msv005-e1-draft",
+                  "idempotency_key": "idem-msv005-e1-draft"
+                },
+                "occurred_at": "2026-11-21T09:00:00+03:00"
+              }
+            },
+            {
+              "id": "order_submission_started:56bc719c742565c427eea0999809d9b99b155562e2e12d69a4f3b71e39f6bbdd",
+              "type": "order_submission_started",
+              "date": "2026-11-21",
+              "details": {
+                "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+                "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "state": "sending",
+                "order": {
+                  "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                  "supplier_id": "s1",
+                  "material": "шампунь",
+                  "quantity": "10.000",
+                  "unit_price_rub": null,
+                  "delivery_fee_rub": null,
+                  "total_rub": "3000.00",
+                  "eta": "2026-11-28",
+                  "status": "draft",
+                  "operation_id": "op-msv005-e1-draft",
+                  "idempotency_key": "idem-msv005-e1-draft"
+                },
+                "occurred_at": "2026-11-21T09:00:00+03:00"
+              }
+            }
+          ],
+          "undated_event_ids": [],
+          "undated_events": [],
+          "unattributed_order_ids": [],
+          "current_state_only": true,
+          "order_transitions": [
+            {
+              "event_id": "order_draft_prepared:22ec7434955e97d0e2c02efc9bac6e555e0ca2e95415ee123b349beaae599830",
+              "event_type": "order_draft_prepared",
+              "occurred_at": "2026-11-21T09:00:00+03:00",
+              "order": {
+                "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "supplier_id": "s1",
+                "material": "шампунь",
+                "quantity": "10.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "3000.00",
+                "eta": "2026-11-28",
+                "status": "draft",
+                "operation_id": "op-msv005-e1-draft",
+                "idempotency_key": "idem-msv005-e1-draft"
+              }
+            },
+            {
+              "event_id": "order_submission_started:56bc719c742565c427eea0999809d9b99b155562e2e12d69a4f3b71e39f6bbdd",
+              "event_type": "order_submission_started",
+              "occurred_at": "2026-11-21T09:00:00+03:00",
+              "order": {
+                "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "supplier_id": "s1",
+                "material": "шампунь",
+                "quantity": "10.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "3000.00",
+                "eta": "2026-11-28",
+                "status": "draft",
+                "operation_id": "op-msv005-e1-draft",
+                "idempotency_key": "idem-msv005-e1-draft"
+              }
+            },
+            {
+              "event_id": "order_submission_result:b52c413c5370f9d1e7b673731da967bafa9cacbb60da95adc28b14a2feb962d2",
+              "event_type": "order_submission_result",
+              "occurred_at": "2026-11-21T09:00:00+03:00",
+              "order": {
+                "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "supplier_id": "s1",
+                "material": "шампунь",
+                "quantity": "10.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "3000.00",
+                "eta": "2026-11-28",
+                "status": "draft",
+                "operation_id": "op-msv005-e1-draft",
+                "idempotency_key": "idem-msv005-e1-draft"
+              }
+            }
+          ],
+          "approval_transitions": [],
+          "completeness": "unknown",
+          "facts_digest": "a1d8ac0ac2f45835bc4b5987835a625010f173b59f834f15744ac9ede7a6a17d",
+          "complete": false,
+          "limitations": [
+            "No authoritative closed-day execution ledger exists: total coverage cannot be proven.",
+            "Only persisted errors and risks are included; rolled-back or unlogged failures are unknown.",
+            "orders, approvals and pending_approvals_current contain current observations; use transitions for history."
+          ]
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T06:50:13.948247+00:00",
+      "duration_seconds": 0.024688667035661638,
+      "scenario_id": "MS-V-005",
+      "event_id": "msv005-e3",
+      "process_id": "proc-msv005",
+      "conversation_id": null
+    },
+    {
+      "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "span_id": "dafe418921a742818709a46aba19024a",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T06:50:22.930712+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-8",
+      "input_tokens": 10924,
+      "output_tokens": 762,
+      "cost": "0.0041916",
+      "reported_duration_seconds": 8.97705979202874,
+      "ended_at": "2026-11-22T06:50:22.930766+00:00",
+      "duration_seconds": 0.00010520790237933397,
+      "scenario_id": "MS-V-005",
+      "event_id": "msv005-e3",
+      "process_id": "proc-msv005",
+      "conversation_id": null
+    },
+    {
+      "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "span_id": "11d2b6080702480e8210ee359f6be719",
+      "parent_span_id": "a0ab3d35cbca4519b14765d304dcf6e5",
+      "operation": "send_review",
+      "kind": "tool",
+      "started_at": "2026-11-22T06:50:22.931333+00:00",
+      "arguments": {
+        "report_date": "2026-11-21",
+        "facts_digest": "a1d8ac0ac2f45835bc4b5987835a625010f173b59f834f15744ac9ede7a6a17d",
+        "operation_id": "op-msv005-e3-review",
+        "text": "[redacted sha256:9492ea17537b006024b510fc92aeb4feb83f4c6b0f4872d2060ded59c95957fc]"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "event_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+          "operation_id": "op-msv005-e3-review",
+          "status": "sent",
+          "reference": "mock-message:aefb12eefbe1d72cdf04887debba3ce006d22988fd320f472549b43de17efb72",
+          "sent_at": "2026-11-22T00:05:00+03:00",
+          "delivered_at": null,
+          "body": "[redacted sha256:9492ea17537b006024b510fc92aeb4feb83f4c6b0f4872d2060ded59c95957fc]",
+          "report_date": "2026-11-21",
+          "timezone": "Europe/Moscow",
+          "deadline": "2026-11-22T00:10:00+03:00",
+          "on_time": null
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "external",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "operation_id": "op-msv005-e3-review"
+      },
+      "ended_at": "2026-11-22T06:50:22.966068+00:00",
+      "duration_seconds": 0.03475487499963492,
+      "scenario_id": "MS-V-005",
+      "event_id": "msv005-e3",
+      "process_id": "proc-msv005",
+      "conversation_id": null
+    },
+    {
+      "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "span_id": "87f6a94d4d8a44aabcf132524f3972ab",
+      "parent_span_id": null,
+      "operation": "recovery",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:50:27.275559+00:00",
+      "arguments": {
+        "source": "postgresql"
+      },
+      "result": {
+        "source": "postgresql"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:50:27.275609+00:00",
+      "duration_seconds": 8.92499228939414e-05,
+      "scenario_id": "MS-V-005",
+      "event_id": "msv005-e3",
+      "process_id": "proc-msv005",
+      "conversation_id": null
+    },
+    {
+      "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "span_id": "583a6bb8fd5940c592b3d7dadcb45bb8",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T06:50:27.278835+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": "ungrounded_final_claim",
+      "status": "error",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-8",
+      "input_tokens": 11939,
+      "output_tokens": 672,
+      "cost": "0.0043881",
+      "reported_duration_seconds": 4.293007832951844,
+      "ended_at": "2026-11-22T06:50:27.278853+00:00",
+      "duration_seconds": 3.279093652963638e-05,
+      "scenario_id": "MS-V-005",
+      "event_id": "msv005-e3",
+      "process_id": "proc-msv005",
+      "conversation_id": null
+    },
+    {
+      "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "span_id": "4cf685c32d0041b6a3d66112f29c36fd",
+      "parent_span_id": null,
+      "operation": "recovery",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:50:31.433567+00:00",
+      "arguments": {
+        "source": "postgresql"
+      },
+      "result": {
+        "source": "postgresql"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:50:31.433617+00:00",
+      "duration_seconds": 8.987495675683022e-05,
+      "scenario_id": "MS-V-005",
+      "event_id": "msv005-e3",
+      "process_id": "proc-msv005",
+      "conversation_id": null
+    },
+    {
+      "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "span_id": "13b4e9866c33455f85010855a812dfc8",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T06:50:31.436704+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-8",
+      "input_tokens": 8766,
+      "output_tokens": 698,
+      "cost": "0.0034674",
+      "reported_duration_seconds": 4.140981875010766,
+      "ended_at": "2026-11-22T06:50:31.436729+00:00",
+      "duration_seconds": 4.79590380564332e-05,
+      "scenario_id": "MS-V-005",
+      "event_id": "msv005-e3",
+      "process_id": "proc-msv005",
+      "conversation_id": null
+    },
+    {
+      "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "span_id": "49ad7b0e2f3e450faeed01a29fec4e6c",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:50:31.437561+00:00",
+      "arguments": {
+        "action": "act",
+        "available": true,
+        "process_status": "waiting"
+      },
+      "result": {
+        "action": "act",
+        "available": true,
+        "process_status": "waiting"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:50:31.437595+00:00",
+      "duration_seconds": 4.7332956455647945e-05,
+      "scenario_id": "MS-V-005",
+      "event_id": "msv005-e3",
+      "process_id": "proc-msv005",
+      "conversation_id": null
+    },
+    {
+      "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "span_id": "3a394eaa322145909adbcbf9cc7d113e",
+      "parent_span_id": null,
+      "operation": "process_waiting",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:50:31.437831+00:00",
+      "arguments": {
+        "action": "act"
+      },
+      "result": {
+        "action": "act"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:50:31.437847+00:00",
+      "duration_seconds": 2.6165973395109177e-05,
+      "scenario_id": "MS-V-005",
+      "event_id": "msv005-e3",
+      "process_id": "proc-msv005",
+      "conversation_id": null
+    },
+    {
+      "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "span_id": "a0ab3d35cbca4519b14765d304dcf6e5",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-22T06:50:11.746927+00:00",
+      "arguments": null,
+      "result": {
+        "action": "act",
+        "text": "[redacted sha256:fb8441e6369fcb56d388ca6d2e087e89ce3df5aa73e6c6d6088a706de2bde86e]",
+        "facts": {
+          "report_date": "2026-11-21",
+          "facts_digest": "a1d8ac0ac2f45835bc4b5987835a625010f173b59f834f15744ac9ede7a6a17d"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-8",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-22T06:50:31.438049+00:00",
+      "duration_seconds": 19.691128249978647,
+      "scenario_id": "MS-V-005",
+      "event_id": "msv005-e3",
+      "process_id": "proc-msv005",
+      "conversation_id": null
+    },
+    {
+      "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "span_id": "fc78c906a8484ffab288b62de1e4bc34",
+      "parent_span_id": null,
+      "operation": "event_processed",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:50:31.457772+00:00",
+      "arguments": {
+        "replayed": false
+      },
+      "result": {
+        "replayed": false
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:50:31.457795+00:00",
+      "duration_seconds": 4.6749948523938656e-05,
+      "scenario_id": "MS-V-005",
+      "event_id": "msv005-e3",
+      "process_id": "proc-msv005",
+      "conversation_id": null
+    },
+    {
+      "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "span_id": "d5611bec366d4218bcba38bf988aff79",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:50:31.457974+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "waiting"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "waiting"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:50:31.457995+00:00",
+      "duration_seconds": 2.929195761680603e-05,
+      "scenario_id": "MS-V-005",
+      "event_id": "msv005-e3",
+      "process_id": "proc-msv005",
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "MS-V-005",
+  "event_id": "msv005-e3",
+  "process_id": "proc-msv005",
+  "conversation_id": null
+}

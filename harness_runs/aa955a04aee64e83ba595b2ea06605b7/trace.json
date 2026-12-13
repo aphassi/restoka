@@ -1,0 +1,195 @@
+{
+  "format_version": 1,
+  "run_id": "aa955a04aee64e83ba595b2ea06605b7",
+  "trace_id": "aa955a04aee64e83ba595b2ea06605b7",
+  "spans": [
+    {
+      "run_id": "aa955a04aee64e83ba595b2ea06605b7",
+      "trace_id": "aa955a04aee64e83ba595b2ea06605b7",
+      "span_id": "437729f27c884e359a6bcf4fd8220eab",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T14:11:35.126075+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T14:11:35.126122+00:00",
+      "duration_seconds": 6.355599998641992e-05,
+      "scenario_id": "R-066",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "aa955a04aee64e83ba595b2ea06605b7",
+      "trace_id": "aa955a04aee64e83ba595b2ea06605b7",
+      "span_id": "6d99600f64974fa39ec873be9f13dbfc",
+      "parent_span_id": "68bc72ed65a942d5b560f0b7b471b37d",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-21T14:11:35.126330+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-2",
+            "id": "of66a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "крем",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-2",
+            "id": "of66b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "крем",
+            "quantity": "30.000",
+            "unit_price_rub": "470.00",
+            "delivery_fee_rub": "600.00",
+            "delivery_date": "2026-11-09",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-21T14:11:35.130876+00:00",
+      "duration_seconds": 0.00456139899961272,
+      "scenario_id": "R-066",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "aa955a04aee64e83ba595b2ea06605b7",
+      "trace_id": "aa955a04aee64e83ba595b2ea06605b7",
+      "span_id": "f8b30d8eefaa4b06810dee7565bbf420",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T14:11:35.131394+00:00",
+      "arguments": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T14:11:35.131416+00:00",
+      "duration_seconds": 3.9709999327897094e-05,
+      "scenario_id": "R-066",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "aa955a04aee64e83ba595b2ea06605b7",
+      "trace_id": "aa955a04aee64e83ba595b2ea06605b7",
+      "span_id": "68bc72ed65a942d5b560f0b7b471b37d",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-21T14:11:35.126234+00:00",
+      "arguments": null,
+      "result": {
+        "action": "act",
+        "text": "[redacted sha256:78e5beb44955d6d6ba2c015ff38af95c0e544ab4d400d7b6f6b5aab6c9314a59]",
+        "facts": {
+          "supplier_message": {
+            "material": "крем",
+            "quantity": "8",
+            "unit": "шт",
+            "unit_price_rub": "390",
+            "delivery_fee_rub": null,
+            "delivery_date": "2026-11-07",
+            "available": true,
+            "confirmed": true,
+            "confirmed_quantity": "8",
+            "remaining_confirmed": false,
+            "uncertain": false,
+            "ambiguities": []
+          },
+          "material": "крем",
+          "quantity": "8",
+          "unit": "шт",
+          "unit_price_rub": "390",
+          "delivery_date": "2026-11-07",
+          "available": true,
+          "confirmed": true,
+          "confirmed_quantity": "8",
+          "remaining_confirmed": false
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-21T14:11:35.131519+00:00",
+      "duration_seconds": 0.00529114000073605,
+      "scenario_id": "R-066",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "aa955a04aee64e83ba595b2ea06605b7",
+      "trace_id": "aa955a04aee64e83ba595b2ea06605b7",
+      "span_id": "9b6182ce6049492c9a13ce53adb6d0f1",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T14:11:35.137803+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T14:11:35.137837+00:00",
+      "duration_seconds": 5.283599966787733e-05,
+      "scenario_id": "R-066",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-066",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

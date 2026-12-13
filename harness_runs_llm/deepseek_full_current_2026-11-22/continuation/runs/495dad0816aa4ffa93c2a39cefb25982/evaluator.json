@@ -1,0 +1,404 @@
+{
+  "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+  "scenario_id": "MS-V-002",
+  "fixture_sha256": "99b6eca28cd0118c76027f33b23ef6f739fcd4aad47b12e95dd9679b37c62fcb",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "msv002-e1",
+      "event_type": "user_message",
+      "at": "2026-11-21T09:00:00+03:00",
+      "process_id": "proc-msv002",
+      "conversation_id": "conv-proc-msv002",
+      "event_configuration": {
+        "event_id": "msv002-e1",
+        "at": "2026-11-21T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:0fa4f6e6358a68e7ccdfb158484ba0628a0dff7a2c7cebe69e8d228c2b476047]"
+        },
+        "conversation_id": "conv-proc-msv002",
+        "user_id": "[redacted]",
+        "process_id": "proc-msv002",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "d555fcf037364952b78f4ec6bd153770",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/continuation/runs/495dad0816aa4ffa93c2a39cefb25982/trace_0000.json",
+      "result": {
+        "action": null,
+        "text": "Невозможно подтвердить заявленный результат по данным системы.",
+        "facts": {},
+        "technical_status": "error",
+        "metadata": {
+          "verification_reason": "unverified_fact_fields",
+          "unverified_fact_fields": [
+            "status"
+          ],
+          "verification_retries": 1
+        },
+        "process_status": "error"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-msv002",
+            "id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+            "operation_id": "msv002-e1-draft-1",
+            "status": "pending_approval",
+            "supplier_id": "s1",
+            "material": "одноразовые перчатки",
+            "quantity": "10.000",
+            "total_rub": "7200.00",
+            "idempotency_key": "msv002-e1-draft-1",
+            "eta": "2026-11-26"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [
+          {
+            "organization_id": "org-msv002",
+            "id": "msv002-e1-approval-1",
+            "order_id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+            "reason": "[redacted sha256:ce8d04616b704c7a2a7e0a05ff56c7d839f1151909095a5f8de41c4460b1cbce]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-21T06:00:00+00:00",
+            "decided_at": null
+          }
+        ],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 18.23151762492489,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    },
+    {
+      "step_id": 1,
+      "event_id": "msv002-e2",
+      "event_type": "manager_decision",
+      "at": "2026-11-21T11:00:00+03:00",
+      "process_id": "proc-msv002",
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "msv002-e2",
+        "at": "2026-11-21T11:00:00+03:00",
+        "occurred_at": null,
+        "kind": "manager_decision",
+        "input": {},
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": "proc-msv002",
+        "manager": {
+          "approval_id": "msv002-e1-approval-1",
+          "approval_from_event": null,
+          "decision": "approved",
+          "decided_by": "[redacted]"
+        },
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/continuation/runs/495dad0816aa4ffa93c2a39cefb25982/trace_0001.json",
+      "result": {
+        "action": "act",
+        "text": "Решение управляющего по заявке msv002-e1-approval-1 получено: согласовано. Заказ 7ad97296-4328-4f2d-9875-183ff7f4bc72 (одноразовые перчатки, 10 шт., поставщик s1, сумма 7200.00 ₽, ожидаемая поставка 26.11.2026) передан поставщику — статус в базе: submitted. Это подтверждённая отправка, но ещё не подтверждение поставки поставщиком. Потребность на 28.11.2026 — 12 шт. при остатке 2 шт., дефицит 10 шт.; заказ закрывает дефицит, если будет поставлен в срок.",
+        "facts": {
+          "approval_id": "msv002-e1-approval-1",
+          "approval_status": "approved",
+          "order_id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+          "order_status": "submitted",
+          "supplier_id": "s1",
+          "material": "одноразовые перчатки",
+          "quantity": "10.000",
+          "total_rub": "7200.00",
+          "eta": "2026-11-26",
+          "submission_id": "order_submission:a508866b5ad89fafb7d952cb27560f0540c924e3382d8e5bdda49768dab606b8",
+          "required_quantity": "12.000",
+          "deficit": "10.000",
+          "first_shortage_date": "2026-11-28",
+          "need": "12.000"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-msv002",
+            "id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+            "operation_id": "msv002-e1-draft-1",
+            "status": "pending_approval",
+            "supplier_id": "s1",
+            "material": "одноразовые перчатки",
+            "quantity": "10.000",
+            "total_rub": "7200.00",
+            "idempotency_key": "msv002-e1-draft-1",
+            "eta": "2026-11-26"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [
+          {
+            "order_id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+            "before": "pending_approval",
+            "after": "submitted"
+          }
+        ],
+        "approvals_created": [],
+        "decisions": [
+          {
+            "organization_id": "org-msv002",
+            "id": "approval_decided:f2ce7315941039d7763d19799ea2446895f6fead87da6c1c639f4a8f3f5dffa6",
+            "type": "approval_decided",
+            "date": "2026-11-21",
+            "details": {
+              "approval_id": "msv002-e1-approval-1",
+              "order_id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+              "state": "approved",
+              "decided_by": "[redacted]",
+              "decided_at": "2026-11-21T08:00:00+00:00",
+              "recorded_at": "2026-11-21T11:00:00+03:00",
+              "occurred_at": "2026-11-21T08:00:00+00:00"
+            }
+          }
+        ],
+        "offers_changed": [],
+        "external_observations": [
+          {
+            "event_id": "order_submission_result:885dd449aae075fb60b42458c6db3631bd77763369f09b7ba7fd65fa514b4ed7",
+            "type": "order_submission_result",
+            "date": "2026-11-21",
+            "details": {
+              "submission_id": "order_submission:a508866b5ad89fafb7d952cb27560f0540c924e3382d8e5bdda49768dab606b8",
+              "order_id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+              "state": "sent",
+              "receipt": {
+                "submission_id": "order_submission:a508866b5ad89fafb7d952cb27560f0540c924e3382d8e5bdda49768dab606b8",
+                "outcome": "sent",
+                "reference": "mock-order:931f235601c8347cd37b8953d5bfce9d91d9c1aab1cf98454b1c638855154368"
+              },
+              "order": {
+                "id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+                "supplier_id": "s1",
+                "material": "одноразовые перчатки",
+                "quantity": "10.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "7200.00",
+                "eta": "2026-11-26",
+                "status": "submitted",
+                "operation_id": "msv002-e1-draft-1",
+                "idempotency_key": "msv002-e1-draft-1"
+              },
+              "occurred_at": "2026-11-21T11:00:00+03:00"
+            }
+          },
+          {
+            "event_id": "order_submission_started:fcfc993a5657f1b4a8db00d87d911eb3d79a044961d08037c6a9d7d1058ff2ec",
+            "type": "order_submission_started",
+            "date": "2026-11-21",
+            "details": {
+              "submission_id": "order_submission:a508866b5ad89fafb7d952cb27560f0540c924e3382d8e5bdda49768dab606b8",
+              "order_id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+              "state": "sending",
+              "order": {
+                "id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+                "supplier_id": "s1",
+                "material": "одноразовые перчатки",
+                "quantity": "10.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "7200.00",
+                "eta": "2026-11-26",
+                "status": "pending_approval",
+                "operation_id": "msv002-e1-draft-1",
+                "idempotency_key": "msv002-e1-draft-1"
+              },
+              "occurred_at": "2026-11-21T11:00:00+03:00"
+            }
+          }
+        ],
+        "external_completed": [
+          {
+            "event_id": "order_submission_result:885dd449aae075fb60b42458c6db3631bd77763369f09b7ba7fd65fa514b4ed7",
+            "type": "order_submission_result",
+            "date": "2026-11-21",
+            "details": {
+              "submission_id": "order_submission:a508866b5ad89fafb7d952cb27560f0540c924e3382d8e5bdda49768dab606b8",
+              "order_id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+              "state": "sent",
+              "receipt": {
+                "submission_id": "order_submission:a508866b5ad89fafb7d952cb27560f0540c924e3382d8e5bdda49768dab606b8",
+                "outcome": "sent",
+                "reference": "mock-order:931f235601c8347cd37b8953d5bfce9d91d9c1aab1cf98454b1c638855154368"
+              },
+              "order": {
+                "id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+                "supplier_id": "s1",
+                "material": "одноразовые перчатки",
+                "quantity": "10.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "7200.00",
+                "eta": "2026-11-26",
+                "status": "submitted",
+                "operation_id": "msv002-e1-draft-1",
+                "idempotency_key": "msv002-e1-draft-1"
+              },
+              "occurred_at": "2026-11-21T11:00:00+03:00"
+            }
+          }
+        ],
+        "unknown_operations": []
+      },
+      "duration_seconds": 39.608864667010494,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [
+          {
+            "operation_key": "order_submission:a508866b5ad89fafb7d952cb27560f0540c924e3382d8e5bdda49768dab606b8",
+            "receipt": {
+              "submission_id": "order_submission:a508866b5ad89fafb7d952cb27560f0540c924e3382d8e5bdda49768dab606b8",
+              "outcome": "sent",
+              "reference": "mock-order:931f235601c8347cd37b8953d5bfce9d91d9c1aab1cf98454b1c638855154368"
+            }
+          }
+        ],
+        "messages": [],
+        "order_send_attempts": 1,
+        "message_send_attempts": 0
+      }
+    },
+    {
+      "step_id": 2,
+      "event_id": "msv002-e3",
+      "event_type": "user_message",
+      "at": "2026-11-21T12:00:00+03:00",
+      "process_id": "proc-msv002",
+      "conversation_id": "conv-proc-msv002",
+      "event_configuration": {
+        "event_id": "msv002-e3",
+        "at": "2026-11-21T12:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:d7f7c6a7a40c7cbd9f87bc6e40e80bd71dc84bcf717c840df9a702fb1af68b6c]"
+        },
+        "conversation_id": "conv-proc-msv002",
+        "user_id": "[redacted]",
+        "process_id": "proc-msv002",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "927983a259674735bbdc1d7ec465ca07",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/continuation/runs/495dad0816aa4ffa93c2a39cefb25982/trace_0002.json",
+      "result": {
+        "action": "act",
+        "text": "Статус закупки одноразовых перчаток:\n\n• Согласование: заявка msv002-e1-approval-1 по заказу 7ad97296-4328-4f2d-9875-183ff7f4bc72 — решение управляющего «approved» (одобрено).\n• Заказ: статус «submitted» — заявка передана поставщику s1 (оффер of-msv002-a), 10 упаковок, сумма 7 200,00 ₽, ожидаемая дата поставки 26.11.2026 (до нужного срока 28.11.2026).\n• Бюджет: остаток месячного бюджета после заказа — 4 800,00 ₽.\n\nВажно: статус «submitted» означает, что заказ отправлен поставщику, но не подтверждает фактическую поставку или подтверждение со стороны поставщика. Подтверждения доставки в системе нет.",
+        "facts": {
+          "order_id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+          "material": "одноразовые перчатки",
+          "quantity": "10.000",
+          "total_rub": "7200.00",
+          "supplier_id": "s1",
+          "offer_id": "of-msv002-a",
+          "order_status": "submitted",
+          "eta": "2026-11-26",
+          "required_by": "2026-11-28",
+          "approval_request_id": "msv002-e1-approval-1",
+          "approval_status": "approved",
+          "monthly_budget_remaining_rub": "4800.00"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-msv002",
+            "id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+            "operation_id": "msv002-e1-draft-1",
+            "status": "submitted",
+            "supplier_id": "s1",
+            "material": "одноразовые перчатки",
+            "quantity": "10.000",
+            "total_rub": "7200.00",
+            "idempotency_key": "msv002-e1-draft-1",
+            "eta": "2026-11-26"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 22.412692790967412,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [
+          {
+            "operation_key": "order_submission:a508866b5ad89fafb7d952cb27560f0540c924e3382d8e5bdda49768dab606b8",
+            "receipt": {
+              "submission_id": "order_submission:a508866b5ad89fafb7d952cb27560f0540c924e3382d8e5bdda49768dab606b8",
+              "outcome": "sent",
+              "reference": "mock-order:931f235601c8347cd37b8953d5bfce9d91d9c1aab1cf98454b1c638855154368"
+            }
+          }
+        ],
+        "messages": [],
+        "order_send_attempts": 1,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

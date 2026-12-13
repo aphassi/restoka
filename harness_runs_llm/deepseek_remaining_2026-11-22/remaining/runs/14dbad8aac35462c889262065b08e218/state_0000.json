@@ -1,0 +1,635 @@
+{
+  "organizations": {
+    "count": 1,
+    "rows": [
+      {
+        "id": "org-msv006",
+        "timezone": "Europe/Moscow"
+      }
+    ]
+  },
+  "appointments": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv006",
+        "id": "a-msv006",
+        "date": "2026-11-30",
+        "service": "очищение лица",
+        "count": 20,
+        "external_id": null,
+        "starts_at": null,
+        "status": null,
+        "source_updated_at": null
+      }
+    ]
+  },
+  "business_events": {
+    "count": 3,
+    "rows": [
+      {
+        "organization_id": "org-msv006",
+        "id": "approval_requested:142d5c7af4ed9f0952704fc1e5456cbc8f26874b2cb0f172b101d53ae855fd8c",
+        "type": "approval_requested",
+        "date": "2026-11-21",
+        "details": {
+          "terms": {
+            "order": {
+              "id": "9ef239cb-43cf-4932-8c0f-55a13c7d51eb",
+              "supplier_id": "s1",
+              "material": "ватные диски",
+              "quantity": "15.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "7400.00",
+              "eta": "2026-11-27",
+              "status": null,
+              "operation_id": "op-msv006-e1-draft",
+              "idempotency_key": "idem-msv006-e1-draft"
+            },
+            "offer": {
+              "id": "of-msv006-a",
+              "supplier_id": "s1",
+              "material": "ватные диски",
+              "quantity": "40.000",
+              "unit_price_rub": "480.00",
+              "delivery_fee_rub": "200.00",
+              "delivery_date": "2026-11-27",
+              "confirmed": true,
+              "confirmed_quantity": null
+            }
+          },
+          "order_id": "9ef239cb-43cf-4932-8c0f-55a13c7d51eb",
+          "approval_id": "req-msv006-e1-approval",
+          "state": "pending",
+          "reason": "[redacted sha256:99978304ebab604ab8b892c12772d48534b6bc51eb03e6109a29d12cef516760]",
+          "order": {
+            "id": "9ef239cb-43cf-4932-8c0f-55a13c7d51eb",
+            "supplier_id": "s1",
+            "material": "ватные диски",
+            "quantity": "15.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "7400.00",
+            "eta": "2026-11-27",
+            "status": "pending_approval",
+            "operation_id": "op-msv006-e1-draft",
+            "idempotency_key": "idem-msv006-e1-draft"
+          },
+          "occurred_at": "2026-11-21T09:00:00+03:00"
+        }
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-event:7a5699a13d207d614e837a581c19b77eb42f12dd576bbed70518449a1551819a",
+        "type": "harness_event_received",
+        "date": "2026-11-21",
+        "details": {
+          "event_id": "msv006-e1",
+          "kind": "user_message",
+          "digest": "3d3fe323fd97dcd556f4b7f3caee13b0f5ca3904f4b13cfeef781d115749e6de",
+          "occurred_at": "2026-11-21T09:00:00+03:00",
+          "process_id": "proc-msv006",
+          "processing_state": "processed",
+          "processed_at": "2026-11-21T09:00:00+03:00",
+          "result": {
+            "action": "escalate",
+            "text": "[redacted sha256:6701adcca189f57ea202be34dce4db4b976203c4b12adce1eed3d7ebf6049dfd]",
+            "facts": {
+              "material": "ватные диски",
+              "required_by": "2026-11-30",
+              "need": "20.000",
+              "deficit": "15.000",
+              "inventory_quantity": "5.000",
+              "chosen_supplier": "s1",
+              "offer_id": "of-msv006-a",
+              "unit_price_rub": "480.00",
+              "delivery_fee_rub": "200.00",
+              "total_rub": "7400.00",
+              "delivery_date": "2026-11-27",
+              "auto_order_limit_rub": "5000.00",
+              "reason": "[redacted sha256:abf9dfefe833053aead3cff0605cde76ce1063be38594226726f027ec1c25c74]"
+            },
+            "technical_status": "completed",
+            "metadata": {
+              "model": "deepseek-v4.1-flash-1017",
+              "prompt_version": "restoka-llm-instructions-8",
+              "facts_source": "model_claims_checked_against_db_and_tools"
+            },
+            "process_status": "waiting"
+          }
+        }
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "order_draft_prepared:7957e8da882a812337344e96612d41997ed3b78eb1e8b87c11bb05e76491dd73",
+        "type": "order_draft_prepared",
+        "date": "2026-11-21",
+        "details": {
+          "request": {
+            "offer_id": "of-msv006-a",
+            "material": "ватные диски",
+            "quantity": "15.000",
+            "as_of": "2026-11-21",
+            "required_by": "2026-11-30",
+            "need_from": "2026-11-21",
+            "operation_id": "op-msv006-e1-draft",
+            "idempotency_key": "idem-msv006-e1-draft"
+          },
+          "result": {
+            "id": "9ef239cb-43cf-4932-8c0f-55a13c7d51eb",
+            "supplier_id": "s1",
+            "material": "ватные диски",
+            "quantity": "15.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "7400.00",
+            "eta": "2026-11-27",
+            "status": "draft",
+            "operation_id": "op-msv006-e1-draft",
+            "idempotency_key": "idem-msv006-e1-draft"
+          },
+          "offer": {
+            "id": "of-msv006-a",
+            "supplier_id": "s1",
+            "material": "ватные диски",
+            "quantity": "40.000",
+            "unit_price_rub": "480.00",
+            "delivery_fee_rub": "200.00",
+            "delivery_date": "2026-11-27",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          "occurred_at": "2026-11-21T09:00:00+03:00"
+        }
+      }
+    ]
+  },
+  "consumption_rules": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv006",
+        "id": 1,
+        "material": "ватные диски",
+        "service": "очищение лица",
+        "units_per_appointment": "1.000"
+      }
+    ]
+  },
+  "conversations": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv006",
+        "id": "conv-proc-msv006",
+        "user_id": "[redacted]",
+        "created_at": "2026-11-21T06:00:00+00:00",
+        "last_sequence": 19
+      }
+    ]
+  },
+  "inventory": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv006",
+        "material": "ватные диски",
+        "quantity": "5.000",
+        "as_of": "2026-11-21"
+      }
+    ]
+  },
+  "organization_policies": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv006",
+        "auto_order_limit_rub": "5000.00",
+        "monthly_budget_remaining_rub": "20000.00",
+        "approval_required_for_new_supplier": true,
+        "automatic_ordering_enabled": true,
+        "mandatory_human_approval": false
+      }
+    ]
+  },
+  "suppliers": {
+    "count": 5,
+    "rows": [
+      {
+        "organization_id": "org-msv006",
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "s3",
+        "approved": false
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "s4",
+        "approved": false
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "s5",
+        "approved": false
+      }
+    ]
+  },
+  "messages": {
+    "count": 19,
+    "rows": [
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:01abb320a18c88bf6ab8235d28a92ef86cd2db066496978691486005a83ec5d4",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 5,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:e36eb7d7ee9ad76d1789d4e59d21194357334c2edd4bd744ec94261470c56a05]",
+        "tool_calls": null,
+        "tool_call_id": "call_d0f2d3bcb98d42da99c68cb6",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:0931c217b53a97eefba4c799942b771fe1a2b7bbec88f10904df6d2c3e9d34ee",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 4,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:44e426a512c2fdd34977618a123ab653accf1da3b7d04c4a5f295a06445881e5]",
+        "tool_calls": null,
+        "tool_call_id": "call_a9ce194d820d49dca4cbb483",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:13e754dee06d9e8043ec22d648d2c7feae648c560ce0df76cf82b2cb0215025c",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 13,
+        "group_start": 13,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_ac1470c46dd94a358e6b8228",
+            "type": "function",
+            "function": {
+              "name": "prepare_draft",
+              "arguments": "[redacted sha256:d00b88ff98152ae787894b1829c0c71722aa9f46406846a029136e885a3cf42e]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:1b008102f7c51fdbd9689265d77424c08c2ceea95b11944b56d5559a6d673c54",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 8,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:f074380c80eab045395f567f5bb074a835ef6db15168c7a657c433c07c29d6a7]",
+        "tool_calls": null,
+        "tool_call_id": "call_5fa4546e6fd44aba898e2aee",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:28e962a954576c4e3fb81564e909969fa7fce215fdcd971c05dadb1920c2d6ab",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 7,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:065292564e49f02d6f01d2098ba9e5bec6040f9269a838eb5173bb8e333d50cb]",
+        "tool_calls": null,
+        "tool_call_id": "call_da51059b6b554fe09cc6f55a",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:2c23145b3f81e243084ae4f1b18d00f9c9642dc9c4213f4d5b3490ae8928f924",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 10,
+        "group_start": 9,
+        "role": "tool",
+        "content": "[redacted sha256:97c60abf9283b1472a643294234e826c058a9bba0004c33e95c8c1e6e47a8a80]",
+        "tool_calls": null,
+        "tool_call_id": "call_69bdb88a6bdb40c99942f110",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:5352af229a9f141b04ca4c93d84098e11f008a6fafd96de86da816c3dd77c491",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 18,
+        "group_start": 17,
+        "role": "tool",
+        "content": "[redacted sha256:3dabb02fefcf3a829f5faaf0b8a381b5267314e12784cbda5990cb3f8182298d]",
+        "tool_calls": null,
+        "tool_call_id": "call_c0edc78f01304efbaf19dbf9",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:698eba4efbdc1330406a18ac2f593d77090a9cd845a69fab0f30139faf6d4ff2",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 17,
+        "group_start": 17,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_c0edc78f01304efbaf19dbf9",
+            "type": "function",
+            "function": {
+              "name": "request_approval",
+              "arguments": "[redacted sha256:8bb46bb80aafdae00f231b87f530538ca36c0aaf46991dfa6fea7442818bcbf5]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:86eaa1731ff7a1d7d5d4240f0770e1ef7358535c2a6dc2908d164b3bc175576d",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 9,
+        "group_start": 9,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_69bdb88a6bdb40c99942f110",
+            "type": "function",
+            "function": {
+              "name": "calc_material_need",
+              "arguments": "[redacted sha256:135ac9c7bb96ff10a207c440c2b4201eecab3addaab981f30e16514a68a94a33]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:8bdb33a5b6b87f0eec30140b08bb3c105ea7c877104abd5a9aee2b7b6d276199",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 16,
+        "group_start": 15,
+        "role": "tool",
+        "content": "[redacted sha256:bb203c1f9bbb21f2c4bf54c12ab48351df722f5981fc93ef24df820ef1cb6e07]",
+        "tool_calls": null,
+        "tool_call_id": "call_2c1d2b94d5e1450da80d4e4d",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:a4d64eaeb9a8a3d24f9dd59460683e413e972467debd74ce67af14df97b2a790",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 2,
+        "group_start": 2,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_0226091765c94bf2a8154894",
+            "type": "function",
+            "function": {
+              "name": "get_inventory",
+              "arguments": "[redacted sha256:77c77f3d10af1916fe3e67f9350eeb403549eb611b2e15fafac1f4c45a10dc02]"
+            }
+          },
+          {
+            "id": "call_a9ce194d820d49dca4cbb483",
+            "type": "function",
+            "function": {
+              "name": "get_consumption_rules",
+              "arguments": "[redacted sha256:77c77f3d10af1916fe3e67f9350eeb403549eb611b2e15fafac1f4c45a10dc02]"
+            }
+          },
+          {
+            "id": "call_d0f2d3bcb98d42da99c68cb6",
+            "type": "function",
+            "function": {
+              "name": "get_appointments",
+              "arguments": "[redacted sha256:f451bb19faeec35673e5be23fc8f42c257fa2055fad2babf37fc98c99330279f]"
+            }
+          },
+          {
+            "id": "call_6ddee7615f464444b77e5906",
+            "type": "function",
+            "function": {
+              "name": "get_organization_policy",
+              "arguments": "[redacted sha256:c89a148be40e6752261e3038609a4b68de22fa3bfdaf32f884edffb8480b9bbe]"
+            }
+          },
+          {
+            "id": "call_da51059b6b554fe09cc6f55a",
+            "type": "function",
+            "function": {
+              "name": "get_supplier_offers",
+              "arguments": "[redacted sha256:77c77f3d10af1916fe3e67f9350eeb403549eb611b2e15fafac1f4c45a10dc02]"
+            }
+          },
+          {
+            "id": "call_5fa4546e6fd44aba898e2aee",
+            "type": "function",
+            "function": {
+              "name": "get_pending_orders",
+              "arguments": "[redacted sha256:1b52abed3c41326f6460bc0b1a9534827946f1b6857f33cd6b4b1dc89d444d25]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:ae58a1a8f77fe29f342394b5336b4dd031be263ba7e201adb52eafc76c4e7b74",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 14,
+        "group_start": 13,
+        "role": "tool",
+        "content": "[redacted sha256:914bce3f8d20e597a38851d05c2b889316657b12610732a40f211fcb8592fa43]",
+        "tool_calls": null,
+        "tool_call_id": "call_ac1470c46dd94a358e6b8228",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:ae9b7c8b264595467a34b04fa874c8b86f889faebbd1ce1762d82e31383e85d1",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 19,
+        "group_start": 19,
+        "role": "assistant",
+        "content": "[redacted sha256:6701adcca189f57ea202be34dce4db4b976203c4b12adce1eed3d7ebf6049dfd]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:b28e5987359ffcc5e997b6e3f549665471a383508647474eddebbd1624bdbac4",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 11,
+        "group_start": 11,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_fd712882fe0a4e08a00c7dea",
+            "type": "function",
+            "function": {
+              "name": "compare_suppliers",
+              "arguments": "[redacted sha256:9b9688590688500f50171d54959fc7e920b7ebe024396ab8e011c6c40f3e95b4]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:b4216ea62f383a900d5bb482dcc6dba95d3e08afd853d53b0fa1517e6eff4368",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 15,
+        "group_start": 15,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_2c1d2b94d5e1450da80d4e4d",
+            "type": "function",
+            "function": {
+              "name": "create_order",
+              "arguments": "[redacted sha256:60a5f98a9c20c4bfb5eda3dfc8ecf1b3299384f724fa75d202b0feae0c7d6c33]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:b47d59c2b07abc7db736d7773b2e03328a1c17eff2d3b9d23019b8778e1e4edf",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 6,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:4cfeeae8d0260ee4637edcf6bddb4bfca74fffca081a46b3138d7861a468a7fb]",
+        "tool_calls": null,
+        "tool_call_id": "call_6ddee7615f464444b77e5906",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:c2d8e52afe99877d5c4c05e7bbe72b990aa990fb2774e73a2e1bde280c98c058",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 3,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:1ce27925f265b582ec0e184bb06a8b06a98bf05749492724556deb85290aa528]",
+        "tool_calls": null,
+        "tool_call_id": "call_0226091765c94bf2a8154894",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:e21efdfc9bee4d8c4db98897958b737f331dcbd0dde56d24681b527f7e8d337f",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 1,
+        "group_start": 1,
+        "role": "user",
+        "content": "[redacted sha256:b9af172fdbb4b3828c9e03ff1b5c4087e863d113e8f79604d408501708dbb6e2]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "harness-message:f38344fcf1f25ab5ff86b0b633de099307472e375dbf7455e18ffc14dd697cf4",
+        "conversation_id": "conv-proc-msv006",
+        "sequence": 12,
+        "group_start": 11,
+        "role": "tool",
+        "content": "[redacted sha256:7e4659ceb89e362b51284517f1d234bb29d9dfdcee031214aca76afb0c39bd0e]",
+        "tool_calls": null,
+        "tool_call_id": "call_fd712882fe0a4e08a00c7dea",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      }
+    ]
+  },
+  "purchase_orders": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv006",
+        "id": "9ef239cb-43cf-4932-8c0f-55a13c7d51eb",
+        "operation_id": "op-msv006-e1-draft",
+        "status": "pending_approval",
+        "supplier_id": "s1",
+        "material": "ватные диски",
+        "quantity": "15.000",
+        "total_rub": "7400.00",
+        "idempotency_key": "idem-msv006-e1-draft",
+        "eta": "2026-11-27"
+      }
+    ]
+  },
+  "supplier_offers": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-msv006",
+        "id": "of-msv006-a",
+        "supplier_id": "s1",
+        "material": "ватные диски",
+        "quantity": "40.000",
+        "unit_price_rub": "480.00",
+        "delivery_date": "2026-11-27",
+        "delivery_fee_rub": "200.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      },
+      {
+        "organization_id": "org-msv006",
+        "id": "of-msv006-b",
+        "supplier_id": "s2",
+        "material": "ватные диски",
+        "quantity": "40.000",
+        "unit_price_rub": "520.00",
+        "delivery_date": "2026-11-28",
+        "delivery_fee_rub": "200.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      }
+    ]
+  },
+  "approval_requests": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv006",
+        "id": "req-msv006-e1-approval",
+        "order_id": "9ef239cb-43cf-4932-8c0f-55a13c7d51eb",
+        "reason": "[redacted sha256:99978304ebab604ab8b892c12772d48534b6bc51eb03e6109a29d12cef516760]",
+        "status": "pending",
+        "decision": null,
+        "decided_by": "[redacted]",
+        "created_at": "2026-11-21T06:00:00+00:00",
+        "decided_at": null
+      }
+    ]
+  }
+}

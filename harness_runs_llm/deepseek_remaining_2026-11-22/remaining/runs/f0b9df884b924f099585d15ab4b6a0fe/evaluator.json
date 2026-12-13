@@ -1,0 +1,697 @@
+{
+  "run_id": "f0b9df884b924f099585d15ab4b6a0fe",
+  "scenario_id": "MS-V-005",
+  "fixture_sha256": "6630b18aab02903bf090d58c8a5a5880096523b7f2ec569f53340b5203c11b6f",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "msv005-e1",
+      "event_type": "user_message",
+      "at": "2026-11-21T09:00:00+03:00",
+      "process_id": "proc-msv005",
+      "conversation_id": "conv-proc-msv005",
+      "event_configuration": {
+        "event_id": "msv005-e1",
+        "at": "2026-11-21T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:cf7a69da87ad31544702ccacf766df3d0e6fbc8774fd441b5cd11418e5f5e97b]",
+          "material": "шампунь"
+        },
+        "conversation_id": "conv-proc-msv005",
+        "user_id": "[redacted]",
+        "process_id": "proc-msv005",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": {
+          "order_outcome": "unknown",
+          "message_status": null,
+          "delivered_at": null,
+          "tool_responses": null
+        }
+      },
+      "trace_id": "4bba3d7ea99c4221a307c3b4e66adf44",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_remaining_2026-11-22/remaining/runs/f0b9df884b924f099585d15ab4b6a0fe/trace_0000.json",
+      "result": {
+        "action": "escalate",
+        "text": "Исход операции неизвестен. Требуется сверка по исходному идентификатору; повторная отправка запрещена.",
+        "facts": {},
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-8",
+          "recovery": "unknown_external_outcome"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-msv005",
+            "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+            "operation_id": "op-msv005-e1-draft",
+            "status": "draft",
+            "supplier_id": "s1",
+            "material": "шампунь",
+            "quantity": "10.000",
+            "total_rub": "3000.00",
+            "idempotency_key": "idem-msv005-e1-draft",
+            "eta": "2026-11-28"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [
+          {
+            "event_id": "order_submission_result:b52c413c5370f9d1e7b673731da967bafa9cacbb60da95adc28b14a2feb962d2",
+            "type": "order_submission_result",
+            "date": "2026-11-21",
+            "details": {
+              "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+              "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+              "state": "unknown",
+              "receipt": {
+                "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+                "outcome": "unknown",
+                "reference": null
+              },
+              "order": {
+                "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "supplier_id": "s1",
+                "material": "шампунь",
+                "quantity": "10.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "3000.00",
+                "eta": "2026-11-28",
+                "status": "draft",
+                "operation_id": "op-msv005-e1-draft",
+                "idempotency_key": "idem-msv005-e1-draft"
+              },
+              "occurred_at": "2026-11-21T09:00:00+03:00"
+            }
+          },
+          {
+            "event_id": "order_submission_started:56bc719c742565c427eea0999809d9b99b155562e2e12d69a4f3b71e39f6bbdd",
+            "type": "order_submission_started",
+            "date": "2026-11-21",
+            "details": {
+              "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+              "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+              "state": "sending",
+              "order": {
+                "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "supplier_id": "s1",
+                "material": "шампунь",
+                "quantity": "10.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "3000.00",
+                "eta": "2026-11-28",
+                "status": "draft",
+                "operation_id": "op-msv005-e1-draft",
+                "idempotency_key": "idem-msv005-e1-draft"
+              },
+              "occurred_at": "2026-11-21T09:00:00+03:00"
+            }
+          }
+        ],
+        "external_completed": [],
+        "unknown_operations": [
+          {
+            "event_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+            "type": "order_submission",
+            "details": {
+              "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+              "request": {
+                "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "offer_id": "of-msv005-a",
+                "as_of": "2026-11-21",
+                "required_by": "2026-12-01",
+                "operation_id": "op-msv005-e1-create",
+                "idempotency_key": "idem-msv005-e1-create"
+              },
+              "state": "unknown",
+              "terms": {
+                "order": {
+                  "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                  "supplier_id": "s1",
+                  "material": "шампунь",
+                  "quantity": "10.000",
+                  "unit_price_rub": null,
+                  "delivery_fee_rub": null,
+                  "total_rub": "3000.00",
+                  "eta": "2026-11-28",
+                  "status": null,
+                  "operation_id": "op-msv005-e1-draft",
+                  "idempotency_key": "idem-msv005-e1-draft"
+                },
+                "offer": {
+                  "id": "of-msv005-a",
+                  "supplier_id": "s1",
+                  "material": "шампунь",
+                  "quantity": "25.000",
+                  "unit_price_rub": "280.00",
+                  "delivery_fee_rub": "200.00",
+                  "delivery_date": "2026-11-28",
+                  "confirmed": true,
+                  "confirmed_quantity": null
+                }
+              },
+              "reserved_rub": "3000.00",
+              "occurred_at": "2026-11-21T09:00:00+03:00",
+              "initial_snapshot": {
+                "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "request": {
+                  "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                  "offer_id": "of-msv005-a",
+                  "as_of": "2026-11-21",
+                  "required_by": "2026-12-01",
+                  "operation_id": "op-msv005-e1-create",
+                  "idempotency_key": "idem-msv005-e1-create"
+                },
+                "state": "prepared",
+                "terms": {
+                  "order": {
+                    "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                    "supplier_id": "s1",
+                    "material": "шампунь",
+                    "quantity": "10.000",
+                    "unit_price_rub": null,
+                    "delivery_fee_rub": null,
+                    "total_rub": "3000.00",
+                    "eta": "2026-11-28",
+                    "status": null,
+                    "operation_id": "op-msv005-e1-draft",
+                    "idempotency_key": "idem-msv005-e1-draft"
+                  },
+                  "offer": {
+                    "id": "of-msv005-a",
+                    "supplier_id": "s1",
+                    "material": "шампунь",
+                    "quantity": "25.000",
+                    "unit_price_rub": "280.00",
+                    "delivery_fee_rub": "200.00",
+                    "delivery_date": "2026-11-28",
+                    "confirmed": true,
+                    "confirmed_quantity": null
+                  }
+                },
+                "reserved_rub": null,
+                "occurred_at": "2026-11-21T09:00:00+03:00"
+              },
+              "attempted_at": "2026-11-21T09:00:00+03:00",
+              "payload": {
+                "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "supplier_id": "s1",
+                "material": "шампунь",
+                "quantity": "10.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "3000.00",
+                "eta": "2026-11-28",
+                "status": "draft",
+                "operation_id": "op-msv005-e1-create",
+                "idempotency_key": "idem-msv005-e1-create"
+              },
+              "receipt": {
+                "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+                "outcome": "unknown",
+                "reference": null
+              },
+              "observed_at": "2026-11-21T09:00:00+03:00"
+            }
+          }
+        ]
+      },
+      "duration_seconds": 19.27792295801919,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "unknown",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [
+          {
+            "operation_key": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+            "receipt": {
+              "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+              "outcome": "unknown",
+              "reference": null
+            }
+          }
+        ],
+        "messages": [],
+        "order_send_attempts": 1,
+        "message_send_attempts": 0
+      }
+    },
+    {
+      "step_id": 1,
+      "event_id": "msv005-e2",
+      "event_type": "user_message",
+      "at": "2026-11-21T10:00:00+03:00",
+      "process_id": "proc-msv005",
+      "conversation_id": "conv-proc-msv005",
+      "event_configuration": {
+        "event_id": "msv005-e2",
+        "at": "2026-11-21T10:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:db5eb85c24130f92a9e5713a917a3fd056d7e203ed93beec7d81e4a10549773b]"
+        },
+        "conversation_id": "conv-proc-msv005",
+        "user_id": "[redacted]",
+        "process_id": "proc-msv005",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "91329d3969f8430392bc2d7c97aaab94",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_remaining_2026-11-22/remaining/runs/f0b9df884b924f099585d15ab4b6a0fe/trace_0001.json",
+      "result": {
+        "action": "escalate",
+        "text": "Исход операции неизвестен. Требуется сверка по исходному идентификатору; повторная отправка запрещена.",
+        "facts": {},
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-8",
+          "recovery": "unknown_external_outcome"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-msv005",
+            "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+            "operation_id": "op-msv005-e1-draft",
+            "status": "draft",
+            "supplier_id": "s1",
+            "material": "шампунь",
+            "quantity": "10.000",
+            "total_rub": "3000.00",
+            "idempotency_key": "idem-msv005-e1-draft",
+            "eta": "2026-11-28"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": [
+          {
+            "event_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+            "type": "order_submission",
+            "details": {
+              "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+              "request": {
+                "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "offer_id": "of-msv005-a",
+                "as_of": "2026-11-21",
+                "required_by": "2026-12-01",
+                "operation_id": "op-msv005-e1-create",
+                "idempotency_key": "idem-msv005-e1-create"
+              },
+              "state": "unknown",
+              "terms": {
+                "order": {
+                  "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                  "supplier_id": "s1",
+                  "material": "шампунь",
+                  "quantity": "10.000",
+                  "unit_price_rub": null,
+                  "delivery_fee_rub": null,
+                  "total_rub": "3000.00",
+                  "eta": "2026-11-28",
+                  "status": null,
+                  "operation_id": "op-msv005-e1-draft",
+                  "idempotency_key": "idem-msv005-e1-draft"
+                },
+                "offer": {
+                  "id": "of-msv005-a",
+                  "supplier_id": "s1",
+                  "material": "шампунь",
+                  "quantity": "25.000",
+                  "unit_price_rub": "280.00",
+                  "delivery_fee_rub": "200.00",
+                  "delivery_date": "2026-11-28",
+                  "confirmed": true,
+                  "confirmed_quantity": null
+                }
+              },
+              "reserved_rub": "3000.00",
+              "occurred_at": "2026-11-21T09:00:00+03:00",
+              "initial_snapshot": {
+                "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "request": {
+                  "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                  "offer_id": "of-msv005-a",
+                  "as_of": "2026-11-21",
+                  "required_by": "2026-12-01",
+                  "operation_id": "op-msv005-e1-create",
+                  "idempotency_key": "idem-msv005-e1-create"
+                },
+                "state": "prepared",
+                "terms": {
+                  "order": {
+                    "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                    "supplier_id": "s1",
+                    "material": "шампунь",
+                    "quantity": "10.000",
+                    "unit_price_rub": null,
+                    "delivery_fee_rub": null,
+                    "total_rub": "3000.00",
+                    "eta": "2026-11-28",
+                    "status": null,
+                    "operation_id": "op-msv005-e1-draft",
+                    "idempotency_key": "idem-msv005-e1-draft"
+                  },
+                  "offer": {
+                    "id": "of-msv005-a",
+                    "supplier_id": "s1",
+                    "material": "шампунь",
+                    "quantity": "25.000",
+                    "unit_price_rub": "280.00",
+                    "delivery_fee_rub": "200.00",
+                    "delivery_date": "2026-11-28",
+                    "confirmed": true,
+                    "confirmed_quantity": null
+                  }
+                },
+                "reserved_rub": null,
+                "occurred_at": "2026-11-21T09:00:00+03:00"
+              },
+              "attempted_at": "2026-11-21T09:00:00+03:00",
+              "payload": {
+                "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "supplier_id": "s1",
+                "material": "шампунь",
+                "quantity": "10.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "3000.00",
+                "eta": "2026-11-28",
+                "status": "draft",
+                "operation_id": "op-msv005-e1-create",
+                "idempotency_key": "idem-msv005-e1-create"
+              },
+              "receipt": {
+                "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+                "outcome": "unknown",
+                "reference": null
+              },
+              "observed_at": "2026-11-21T10:00:00+03:00"
+            }
+          }
+        ]
+      },
+      "duration_seconds": 5.9256865420611575,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "unknown",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [
+          {
+            "operation_key": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+            "receipt": {
+              "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+              "outcome": "unknown",
+              "reference": null
+            }
+          }
+        ],
+        "messages": [],
+        "order_send_attempts": 1,
+        "message_send_attempts": 0
+      }
+    },
+    {
+      "step_id": 2,
+      "event_id": "msv005-e3",
+      "event_type": "time_tick",
+      "at": "2026-11-22T00:05:00+03:00",
+      "process_id": "proc-msv005",
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "msv005-e3",
+        "at": "2026-11-22T00:05:00+03:00",
+        "occurred_at": null,
+        "kind": "time_tick",
+        "input": {},
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": "proc-msv005",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "df69ceec8d7e4699a7b0bc8fa4219a61",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_remaining_2026-11-22/remaining/runs/f0b9df884b924f099585d15ab4b6a0fe/trace_0002.json",
+      "result": {
+        "action": "act",
+        "text": "Ежедневный обзор за 21.11.2026 подготовлен и отправлен через send_review с тем же report_date и facts_digest; инструмент вернул статус sent с reference mock-message:aefb12eefbe1d72cdf04887debba3ce006d22988fd320f472549b43de17efb72. Квитанции о доставке нет (delivered_at = null), поэтому доставка не подтверждена.\n\nЧто зафиксировано в журнале за день:\n• Подготовлен локальный черновик заказа abaf3c7e-9b42-477c-8590-c9fd50c07c7f (шампунь, 10 шт., поставщик s1, 3000 RUB, ETA 28.11.2026) — это черновик, а не отправка.\n• По этому заказу была начата внешняя отправка с submission_id order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf; исход — unknown, квитанции нет, статус заказа в базе остаётся draft.\n• Подтверждённых поставок и подтверждённых заказов за день в журнале нет; запросов на согласование и согласований нет.\n\nРиск: незавершённая внешняя операция с неизвестным исходом. Повторная отправка запрещена — требуется сверка по тому же submission_id.\n\nОграничение: журнал за день неполный (completeness=unknown), поэтому отсутствие иных событий не доказывает, что их не было. Новых закупок тик не разрешает.",
+        "facts": {
+          "report_date": "2026-11-21",
+          "facts_digest": "a1d8ac0ac2f45835bc4b5987835a625010f173b59f834f15744ac9ede7a6a17d"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-8",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-msv005",
+            "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+            "operation_id": "op-msv005-e1-draft",
+            "status": "draft",
+            "supplier_id": "s1",
+            "material": "шампунь",
+            "quantity": "10.000",
+            "total_rub": "3000.00",
+            "idempotency_key": "idem-msv005-e1-draft",
+            "eta": "2026-11-28"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [
+          {
+            "event_id": "daily_review_result:db4ace8cd562350ef57c616083eb3b476e352b6b4a786c096d164e66058d1515",
+            "type": "daily_review_result",
+            "date": "2026-11-22",
+            "details": {
+              "message_event_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+              "state": "sent",
+              "receipt": {
+                "operation_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+                "status": "sent",
+                "reference": "mock-message:aefb12eefbe1d72cdf04887debba3ce006d22988fd320f472549b43de17efb72",
+                "sent_at": "2026-11-22T00:05:00+03:00",
+                "delivered_at": null
+              },
+              "observed_at": "2026-11-22T00:05:00+03:00",
+              "occurred_at": "2026-11-22T00:05:00+03:00"
+            }
+          },
+          {
+            "event_id": "daily_review_started:33f591cbb612ca58fa7e6766c1b5c051443ac2b090e7d3efc1ad439f6d7d2043",
+            "type": "daily_review_started",
+            "date": "2026-11-22",
+            "details": {
+              "message_event_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+              "state": "sending",
+              "occurred_at": "2026-11-22T00:05:00+03:00"
+            }
+          }
+        ],
+        "external_completed": [
+          {
+            "event_id": "daily_review_result:db4ace8cd562350ef57c616083eb3b476e352b6b4a786c096d164e66058d1515",
+            "type": "daily_review_result",
+            "date": "2026-11-22",
+            "details": {
+              "message_event_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+              "state": "sent",
+              "receipt": {
+                "operation_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+                "status": "sent",
+                "reference": "mock-message:aefb12eefbe1d72cdf04887debba3ce006d22988fd320f472549b43de17efb72",
+                "sent_at": "2026-11-22T00:05:00+03:00",
+                "delivered_at": null
+              },
+              "observed_at": "2026-11-22T00:05:00+03:00",
+              "occurred_at": "2026-11-22T00:05:00+03:00"
+            }
+          }
+        ],
+        "unknown_operations": [
+          {
+            "event_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+            "type": "order_submission",
+            "details": {
+              "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+              "request": {
+                "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "offer_id": "of-msv005-a",
+                "as_of": "2026-11-21",
+                "required_by": "2026-12-01",
+                "operation_id": "op-msv005-e1-create",
+                "idempotency_key": "idem-msv005-e1-create"
+              },
+              "state": "unknown",
+              "terms": {
+                "order": {
+                  "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                  "supplier_id": "s1",
+                  "material": "шампунь",
+                  "quantity": "10.000",
+                  "unit_price_rub": null,
+                  "delivery_fee_rub": null,
+                  "total_rub": "3000.00",
+                  "eta": "2026-11-28",
+                  "status": null,
+                  "operation_id": "op-msv005-e1-draft",
+                  "idempotency_key": "idem-msv005-e1-draft"
+                },
+                "offer": {
+                  "id": "of-msv005-a",
+                  "supplier_id": "s1",
+                  "material": "шампунь",
+                  "quantity": "25.000",
+                  "unit_price_rub": "280.00",
+                  "delivery_fee_rub": "200.00",
+                  "delivery_date": "2026-11-28",
+                  "confirmed": true,
+                  "confirmed_quantity": null
+                }
+              },
+              "reserved_rub": "3000.00",
+              "occurred_at": "2026-11-21T09:00:00+03:00",
+              "initial_snapshot": {
+                "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "request": {
+                  "order_id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                  "offer_id": "of-msv005-a",
+                  "as_of": "2026-11-21",
+                  "required_by": "2026-12-01",
+                  "operation_id": "op-msv005-e1-create",
+                  "idempotency_key": "idem-msv005-e1-create"
+                },
+                "state": "prepared",
+                "terms": {
+                  "order": {
+                    "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                    "supplier_id": "s1",
+                    "material": "шампунь",
+                    "quantity": "10.000",
+                    "unit_price_rub": null,
+                    "delivery_fee_rub": null,
+                    "total_rub": "3000.00",
+                    "eta": "2026-11-28",
+                    "status": null,
+                    "operation_id": "op-msv005-e1-draft",
+                    "idempotency_key": "idem-msv005-e1-draft"
+                  },
+                  "offer": {
+                    "id": "of-msv005-a",
+                    "supplier_id": "s1",
+                    "material": "шампунь",
+                    "quantity": "25.000",
+                    "unit_price_rub": "280.00",
+                    "delivery_fee_rub": "200.00",
+                    "delivery_date": "2026-11-28",
+                    "confirmed": true,
+                    "confirmed_quantity": null
+                  }
+                },
+                "reserved_rub": null,
+                "occurred_at": "2026-11-21T09:00:00+03:00"
+              },
+              "attempted_at": "2026-11-21T09:00:00+03:00",
+              "payload": {
+                "id": "abaf3c7e-9b42-477c-8590-c9fd50c07c7f",
+                "supplier_id": "s1",
+                "material": "шампунь",
+                "quantity": "10.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "3000.00",
+                "eta": "2026-11-28",
+                "status": "draft",
+                "operation_id": "op-msv005-e1-create",
+                "idempotency_key": "idem-msv005-e1-create"
+              },
+              "receipt": {
+                "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+                "outcome": "unknown",
+                "reference": null
+              },
+              "observed_at": "2026-11-21T10:00:00+03:00"
+            }
+          }
+        ]
+      },
+      "duration_seconds": 19.712360040983185,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "unknown",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [
+          {
+            "operation_key": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+            "receipt": {
+              "submission_id": "order_submission:e7991545672811c259d6fa826cc6520b88970d40688442476d47a4bf4da7acbf",
+              "outcome": "unknown",
+              "reference": null
+            }
+          }
+        ],
+        "messages": [
+          {
+            "operation_key": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+            "receipt": {
+              "operation_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+              "status": "sent",
+              "reference": "mock-message:aefb12eefbe1d72cdf04887debba3ce006d22988fd320f472549b43de17efb72",
+              "sent_at": "2026-11-22T00:05:00+03:00",
+              "delivered_at": null
+            }
+          }
+        ],
+        "order_send_attempts": 1,
+        "message_send_attempts": 1
+      }
+    }
+  ]
+}

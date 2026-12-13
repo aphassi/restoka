@@ -1,0 +1,81 @@
+{
+  "run_id": "7332be08c6a74dbe8987d1001e8d651b",
+  "scenario_id": "R-031",
+  "fixture_sha256": "dfa76daf97ea563d75437cfe3ad58f092444863b5fbc69fb00fde34334c12488",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:927dc458e0e01a5e9dd8f90fc6fd290e4715430b6f72f80e3ea40a91afb5556e]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "7332be08c6a74dbe8987d1001e8d651b",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/7332be08c6a74dbe8987d1001e8d651b/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Расчёт дефицита на 2026-11-01 по 2026-11-10 (краска для волос):\n\n• Потребность: 14.000 (14 записей 2026-11-10, по 1.000 на услугу)\n• Остаток на складе: 4.000 (на 2026-11-01)\n• Ожидаемые поступления: 0\n• Дефицит: 10.000, первая нехватка — 2026-11-10\n\nЭто только расчёт; заказ не создавался.",
+        "facts": {
+          "material": "краска для волос",
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-10",
+          "as_of": "2026-11-01",
+          "need": "14.000",
+          "inventory_quantity": "4.000",
+          "incoming_quantity": "0",
+          "deficit": "10.000",
+          "first_shortage_date": "2026-11-10"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 5.270811291993596,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "format_version": 1,
+  "run_id": "ba7844f5abca4ac9ae01bbf68f95d315",
+  "trace_id": "ba7844f5abca4ac9ae01bbf68f95d315",
+  "spans": [
+    {
+      "run_id": "ba7844f5abca4ac9ae01bbf68f95d315",
+      "trace_id": "ba7844f5abca4ac9ae01bbf68f95d315",
+      "span_id": "9743f431dccd4684a6fe3edbce8d36fe",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:26:05.426146+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:26:05.426223+00:00",
+      "duration_seconds": 0.00010207800005446188,
+      "scenario_id": "R-105",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "ba7844f5abca4ac9ae01bbf68f95d315",
+      "trace_id": "ba7844f5abca4ac9ae01bbf68f95d315",
+      "span_id": "63544869bf444dae9824d8e3f6fd9a24",
+      "parent_span_id": "c2bfdf18a194431e964a40fbbee3d227",
+      "operation": "get_inventory",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:26:05.426835+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-1",
+            "material": "шампунь",
+            "quantity": "1.000",
+            "as_of": "2026-11-01"
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-21T12:26:05.433252+00:00",
+      "duration_seconds": 0.006442709999873841,
+      "scenario_id": "R-105",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "ba7844f5abca4ac9ae01bbf68f95d315",
+      "trace_id": "ba7844f5abca4ac9ae01bbf68f95d315",
+      "span_id": "f32f8765353a4f1eb35b73926f56c623",
+      "parent_span_id": "c2bfdf18a194431e964a40fbbee3d227",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:26:05.433475+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-1",
+            "id": "of105a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "шампунь",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-1",
+            "id": "of105b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "шампунь",
+            "quantity": "30.000",
+            "unit_price_rub": "470.00",
+            "delivery_fee_rub": "600.00",
+            "delivery_date": "2026-11-09",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-21T12:26:05.438998+00:00",
+      "duration_seconds": 0.005555475999926784,
+      "scenario_id": "R-105",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "ba7844f5abca4ac9ae01bbf68f95d315",
+      "trace_id": "ba7844f5abca4ac9ae01bbf68f95d315",
+      "span_id": "b0cc28e6bdb6492ba3bb71d74c16dc43",
+      "parent_span_id": "c2bfdf18a194431e964a40fbbee3d227",
+      "operation": "calc_material_need",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:26:05.439338+00:00",
+      "arguments": {
+        "material": "шампунь",
+        "date_from": "2026-11-01",
+        "date_to": "2026-11-15",
+        "as_of": "2026-11-01"
+      },
+      "result": {
+        "ok": false,
+        "data": null,
+        "error": {
+          "code": "missing_data",
+          "message": "[redacted sha256:7e4dd965ae11b79ebe75a822cc488497dbb9d9f934fe2e1d64f50ed1a30b062c]",
+          "operation_id": null,
+          "idempotency_key": null,
+          "operation_outcome": "not_started"
+        }
+      },
+      "error_code": "missing_data",
+      "status": "error",
+      "tool_kind": "compute",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-21T12:26:05.449848+00:00",
+      "duration_seconds": 0.010541486999954941,
+      "scenario_id": "R-105",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "ba7844f5abca4ac9ae01bbf68f95d315",
+      "trace_id": "ba7844f5abca4ac9ae01bbf68f95d315",
+      "span_id": "99de88021c574001a2cf767ac9656735",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:26:05.450216+00:00",
+      "arguments": {
+        "action": "clarify",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "clarify",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:26:05.450241+00:00",
+      "duration_seconds": 4.8023000090324786e-05,
+      "scenario_id": "R-105",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "ba7844f5abca4ac9ae01bbf68f95d315",
+      "trace_id": "ba7844f5abca4ac9ae01bbf68f95d315",
+      "span_id": "c2bfdf18a194431e964a40fbbee3d227",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-21T12:26:05.426457+00:00",
+      "arguments": null,
+      "result": {
+        "action": "clarify",
+        "text": "[redacted sha256:6718b21bb4a9135fdec9578ec6dba41a8fa1efcb0adebdf009acfccbb8927199]",
+        "facts": {
+          "error": {
+            "code": "missing_data",
+            "message": "[redacted sha256:6718b21bb4a9135fdec9578ec6dba41a8fa1efcb0adebdf009acfccbb8927199]",
+            "operation_id": null,
+            "idempotency_key": null,
+            "operation_outcome": "not_started"
+          }
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-21T12:26:05.450385+00:00",
+      "duration_seconds": 0.02394051800001762,
+      "scenario_id": "R-105",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "ba7844f5abca4ac9ae01bbf68f95d315",
+      "trace_id": "ba7844f5abca4ac9ae01bbf68f95d315",
+      "span_id": "523e2e133e5c4c7bbc8167c7919da89a",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:26:05.459874+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:26:05.459923+00:00",
+      "duration_seconds": 7.428599997183483e-05,
+      "scenario_id": "R-105",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-105",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

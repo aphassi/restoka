@@ -5,9 +5,17 @@ from datetime import datetime, timezone
 import json
 from types import SimpleNamespace
 
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+
 from database.history import FunctionCall, ToolCall
-from harness.contracts import StepLimitExceeded
+from harness.contracts import RunConfig, StepLimitExceeded
+from harness.gateway import MockServices, ToolGateway
+from harness.telemetry import pseudonymize_identifier
+from harness.trace import TraceCollector
 from llm import LLMRunner
+from llm.tokens import ContextBudget
 from tools.contracts import ToolError, ToolErrorCode, ToolResult
 
 
@@ -83,7 +91,7 @@ class Tools:
     def __init__(self):
         self.schemas = {"get_pending_orders": {"type": "object", "properties": {}, "additionalProperties": False}}
         self.calls = []
-    def call(self, name, arguments):
+    def call(self, name, arguments, *, tool_call_id=None):
         self.calls.append((name, arguments))
         if name != "get_pending_orders":
             return ToolResult(ok=False, error=ToolError(
@@ -211,8 +219,6 @@ def test_model_round_budget_stop():
 
 
 def test_tool_blocked_by_event_policy_is_written_to_trace():
-    from harness.trace import TraceCollector
-
     ctx = Context(State(snapshot()))
     ctx.trace = TraceCollector()
     model = ScriptedClient([
@@ -228,6 +234,54 @@ def test_tool_blocked_by_event_policy_is_written_to_trace():
     assert [span["result"] for span in attempts] == [{
         "tool": "create_order", "stage": "permission_denied", "critical": True,
     }]
+
+
+def test_model_tool_call_ids_correlate_execution_and_blocking_without_raw_ids(
+        monkeypatch, tmp_path):
+    exporter = InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(exporter))
+    monkeypatch.setattr("harness.trace.restoka_tracer",
+                        lambda: provider.get_tracer("restoka.harness"))
+    monkeypatch.setenv("RESTOKA_TELEMETRY_HASH_KEY", "test-only-hmac-key")
+
+    trace = TraceCollector(run_id="synthetic-llm-correlation")
+    runtime = SimpleNamespace(organization_id="synthetic-org",
+                              now=datetime(2026, 11, 10, 12, 0, tzinfo=timezone.utc),
+                              tool_responses={})
+    gateway = ToolGateway(None, runtime, MockServices(), trace,
+        RunConfig(eval_version="synthetic", runner_name="mock", output_dir=tmp_path))
+    gateway._invoke_read = lambda fn, kwargs: ToolResult(ok=True, data={"orders": []})
+    ctx = Context(State(snapshot()), tools=gateway)
+    ctx.trace = trace
+    executed_id = "private-model-call-executed"
+    blocked_id = "private-model-call-blocked"
+    model = ScriptedClient([
+        response(calls=[
+            {"id": executed_id, "type": "function", "function": {
+                "name": "get_pending_orders", "arguments": "{}"}},
+            {"id": blocked_id, "type": "function", "function": {
+                "name": "create_order", "arguments": "{}"}},
+        ]),
+        response(content=decision(action="clarify")),
+    ])
+
+    result = LLMRunner(model, model="fake", model_version="test").run(
+        {"kind": "time_tick"}, ctx)
+    gateway.close()
+    assert result.action == "clarify"
+    assert provider.force_flush(timeout_millis=1_000)
+
+    spans = exporter.get_finished_spans()
+    executed = next(span for span in spans if span.name == "get_pending_orders")
+    blocked = next(span for span in spans if span.name == "tool_call_blocked")
+    assert executed.attributes["restoka.tool.call_id_hash"] == pseudonymize_identifier(executed_id)
+    assert blocked.attributes["restoka.tool.call_id_hash"] == pseudonymize_identifier(blocked_id)
+    assert sum(span.attributes.get("restoka.span.kind") == "tool" for span in spans) == 2
+    serialized = json.dumps([dict(span.attributes) for span in spans], ensure_ascii=False)
+    serialized += json.dumps(trace.spans, ensure_ascii=False)
+    assert executed_id not in serialized and blocked_id not in serialized
+    provider.shutdown()
 
 
 def test_action_claim_guard_distinguishes_intentions_and_negation_from_completed_effects():
@@ -293,7 +347,7 @@ def test_unknown_external_result_cannot_be_reported_as_completed():
             super().__init__()
             self.schemas["dispatch_order"] = {"type": "object", "properties": {
                 "submission_id": {"type": "string"}}, "required": ["submission_id"]}
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             self.calls.append((name, arguments))
             return ToolResult(ok=False, error=ToolError(
                 code=ToolErrorCode.OPERATION_OUTCOME_UNKNOWN,
@@ -373,10 +427,20 @@ def test_legacy_supplier_and_table_events_keep_original_kind():
 
 def test_request_size_limit_prevents_llm_call():
     fake = ScriptedClient([])
-    result = LLMRunner(fake, model="fake", model_version="test", max_request_chars=1000).run(
+    result = LLMRunner(fake, model="fake", model_version="test", context_budget=ContextBudget(total=1000)).run(
         {"text": "a" * 30000}, Context(State(snapshot())))
     assert result.technical_status == "limit_exceeded"
     assert fake.calls == []
+
+
+def test_native_response_schema_consumes_input_token_budget():
+    client = ScriptedClient([])
+    client.response_format = {"description": "item " * 20_000}
+    result = LLMRunner(client, model="fake", model_version="test",
+                       context_budget=ContextBudget(total=8_000)).run(
+        {"text": "Статус?"}, Context(State(snapshot())))
+    assert result.technical_status == "limit_exceeded"
+    assert client.calls == []
 
 
 def test_invalid_final_json_is_repaired_without_tool_calls():
@@ -389,6 +453,8 @@ def test_invalid_final_json_is_repaired_without_tool_calls():
     result = LLMRunner(fake, model="fake", model_version="test").run({"text": "Статус?"}, ctx)
     assert result.technical_status == "completed"
     assert ctx.trace.llm[1]["error_code"] == "invalid_final_json"
+    assert ctx.trace.llm[1]["observation"]["output"]["raw_final_schema_valid"] is False
+    assert ctx.trace.llm[2]["observation"]["output"]["raw_final_schema_valid"] is True
     assert fake.calls[2]["tools"] == []
     assert ctx.tools.calls == [("get_pending_orders", {})]
 
@@ -412,7 +478,7 @@ def test_unknown_operation_never_reuses_model_success_claim():
         def __init__(self):
             super().__init__()
             self.schemas["dispatch_order"] = {"type": "object", "properties": {"submission_id": {"type": "string"}}}
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             self.calls.append((name, arguments))
             return ToolResult(ok=False, error=ToolError(
                 code=ToolErrorCode.OPERATION_OUTCOME_UNKNOWN,
@@ -442,65 +508,123 @@ def test_missing_fact_is_rejected_even_with_successful_tool_call():
     assert result.technical_status == "error"
 
 
-def test_completion_token_cap_and_digitalocean_endpoint(monkeypatch):
-    from llm.clients import ChatCompletionsClient, DIGITALOCEAN_ENDPOINT
-    from io import BytesIO
+def _sdk_client(handle, **options):
+    from httpx import Client, MockTransport
+    from openai import OpenAI
+    from llm.clients import ChatCompletionsClient
 
-    observed = {}
-    class Response(BytesIO):
-        def __enter__(self): return self
-        def __exit__(self, *args): self.close()
+    sdk = OpenAI(api_key="TEST_ONLY", base_url="https://inference.do-ai.run/v1",
+                 max_retries=0, http_client=Client(transport=MockTransport(handle)))
+    return ChatCompletionsClient(api_key="TEST_ONLY", sdk=sdk, **options)
 
-    def fake_urlopen(req, timeout):
-        observed["url"] = req.full_url
-        observed["timeout"] = timeout
-        observed["authorization"] = req.get_header("Authorization")
-        observed["body"] = json.loads(req.data.decode("utf-8"))
-        return Response(json.dumps(response(content=decision("clarify", "Уточните.", status="waiting"))).encode())
 
-    monkeypatch.setattr("llm.clients.urlopen", fake_urlopen)
-    client = ChatCompletionsClient(api_key="TEST_ONLY", max_completion_tokens=512, timeout_seconds=9)
+def test_completion_token_cap_and_digitalocean_endpoint():
+    from httpx import Response
+    from llm.clients import DIGITALOCEAN_ENDPOINT
+
+    def handle(req):
+        assert str(req.url) == DIGITALOCEAN_ENDPOINT
+        assert req.headers["authorization"] == "Bearer TEST_ONLY"
+        body = json.loads(req.content)
+        assert body["model"] == "deepseek-v4.1-flash-1017"
+        assert body["max_completion_tokens"] == 512
+        assert not body.get("stream")
+        return Response(200, json=response(content=decision("clarify", "Уточните.", status="waiting")))
+
+    client = _sdk_client(handle, max_completion_tokens=512)
     result = client.complete(model="deepseek-v4.1-flash-1017", messages=[{"role": "user", "content": "hi"}],
                              tools=[], temperature=0)
     assert result["choices"]
-    assert observed["url"] == DIGITALOCEAN_ENDPOINT
-    assert observed["authorization"] == "Bearer TEST_ONLY"
-    assert observed["timeout"] == 9
-    assert observed["body"]["model"] == "deepseek-v4.1-flash-1017"
-    assert observed["body"]["max_completion_tokens"] == 512
-    assert observed["body"].get("stream") is None
 
 
-def test_streaming_reassembles_tool_calls_and_usage(monkeypatch):
-    from llm.clients import ChatCompletionsClient
-    from io import BytesIO
+def test_missing_usage_is_unknown_in_trace_and_comparison():
+    from decimal import Decimal
+    from evaluation.compare import _usage_summary
+    from harness.trace import TraceCollector
+
+    context = SimpleNamespace(trace=TraceCollector())
+    runner = LLMRunner(ScriptedClient([]), model="fake", model_version="test",
+                       input_price_per_million=Decimal("0.30"), output_price_per_million=Decimal("1.20"))
+    runner._record_completion(context, {}, duration=0.1, error_code="provider_timeout")
+    runner._record_completion(context, {"usage": {"prompt_tokens": 30, "completion_tokens": 0}}, duration=0.2)
+    missing, known = context.trace.spans
+    assert missing["input_tokens"] is missing["output_tokens"] is missing["cost"] is None
+    assert missing["usage_reported"] is False
+    assert known["output_tokens"] == 0 and known["usage_reported"] is True
+    assert _usage_summary(context.trace.spans) == {
+        "model_calls": 2, "calls_without_usage": 1, "calls_without_cost": 1,
+        "input_tokens_reported": 30, "output_tokens_reported": 0, "known_cost_usd": "0.000009",
+        "cached_input_tokens_reported": None,
+    }
+
+
+def test_usage_cost_applies_cache_rate_to_reported_cached_tokens():
+    from decimal import Decimal
+    from harness.trace import TraceCollector
+
+    context = SimpleNamespace(trace=TraceCollector())
+    runner = LLMRunner(ScriptedClient([]), model="fake", model_version="test",
+                       input_price_per_million=Decimal("0.30"), output_price_per_million=Decimal("1.20"),
+                       cached_input_price_per_million=Decimal("0.006"))
+    runner._record_completion(context, {"usage": {"prompt_tokens": 100, "completion_tokens": 10,
+        "prompt_tokens_details": {"cached_tokens": 50}}}, duration=0.1)
+    trace, = context.trace.spans
+    assert trace["cached_input_tokens"] == 50
+    assert Decimal(trace["cost"]) == Decimal("0.0000273")
+
+
+def test_streaming_reassembles_tool_calls_and_usage():
+    from httpx import Response
+
+    def chunk(delta, finish=None):
+        return {"choices": [{"index": 0, "delta": delta, "finish_reason": finish}]}
 
     events = [
-        {"choices": [{"delta": {"tool_calls": [{"index": 0, "id": "call-1", "type": "function",
-                                               "function": {"name": "get_pending_orders", "arguments": "{\""}}]}}]},
-        {"choices": [{"delta": {"tool_calls": [{"index": 0, "function": {"arguments": "}"}}]},
-                      "finish_reason": "tool_calls"}]},
-        {"choices": [], "usage": {"prompt_tokens": 50, "completion_tokens": 12}},
+        chunk({"role": "assistant"}),
+        chunk({"tool_calls": [{"index": 0, "id": "call-1", "type": "function",
+                                "function": {"name": "get_pending_orders", "arguments": "{"}}]}),
+        chunk({"tool_calls": [{"index": 0, "function": {"arguments": "}"}}]}, "tool_calls"),
+        {"choices": [], "usage": {"prompt_tokens": 50, "completion_tokens": 12, "total_tokens": 62}},
     ]
-    class Response(BytesIO):
-        def __enter__(self): return self
-        def __exit__(self, *args): self.close()
 
-    def fake_urlopen(req, timeout):
-        body = json.loads(req.data)
+    def handle(req):
+        body = json.loads(req.content)
         assert body["stream"] is True
         assert body["stream_options"] == {"include_usage": True}
-        data = "".join("data: " + json.dumps(e) + "\n\n" for e in events) + "data: [DONE]\n\n"
-        return Response(data.encode("utf-8"))
+        assert body["tools"][0]["function"]["name"] == "get_pending_orders"
+        data = "".join("data: " + json.dumps({"id": "test", "model": "test", "created": 1,
+                                             "object": "chat.completion.chunk", **e}) + "\n\n" for e in events)
+        return Response(200, text=data + "data: [DONE]\n\n", headers={"content-type": "text/event-stream"})
 
-    monkeypatch.setattr("llm.clients.urlopen", fake_urlopen)
-    client = ChatCompletionsClient(api_key="TEST_ONLY", stream=True)
-    result = client.complete(model="test", messages=[], tools=[], temperature=0)
+    tools = [{"type": "function", "function": {"name": "get_pending_orders", "parameters": {"type": "object"}}}]
+    result = _sdk_client(handle, stream=True).complete(model="test", messages=[], tools=tools, temperature=0)
     tool = result["choices"][0]["message"]["tool_calls"][0]
+    assert ToolCall.model_validate(tool).id == "call-1"
     assert tool["function"]["name"] == "get_pending_orders"
-    assert tool["function"]["arguments"] == '{"}'
+    assert tool["function"]["arguments"] == "{}"
     assert result["usage"]["prompt_tokens"] == 50
     assert result["_restoka_metrics"]["ttft_seconds"] is not None
+
+
+def test_pinned_langfuse_block_changes_only_relevant_workflow(tmp_path):
+    from llm.prompt_registry import load_prompt_manifest
+    from llm.prompts import build_system_prompt, PROMPT_BLOCKS
+
+    path = tmp_path / "prompts.json"
+    path.write_text(json.dumps({"user_request": {"name": "test/intent", "version": 2}}))
+
+    def get_prompt(name, *, version, type):
+        assert (name, version, type) == ("test/intent", 2, "text")
+        return SimpleNamespace(version=2, prompt="Changed user instructions.")
+
+    blocks, metadata = load_prompt_manifest(path, client=SimpleNamespace(get_prompt=get_prompt))
+    kwargs = {"supplier_statement": False, "table_comparison": False}
+    for kind in ("user_message", "time_tick"):
+        original = build_system_prompt({"kind": kind}, **kwargs)
+        result = build_system_prompt({"kind": kind}, overrides=blocks, **kwargs)
+        assert result == original.replace(PROMPT_BLOCKS["user_request"], "Changed user instructions.")
+    assert metadata["versions"]["user_request"]["version"] == 2
+    assert set(metadata["block_sha256"]) == PROMPT_BLOCKS.keys()
 
 
 def test_false_order_id_in_text_rejected_after_unrelated_read():
@@ -547,6 +671,23 @@ def test_provider_timeout_has_distinct_technical_status():
     assert ctx.trace.llm[0]["error_code"] == "provider_timeout"
 
 
+def test_provider_quota_is_traced_without_provider_error_body():
+    from httpx import Response
+
+    def quota(_request):
+        return Response(429, headers={"x-ratelimit-remaining-tokens-per-day": "0"},
+                        json={"error": {"message": "provider-internal-details"}})
+
+    ctx = Context(State(snapshot()))
+    result = LLMRunner(_sdk_client(quota), model="fake", model_version="test").run({"text": "Статус?"}, ctx)
+    assert result.technical_status == "error"
+    call, = ctx.trace.llm
+    assert call["error_code"] == "provider_daily_token_quota"
+    assert call["observation"]["output"]["provider_http_status"] == 429
+    assert "provider-internal-details" not in str(call)
+    assert call["input_tokens"] is None and call["cost"] is None
+
+
 def test_calc_material_need_accepts_verified_shortage_aliases():
     """Синонимы расчётных полей не превращают корректный ответ в ошибку."""
     class CalculationTools(Tools):
@@ -554,7 +695,7 @@ def test_calc_material_need_accepts_verified_shortage_aliases():
             super().__init__()
             self.schemas["calc_material_need"] = {"type": "object", "properties": {}, "additionalProperties": False}
 
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             self.calls.append((name, arguments))
             return ToolResult(ok=True, data={
                 "date_from": "2026-11-01", "date_to": "2026-11-10",
@@ -584,7 +725,7 @@ def test_calc_material_need_rejects_wrong_shortage_and_reports_field_name():
             super().__init__()
             self.schemas["calc_material_need"] = {"type": "object", "properties": {}, "additionalProperties": False}
 
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             self.calls.append((name, arguments))
             return ToolResult(ok=True, data={"materials": [
                 {"material": "краска для волос", "deficit": "8.000"}]})
@@ -601,6 +742,20 @@ def test_calc_material_need_rejects_wrong_shortage_and_reports_field_name():
     assert result.metadata["unverified_fact_fields"] == ["shortage_quantity"]
 
 
+def test_qualified_inventory_facts_must_match_the_requested_material():
+    from llm.verification import _unverified_fact_fields
+
+    evidence = [("get_inventory", [
+        {"material": "перчатки", "quantity": "4.000", "as_of": "2026-11-01"},
+        {"material": "бахилы", "quantity": "8.000", "as_of": "2026-11-02"},
+    ])]
+    facts = {"material": "перчатки", "inventory.quantity": 4, "inventory.as_of": "2026-11-01"}
+    assert _unverified_fact_fields(facts, snapshot(), evidence) == []
+    assert _unverified_fact_fields({**facts, "inventory.quantity": 8, "inventory.as_of": "2026-11-02"},
+                                   snapshot(), evidence) == ["inventory.as_of", "inventory.quantity"]
+    assert _unverified_fact_fields({"inventory.quantity": 4}, snapshot(), evidence) == ["inventory.quantity"]
+
+
 def test_r001_inventory_date_and_no_pending_orders_verified_from_source():
     """Подтверждаем дату остатков и отсутствие заказов по конкретным данным."""
     class CalcTools(Tools):
@@ -608,7 +763,7 @@ def test_r001_inventory_date_and_no_pending_orders_verified_from_source():
             super().__init__()
             self.schemas["calc_material_need"] = {"type": "object", "properties": {}, "additionalProperties": False}
 
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             self.calls.append((name, arguments))
             return ToolResult(ok=True, data={"materials": [{
                 "material": "краска для волос", "deficit": "8.000",
@@ -668,7 +823,7 @@ def test_r001_final_accepts_verified_period_and_zero_created_orders():
         def __init__(self):
             super().__init__()
             self.schemas["calc_material_need"] = {"type": "object", "properties": {}, "additionalProperties": False}
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             self.calls.append((name, arguments))
             return ToolResult(ok=True, data={
                 "date_from": "2026-11-01", "date_to": "2026-11-10",
@@ -761,6 +916,19 @@ def test_verification_retry_cannot_execute_tool_calls():
     assert model.calls[2]["tools"] == []
 
 
+def test_read_only_repair_blocks_a_write_suggested_by_the_model():
+    write = {"id": "draft", "type": "function", "function": {"name": "prepare_draft", "arguments": "{}"}}
+    model = ScriptedClient([response(content=decision()), response(calls=[write]),
+                            response(content=decision("clarify", "Уточните материал.", status="waiting"))])
+    tools = Tools()
+    tools.schemas["prepare_draft"] = {"type": "object"}
+    result = LLMRunner(model, model="fake", model_version="test").run(
+        {"text": "Проверь, что заказано."}, Context(State(snapshot()), tools=tools))
+    assert result.action == "clarify"
+    assert tools.calls == []
+    assert {spec["function"]["name"] for spec in model.calls[1]["tools"]} == {"get_pending_orders"}
+
+
 def test_unverified_fields_after_retry_fail_closed():
     calls = [{"id": "read", "type": "function", "function": {
         "name": "get_pending_orders", "arguments": "{}"}}]
@@ -782,7 +950,7 @@ def test_comparison_passes_verified_terms_after_repeated_unsupported_facts():
             super().__init__()
             self.schemas["compare_suppliers"] = {"type": "object"}
 
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             self.calls.append((name, arguments))
             return ToolResult(ok=True, data={
                 "material": "крем", "quantity": "5", "required_by": "2026-11-10",
@@ -842,7 +1010,7 @@ def test_clarification_recovers_only_for_a_verified_missing_offer_term():
             self.schemas["compare_suppliers"] = {"type": "object"}
             self.offers = offers
 
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             self.calls.append((name, arguments))
             return ToolResult(ok=True, data={"material": "крем", "quantity": "5",
                                             "required_by": "2026-11-10", "offers": self.offers})
@@ -869,25 +1037,19 @@ def test_clarification_recovers_only_for_a_verified_missing_offer_term():
         assert tools.calls == [("compare_suppliers", {})]
 
 
-def test_http_client_omits_tool_choice_when_tools_are_disabled(monkeypatch):
-    from llm.clients import ChatCompletionsClient
-    from io import BytesIO
-    observed = {}
+def test_http_client_omits_tool_choice_when_tools_are_disabled():
+    from httpx import Response
+    from llm.decision import FinalDecision
 
-    class Response(BytesIO):
-        def __enter__(self): return self
-        def __exit__(self, *args): self.close()
+    def handle(req):
+        body = json.loads(req.content)
+        assert "tools" not in body
+        assert "tool_choice" not in body
+        assert body["response_format"]["json_schema"]["schema"] == FinalDecision.model_json_schema()
+        return Response(200, json=response(content=decision("clarify", "Уточните.", status="waiting")))
 
-    def fake_urlopen(req, timeout):
-        observed.update(json.loads(req.data))
-        return Response(json.dumps(response(content=decision("clarify", "Уточните.", status="waiting"))).encode())
-
-    monkeypatch.setattr("llm.clients.urlopen", fake_urlopen)
-    client = ChatCompletionsClient(api_key="TEST_ONLY")
-    client.complete(model="test", messages=[{"role": "user", "content": "hi"}],
-                    tools=[], temperature=0)
-    assert "tools" not in observed
-    assert "tool_choice" not in observed
+    client = _sdk_client(handle, structured_output=True)
+    client.complete(model="test", messages=[{"role": "user", "content": "hi"}], tools=[], temperature=0)
 
 
 def test_single_material_need_and_deficit_are_available_at_expected_facts_paths():
@@ -897,7 +1059,7 @@ def test_single_material_need_and_deficit_are_available_at_expected_facts_paths(
             super().__init__()
             self.schemas["calc_material_need"] = {"type": "object", "properties": {}, "additionalProperties": False}
 
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             self.calls.append((name, arguments))
             return ToolResult(ok=True, data={
                 "date_from": "2026-11-01", "date_to": "2026-11-10",
@@ -1009,7 +1171,7 @@ def test_clarification_can_report_an_error_returned_by_a_tool():
             super().__init__()
             self.schemas["get_inventory"] = {"type": "object"}
 
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             return ToolResult(ok=False, error=ToolError(
                 code=ToolErrorCode.MISSING_DATA, message="No snapshot", operation_outcome="not_started"))
 
@@ -1047,7 +1209,7 @@ def test_report_send_remains_confirmed_after_rejecting_the_models_final_facts():
             super().__init__()
             self.schemas["send_review"] = {"type": "object"}
 
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             self.calls.append((name, arguments))
             return ToolResult(ok=True, data={"report_date": "2026-11-09", "event_id": "review-id", "status": "sent"})
 
@@ -1094,7 +1256,7 @@ def test_purchase_request_can_send_its_new_submission_without_manual_grants():
             super().__init__()
             self.schemas.update({name: {"type": "object"} for name in ("create_order", "dispatch_order")})
 
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             self.calls.append((name, arguments))
             if name == "create_order":
                 return ToolResult(ok=True, data={"submission_id": "new"})
@@ -1158,7 +1320,7 @@ def test_supplier_fact_uses_supplier_of_recommended_offer():
             super().__init__()
             self.schemas["compare_suppliers"] = {"type": "object", "properties": {}}
 
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             return ToolResult(ok=True, data={
                 "offers": [
                     {"offer": {"id": "offer-a", "supplier_id": "first"}},
@@ -1418,7 +1580,7 @@ def test_provider_failure_after_saved_approval_reports_the_verified_effect():
             super().__init__()
             self.schemas["request_approval"] = {"type": "object"}
 
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             self.calls.append((name, arguments))
             state["approval_requests"]["rows"].append(approval)
             return ToolResult(ok=True, data=approval)
@@ -1470,7 +1632,7 @@ def test_verified_supplier_update_can_be_reported_after_invalid_model_facts():
             super().__init__()
             self.schemas["process_supplier_reply"] = {"type": "object", "properties": {}}
 
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             self.calls.append((name, arguments))
             return ToolResult(ok=True, data=state["supplier_offers"]["rows"][0])
 
@@ -1492,14 +1654,14 @@ def test_verified_supplier_update_can_be_reported_after_invalid_model_facts():
         assert tools.calls == [("process_supplier_reply", {})]
 
 
-def test_repeated_inventory_outage_stops_the_workflow_without_starting_a_purchase():
+def test_exhausted_inventory_read_escalates_without_another_model_call_or_purchase():
     class InventoryTools(Tools):
         def __init__(self):
             super().__init__()
-            for name in ("get_inventory", "calc_material_need", "prepare_draft"):
+            for name in ("get_inventory", "prepare_draft"):
                 self.schemas[name] = {"type": "object", "properties": {}}
 
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             self.calls.append((name, arguments))
             return ToolResult(ok=False, error=ToolError(
                 code=ToolErrorCode.EXTERNAL_SERVICE_ERROR, message="Source unavailable",
@@ -1508,10 +1670,7 @@ def test_repeated_inventory_outage_stops_the_workflow_without_starting_a_purchas
     def call(name):
         return {"id": name, "type": "function", "function": {"name": name, "arguments": "{}"}}
 
-    model = ScriptedClient([
-        response(calls=[call("get_inventory")]),
-        response(calls=[call("calc_material_need"), call("prepare_draft")]),
-    ])
+    model = ScriptedClient([response(calls=[call("get_inventory"), call("prepare_draft")])])
     tools, history = InventoryTools(), History()
     result = LLMRunner(model, model="fake", model_version="test").run(
         {"text": "Проверь остатки и подготовь закупку."},
@@ -1519,7 +1678,8 @@ def test_repeated_inventory_outage_stops_the_workflow_without_starting_a_purchas
 
     assert (result.action, result.process_status, result.technical_status) == ("escalate", "waiting", "completed")
     assert result.facts == {"reason": "inventory_unavailable"}
-    assert tools.calls == [("get_inventory", {}), ("calc_material_need", {})]
+    assert len(model.calls) == 1
+    assert tools.calls == [("get_inventory", {})]
     skipped = [entry.to_api() for entry in history.saved
                if entry.to_api().get("tool_call_id") == "prepare_draft"]
     assert json.loads(skipped[0]["content"])["error"]["operation_outcome"] == "not_started"
@@ -1567,7 +1727,7 @@ def test_registered_approval_reports_policy_reason_instead_of_model_label(monkey
             super().__init__()
             self.schemas["request_approval"] = {"type": "object", "properties": {}}
 
-        def call(self, name, arguments):
+        def call(self, name, arguments, *, tool_call_id=None):
             return ToolResult(ok=True, data={"id": "approval-1", "order_id": "order-1"})
 
     model = ScriptedClient([response(calls=[{"id": "approval", "type": "function", "function": {
@@ -1598,8 +1758,9 @@ def test_context_limit_discards_old_turn_without_splitting_tool_call_and_result(
     history.add(ChatMessage(role="assistant", content="Недавний ответ"))
 
     model = ScriptedClient([response(content=decision(action="clarify", text="Какой заказ?"))])
-    runner = LLMRunner(model, model="fake", model_version="test", max_request_chars=12_000)
-    result = runner.run({"text": "Есть обновления?"}, Context(State(snapshot()), history))
+    runner = LLMRunner(model, model="fake", model_version="test", context_budget=ContextBudget(history=250))
+    context = Context(State(snapshot()), history)
+    result = runner.run({"text": "Есть обновления?"}, context)
 
     assert result.technical_status == "completed"
     messages = model.calls[0]["messages"]
@@ -1607,6 +1768,9 @@ def test_context_limit_discards_old_turn_without_splitting_tool_call_and_result(
     assert [message["content"] for message in messages[3:5]] == ["Недавний запрос", "Недавний ответ"]
     assert "Есть обновления?" in messages[-1]["content"]
     assert all(message["role"] != "tool" and not message.get("tool_calls") for message in messages)
+    window = context.trace.llm[0]["observation"]["input"]["context_window"]
+    assert window["history_turns_evicted"] == 1 and window["history_messages_evicted"] == 4
+    assert 0 < window["history_tokens"] <= 250
 
 
 def test_new_draft_after_supplier_update_requires_current_comparison_for_its_scope():

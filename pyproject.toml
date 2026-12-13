@@ -1,0 +1,30 @@
+[project]
+name = "restoka"
+version = "0.4.0"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "langgraph==1.2.24",
+    "openai>=3.57,<4",
+    "opentelemetry-sdk>=1.46,<2",
+    "psycopg[binary]>=3.2,<4",
+    "pydantic>=2.10,<3",
+    "sqlalchemy>=2.0.51,<2.1",
+    "tenacity>=9,<10",
+    "tokenizers>=0.21,<1",
+    "huggingface-hub>=0.30,<2",
+    "tiktoken>=0.10,<1",
+]
+
+[project.optional-dependencies]
+langfuse = ["langfuse>=3,<5"]
+dashboard = [
+    "pandas>=3.1.2",
+    "plotly>=7.2.0",
+    "streamlit>=1.68.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.uv]
+package = false

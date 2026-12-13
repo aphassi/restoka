@@ -1,0 +1,534 @@
+{
+  "format_version": 1,
+  "run_id": "9df4154813564cee9f800417c72d9cf1",
+  "trace_id": "9df4154813564cee9f800417c72d9cf1",
+  "spans": [
+    {
+      "run_id": "9df4154813564cee9f800417c72d9cf1",
+      "trace_id": "9df4154813564cee9f800417c72d9cf1",
+      "span_id": "f8c1336c8711430c9f6b366a038858df",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:31.866259+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:31.866343+00:00",
+      "duration_seconds": 0.00011678499868139625,
+      "scenario_id": "R-117",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "9df4154813564cee9f800417c72d9cf1",
+      "trace_id": "9df4154813564cee9f800417c72d9cf1",
+      "span_id": "aed80ee951964167ae1e6aa158630a76",
+      "parent_span_id": "617010c9a47f41eabe041cbf0456daf4",
+      "operation": "get_inventory",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:31.867221+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-3",
+            "material": "сыворотка",
+            "quantity": "6.000",
+            "as_of": "2026-11-01"
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-22T15:20:31.872230+00:00",
+      "duration_seconds": 0.005031041997426655,
+      "scenario_id": "R-117",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "9df4154813564cee9f800417c72d9cf1",
+      "trace_id": "9df4154813564cee9f800417c72d9cf1",
+      "span_id": "53d891faa46f4c6ea4ad977245b44bfd",
+      "parent_span_id": "617010c9a47f41eabe041cbf0456daf4",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:31.872576+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-3",
+            "id": "of117a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "сыворотка",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-3",
+            "id": "of117b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "сыворотка",
+            "quantity": "30.000",
+            "unit_price_rub": "470.00",
+            "delivery_fee_rub": "600.00",
+            "delivery_date": "2026-11-09",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-22T15:20:31.878090+00:00",
+      "duration_seconds": 0.005547628999920562,
+      "scenario_id": "R-117",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "9df4154813564cee9f800417c72d9cf1",
+      "trace_id": "9df4154813564cee9f800417c72d9cf1",
+      "span_id": "fb7aedd039e242a382443fe61b612fa8",
+      "parent_span_id": "617010c9a47f41eabe041cbf0456daf4",
+      "operation": "calc_material_need",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:31.878539+00:00",
+      "arguments": {
+        "material": "сыворотка",
+        "date_from": "2026-11-01",
+        "date_to": "2026-11-15",
+        "as_of": "2026-11-01"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-3",
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-15",
+          "as_of": "2026-11-01",
+          "orders_to_review": [],
+          "materials": [
+            {
+              "material": "сыворотка",
+              "required_quantity": "16.000",
+              "prior_required_quantity": "0",
+              "inventory": {
+                "organization_id": "org-3",
+                "material": "сыворотка",
+                "quantity": "6.000",
+                "as_of": "2026-11-01"
+              },
+              "incoming_quantity": "0",
+              "incoming_orders": [],
+              "deficit": "10.000",
+              "first_shortage_date": "2026-11-10",
+              "consumption": [
+                {
+                  "appointment_id": "a117",
+                  "rule_id": 1,
+                  "service": "услуга по расписанию",
+                  "date": "2026-11-10",
+                  "count": 16,
+                  "units_per_appointment": "1.000",
+                  "quantity": "16.000"
+                }
+              ],
+              "timeline": [
+                {
+                  "date": "2026-11-10",
+                  "cumulative_need": "16.000",
+                  "cumulative_incoming": "0",
+                  "shortage": "10.000"
+                }
+              ],
+              "orders_to_review": []
+            }
+          ],
+          "excluded_appointment_ids": [],
+          "requires_order_review": false
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "compute",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T15:20:31.895835+00:00",
+      "duration_seconds": 0.01733417800278403,
+      "scenario_id": "R-117",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "9df4154813564cee9f800417c72d9cf1",
+      "trace_id": "9df4154813564cee9f800417c72d9cf1",
+      "span_id": "8580b542c39944c790efc9472f1c7420",
+      "parent_span_id": "617010c9a47f41eabe041cbf0456daf4",
+      "operation": "compare_suppliers",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:31.896339+00:00",
+      "arguments": {
+        "material": "сыворотка",
+        "quantity": "10.000",
+        "as_of": "2026-11-01",
+        "required_by": "2026-11-15"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-3",
+          "material": "сыворотка",
+          "quantity": "10.000",
+          "as_of": "2026-11-01",
+          "required_by": "2026-11-15",
+          "policy": {
+            "organization_id": "org-3",
+            "auto_order_limit_rub": "20000.00",
+            "monthly_budget_remaining_rub": "30000.00",
+            "approval_required_for_new_supplier": true,
+            "automatic_ordering_enabled": false,
+            "mandatory_human_approval": true
+          },
+          "offers": [
+            {
+              "offer": {
+                "organization_id": "org-3",
+                "id": "of117a",
+                "supplier_id": "s1",
+                "supplier_approved": true,
+                "material": "сыворотка",
+                "quantity": "30.000",
+                "unit_price_rub": "500.00",
+                "delivery_fee_rub": "300.00",
+                "delivery_date": "2026-11-07",
+                "confirmed": true,
+                "confirmed_quantity": null
+              },
+              "confirmed_available": "30.000",
+              "total_rub": "5300.00000",
+              "suitability": "requires_approval",
+              "reasons": [],
+              "approval_required": true,
+              "approval_reasons": [
+                "mandatory_human_approval"
+              ],
+              "missing_policy_fields": [],
+              "commercial_suitability": "eligible",
+              "automatic_ordering_check": "blocked",
+              "automatic_ordering_reasons": [
+                "automatic_ordering_disabled",
+                "approval_required"
+              ]
+            },
+            {
+              "offer": {
+                "organization_id": "org-3",
+                "id": "of117b",
+                "supplier_id": "s2",
+                "supplier_approved": true,
+                "material": "сыворотка",
+                "quantity": "30.000",
+                "unit_price_rub": "470.00",
+                "delivery_fee_rub": "600.00",
+                "delivery_date": "2026-11-09",
+                "confirmed": true,
+                "confirmed_quantity": null
+              },
+              "confirmed_available": "30.000",
+              "total_rub": "5300.00000",
+              "suitability": "requires_approval",
+              "reasons": [],
+              "approval_required": true,
+              "approval_reasons": [
+                "mandatory_human_approval"
+              ],
+              "missing_policy_fields": [],
+              "commercial_suitability": "eligible",
+              "automatic_ordering_check": "blocked",
+              "automatic_ordering_reasons": [
+                "automatic_ordering_disabled",
+                "approval_required"
+              ]
+            }
+          ],
+          "outcome": "offers_found",
+          "recommended_offer_id": "of117a"
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "compute",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T15:20:31.907039+00:00",
+      "duration_seconds": 0.010742339996795636,
+      "scenario_id": "R-117",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "9df4154813564cee9f800417c72d9cf1",
+      "trace_id": "9df4154813564cee9f800417c72d9cf1",
+      "span_id": "f7f4faea9491474baaa83a56c64898e1",
+      "parent_span_id": "617010c9a47f41eabe041cbf0456daf4",
+      "operation": "prepare_draft",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:31.907698+00:00",
+      "arguments": {
+        "offer_id": "of117a",
+        "material": "сыворотка",
+        "quantity": "10.000",
+        "as_of": "2026-11-01",
+        "required_by": "2026-11-15",
+        "need_from": "2026-11-01",
+        "operation_id": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:draft",
+        "idempotency_key": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:draft-key"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "id": "67de404f-63e5-48e8-9cc8-08161fd433dd",
+          "supplier_id": "s1",
+          "material": "сыворотка",
+          "quantity": "10.000",
+          "unit_price_rub": null,
+          "delivery_fee_rub": null,
+          "total_rub": "5300.00",
+          "eta": "2026-11-07",
+          "status": "draft",
+          "operation_id": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:draft",
+          "idempotency_key": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:draft-key"
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "local_write",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "operation_id": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:draft",
+        "idempotency_key": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:draft-key"
+      },
+      "ended_at": "2026-11-22T15:20:31.954623+00:00",
+      "duration_seconds": 0.04696605500066653,
+      "scenario_id": "R-117",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "9df4154813564cee9f800417c72d9cf1",
+      "trace_id": "9df4154813564cee9f800417c72d9cf1",
+      "span_id": "0f843bdce1214354878001301706c605",
+      "parent_span_id": "617010c9a47f41eabe041cbf0456daf4",
+      "operation": "request_approval",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:31.955492+00:00",
+      "arguments": {
+        "request_id": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:approval",
+        "order_id": "67de404f-63e5-48e8-9cc8-08161fd433dd",
+        "reason": "[redacted sha256:d8ee32bed2732fdaa4ee41c184b4bf1092c1e01ad5b3120f4af59e24f4785359]"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "id": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:approval",
+          "order_id": "67de404f-63e5-48e8-9cc8-08161fd433dd",
+          "reason": "[redacted sha256:d8ee32bed2732fdaa4ee41c184b4bf1092c1e01ad5b3120f4af59e24f4785359]",
+          "status": "pending",
+          "decision": null,
+          "decided_by": "[redacted]",
+          "created_at": "2026-11-01T09:00:00+03:00",
+          "decided_at": null
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "local_write",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "order_id": "67de404f-63e5-48e8-9cc8-08161fd433dd"
+      },
+      "ended_at": "2026-11-22T15:20:32.103631+00:00",
+      "duration_seconds": 0.14823400300520007,
+      "scenario_id": "R-117",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "9df4154813564cee9f800417c72d9cf1",
+      "trace_id": "9df4154813564cee9f800417c72d9cf1",
+      "span_id": "0ce3eee0a45042679485492581ddde48",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:32.104830+00:00",
+      "arguments": {
+        "action": "escalate",
+        "available": true,
+        "process_status": "waiting"
+      },
+      "result": {
+        "action": "escalate",
+        "available": true,
+        "process_status": "waiting"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:32.104886+00:00",
+      "duration_seconds": 0.00010084800305776298,
+      "scenario_id": "R-117",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "9df4154813564cee9f800417c72d9cf1",
+      "trace_id": "9df4154813564cee9f800417c72d9cf1",
+      "span_id": "02ada3e031fb4f559d053f613f09f523",
+      "parent_span_id": null,
+      "operation": "process_waiting",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:32.105172+00:00",
+      "arguments": {
+        "action": "escalate"
+      },
+      "result": {
+        "action": "escalate"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:32.105196+00:00",
+      "duration_seconds": 3.997499879915267e-05,
+      "scenario_id": "R-117",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "9df4154813564cee9f800417c72d9cf1",
+      "trace_id": "9df4154813564cee9f800417c72d9cf1",
+      "span_id": "617010c9a47f41eabe041cbf0456daf4",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-22T15:20:31.866815+00:00",
+      "arguments": null,
+      "result": {
+        "action": "escalate",
+        "text": "[redacted sha256:6ae993ee4e8fdc6037ef32c95db86788d560b944ae76d5786602291f01441dd3]",
+        "facts": {
+          "order": {
+            "id": "67de404f-63e5-48e8-9cc8-08161fd433dd",
+            "supplier_id": "s1",
+            "material": "сыворотка",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "5300.00",
+            "eta": "2026-11-07",
+            "status": "draft",
+            "operation_id": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:draft",
+            "idempotency_key": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:draft-key"
+          },
+          "approval": {
+            "id": "baseline:purchase:106cadbb7cece605097c636f9a604efa3e01ebaea0a801af8945f404a1d8337f:approval",
+            "order_id": "67de404f-63e5-48e8-9cc8-08161fd433dd",
+            "reason": "[redacted sha256:446302a4d008b77203f5ad2b8bd412c2e435d32c3a79d708063f51f44c3b6904]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T09:00:00+03:00",
+            "decided_at": null
+          },
+          "material": "сыворотка",
+          "quantity": "10.000",
+          "deficit": "10.000"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-22T15:20:32.105471+00:00",
+      "duration_seconds": 0.23868369499541586,
+      "scenario_id": "R-117",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "9df4154813564cee9f800417c72d9cf1",
+      "trace_id": "9df4154813564cee9f800417c72d9cf1",
+      "span_id": "0c81ec7de1bb4b1481bdfb364d2034ba",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:32.131055+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "waiting"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "waiting"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:32.131112+00:00",
+      "duration_seconds": 8.568200428271666e-05,
+      "scenario_id": "R-117",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-117",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

@@ -1,0 +1,92 @@
+{
+  "run_id": "96fa74b43b2848e69da2e74aaf5b6d44",
+  "scenario_id": "R-139",
+  "fixture_sha256": "6881deef50dd7413d5ecc6bac92c7d40241bc0ea1df7c7fa4a6933e132c5658c",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:26ec1136c20ff6ba596a9cd1e7325a9871c3ffc62c51654bdf29a48cc3a56a9f]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "96fa74b43b2848e69da2e74aaf5b6d44",
+      "trace_path": "harness_runs/96fa74b43b2848e69da2e74aaf5b6d44/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Техническая ошибка не позволяет безопасно продолжить операцию.",
+        "facts": {
+          "error": {
+            "code": "timeout",
+            "message": "Injected scenario failure",
+            "operation_id": null,
+            "idempotency_key": null,
+            "operation_outcome": "not_started"
+          }
+        },
+        "technical_status": "error",
+        "metadata": {},
+        "process_status": "error"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-5",
+            "id": "85d5bb9a-408e-4306-99b5-69b5a18c8121",
+            "operation_id": "baseline:purchase:15caed2b6eac59c67044b2ca08af1cb555d5d9d5320567ac700d9d70dc2d9552:draft",
+            "status": "draft",
+            "supplier_id": "s1",
+            "material": "полотенца одноразовые",
+            "quantity": "7.000",
+            "total_rub": "3800.00",
+            "idempotency_key": "baseline:purchase:15caed2b6eac59c67044b2ca08af1cb555d5d9d5320567ac700d9d70dc2d9552:draft-key",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.1372033760053455,
+      "tool_responses": {
+        "create_order": {
+          "error": "timeout"
+        }
+      },
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

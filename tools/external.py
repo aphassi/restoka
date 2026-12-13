@@ -4,9 +4,9 @@ import copy
 from datetime import date, datetime
 from hashlib import sha256
 import json
-import logging
 from threading import RLock
-from typing import Literal
+from typing import Literal, Protocol
+from structured_logging import log_event
 from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -130,6 +130,11 @@ class MessageDelivery(BaseModel):
 
 def _aware(value):
     return isinstance(value, datetime) and value.tzinfo is not None and value.utcoffset() is not None
+
+
+class MessageChannel(Protocol):
+    def send(self, org, key, request, now) -> MessageReceipt: ...
+    def lookup(self, org, key, request, now) -> MessageReceipt: ...
 
 
 class MockMessageChannel:
@@ -334,7 +339,9 @@ def _send_message(factory, org, *, purpose, destination, body, operation_id, now
             ):
                 raise ValueError("Delivery evidence is invalid or in the future")
         except Exception:
-            logging.getLogger(__name__).exception("Message channel returned no usable evidence")
+            log_event("tool.external_evidence_invalid", severity=30, component="tools.external",
+                      operation=purpose, error_code="operation_outcome_unknown",
+                      error_category="unknown_outcome", operation_outcome="unknown")
             receipt = MessageReceipt(operation_id=identity, status="unknown")
         with session_scope(factory) as session:
             session.scalar(select(Organization).where(Organization.id == org).with_for_update())
@@ -357,12 +364,17 @@ def _send_message(factory, org, *, purpose, destination, body, operation_id, now
         if not possible_effect:
             return ToolResult(ok=False, error=exc.error)
     except SQLAlchemyError:
-        logging.getLogger(__name__).exception("Message persistence failed")
+        log_event("state.operation_failed", severity=40, component="tools.external",
+                  operation=purpose, error_code="database_error", error_category="execution",
+                  state_operation="write", state_entity="business_events",
+                  transaction_outcome="unknown")
         if not possible_effect:
             return ToolResult(ok=False, error=ToolError(code=ToolErrorCode.DATABASE_ERROR,
                 message="Unable to persist message preparation", operation_outcome="failed"))
     except Exception:
-        logging.getLogger(__name__).exception("Unexpected message operation failure")
+        log_event("tool.internal_error", severity=40, component="tools.external",
+                  operation=purpose, error_code="internal_error", error_category="execution",
+                  operation_outcome="unknown")
         if not possible_effect:
             return ToolResult(ok=False, error=ToolError(code=ToolErrorCode.INTERNAL_ERROR,
                 message="Internal message operation failure", operation_outcome="failed"))
@@ -372,9 +384,9 @@ def _send_message(factory, org, *, purpose, destination, body, operation_id, now
 
 def send_supplier_message(
     factory: sessionmaker, organization_id: str, *, supplier_id: str, text: str,
-    operation_id: str, now: datetime, channel: MockMessageChannel,
+    operation_id: str, now: datetime, channel: MessageChannel,
 ) -> ToolResult[MessageDelivery]:
-    """Persist and send one supplier message through a trusted mock channel."""
+    """Persist and send one supplier message through a trusted channel."""
     return _send_message(factory, organization_id, purpose="supplier_message", destination=supplier_id,
                          body=text, operation_id=operation_id, now=now, channel=channel)
 

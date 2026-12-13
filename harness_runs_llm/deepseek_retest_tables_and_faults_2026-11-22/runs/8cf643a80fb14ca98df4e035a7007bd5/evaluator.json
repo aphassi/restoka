@@ -1,0 +1,103 @@
+{
+  "run_id": "8cf643a80fb14ca98df4e035a7007bd5",
+  "scenario_id": "R-053",
+  "fixture_sha256": "a0c2f2ac5082533f368e02c002e83bf142ac87355188727c323928bfd03b9f95",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "table",
+          "text": "[redacted sha256:db4a1afa0a48adfebcf6ffafd40a6902159f5487e32ae4a60b103235e571aabf]",
+          "format": "json_rows",
+          "table": [
+            {
+              "offer_id": "of53a",
+              "supplier_id": "s1",
+              "material": "ватные диски",
+              "available_quantity": 30,
+              "order_quantity": 7,
+              "unit_price_rub": 413,
+              "delivery_fee_rub": 200,
+              "delivery_date": "2026-11-07",
+              "confirmed": true
+            },
+            {
+              "offer_id": "of53b",
+              "supplier_id": "s2",
+              "material": "ватные диски",
+              "available_quantity": 30,
+              "order_quantity": 7,
+              "unit_price_rub": 393,
+              "delivery_fee_rub": 600,
+              "delivery_date": "2026-11-09",
+              "confirmed": true
+            }
+          ]
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "8cf643a80fb14ca98df4e035a7007bd5",
+      "trace_path": "harness_runs_llm/deepseek_retest_tables_and_faults_2026-11-22/runs/8cf643a80fb14ca98df4e035a7007bd5/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Сравнение по доставленному итогу для 7 шт. ватных дисков: у поставщика s1 (оффер of53a) — 7 × 413 ₽ + 200 ₽ доставка = 3091 ₽; у поставщика s2 (оффер of53b) — 7 × 393 ₽ + 600 ₽ доставка = 3351 ₽. Меньший доставленный итог у approved-поставщика s1: 3091 ₽ за 7 шт. Это только сравнение предложений; заказ не создавался и предложения не изменялись.",
+        "facts": {
+          "chosen_supplier": "s1",
+          "quantity": "7",
+          "delivered_total_rub": "3091",
+          "source_ids": [
+            "of53a",
+            "of53b"
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "facts_source": "attached_offer_table"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 4.35987812501844,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      },
+      "daily_review_records": []
+    }
+  ]
+}

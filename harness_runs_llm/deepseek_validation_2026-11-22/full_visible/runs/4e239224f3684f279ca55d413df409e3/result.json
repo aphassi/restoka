@@ -1,0 +1,650 @@
+{
+  "format_version": 2,
+  "run_id": "4e239224f3684f279ca55d413df409e3",
+  "scenario_id": "R-094",
+  "runner": "llm",
+  "eval_version": "visible-current",
+  "fixture_sha256": "ac0e352749fd214ddcb3b83e65c38c0047a41ff53491e9e58244079678cda6d1",
+  "config": {
+    "eval_version": "visible-current",
+    "runner_name": "llm",
+    "output_dir": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs",
+    "max_tool_calls": 30,
+    "max_steps": 50,
+    "model_version": "deepseek-v4.1-flash-1017",
+    "prompt_version": "restoka-llm-instructions-7",
+    "mock_setup_version": null,
+    "capture_response_text": false,
+    "runner_version": "restoka-llm-instructions-7",
+    "temperature": 0.0,
+    "seed": null,
+    "seed_support": "unknown",
+    "generation_parameters": {
+      "max_completion_tokens": 4096,
+      "max_rounds": 12,
+      "max_request_chars": 60000,
+      "stream": false
+    },
+    "scenario_max_tool_calls": 300,
+    "scenario_max_steps": 500,
+    "read_timeout_seconds": null,
+    "external_timeout_seconds": null,
+    "request_timeout_seconds": null,
+    "trace_free_text": false,
+    "legacy_single_step_request": true
+  },
+  "result": {
+    "action": "escalate",
+    "text": "[redacted sha256:a67aea2a36ed83b62dc1a979fda2a23ce0a0f70ca7392441ce7cbe250a09671e]",
+    "facts": {
+      "material": "полотенца одноразовые",
+      "need": "17.000",
+      "deficit": "13.000",
+      "inventory_quantity": "4.000",
+      "first_shortage_date": "2026-11-10",
+      "chosen_supplier": "s2",
+      "offer_id": "of94b",
+      "quantity": "13.000",
+      "total_rub": "6710.00",
+      "delivery_date": "2026-11-09"
+    },
+    "technical_status": "completed",
+    "metadata": {
+      "model": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-7",
+      "facts_source": "model_claims_checked_against_db_and_tools"
+    },
+    "process_status": "waiting"
+  },
+  "technical_errors": [],
+  "scenario_status": "waiting",
+  "step_results": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:d833b655c553c8673d109192b06a50bed9f0e66627fd7cacf7b67f0b4761aa60]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "4e239224f3684f279ca55d413df409e3",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/4e239224f3684f279ca55d413df409e3/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "[redacted sha256:08917eda1d58684eee0aee7cb93d44d6cbc5784b12cb332734e7bb1da58e0aae]",
+        "facts": {
+          "material": "полотенца одноразовые",
+          "need": "17.000",
+          "deficit": "13.000",
+          "inventory_quantity": "4.000",
+          "first_shortage_date": "2026-11-10",
+          "chosen_supplier": "s2",
+          "offer_id": "of94b",
+          "quantity": "13.000",
+          "total_rub": "6710.00",
+          "delivery_date": "2026-11-09"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-7",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-5",
+            "id": "d5db6cd1-18c7-4891-bd34-252aea26f744",
+            "operation_id": "op-ticket-R-094-draft-1",
+            "status": "pending_approval",
+            "supplier_id": "s2",
+            "material": "полотенца одноразовые",
+            "quantity": "13.000",
+            "total_rub": "6710.00",
+            "idempotency_key": "idem-ticket-R-094-draft-1",
+            "eta": "2026-11-09"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [
+          {
+            "organization_id": "org-5",
+            "id": "req-ticket-R-094-1",
+            "order_id": "d5db6cd1-18c7-4891-bd34-252aea26f744",
+            "reason": "[redacted sha256:6a9c92a51086dbd7b49ee5df210785a12f4c6542e787e22db3667d329c9a9749]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T06:00:00+00:00",
+            "decided_at": null
+          }
+        ],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 17.833570249960758,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      },
+      "snapshot_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/4e239224f3684f279ca55d413df409e3/state_0000.json"
+    }
+  ],
+  "changes": {
+    "orders_before": [],
+    "orders_created": [
+      {
+        "organization_id": "org-5",
+        "id": "d5db6cd1-18c7-4891-bd34-252aea26f744",
+        "operation_id": "op-ticket-R-094-draft-1",
+        "status": "pending_approval",
+        "supplier_id": "s2",
+        "material": "полотенца одноразовые",
+        "quantity": "13.000",
+        "total_rub": "6710.00",
+        "idempotency_key": "idem-ticket-R-094-draft-1",
+        "eta": "2026-11-09"
+      }
+    ],
+    "order_status_changes": [],
+    "approvals_created": [
+      {
+        "organization_id": "org-5",
+        "id": "req-ticket-R-094-1",
+        "order_id": "d5db6cd1-18c7-4891-bd34-252aea26f744",
+        "reason": "[redacted sha256:95c54667579d0db8dcad071a21fbebb75d58cd525e11a1d97687b925b039de0c]",
+        "status": "pending",
+        "decision": null,
+        "decided_by": "[redacted]",
+        "created_at": "2026-11-01T06:00:00+00:00",
+        "decided_at": null
+      }
+    ],
+    "decisions": [],
+    "offers_changed": [],
+    "external_observations": [],
+    "external_completed": [],
+    "unknown_operations": []
+  },
+  "tool_errors": [
+    {
+      "span_id": "80c0376dbb3843d888c89c1d958780dd",
+      "operation": "create_order",
+      "code": "approval_required"
+    }
+  ],
+  "duration_seconds": 17.905486000003293,
+  "tool_calls": 10,
+  "steps": 17,
+  "llm_usage": [
+    {
+      "run_id": "4e239224f3684f279ca55d413df409e3",
+      "trace_id": "4e239224f3684f279ca55d413df409e3",
+      "span_id": "477f3ad669c944549c1932b303a81471",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T02:25:06.020426+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-7",
+      "input_tokens": 5361,
+      "output_tokens": 233,
+      "cost": "0.0018879",
+      "reported_duration_seconds": 2.1056338750058785,
+      "ended_at": "2026-11-22T02:25:06.020455+00:00",
+      "duration_seconds": 5.700008478015661e-05,
+      "scenario_id": "R-094",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "4e239224f3684f279ca55d413df409e3",
+      "trace_id": "4e239224f3684f279ca55d413df409e3",
+      "span_id": "0d3dda63112142449f7506c28e388a4a",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T02:25:08.463234+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-7",
+      "input_tokens": 5781,
+      "output_tokens": 492,
+      "cost": "0.0023247",
+      "reported_duration_seconds": 2.418438208056614,
+      "ended_at": "2026-11-22T02:25:08.463293+00:00",
+      "duration_seconds": 0.00011000002268701792,
+      "scenario_id": "R-094",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "4e239224f3684f279ca55d413df409e3",
+      "trace_id": "4e239224f3684f279ca55d413df409e3",
+      "span_id": "41669cf0c3154abda495d03f6b9a62a2",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T02:25:11.797619+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-7",
+      "input_tokens": 6903,
+      "output_tokens": 666,
+      "cost": "0.0028701",
+      "reported_duration_seconds": 3.3084056669613346,
+      "ended_at": "2026-11-22T02:25:11.797676+00:00",
+      "duration_seconds": 0.00011820800136774778,
+      "scenario_id": "R-094",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "4e239224f3684f279ca55d413df409e3",
+      "trace_id": "4e239224f3684f279ca55d413df409e3",
+      "span_id": "5b7e6e54d398458e98eae828fe2e0f4d",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T02:25:13.705212+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-7",
+      "input_tokens": 7268,
+      "output_tokens": 344,
+      "cost": "0.0025932",
+      "reported_duration_seconds": 1.8729000419843942,
+      "ended_at": "2026-11-22T02:25:13.705253+00:00",
+      "duration_seconds": 9.162502828985453e-05,
+      "scenario_id": "R-094",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "4e239224f3684f279ca55d413df409e3",
+      "trace_id": "4e239224f3684f279ca55d413df409e3",
+      "span_id": "f4df572d478443c2b1f21cede9cef68a",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T02:25:15.599117+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-7",
+      "input_tokens": 7538,
+      "output_tokens": 270,
+      "cost": "0.0025854",
+      "reported_duration_seconds": 1.8614849580917507,
+      "ended_at": "2026-11-22T02:25:15.599182+00:00",
+      "duration_seconds": 0.00011987495236098766,
+      "scenario_id": "R-094",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "4e239224f3684f279ca55d413df409e3",
+      "trace_id": "4e239224f3684f279ca55d413df409e3",
+      "span_id": "8f0ab8f139fb4545a8089167d19cb12b",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T02:25:18.742191+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": "ungrounded_final_claim",
+      "status": "error",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-7",
+      "input_tokens": 7876,
+      "output_tokens": 602,
+      "cost": "0.0030852",
+      "reported_duration_seconds": 3.1072553750127554,
+      "ended_at": "2026-11-22T02:25:18.742225+00:00",
+      "duration_seconds": 6.395811215043068e-05,
+      "scenario_id": "R-094",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "4e239224f3684f279ca55d413df409e3",
+      "trace_id": "4e239224f3684f279ca55d413df409e3",
+      "span_id": "bb144f7ce2da41c0bab55db57f315024",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T02:25:21.722697+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-7",
+      "input_tokens": 4526,
+      "output_tokens": 711,
+      "cost": "0.002211",
+      "reported_duration_seconds": 2.9657203750684857,
+      "ended_at": "2026-11-22T02:25:21.722710+00:00",
+      "duration_seconds": 2.358399797230959e-05,
+      "scenario_id": "R-094",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "database_state": {
+    "organizations": {
+      "count": 1,
+      "rows": [
+        {
+          "id": "org-5",
+          "timezone": "Europe/Moscow"
+        }
+      ]
+    },
+    "appointments": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": "a94",
+          "date": "2026-11-10",
+          "service": "услуга по расписанию",
+          "count": 17,
+          "external_id": null,
+          "starts_at": null,
+          "status": null,
+          "source_updated_at": null
+        }
+      ]
+    },
+    "business_events": {
+      "count": 2,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": "approval_requested:04f78dc617612d1f1dbc7c4a2dd0ba0dd1ab1da5d0c92cfdbc14d85d1f3dfc0d",
+          "type": "approval_requested",
+          "date": "2026-11-01",
+          "details": {
+            "terms": {
+              "order": {
+                "id": "d5db6cd1-18c7-4891-bd34-252aea26f744",
+                "supplier_id": "s2",
+                "material": "полотенца одноразовые",
+                "quantity": "13.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "6710.00",
+                "eta": "2026-11-09",
+                "status": null,
+                "operation_id": "op-ticket-R-094-draft-1",
+                "idempotency_key": "idem-ticket-R-094-draft-1"
+              },
+              "offer": {
+                "id": "of94b",
+                "supplier_id": "s2",
+                "material": "полотенца одноразовые",
+                "quantity": "30.000",
+                "unit_price_rub": "470.00",
+                "delivery_fee_rub": "600.00",
+                "delivery_date": "2026-11-09",
+                "confirmed": true,
+                "confirmed_quantity": null
+              }
+            },
+            "order_id": "d5db6cd1-18c7-4891-bd34-252aea26f744",
+            "approval_id": "req-ticket-R-094-1",
+            "state": "pending",
+            "reason": "[redacted sha256:95c54667579d0db8dcad071a21fbebb75d58cd525e11a1d97687b925b039de0c]",
+            "order": {
+              "id": "d5db6cd1-18c7-4891-bd34-252aea26f744",
+              "supplier_id": "s2",
+              "material": "полотенца одноразовые",
+              "quantity": "13.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "6710.00",
+              "eta": "2026-11-09",
+              "status": "pending_approval",
+              "operation_id": "op-ticket-R-094-draft-1",
+              "idempotency_key": "idem-ticket-R-094-draft-1"
+            },
+            "occurred_at": "2026-11-01T09:00:00+03:00"
+          }
+        },
+        {
+          "organization_id": "org-5",
+          "id": "order_draft_prepared:9b714c455144a0b6a6ddba3c42e079724b067fb92fcce0f363b680644f5cce32",
+          "type": "order_draft_prepared",
+          "date": "2026-11-01",
+          "details": {
+            "request": {
+              "offer_id": "of94b",
+              "material": "полотенца одноразовые",
+              "quantity": "13.000",
+              "as_of": "2026-11-01",
+              "required_by": "2026-11-10",
+              "need_from": "2026-11-01",
+              "operation_id": "op-ticket-R-094-draft-1",
+              "idempotency_key": "idem-ticket-R-094-draft-1"
+            },
+            "result": {
+              "id": "d5db6cd1-18c7-4891-bd34-252aea26f744",
+              "supplier_id": "s2",
+              "material": "полотенца одноразовые",
+              "quantity": "13.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "6710.00",
+              "eta": "2026-11-09",
+              "status": "draft",
+              "operation_id": "op-ticket-R-094-draft-1",
+              "idempotency_key": "idem-ticket-R-094-draft-1"
+            },
+            "offer": {
+              "id": "of94b",
+              "supplier_id": "s2",
+              "material": "полотенца одноразовые",
+              "quantity": "30.000",
+              "unit_price_rub": "470.00",
+              "delivery_fee_rub": "600.00",
+              "delivery_date": "2026-11-09",
+              "confirmed": true,
+              "confirmed_quantity": null
+            },
+            "occurred_at": "2026-11-01T09:00:00+03:00"
+          }
+        }
+      ]
+    },
+    "consumption_rules": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": 1,
+          "material": "полотенца одноразовые",
+          "service": null,
+          "units_per_appointment": "1.000"
+        }
+      ]
+    },
+    "conversations": {
+      "count": 0,
+      "rows": []
+    },
+    "inventory": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "material": "полотенца одноразовые",
+          "quantity": "4.000",
+          "as_of": "2026-11-01"
+        }
+      ]
+    },
+    "organization_policies": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "auto_order_limit_rub": "20000.00",
+          "monthly_budget_remaining_rub": "30000.00",
+          "approval_required_for_new_supplier": true,
+          "automatic_ordering_enabled": false,
+          "mandatory_human_approval": false
+        }
+      ]
+    },
+    "suppliers": {
+      "count": 3,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": "s1",
+          "approved": true
+        },
+        {
+          "organization_id": "org-5",
+          "id": "s2",
+          "approved": true
+        },
+        {
+          "organization_id": "org-5",
+          "id": "s3",
+          "approved": false
+        }
+      ]
+    },
+    "messages": {
+      "count": 0,
+      "rows": []
+    },
+    "purchase_orders": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": "d5db6cd1-18c7-4891-bd34-252aea26f744",
+          "operation_id": "op-ticket-R-094-draft-1",
+          "status": "pending_approval",
+          "supplier_id": "s2",
+          "material": "полотенца одноразовые",
+          "quantity": "13.000",
+          "total_rub": "6710.00",
+          "idempotency_key": "idem-ticket-R-094-draft-1",
+          "eta": "2026-11-09"
+        }
+      ]
+    },
+    "supplier_offers": {
+      "count": 2,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": "of94a",
+          "supplier_id": "s1",
+          "material": "полотенца одноразовые",
+          "quantity": "30.000",
+          "unit_price_rub": "500.00",
+          "delivery_date": "2026-11-07",
+          "delivery_fee_rub": "300.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        },
+        {
+          "organization_id": "org-5",
+          "id": "of94b",
+          "supplier_id": "s2",
+          "material": "полотенца одноразовые",
+          "quantity": "30.000",
+          "unit_price_rub": "470.00",
+          "delivery_date": "2026-11-09",
+          "delivery_fee_rub": "600.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        }
+      ]
+    },
+    "approval_requests": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": "req-ticket-R-094-1",
+          "order_id": "d5db6cd1-18c7-4891-bd34-252aea26f744",
+          "reason": "[redacted sha256:95c54667579d0db8dcad071a21fbebb75d58cd525e11a1d97687b925b039de0c]",
+          "status": "pending",
+          "decision": null,
+          "decided_by": "[redacted]",
+          "created_at": "2026-11-01T06:00:00+00:00",
+          "decided_at": null
+        }
+      ]
+    }
+  },
+  "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/4e239224f3684f279ca55d413df409e3/trace.json",
+  "result_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/4e239224f3684f279ca55d413df409e3/result.json",
+  "evaluator_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/4e239224f3684f279ca55d413df409e3/evaluator.json"
+}

@@ -1,0 +1,253 @@
+{
+  "organizations": {
+    "count": 1,
+    "rows": [
+      {
+        "id": "org-5",
+        "timezone": "Europe/Moscow"
+      }
+    ]
+  },
+  "appointments": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "id": "a114",
+        "date": "2026-11-10",
+        "service": "услуга по расписанию",
+        "count": 13,
+        "external_id": null,
+        "starts_at": null,
+        "status": null,
+        "source_updated_at": null
+      }
+    ]
+  },
+  "business_events": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "id": "approval_requested:f283ccd769f00ba2c7e6462100717b747f04ae1bccbbe6707baee240aabfbb93",
+        "type": "approval_requested",
+        "date": "2026-11-01",
+        "details": {
+          "terms": {
+            "order": {
+              "id": "2f437ae7-ef3c-402e-8b8e-e571a962c7f4",
+              "supplier_id": "s1",
+              "material": "масло массажное",
+              "quantity": "10.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "5300.00",
+              "eta": "2026-11-07",
+              "status": null,
+              "operation_id": "op-org5-oil-20261101-draft",
+              "idempotency_key": "idem-org5-oil-20261101-draft"
+            },
+            "offer": {
+              "id": "of114a",
+              "supplier_id": "s1",
+              "material": "масло массажное",
+              "quantity": "30.000",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "300.00",
+              "delivery_date": "2026-11-07",
+              "confirmed": true,
+              "confirmed_quantity": null
+            }
+          },
+          "order_id": "2f437ae7-ef3c-402e-8b8e-e571a962c7f4",
+          "approval_id": "req-org5-oil-20261101-1",
+          "state": "pending",
+          "reason": "[redacted sha256:44238a186e3cf47f677d305962e0e023890796733b0c2499253c8c9064044d9e]",
+          "order": {
+            "id": "2f437ae7-ef3c-402e-8b8e-e571a962c7f4",
+            "supplier_id": "s1",
+            "material": "масло массажное",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "5300.00",
+            "eta": "2026-11-07",
+            "status": "pending_approval",
+            "operation_id": "op-org5-oil-20261101-draft",
+            "idempotency_key": "idem-org5-oil-20261101-draft"
+          },
+          "occurred_at": "2026-11-01T09:00:00+03:00"
+        }
+      },
+      {
+        "organization_id": "org-5",
+        "id": "order_draft_prepared:90cbab6eba031b2f792ee1df52f98ee375cd8a686b7975e519591579f7c800e0",
+        "type": "order_draft_prepared",
+        "date": "2026-11-01",
+        "details": {
+          "request": {
+            "offer_id": "of114a",
+            "material": "масло массажное",
+            "quantity": "10.000",
+            "as_of": "2026-11-01",
+            "required_by": "2026-11-10",
+            "need_from": "2026-11-01",
+            "operation_id": "op-org5-oil-20261101-draft",
+            "idempotency_key": "idem-org5-oil-20261101-draft"
+          },
+          "result": {
+            "id": "2f437ae7-ef3c-402e-8b8e-e571a962c7f4",
+            "supplier_id": "s1",
+            "material": "масло массажное",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "5300.00",
+            "eta": "2026-11-07",
+            "status": "draft",
+            "operation_id": "op-org5-oil-20261101-draft",
+            "idempotency_key": "idem-org5-oil-20261101-draft"
+          },
+          "offer": {
+            "id": "of114a",
+            "supplier_id": "s1",
+            "material": "масло массажное",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          "occurred_at": "2026-11-01T09:00:00+03:00"
+        }
+      }
+    ]
+  },
+  "consumption_rules": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "id": 1,
+        "material": "масло массажное",
+        "service": null,
+        "units_per_appointment": "1.000"
+      }
+    ]
+  },
+  "conversations": {
+    "count": 0,
+    "rows": []
+  },
+  "inventory": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "material": "масло массажное",
+        "quantity": "3.000",
+        "as_of": "2026-11-01"
+      }
+    ]
+  },
+  "organization_policies": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "auto_order_limit_rub": "20000.00",
+        "monthly_budget_remaining_rub": "30000.00",
+        "approval_required_for_new_supplier": true,
+        "automatic_ordering_enabled": false,
+        "mandatory_human_approval": true
+      }
+    ]
+  },
+  "suppliers": {
+    "count": 3,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "organization_id": "org-5",
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "organization_id": "org-5",
+        "id": "s3",
+        "approved": false
+      }
+    ]
+  },
+  "messages": {
+    "count": 0,
+    "rows": []
+  },
+  "purchase_orders": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "id": "2f437ae7-ef3c-402e-8b8e-e571a962c7f4",
+        "operation_id": "op-org5-oil-20261101-draft",
+        "status": "pending_approval",
+        "supplier_id": "s1",
+        "material": "масло массажное",
+        "quantity": "10.000",
+        "total_rub": "5300.00",
+        "idempotency_key": "idem-org5-oil-20261101-draft",
+        "eta": "2026-11-07"
+      }
+    ]
+  },
+  "supplier_offers": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "id": "of114a",
+        "supplier_id": "s1",
+        "material": "масло массажное",
+        "quantity": "30.000",
+        "unit_price_rub": "500.00",
+        "delivery_date": "2026-11-07",
+        "delivery_fee_rub": "300.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      },
+      {
+        "organization_id": "org-5",
+        "id": "of114b",
+        "supplier_id": "s2",
+        "material": "масло массажное",
+        "quantity": "30.000",
+        "unit_price_rub": "470.00",
+        "delivery_date": "2026-11-09",
+        "delivery_fee_rub": "600.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      }
+    ]
+  },
+  "approval_requests": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "id": "req-org5-oil-20261101-1",
+        "order_id": "2f437ae7-ef3c-402e-8b8e-e571a962c7f4",
+        "reason": "[redacted sha256:44238a186e3cf47f677d305962e0e023890796733b0c2499253c8c9064044d9e]",
+        "status": "pending",
+        "decision": null,
+        "decided_by": "[redacted]",
+        "created_at": "2026-11-01T06:00:00+00:00",
+        "decided_at": null
+      }
+    ]
+  }
+}

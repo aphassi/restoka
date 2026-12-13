@@ -1,0 +1,119 @@
+{
+  "run_id": "d1d78d7e7dfa42c68ea0df06a0ed9f0a",
+  "scenario_id": "R-115",
+  "fixture_sha256": "29e928d2815e51c6564f8cbfb9f96ba83205c6f397e551bc7ffe63eea21c81fc",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:9c375460232b3052fceb885a14db70d21d754c6513606b135ad952cb07fe55fc]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "d1d78d7e7dfa42c68ea0df06a0ed9f0a",
+      "trace_path": "harness_runs/d1d78d7e7dfa42c68ea0df06a0ed9f0a/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Черновик создан и передан управляющему на согласование.",
+        "facts": {
+          "order": {
+            "id": "9a893444-3995-41a4-8e42-e717108ccf34",
+            "supplier_id": "s1",
+            "material": "гель",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "5300.00",
+            "eta": "2026-11-07",
+            "status": "draft",
+            "operation_id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft",
+            "idempotency_key": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft-key"
+          },
+          "approval": {
+            "id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:approval",
+            "order_id": "9a893444-3995-41a4-8e42-e717108ccf34",
+            "reason": "automatic_ordering_disabled",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T09:00:00+03:00",
+            "decided_at": null
+          },
+          "material": "гель",
+          "quantity": "10.000",
+          "deficit": "10.000"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-1",
+            "id": "9a893444-3995-41a4-8e42-e717108ccf34",
+            "operation_id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft",
+            "status": "pending_approval",
+            "supplier_id": "s1",
+            "material": "гель",
+            "quantity": "10.000",
+            "total_rub": "5300.00",
+            "idempotency_key": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft-key",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [
+          {
+            "organization_id": "org-1",
+            "id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:approval",
+            "order_id": "9a893444-3995-41a4-8e42-e717108ccf34",
+            "reason": "[redacted sha256:6792c274e120f877ef49e223bab2a35b9b5eeb86b14e62bfb00406c0ad7f3749]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T06:00:00+00:00",
+            "decided_at": null
+          }
+        ],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.1493600690000676,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

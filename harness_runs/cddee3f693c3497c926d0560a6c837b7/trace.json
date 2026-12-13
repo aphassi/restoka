@@ -1,0 +1,208 @@
+{
+  "format_version": 1,
+  "run_id": "cddee3f693c3497c926d0560a6c837b7",
+  "trace_id": "cddee3f693c3497c926d0560a6c837b7",
+  "spans": [
+    {
+      "run_id": "cddee3f693c3497c926d0560a6c837b7",
+      "trace_id": "cddee3f693c3497c926d0560a6c837b7",
+      "span_id": "8562c0fcac5b44d5b0c29e4ffd52f295",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:25:42.699764+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:25:42.699836+00:00",
+      "duration_seconds": 9.718799992697313e-05,
+      "scenario_id": "R-020",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "cddee3f693c3497c926d0560a6c837b7",
+      "trace_id": "cddee3f693c3497c926d0560a6c837b7",
+      "span_id": "d6af044339c04bb1ad2a6cd99b99e474",
+      "parent_span_id": "15ccb55b31544cbe96d3efd979fac188",
+      "operation": "get_inventory",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:25:42.700291+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-1",
+            "material": "маски косметические",
+            "quantity": "4.000",
+            "as_of": "2026-11-01"
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-21T12:25:42.704593+00:00",
+      "duration_seconds": 0.004321867000044222,
+      "scenario_id": "R-020",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "cddee3f693c3497c926d0560a6c837b7",
+      "trace_id": "cddee3f693c3497c926d0560a6c837b7",
+      "span_id": "4c8d988d9d6d4619b71265aa8ab16614",
+      "parent_span_id": "15ccb55b31544cbe96d3efd979fac188",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:25:42.704818+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-1",
+            "id": "of20a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "маски косметические",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-1",
+            "id": "of20b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "маски косметические",
+            "quantity": "30.000",
+            "unit_price_rub": "470.00",
+            "delivery_fee_rub": "600.00",
+            "delivery_date": "2026-11-09",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-21T12:25:42.711075+00:00",
+      "duration_seconds": 0.006290339000088352,
+      "scenario_id": "R-020",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "cddee3f693c3497c926d0560a6c837b7",
+      "trace_id": "cddee3f693c3497c926d0560a6c837b7",
+      "span_id": "e4220bed04244eadb331b859e9ea094b",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:25:42.711565+00:00",
+      "arguments": {
+        "action": "clarify",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "clarify",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:25:42.711613+00:00",
+      "duration_seconds": 8.158199989338755e-05,
+      "scenario_id": "R-020",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "cddee3f693c3497c926d0560a6c837b7",
+      "trace_id": "cddee3f693c3497c926d0560a6c837b7",
+      "span_id": "15ccb55b31544cbe96d3efd979fac188",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-21T12:25:42.700016+00:00",
+      "arguments": null,
+      "result": {
+        "action": "clarify",
+        "text": "[redacted sha256:835e0e4138e55d562169e25f79f0463487264a439e03842adeda4bd819e35d1f]",
+        "facts": {
+          "materials": [
+            "маски косметические"
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-21T12:25:42.711834+00:00",
+      "duration_seconds": 0.01182976699988103,
+      "scenario_id": "R-020",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "cddee3f693c3497c926d0560a6c837b7",
+      "trace_id": "cddee3f693c3497c926d0560a6c837b7",
+      "span_id": "4beaf3f83737445f96c280c701563f54",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:25:42.731815+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:25:42.731874+00:00",
+      "duration_seconds": 8.922100005293032e-05,
+      "scenario_id": "R-020",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-020",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

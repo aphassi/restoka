@@ -23,9 +23,13 @@ from .contracts import (RunConfig, RunContext, RunResult, EventRequest, StepLimi
 from .gateway import MockServices, ToolGateway, ScenarioBudget
 from .events import (apply_event, processed_event_result, record_event_processed,
                      HistoryAccess)
-from .evidence import snapshot, business_changes, StateAccess
+from .evidence import snapshot, business_changes, state_metrics, StateAccess
 from .trace import TraceCollector, json_value, safe_value
 from tools.external import MockOrderSender, MockMessageChannel, MockSupplierInbox
+from structured_logging import log_event
+from replay.contracts import ScenarioPayload
+from replay.errors import ReplayAbort
+from replay.runtime import RecordingSession, bind_session
 
 
 class EventReferenceError(ValueError):
@@ -80,11 +84,13 @@ def _resolve_event_reference(event, bindings):
 
 class ScenarioRunner:
     def __init__(self, database_url=None, *, configure_mocks=None, configure_adapters=None,
-                 runner_factory=None):
+                 runner_factory=None, replay_prompt_blocks=None, replay_session=None):
         self._database_url = database_url
         self._configure_mocks = configure_mocks
         self._configure_adapters = configure_adapters
         self._runner_factory = runner_factory
+        self._replay_prompt_blocks = copy.deepcopy(replay_prompt_blocks or {})
+        self._replay_session = replay_session
 
     def run(self, scenario, config: RunConfig, runner):
         """Synchronous entry point; use arun inside an existing event loop."""
@@ -101,8 +107,13 @@ class ScenarioRunner:
         if legacy:
             scenario_id = str(scenario["id"])
             fixture = copy.deepcopy(scenario["fixture"])
+            incoming = copy.deepcopy(scenario["input"])
+            statement = fixture.get("supplier_message")
+            if (isinstance(incoming, dict) and incoming.get("kind") == "supplier_message"
+                    and isinstance(statement, str) and statement.strip()):
+                incoming["text"] = statement
             events = [ScenarioEvent(event_id="initial", at=datetime.fromisoformat(fixture["now"]),
-                                    kind="user_message", input=copy.deepcopy(scenario["input"]))]
+                                    kind="user_message", input=incoming)]
         else:
             definition = scenario if isinstance(scenario, MultiStepScenario) else MultiStepScenario.model_validate({
                 "scenario_id": scenario.get("scenario_id", scenario.get("id")),
@@ -117,6 +128,26 @@ class ScenarioRunner:
         directory = config.output_dir / run_id
         directory.mkdir(parents=True, exist_ok=False, mode=0o700)
         directory.chmod(0o700)
+
+        scenario_payload = ScenarioPayload(
+            legacy=legacy, scenario_id=scenario_id, fixture=copy.deepcopy(fixture),
+            events=[event.model_dump(mode="json") for event in events],
+            legacy_input=(copy.deepcopy(scenario.get("input")) if legacy else None),
+        )
+        recording = None
+        if config.record_replay:
+            if config.replay_source_split != "visible":
+                raise ValueError("Replay recording requires a visible synthetic eval scenario")
+            recording = RecordingSession(
+                directory / "replay.json", run_id=run_id, scenario=scenario_payload,
+                run_config=config.model_dump(mode="json"), runner=runner,
+                prompt_blocks=self._replay_prompt_blocks, fixture_sha256=fixture_hash,
+            )
+        replay_session = recording or self._replay_session
+        from evaluation.run_source import classify
+        run_source = classify(config.runner_name, config.generation_parameters.get("run_source"),
+                              [config.model_version], replay=self._replay_session is not None)
+        origin = {"runner": config.runner_name, "source": run_source}
     
         result_path, evaluator_path = directory / "result.json", directory / "evaluator.json"
         schema = "restoka_run_" + uuid4().hex
@@ -158,9 +189,14 @@ class ScenarioRunner:
             bindings = {}
         
             for index, event in enumerate(events):
-                trace = TraceCollector(run_id=run_id, trace_id=run_id if legacy else uuid4().hex,
+                replay_aborted = False
+                replay_metadata = (replay_session.telemetry_metadata(event.event_id)
+                                   if replay_session is not None and hasattr(replay_session, "telemetry_metadata") else None)
+                trace = TraceCollector(run_id=run_id,
                     scenario_id=scenario_id, event_id=event.event_id,
-                    process_id=event.process_id, conversation_id=event.conversation_id, free_text=config.trace_free_text)
+                    process_id=event.process_id, conversation_id=event.conversation_id,
+                    organization_id=runtime.organization_id, user_id=event.user_id,
+                    free_text=config.trace_free_text, replay_metadata=replay_metadata)
                 trace_path = directory / ("trace.json" if legacy else f"trace_{index:04d}.json")
                 before = state
                 gateway = None
@@ -168,14 +204,29 @@ class ScenarioRunner:
                 step_started = perf_counter()
                 result = RunResult(technical_status="error", process_status="error")
                 duplicate = replayed = runner_finished = False
-                trace.event("event_received", event_id=event.event_id, event_type=event.kind,
-                            scenario_time=event.at, step_id=index)
-            
-                with trace.span("runner.run", kind="run") as root:
+                with trace.span("runner.run", kind="run", telemetry_input={
+                        "event_type": event.kind, "step_id": index, **origin}) as root:
+                    log_event("event.processing_started", run_id=run_id, component="scenario_runner",
+                              operation="runner.run", step_id=index)
+                    trace.event("event_received", event_id=event.event_id, event_type=event.kind,
+                                scenario_time=event.at, step_id=index)
                     try:
                         event = _resolve_event_reference(event, bindings)
                         if not legacy:
-                            duplicate = apply_event(factory, runtime.organization_id, event, mocks)
+                            with trace.span("state.apply_event", kind="state",
+                                            telemetry_input={"event_type": event.kind}) as observed:
+                                observed.update(state_operation="insert", state_entity="business_events")
+                                duplicate = apply_event(factory, runtime.organization_id, event, mocks)
+                                observed.update(affected_count=0 if duplicate else 1,
+                                                transaction_outcome="committed")
+                                observed["telemetry_output"] = {"duplicate": duplicate,
+                                    "status": "ok", "affected_count": 0 if duplicate else 1,
+                                    "transaction_outcome": "committed"}
+                                log_event("state.operation_completed", run_id=run_id,
+                                    component="state", operation="state.apply_event",
+                                    state_operation="insert", state_entity="business_events",
+                                    affected_count=0 if duplicate else 1, transaction_outcome="committed",
+                                    duplicate=duplicate)
                             trace.event("event_applied", duplicate=duplicate, event_type=event.kind)
                             if not duplicate and event.mocks and event.mocks.tool_responses is not None:
                                 responses = copy.deepcopy(event.mocks.tool_responses)
@@ -195,7 +246,6 @@ class ScenarioRunner:
                                 self._configure_adapters(mocks, MappingProxyType(allowed))
                             step_runtime = replace(runtime, now=event.at, tool_responses=copy.deepcopy(responses))
                             gateway = ToolGateway(factory, step_runtime, mocks, trace, config, budget=budget)
-                            gateway.parent_span_id = root["span_id"]
 
                             history = HistoryAccess(factory, runtime.organization_id, event, trace) if event.conversation_id else None
                             context = RunContext(runtime.organization_id, event.at, runtime.timezone, gateway, trace,
@@ -230,11 +280,19 @@ class ScenarioRunner:
 
                             executor = self._runner_factory() if self._runner_factory else runner
 
-                            returned = executor.run(request, context)
-                            if isawaitable(returned):
-                                remaining = None if config.request_timeout_seconds is None else max(
-                                    0.0, config.request_timeout_seconds - (perf_counter() - gateway.started))
-                                returned = await asyncio.wait_for(returned, remaining) if remaining is not None else await returned
+                            if replay_session is None:
+                                returned = executor.run(request, context)
+                                if isawaitable(returned):
+                                    remaining = None if config.request_timeout_seconds is None else max(
+                                        0.0, config.request_timeout_seconds - (perf_counter() - gateway.started))
+                                    returned = await asyncio.wait_for(returned, remaining) if remaining is not None else await returned
+                            else:
+                                with bind_session(replay_session, event.event_id):
+                                    returned = executor.run(request, context)
+                                    if isawaitable(returned):
+                                        remaining = None if config.request_timeout_seconds is None else max(
+                                            0.0, config.request_timeout_seconds - (perf_counter() - gateway.started))
+                                        returned = await asyncio.wait_for(returned, remaining) if remaining is not None else await returned
 
                             result = RunResult.model_validate(returned.model_dump() if isinstance(returned, RunResult) else returned)
                             result.model_dump_json()
@@ -254,6 +312,10 @@ class ScenarioRunner:
                     except asyncio.CancelledError:
                         result = RunResult(technical_status="cancelled", process_status="error")
                         step_errors.append({"stage": "runner", "code": "cancelled"})
+                    except ReplayAbort as error:
+                        replay_aborted = True
+                        result = RunResult(technical_status="error", process_status="error")
+                        step_errors.append({"stage": "replay", "code": error.category})
                     except Exception:
                         result = RunResult(technical_status="error", process_status="error")
                         step_errors.append({"stage": "runner_or_event", "code": "execution_error"})
@@ -270,35 +332,70 @@ class ScenarioRunner:
                     if result.process_status == "waiting":
                         trace.event("process_waiting", action=result.action)
                     
-                    root.update(status=result.technical_status, result=result.model_dump(mode="json"))
-                
-                try:
-                    state = snapshot(scoped)
-                except Exception:
-                    state = None
-                    step_errors.append({"stage": "snapshot", "code": "snapshot_error"})
-                    result = result.model_copy(update={"technical_status": "error", "process_status": "error"})
-
-                if not legacy and runner_finished:
                     try:
-                        processed_id, processed_details = record_event_processed(
-                            factory, runtime.organization_id, event, result)
-                        if state is not None:
-                            for row in state["business_events"]["rows"]:
-                                if row["id"] == processed_id:
-                                    row["details"] = processed_details
-                                    break
-                        trace.event("event_processed", replayed=False)
+                        with trace.span("state.snapshot", kind="state") as observed:
+                            observed.update(state_operation="read", state_entity="business_state",
+                                            transaction_outcome="not_applicable")
+                            state = snapshot(scoped)
+                            counts = {table: info["count"] for table, info in state.items()}
+                            observed.update(record_count=sum(counts.values()))
+                            observed["telemetry_output"] = {"status": "ok", "state_table_counts": counts,
+                                "record_count": sum(counts.values()), "transaction_outcome": "not_applicable"}
                     except Exception:
+                        state = None
+                        step_errors.append({"stage": "snapshot", "code": "snapshot_error"})
                         result = result.model_copy(update={"technical_status": "error", "process_status": "error"})
-                        step_errors.append({"stage": "event_processing_evidence", "code": "persistence_error"})
 
-                root.update(status=result.technical_status, result=result.model_dump(mode="json"))
-                trace.event("final_status", technical_status=result.technical_status, process_status=result.process_status)
+                    if not legacy and runner_finished:
+                        try:
+                            with trace.span("state.mark_event_processed", kind="state",
+                                            telemetry_input={"table": "business_events"}) as observed:
+                                observed.update(state_operation="update", state_entity="business_events")
+                                processed_id, processed_details = record_event_processed(
+                                    factory, runtime.organization_id, event, result)
+                                observed.update(affected_count=1, transaction_outcome="committed")
+                                observed["telemetry_output"] = {"processing_state": "processed", "status": "ok",
+                                    "affected_count": 1, "transaction_outcome": "committed"}
+                                log_event("state.operation_completed", run_id=run_id,
+                                    component="state", operation="state.mark_event_processed",
+                                    state_operation="update", state_entity="business_events",
+                                    affected_count=1, transaction_outcome="committed")
+                            if state is not None:
+                                for row in state["business_events"]["rows"]:
+                                    if row["id"] == processed_id:
+                                        row["details"] = processed_details
+                                        break
+                            trace.event("event_processed", replayed=False)
+                        except Exception:
+                            result = result.model_copy(update={"technical_status": "error", "process_status": "error"})
+                            step_errors.append({"stage": "event_processing_evidence", "code": "persistence_error"})
+
+                    changes = business_changes(before, state) if state is not None else None
+                    metrics, metric_attributes = state_metrics(before, state)
+                    root.update(status=result.technical_status, result=result.model_dump(mode="json"),
+                        error_code=step_errors[-1]["code"] if step_errors else None,
+                        telemetry_metrics=metric_attributes,
+                        telemetry_output={"action": result.action, "process_status": result.process_status,
+                            "steps": gateway.steps if gateway is not None else 0,
+                            "tool_calls": gateway.calls if gateway is not None else 0,
+                            "state_changes": {key: len(rows) for key, rows in (changes or {}).items()
+                                              if key not in ("orders_before", "unknown_operations")},
+                            **metrics})
+                    if replay_session is not None and hasattr(replay_session, "divergences"):
+                        divergence = replay_session.divergences[0] if replay_session.divergences else None
+                        root.update(replay_status="diverged" if divergence else "completed",
+                                    replay_divergence_kind=divergence.get("category") if divergence else None)
+                    trace.event("final_status", technical_status=result.technical_status, process_status=result.process_status)
+                    log_event("event.processing_completed", severity=20 if result.technical_status == "completed" else 30,
+                              run_id=run_id, component="scenario_runner", operation="runner.run",
+                              error_code=step_errors[-1]["code"] if step_errors else None,
+                              technical_status=result.technical_status,
+                              process_status=result.process_status, step_id=index)
                 trace.save(trace_path)
+                if replay_session is not None:
+                    replay_session.record_trace(event.event_id, trace.trace_id)
             
                 all_spans.extend(trace.spans)
-                changes = business_changes(before, state) if state is not None else None
                 if state is not None:
                     bindings[event.event_id] = _created_bindings(before, state)
 
@@ -340,13 +437,17 @@ class ScenarioRunner:
 
                 if result.technical_status == "cancelled":
                     break
+                if replay_aborted:
+                    break
         except Exception:
             errors.append({"stage": "setup", "code": "setup_error"})
 
             fallback = TraceCollector(run_id=run_id, scenario_id=scenario_id, event_id="setup")
-            fallback.event("event_received", phase="setup")
-            fallback.event("decision", action=None, available=False)
-            fallback.event("final_status", technical_status="error")
+            with fallback.span("runner.run", kind="run", telemetry_input={"phase": "setup", **origin}) as root:
+                root.update(status="error", error_code="setup_error")
+                fallback.event("event_received", phase="setup")
+                fallback.event("decision", action=None, available=False)
+                fallback.event("final_status", technical_status="error")
             fallback_path = directory / "trace.json"
             fallback.save(fallback_path)
 
@@ -367,15 +468,27 @@ class ScenarioRunner:
 
         failed = errors or any(s["result"]["technical_status"] != "completed" for s in step_records)
         record = dict(format_version=2, run_id=run_id, scenario_id=scenario_id,
-            runner=config.runner_name, eval_version=config.eval_version, fixture_sha256=fixture_hash,
+            runner=config.runner_name, run_source=run_source, eval_version=config.eval_version, fixture_sha256=fixture_hash,
             config=json_value(config), result=json_value(result), technical_errors=errors,
             scenario_status="error" if failed else result.process_status,
             step_results=step_records, changes=business_changes(initial,state) if state is not None else None,
             tool_errors=[dict(span_id=s["span_id"], operation=s["operation"], code=s["error_code"])
                          for s in all_spans if s["kind"]=="tool" and s["error_code"]],
             duration_seconds=perf_counter()-started, tool_calls=budget.calls, steps=budget.steps,
-            llm_usage=[s for s in all_spans if s["kind"]=="llm"], database_state=state,
+            llm_usage=[{key: value for key, value in span.items() if key != "synthetic_io"}
+                       for span in all_spans if span["kind"] == "llm"], database_state=state,
             trace_path=step_records[-1]["trace_path"], result_path=str(result_path), evaluator_path=str(evaluator_path))
+
+        if replay_session is not None and hasattr(replay_session, "set_actual_outcome"):
+            replay_session.set_actual_outcome(final_result=json_value(result),
+                event_results=[entry["result"] for entry in private_results],
+                business_state=state, changes=business_changes(initial, state) if state is not None else None)
+
+        if recording is not None:
+            recording.finalize(final_result=json_value(result),
+                event_results=[entry["result"] for entry in private_results],
+                business_state=state, changes=business_changes(initial, state) if state is not None else None)
+            record["replay_path"] = str(recording.path)
         
         # The evaluator artifact is separate and owner-only. It retains the actual
         # answer; the diagnostic result and traces remain redacted by default.

@@ -1,0 +1,185 @@
+{
+  "format_version": 1,
+  "run_id": "cdbc103b8efe4318b4f55a85912cdd13",
+  "trace_id": "cdbc103b8efe4318b4f55a85912cdd13",
+  "spans": [
+    {
+      "run_id": "cdbc103b8efe4318b4f55a85912cdd13",
+      "trace_id": "cdbc103b8efe4318b4f55a85912cdd13",
+      "span_id": "1a41f22d364a4427bb745ef6e29c0f74",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:38.226141+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:38.226222+00:00",
+      "duration_seconds": 0.00010837800073204562,
+      "scenario_id": "R-143",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "cdbc103b8efe4318b4f55a85912cdd13",
+      "trace_id": "cdbc103b8efe4318b4f55a85912cdd13",
+      "span_id": "b11c71f95f93420ea6bdee906c4acc6f",
+      "parent_span_id": null,
+      "operation": "external_error",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:38.227034+00:00",
+      "arguments": {
+        "tool": "get_inventory",
+        "error_code": "external_service_error",
+        "operation_outcome": "not_started"
+      },
+      "result": {
+        "tool": "get_inventory",
+        "error_code": "external_service_error",
+        "operation_outcome": "not_started"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:38.227078+00:00",
+      "duration_seconds": 5.353600136004388e-05,
+      "scenario_id": "R-143",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "cdbc103b8efe4318b4f55a85912cdd13",
+      "trace_id": "cdbc103b8efe4318b4f55a85912cdd13",
+      "span_id": "38ffedd764df4c81955cdaf26eaf1b3e",
+      "parent_span_id": "bf6c92346efc41e1b832d91a2cf328e3",
+      "operation": "get_inventory",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:38.226829+00:00",
+      "arguments": null,
+      "result": {
+        "ok": false,
+        "data": null,
+        "error": {
+          "code": "external_service_error",
+          "message": "[redacted sha256:931ecf6f38fcf78dc945cd2dcdbdd34667e27402d9ac83add62c5367cbd24d21]",
+          "operation_id": null,
+          "idempotency_key": null,
+          "operation_outcome": "not_started"
+        }
+      },
+      "error_code": "external_service_error",
+      "status": "error",
+      "tool_kind": "read",
+      "executed": false,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-22T15:20:38.227336+00:00",
+      "duration_seconds": 0.0005201060048420914,
+      "scenario_id": "R-143",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "cdbc103b8efe4318b4f55a85912cdd13",
+      "trace_id": "cdbc103b8efe4318b4f55a85912cdd13",
+      "span_id": "6c8d1e73198a408dbed3e1917bd8593d",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:38.227618+00:00",
+      "arguments": {
+        "action": "escalate",
+        "available": true,
+        "process_status": "error"
+      },
+      "result": {
+        "action": "escalate",
+        "available": true,
+        "process_status": "error"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:38.227641+00:00",
+      "duration_seconds": 3.3800999517552555e-05,
+      "scenario_id": "R-143",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "cdbc103b8efe4318b4f55a85912cdd13",
+      "trace_id": "cdbc103b8efe4318b4f55a85912cdd13",
+      "span_id": "bf6c92346efc41e1b832d91a2cf328e3",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-22T15:20:38.226420+00:00",
+      "arguments": null,
+      "result": {
+        "action": "escalate",
+        "text": "[redacted sha256:7b05564bc4c1454c4730c689d84d264fc51522f7ce186b091908d12eec9f16b9]",
+        "facts": {
+          "error": {
+            "code": "external_service_error",
+            "message": "[redacted sha256:5b1b3d4f70b9a2d76440c51cdb7d950537d13fde41634268746bb4a014f5c90e]",
+            "operation_id": null,
+            "idempotency_key": null,
+            "operation_outcome": "not_started"
+          }
+        },
+        "technical_status": "error",
+        "metadata": {},
+        "process_status": "error"
+      },
+      "error_code": null,
+      "status": "error",
+      "ended_at": "2026-11-22T15:20:38.227794+00:00",
+      "duration_seconds": 0.001383661998261232,
+      "scenario_id": "R-143",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "cdbc103b8efe4318b4f55a85912cdd13",
+      "trace_id": "cdbc103b8efe4318b4f55a85912cdd13",
+      "span_id": "7af9cc69d9a04f4e8db52cc779d98015",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:38.240611+00:00",
+      "arguments": {
+        "technical_status": "error",
+        "process_status": "error"
+      },
+      "result": {
+        "technical_status": "error",
+        "process_status": "error"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:38.240663+00:00",
+      "duration_seconds": 7.938099588500336e-05,
+      "scenario_id": "R-143",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-143",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

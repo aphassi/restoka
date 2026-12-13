@@ -1,0 +1,81 @@
+{
+  "run_id": "bba163d02233451f9eb8a33f1e4c8436",
+  "scenario_id": "R-051",
+  "fixture_sha256": "19f79132eecd47599f141244bc248b96fdf8942fd712dcdbb365e6b296820651",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:ba328e9007febfcf99826748d80547680bd55e077a85352f26b2f97e037c13d4]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "bba163d02233451f9eb8a33f1e4c8436",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/bba163d02233451f9eb8a33f1e4c8436/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Расчёт дефицита по крему на период до 2026-11-10 (as_of 2026-11-01):\n\n• Потребность: 10.000 (10 записей на 2026-11-10, по 1.000 на запись)\n• Остаток на складе: 3.000 (на 2026-11-01)\n• Ожидаемые поступления: 0\n• Дефицит: 7.000, первая нехватка — 2026-11-10\n\nЭто только расчёт; заказ не создавался и не отправлялся.",
+        "facts": {
+          "material": "крем",
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-10",
+          "as_of": "2026-11-01",
+          "need": "10.000",
+          "inventory_quantity": "3.000",
+          "incoming_quantity": "0",
+          "deficit": "7.000",
+          "first_shortage_date": "2026-11-10"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 5.776271749986336,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

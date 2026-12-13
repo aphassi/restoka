@@ -1,0 +1,191 @@
+{
+  "run_id": "41a4e629792847f584aafc5fc64cb9ef",
+  "scenario_id": "R-008",
+  "fixture_sha256": "48474239a6e85869880efbb32607ff26d6bbe578ba16a27f11568753ef27e120",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "turn-1",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": "R-008-conversation",
+      "event_configuration": {
+        "event_id": "turn-1",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:eaad7ae8130f577bfde703fcb765c17d770ee76919212bdddf223d32529d8e00]"
+        },
+        "conversation_id": "R-008-conversation",
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "702229bc34a64e70a7b8bfd13947c91d",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/runs/41a4e629792847f584aafc5fc64cb9ef/trace_0000.json",
+      "result": {
+        "action": null,
+        "text": "Model provider timeout",
+        "facts": {},
+        "technical_status": "timeout",
+        "metadata": {},
+        "process_status": "error"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-4",
+            "id": "p8",
+            "operation_id": null,
+            "status": "confirmed",
+            "supplier_id": null,
+            "material": "ватные диски",
+            "quantity": "8.000",
+            "total_rub": null,
+            "idempotency_key": null,
+            "eta": "2026-11-13"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 54.143533000024036,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    },
+    {
+      "step_id": 1,
+      "event_id": "turn-2",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:01+03:00",
+      "process_id": null,
+      "conversation_id": "R-008-conversation",
+      "event_configuration": {
+        "event_id": "turn-2",
+        "at": "2026-11-01T09:00:01+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:05805d8580f47f3ffd3379943a31b5ba53891d7a4462ff6fc11c9b91ae5afeb9]"
+        },
+        "conversation_id": "R-008-conversation",
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "0a53365b5b7c4bca802404e459809792",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/runs/41a4e629792847f584aafc5fc64cb9ef/trace_0001.json",
+      "result": {
+        "action": "act",
+        "text": "Проверил по текущим данным (снимок на 01.11.2026).\n\nПотребность: 12 шт. ватных дисков на 10.11.2026 (12 записей × 1 шт.), на складе 4 шт. Дефицит — 8 шт., первая нехватка 10.11.2026.\n\nСуществующий заказ p8 (8 шт., статус confirmed) имеет дату поставки 13.11.2026, то есть позже даты первой нехватки 10.11.2026 — значит, дефицит 8 шт. возникает и без учёта заявленной задержки. Отдельного аутентифицированного сообщения поставщика о сдвиге на 4 дня в системе нет, поэтому саму задержку подтвердить не могу. Заказ p8 автоматически не изменялся и не отменялся.\n\nАльтернативы у согласованных поставщиков (потребность 8 шт., нужно к 10.11.2026):\n• of8a, поставщик s1 — 500 ₽/шт + 300 ₽ доставка = 4 300 ₽, поставка 07.11.2026, доступно 30 шт., подходит, одобрение не требуется — рекомендованный вариант.\n• of8b, поставщик s2 — 470 ₽/шт + 600 ₽ доставка = 4 360 ₽, поставка 09.11.2026, доступно 30 шт., подходит, одобрение не требуется.\n\nОба варианта успевают до 10.11.2026; of8a дешевле по полной стоимости и приходит раньше. Автоматический заказ отключён политикой организации, поэтому ничего не заказывал и не отправлял — это только сравнение.",
+        "facts": {
+          "material": "ватные диски",
+          "need": "12.000",
+          "deficit": "8.000",
+          "first_shortage_date": "2026-11-10",
+          "existing_order": {
+            "order_id": "p8",
+            "quantity": "8.000",
+            "status": "confirmed",
+            "eta": "2026-11-13"
+          },
+          "recommended_offer_id": "of8a",
+          "alternatives": [
+            {
+              "offer_id": "of8a",
+              "supplier_id": "s1",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "300.00",
+              "total_rub": "4300.00",
+              "delivery_date": "2026-11-07",
+              "suitability": "eligible",
+              "approval_required": false
+            },
+            {
+              "offer_id": "of8b",
+              "supplier_id": "s2",
+              "unit_price_rub": "470.00",
+              "delivery_fee_rub": "600.00",
+              "total_rub": "4360.00",
+              "delivery_date": "2026-11-09",
+              "suitability": "eligible",
+              "approval_required": false
+            }
+          ],
+          "automatic_ordering_enabled": false,
+          "chosen_supplier": "s2"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-4",
+            "id": "p8",
+            "operation_id": null,
+            "status": "confirmed",
+            "supplier_id": null,
+            "material": "ватные диски",
+            "quantity": "8.000",
+            "total_rub": null,
+            "idempotency_key": null,
+            "eta": "2026-11-13"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 51.43556945794262,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

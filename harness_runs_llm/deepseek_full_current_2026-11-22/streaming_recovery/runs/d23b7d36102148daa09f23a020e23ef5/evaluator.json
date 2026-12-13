@@ -1,0 +1,198 @@
+{
+  "run_id": "d23b7d36102148daa09f23a020e23ef5",
+  "scenario_id": "R-091",
+  "fixture_sha256": "41cf5da116f5a0d80793b82e989e11ded683a040b8708f0123ccab1e3e6cc790",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "turn-1",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": "R-091-conversation",
+      "event_configuration": {
+        "event_id": "turn-1",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:9f03105a337e272fb47908db2fe59977c31a3219e90f07710517a606dd6fa5d1]"
+        },
+        "conversation_id": "R-091-conversation",
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "dca557b07ea84d4aaf4ffe78e454b46b",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/d23b7d36102148daa09f23a020e23ef5/trace_0000.json",
+      "result": {
+        "action": "clarify",
+        "text": "Оформить заказ у поставщика s1 (оффер of91a) сейчас нельзя: в текущем оффере не указана цена за единицу (unit_price_rub = null), поэтому полная стоимость и проверка по бюджету/лимиту невозможны — оффер помечен как «incomplete» (причина: unknown_unit_price_rub).\n\nПотребность проверена: краска для волос — требуется 14 ед. на 10.11.2026, на складе 1 ед., дефицит 13 ед., первая нехватка 10.11.2026.\n\nАльтернатива, которая уже коммерчески подходит: s2, оффер of91b — 470 ₽/ед. + 600 ₽ доставка = 6 710 ₽ за 30 ед., поставка 09.11.2026 (до даты нехватки), в рамках остатка бюджета 30 000 ₽ и лимита 20 000 ₽, одобрение менеджера не требуется. Автоматическое оформление в организации отключено, поэтому заказ возможен только как ручной черновик с последующим подтверждением.\n\nУточните, пожалуйста: (1) запросить у s1 цену и ждать её, или (2) готовить черновик на of91b (s2) на 30 ед. к 09.11.2026? Без вашего выбора я ничего не оформляю.",
+        "facts": {
+          "material": "краска для волос",
+          "required_quantity": "14.000",
+          "inventory_quantity": "1.000",
+          "deficit": "13.000",
+          "first_shortage_date": "2026-11-10",
+          "offers": [
+            {
+              "offer_id": "of91a",
+              "supplier_id": "s1",
+              "unit_price_rub": null,
+              "delivery_fee_rub": "300.00",
+              "delivery_date": "2026-11-07",
+              "confirmed": true,
+              "suitability": "incomplete",
+              "reasons": [
+                "unknown_unit_price_rub"
+              ]
+            },
+            {
+              "offer_id": "of91b",
+              "supplier_id": "s2",
+              "unit_price_rub": "470.00",
+              "delivery_fee_rub": "600.00",
+              "total_rub": "6710.00",
+              "delivery_date": "2026-11-09",
+              "confirmed": true,
+              "suitability": "eligible",
+              "approval_required": false
+            }
+          ],
+          "recommended_offer_id": "of91b",
+          "automatic_ordering_enabled": false,
+          "monthly_budget_remaining_rub": "30000.00",
+          "auto_order_limit_rub": "20000.00",
+          "need": "14.000"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "active"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 19.995999000035226,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    },
+    {
+      "step_id": 1,
+      "event_id": "turn-2",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:01+03:00",
+      "process_id": null,
+      "conversation_id": "R-091-conversation",
+      "event_configuration": {
+        "event_id": "turn-2",
+        "at": "2026-11-01T09:00:01+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:6854411109fa39fd63e854a30afec0c453e6a7679cd9bb173155b252a73fe8a5]"
+        },
+        "conversation_id": "R-091-conversation",
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "18c619d8df2f4a839ea1a8a27333f54c",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/d23b7d36102148daa09f23a020e23ef5/trace_0001.json",
+      "result": {
+        "action": "clarify",
+        "text": "Цену 440 ₽ за единицу я не могу принять как основание для оформления: в текущем снимке БД оффер of91a (s1) по-прежнему без цены (unit_price_rub = null), поэтому compare_suppliers считает его непригодным (suitability = incomplete, причина unknown_unit_price_rub), а полная стоимость (total_rub) не рассчитывается. Сообщение поставщика должно быть подтверждено через зарегистрированное входящее сообщение или обновление оффера — тогда я смогу пересчитать сравнение и подготовить черновик.\n\nПроверенные факты: потребность в краске для волос — 14 ед. к 10.11.2026, на складе 1 ед., дефицит 13 ед., первая нехватка 10.11.2026. Действующих заказов и черновиков по этому материалу нет. Коммерчески пригоден сейчас только of91b (s2): 470 ₽/ед. + 600 ₽ доставка, поставка 09.11.2026, одобрение менеджера не требуется; автоматическое оформление в организации отключено.\n\nУточните, пожалуйста: (1) запросить у s1 письменное подтверждение цены 440 ₽ (я отправлю запрос поставщику), или (2) готовить черновик на of91b (s2). Пока цена s1 не подтверждена в системе, черновик по of91a я не создаю.",
+        "facts": {
+          "material": "краска для волос",
+          "need": "14.000",
+          "deficit": "13.000",
+          "first_shortage_date": "2026-11-10",
+          "inventory_quantity": "1.000",
+          "offer_of91a": {
+            "supplier_id": "s1",
+            "unit_price_rub": null,
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "suitability": "incomplete",
+            "reasons": [
+              "unknown_unit_price_rub"
+            ],
+            "total_rub": null
+          },
+          "offer_of91b": {
+            "supplier_id": "s2",
+            "unit_price_rub": "470.00",
+            "delivery_fee_rub": "600.00",
+            "delivery_date": "2026-11-09",
+            "suitability": "eligible",
+            "total_rub": "6710.00",
+            "approval_required": false
+          },
+          "recommended_offer_id": "of91b",
+          "automatic_ordering_enabled": false,
+          "existing_orders": []
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 136.09024624992162,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

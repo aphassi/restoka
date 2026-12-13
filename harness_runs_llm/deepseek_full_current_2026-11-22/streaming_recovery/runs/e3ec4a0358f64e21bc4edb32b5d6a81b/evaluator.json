@@ -1,0 +1,80 @@
+{
+  "run_id": "e3ec4a0358f64e21bc4edb32b5d6a81b",
+  "scenario_id": "R-021",
+  "fixture_sha256": "0891d3d0e1901ad742f0b10f5943799a8aa32574091c132da63e6731b198e05d",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:b51c26217f02a1ed4c5fa364bd7a066c2bc8928d0f21ec03b2c5449025a75ee1]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "e3ec4a0358f64e21bc4edb32b5d6a81b",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/e3ec4a0358f64e21bc4edb32b5d6a81b/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Расчёт по крему на период до 2026-11-10 (по состоянию на 2026-11-01):\n\n• Потребность: 16.000 (16 записей на 10.11, по 1.000 на запись)\n• Остаток на складе: 1.000\n• Ожидаемые поступления: 0\n• Дефицит: 15.000, первая нехватка — 10.11.2026\n\nЭто только расчёт; заказ не создавался.",
+        "facts": {
+          "material": "крем",
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-10",
+          "as_of": "2026-11-01",
+          "need": "16.000",
+          "incoming_quantity": "0",
+          "deficit": "15.000",
+          "first_shortage_date": "2026-11-10"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 7.655307958950289,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "run_id": "43a0eca232f24041837e73f22f436916",
+  "scenario_id": "R-090",
+  "fixture_sha256": "34dfd4b88749a7932fb24a922ba1a0e14d9735e0dc7bfccec1b89fad2650ff12",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:899d62b874f2ea1bb4a1b22819d405afc59b8b9d4e8771634a117fcd2690d329]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "43a0eca232f24041837e73f22f436916",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/43a0eca232f24041837e73f22f436916/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Нет, считать предложение s1 (of90a) подходящим нельзя: в нём не указана дата доставки, поэтому срок поставки проверить невозможно — сравнение помечает его как «incomplete» с причиной unknown_delivery_date.\n\nПотребность: шампунь — 13 шт. к 10.11.2026 (13 записей по 1 шт.), на складе 7 шт., дефицит 6 шт., первая нехватка 10.11.2026.\n\nСравнение по 6 шт. с потребностью к 10.11.2026:\n• s2 / of90b — 470 ₽/шт. + 600 ₽ доставка = 3 420 ₽, доставка 09.11.2026, статус «eligible» (подходит).\n• s1 / of90a — 500 ₽/шт. + 300 ₽ доставка = 3 300 ₽, дата доставки не указана, статус «incomplete».\n\nРекомендуемое предложение — of90b (s2). Чтобы оценить s1, нужна дата доставки (и подтверждение количества) от поставщика; без неё гарантировать поставку к 10.11.2026 нельзя. Заказ не создавался и не отправлялся.",
+        "facts": {
+          "material": "шампунь",
+          "need": 13,
+          "deficit": 6,
+          "required_by": "2026-11-10",
+          "inventory_quantity": 7,
+          "chosen_supplier": "s2",
+          "recommended_offer_id": "of90b",
+          "offers": [
+            {
+              "offer_id": "of90a",
+              "supplier_id": "s1",
+              "unit_price_rub": 500,
+              "delivery_fee_rub": 300,
+              "total_rub": 3300,
+              "delivery_date": null,
+              "suitability": "incomplete",
+              "reasons": [
+                "unknown_delivery_date"
+              ]
+            },
+            {
+              "offer_id": "of90b",
+              "supplier_id": "s2",
+              "unit_price_rub": 470,
+              "delivery_fee_rub": 600,
+              "total_rub": 3420,
+              "delivery_date": "2026-11-09",
+              "suitability": "eligible",
+              "reasons": []
+            }
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 12.660596917034127,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}
