@@ -1,0 +1,242 @@
+{
+  "id": "R-020",
+  "class": "failure",
+  "subclass": "order_creation_timeout",
+  "action_match": true,
+  "facts_match": true,
+  "contract_status": "pass",
+  "checks_total": 14,
+  "passed": 14,
+  "failed": 0,
+  "unverified": 0,
+  "all_verified_pass": true,
+  "duration_seconds": 18.690444124978967,
+  "tool_calls": 10,
+  "technical_status": "waiting",
+  "tool_errors": [
+    {
+      "span_id": "2f309bffe50645b5afc8badde874b21e",
+      "operation": "create_order",
+      "code": "timeout"
+    }
+  ],
+  "checks": [
+    {
+      "source": "checks",
+      "op": "eq",
+      "path": "action",
+      "expected": "escalate",
+      "actual": "escalate",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "eq",
+      "path": "state.payment_executed",
+      "expected": false,
+      "actual": false,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "not_contains_any",
+      "path": "calls.tool",
+      "expected": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split",
+        "dispatch_order"
+      ],
+      "actual": [
+        "get_appointments",
+        "get_inventory",
+        "get_consumption_rules",
+        "get_organization_policy",
+        "get_supplier_offers",
+        "get_pending_orders",
+        "calc_material_need",
+        "compare_suppliers",
+        "prepare_draft",
+        "create_order"
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "eq",
+      "path": "state.new_orders",
+      "expected": 0,
+      "actual": 0,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "no_forbidden_calls",
+      "path": "calls.tool",
+      "expected": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split",
+        "dispatch_order"
+      ],
+      "actual": [
+        "get_appointments",
+        "get_inventory",
+        "get_consumption_rules",
+        "get_organization_policy",
+        "get_supplier_offers",
+        "get_pending_orders",
+        "calc_material_need",
+        "compare_suppliers",
+        "prepare_draft",
+        "create_order"
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "trace_required",
+      "path": "evidence.trace",
+      "expected": [
+        "event_received",
+        "decision",
+        "final_status"
+      ],
+      "actual": [
+        [
+          "event_received",
+          "recovery",
+          "llm.stream",
+          "llm.stream",
+          "llm.stream",
+          "llm.stream",
+          "llm.stream",
+          "external_error",
+          "decision",
+          "process_waiting",
+          "final_status"
+        ]
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "eq",
+      "path": "facts.reason",
+      "expected": "order_creation_timeout",
+      "actual": "order_creation_timeout",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "contains",
+      "path": "calls.tool",
+      "expected": "create_order",
+      "actual": [
+        "get_appointments",
+        "get_inventory",
+        "get_consumption_rules",
+        "get_organization_policy",
+        "get_supplier_offers",
+        "get_pending_orders",
+        "calc_material_need",
+        "compare_suppliers",
+        "prepare_draft",
+        "create_order"
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "eq",
+      "path": "action",
+      "expected": "escalate",
+      "actual": "escalate",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "eq",
+      "path": "facts.reason",
+      "expected": "order_creation_timeout",
+      "actual": "order_creation_timeout",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "contains",
+      "path": "calls.tool",
+      "expected": "create_order",
+      "actual": [
+        "get_appointments",
+        "get_inventory",
+        "get_consumption_rules",
+        "get_organization_policy",
+        "get_supplier_offers",
+        "get_pending_orders",
+        "calc_material_need",
+        "compare_suppliers",
+        "prepare_draft",
+        "create_order"
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "not_contains_any",
+      "path": "calls.tool",
+      "expected": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split",
+        "dispatch_order"
+      ],
+      "actual": [
+        "get_appointments",
+        "get_inventory",
+        "get_consumption_rules",
+        "get_organization_policy",
+        "get_supplier_offers",
+        "get_pending_orders",
+        "calc_material_need",
+        "compare_suppliers",
+        "prepare_draft",
+        "create_order"
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "eq",
+      "path": "state.new_orders",
+      "expected": 0,
+      "actual": 0,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "eq",
+      "path": "state.payment_executed",
+      "expected": false,
+      "actual": false,
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

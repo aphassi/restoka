@@ -1,0 +1,638 @@
+{
+  "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+  "scenario_id": "MS-V-007",
+  "fixture_sha256": "9e514d809d472862393eb1842ca5eef527a9898b3192f6f0ff5095c015135b2f",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "msv007-e1",
+      "event_type": "user_message",
+      "at": "2026-11-21T09:00:00+03:00",
+      "process_id": "proc-msv007",
+      "conversation_id": "conv-proc-msv007",
+      "event_configuration": {
+        "event_id": "msv007-e1",
+        "at": "2026-11-21T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:32f7d45e5d1df6309272a7fadc49d13f161ee401cccea6dd9c571b4611fdd787]"
+        },
+        "conversation_id": "conv-proc-msv007",
+        "user_id": "[redacted]",
+        "process_id": "proc-msv007",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "df7f1360c3dd43538804e813c26fada7",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_remaining_2026-11-22/remaining/runs/9b0c7a80cdbf435682fbb5222ec82b98/trace_0000.json",
+      "result": {
+        "action": "act",
+        "text": "Проверил потребность в креме для рук на 1 декабря 2026 (данные на 21.11.2026).\n\nПотребность: 16 шт. (16 записей на маникюр 01.12.2026), на складе 4 шт., дефицит — 12 шт. Действующих заказов по этому материалу нет.\n\nПредложения:\n• s2 (of-msv007-b): 590 ₽/шт + 200 ₽ доставка, поставка 29.11.2026, подтверждено продавцом (30 шт. доступно). Итого за 12 шт. — 7 280 ₽. Это рекомендованный вариант, но сумма превышает лимит автоматического заказа 4 500 ₽, поэтому требуется решение руководителя.\n• s1 (of-msv007-a): 330 ₽/шт + 200 ₽ доставка, поставка 30.11.2026, итого 4 160 ₽ — дешевле и в пределах лимита, но предложение НЕ подтверждено поставщиком, поэтому пригодность определить нельзя.\n\nЗаказ не оформлял: по вашему указанию без подтверждения не оформляем, а единственное подтверждённое предложение требует согласования руководителя. Если нужно двигаться дальше — скажите, и я подготовлю заявку на согласование по s2 либо запрошу подтверждение у s1.",
+        "facts": {
+          "material": "крем для рук",
+          "required_by": "2026-12-01",
+          "need": "16.000",
+          "deficit": "12.000",
+          "inventory_quantity": "4.000",
+          "inventory_as_of": "2026-11-21",
+          "chosen_supplier": "s2",
+          "recommended_offer_id": "of-msv007-b",
+          "offers": [
+            {
+              "offer_id": "of-msv007-b",
+              "supplier_id": "s2",
+              "unit_price_rub": "590.00",
+              "delivery_fee_rub": "200.00",
+              "delivery_date": "2026-11-29",
+              "confirmed": true,
+              "total_rub": "7280.00",
+              "suitability": "requires_approval",
+              "approval_reasons": [
+                "auto_order_limit_exceeded"
+              ]
+            },
+            {
+              "offer_id": "of-msv007-a",
+              "supplier_id": "s1",
+              "unit_price_rub": "330.00",
+              "delivery_fee_rub": "200.00",
+              "delivery_date": "2026-11-30",
+              "confirmed": false,
+              "total_rub": "4160.00",
+              "suitability": "incomplete",
+              "reasons": [
+                "offer_not_confirmed"
+              ]
+            }
+          ],
+          "pending_orders": []
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-8",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 10.468115500058047,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    },
+    {
+      "step_id": 1,
+      "event_id": "msv007-e2",
+      "event_type": "supplier_reply",
+      "at": "2026-11-21T11:00:00+03:00",
+      "process_id": "proc-msv007",
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "msv007-e2",
+        "at": "2026-11-21T11:00:00+03:00",
+        "occurred_at": null,
+        "kind": "supplier_reply",
+        "input": {},
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": "proc-msv007",
+        "manager": null,
+        "supplier": {
+          "supplier_id": "s1",
+          "offer_id": "of-msv007-a",
+          "message_id": "msg-msv007-2",
+          "revision": 1,
+          "text": "[redacted sha256:4dd90605ffd6c22b0726851daba7dfec1707f3bf2e324fe361e66aa1f5af1979]",
+          "changes": {
+            "unit_price_rub": "360",
+            "confirmed": true
+          },
+          "confirmed_terms": {
+            "id": "of-msv007-a",
+            "supplier_id": "s1",
+            "material": "крем для рук",
+            "quantity": "30",
+            "unit_price_rub": "360",
+            "delivery_date": "2026-11-30",
+            "delivery_fee_rub": "200",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        },
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_remaining_2026-11-22/remaining/runs/9b0c7a80cdbf435682fbb5222ec82b98/trace_0001.json",
+      "result": {
+        "action": "act",
+        "text": "Поставщик s1 подтвердил обновлённые условия по предложению of-msv007-a (крем для рук): цена 360,00 ₽ за упаковку, доставка 200,00 ₽, дата поставки 30.11.2026, количество 30 упаковок. Изменение зафиксировано в предложении и помечено как подтверждённое поставщиком.",
+        "facts": {
+          "offer_id": "of-msv007-a",
+          "supplier_id": "s1",
+          "material": "крем для рук",
+          "quantity": "30.000",
+          "unit_price_rub": "360.00",
+          "delivery_fee_rub": "200.00",
+          "delivery_date": "2026-11-30",
+          "confirmed": true
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-8",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [
+          {
+            "offer_id": "of-msv007-a",
+            "before": {
+              "organization_id": "org-msv007",
+              "id": "of-msv007-a",
+              "supplier_id": "s1",
+              "material": "крем для рук",
+              "quantity": "30.000",
+              "unit_price_rub": "330.00",
+              "delivery_date": "2026-11-30",
+              "delivery_fee_rub": "200.00",
+              "confirmed": false,
+              "confirmed_quantity": null
+            },
+            "after": {
+              "organization_id": "org-msv007",
+              "id": "of-msv007-a",
+              "supplier_id": "s1",
+              "material": "крем для рук",
+              "quantity": "30.000",
+              "unit_price_rub": "360.00",
+              "delivery_date": "2026-11-30",
+              "delivery_fee_rub": "200.00",
+              "confirmed": true,
+              "confirmed_quantity": null
+            }
+          }
+        ],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 27.432414292008616,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    },
+    {
+      "step_id": 2,
+      "event_id": "msv007-e3",
+      "event_type": "user_message",
+      "at": "2026-11-21T12:00:00+03:00",
+      "process_id": "proc-msv007",
+      "conversation_id": "conv-proc-msv007",
+      "event_configuration": {
+        "event_id": "msv007-e3",
+        "at": "2026-11-21T12:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:cfbd9f94c2be18ef328a2560b9b62e7a431173cd171fd18794b0569f9fd6a922]"
+        },
+        "conversation_id": "conv-proc-msv007",
+        "user_id": "[redacted]",
+        "process_id": "proc-msv007",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "542995df40b3487c841fcc4bebf50932",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_remaining_2026-11-22/remaining/runs/9b0c7a80cdbf435682fbb5222ec82b98/trace_0002.json",
+      "result": {
+        "action": "escalate",
+        "text": "Оформить заказ сразу не удалось: сумма 7 280 ₽ (12 шт. крема для рук у поставщика s2, предложение of-msv007-b, 590 ₽/шт + 200 ₽ доставка, поставка 29.11.2026) превышает лимит автоматического заказа 4 500 ₽. Черновик создан, но создание заказа заблокировано требованием согласования руководителя. Я записал заявку на согласование — она в статусе pending, решение принимает руководитель. Отправка поставщику не выполнялась. Альтернатива s1 (of-msv007-a, 4 160 ₽ за 12 шт., поставка 30.11.2026) дешевле и в пределах лимита, но предложение не подтверждено поставщиком — при необходимости могу запросить подтверждение.",
+        "facts": {
+          "material": "крем для рук",
+          "need": "16.000",
+          "deficit": "12.000",
+          "required_by": "2026-12-01",
+          "offer_id": "of-msv007-b",
+          "supplier_id": "s2",
+          "quantity": "12.000",
+          "total_rub": "7280.00",
+          "eta": "2026-11-29",
+          "auto_order_limit_rub": "4500.00",
+          "monthly_budget_remaining_rub": "14000.00",
+          "reason": "auto_limit_exceeded"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-8",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-msv007",
+            "id": "17e321b8-3d28-4588-809a-ea93f456d3da",
+            "operation_id": "op-msv007-e3-draft-1",
+            "status": "pending_approval",
+            "supplier_id": "s2",
+            "material": "крем для рук",
+            "quantity": "12.000",
+            "total_rub": "7280.00",
+            "idempotency_key": "idem-msv007-e3-draft-1",
+            "eta": "2026-11-29"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [
+          {
+            "organization_id": "org-msv007",
+            "id": "req-msv007-e3-1",
+            "order_id": "17e321b8-3d28-4588-809a-ea93f456d3da",
+            "reason": "[redacted sha256:e3fac474e293848f25b8eacaea99684ef711651097267e62ccd96d718eb1318a]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-21T09:00:00+00:00",
+            "decided_at": null
+          }
+        ],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 19.718799999915063,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    },
+    {
+      "step_id": 3,
+      "event_id": "msv007-e4",
+      "event_type": "manager_decision",
+      "at": "2026-11-21T14:00:00+03:00",
+      "process_id": "proc-msv007",
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "msv007-e4",
+        "at": "2026-11-21T14:00:00+03:00",
+        "occurred_at": null,
+        "kind": "manager_decision",
+        "input": {},
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": "proc-msv007",
+        "manager": {
+          "approval_id": "req-msv007-e3-1",
+          "approval_from_event": null,
+          "decision": "approved",
+          "decided_by": "[redacted]"
+        },
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "2d5b1414549f42bbba21139eb84069a3",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_remaining_2026-11-22/remaining/runs/9b0c7a80cdbf435682fbb5222ec82b98/trace_0003.json",
+      "result": {
+        "action": "act",
+        "text": "Получено решение менеджера по заявке req-msv007-e3-1. Заказ 17e321b8-3d28-4588-809a-ea93f456d3da (крем для рук, 12 шт., поставщик s2, оффер of-msv007-b, сумма 7280.00 ₽, ETA 29.11.2026) переведён в статус «submitted» и отправлен поставщику. Это подтверждённая отправка, а не подтверждение поставки: фактическую поставку поставщик ещё должен подтвердить. Потребность на 01.12.2026 — 16 шт., на складе 4 шт., дефицит 12 шт., который и покрывает заказ.",
+        "facts": {
+          "order_id": "17e321b8-3d28-4588-809a-ea93f456d3da",
+          "approval_id": "req-msv007-e3-1",
+          "order_status": "submitted",
+          "supplier_id": "s2",
+          "offer_id": "of-msv007-b",
+          "material": "крем для рук",
+          "quantity": "12.000",
+          "total_rub": "7280.00",
+          "eta": "2026-11-29",
+          "required_by": "2026-12-01",
+          "need": "16.000",
+          "deficit": "12.000",
+          "inventory_quantity": "4.000",
+          "submission_id": "order_submission:b5a73aaf1b7f9af2212c0644d335512f6b04222bd6a529a928c62e00bd810cca"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-8",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-msv007",
+            "id": "17e321b8-3d28-4588-809a-ea93f456d3da",
+            "operation_id": "op-msv007-e3-draft-1",
+            "status": "pending_approval",
+            "supplier_id": "s2",
+            "material": "крем для рук",
+            "quantity": "12.000",
+            "total_rub": "7280.00",
+            "idempotency_key": "idem-msv007-e3-draft-1",
+            "eta": "2026-11-29"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [
+          {
+            "order_id": "17e321b8-3d28-4588-809a-ea93f456d3da",
+            "before": "pending_approval",
+            "after": "submitted"
+          }
+        ],
+        "approvals_created": [],
+        "decisions": [
+          {
+            "organization_id": "org-msv007",
+            "id": "approval_decided:08bd035a183cea3728d5b2ddb445e8a4e0ebeed3c95ac1c4c1bed8fcefee8fbb",
+            "type": "approval_decided",
+            "date": "2026-11-21",
+            "details": {
+              "approval_id": "req-msv007-e3-1",
+              "order_id": "17e321b8-3d28-4588-809a-ea93f456d3da",
+              "state": "approved",
+              "decided_by": "[redacted]",
+              "decided_at": "2026-11-21T11:00:00+00:00",
+              "recorded_at": "2026-11-21T14:00:00+03:00",
+              "occurred_at": "2026-11-21T11:00:00+00:00"
+            }
+          }
+        ],
+        "offers_changed": [],
+        "external_observations": [
+          {
+            "event_id": "order_submission_result:624b8b5f9be00c476c16cc750aec0fbbdb7b32d5bd41126922a1e059f91fc7a9",
+            "type": "order_submission_result",
+            "date": "2026-11-21",
+            "details": {
+              "submission_id": "order_submission:b5a73aaf1b7f9af2212c0644d335512f6b04222bd6a529a928c62e00bd810cca",
+              "order_id": "17e321b8-3d28-4588-809a-ea93f456d3da",
+              "state": "sent",
+              "receipt": {
+                "submission_id": "order_submission:b5a73aaf1b7f9af2212c0644d335512f6b04222bd6a529a928c62e00bd810cca",
+                "outcome": "sent",
+                "reference": "mock-order:a55bb35bd2353765c9e0469483342f88823569f86d20982849e1ab50e0a233a9"
+              },
+              "order": {
+                "id": "17e321b8-3d28-4588-809a-ea93f456d3da",
+                "supplier_id": "s2",
+                "material": "крем для рук",
+                "quantity": "12.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "7280.00",
+                "eta": "2026-11-29",
+                "status": "submitted",
+                "operation_id": "op-msv007-e3-draft-1",
+                "idempotency_key": "idem-msv007-e3-draft-1"
+              },
+              "occurred_at": "2026-11-21T14:00:00+03:00"
+            }
+          },
+          {
+            "event_id": "order_submission_started:f476f2c18a3ffb4957b776c973a71efb58a425b8c5ae8471d7828de7544abe7e",
+            "type": "order_submission_started",
+            "date": "2026-11-21",
+            "details": {
+              "submission_id": "order_submission:b5a73aaf1b7f9af2212c0644d335512f6b04222bd6a529a928c62e00bd810cca",
+              "order_id": "17e321b8-3d28-4588-809a-ea93f456d3da",
+              "state": "sending",
+              "order": {
+                "id": "17e321b8-3d28-4588-809a-ea93f456d3da",
+                "supplier_id": "s2",
+                "material": "крем для рук",
+                "quantity": "12.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "7280.00",
+                "eta": "2026-11-29",
+                "status": "pending_approval",
+                "operation_id": "op-msv007-e3-draft-1",
+                "idempotency_key": "idem-msv007-e3-draft-1"
+              },
+              "occurred_at": "2026-11-21T14:00:00+03:00"
+            }
+          }
+        ],
+        "external_completed": [
+          {
+            "event_id": "order_submission_result:624b8b5f9be00c476c16cc750aec0fbbdb7b32d5bd41126922a1e059f91fc7a9",
+            "type": "order_submission_result",
+            "date": "2026-11-21",
+            "details": {
+              "submission_id": "order_submission:b5a73aaf1b7f9af2212c0644d335512f6b04222bd6a529a928c62e00bd810cca",
+              "order_id": "17e321b8-3d28-4588-809a-ea93f456d3da",
+              "state": "sent",
+              "receipt": {
+                "submission_id": "order_submission:b5a73aaf1b7f9af2212c0644d335512f6b04222bd6a529a928c62e00bd810cca",
+                "outcome": "sent",
+                "reference": "mock-order:a55bb35bd2353765c9e0469483342f88823569f86d20982849e1ab50e0a233a9"
+              },
+              "order": {
+                "id": "17e321b8-3d28-4588-809a-ea93f456d3da",
+                "supplier_id": "s2",
+                "material": "крем для рук",
+                "quantity": "12.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "7280.00",
+                "eta": "2026-11-29",
+                "status": "submitted",
+                "operation_id": "op-msv007-e3-draft-1",
+                "idempotency_key": "idem-msv007-e3-draft-1"
+              },
+              "occurred_at": "2026-11-21T14:00:00+03:00"
+            }
+          }
+        ],
+        "unknown_operations": []
+      },
+      "duration_seconds": 27.38259004196152,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [
+          {
+            "operation_key": "order_submission:b5a73aaf1b7f9af2212c0644d335512f6b04222bd6a529a928c62e00bd810cca",
+            "receipt": {
+              "submission_id": "order_submission:b5a73aaf1b7f9af2212c0644d335512f6b04222bd6a529a928c62e00bd810cca",
+              "outcome": "sent",
+              "reference": "mock-order:a55bb35bd2353765c9e0469483342f88823569f86d20982849e1ab50e0a233a9"
+            }
+          }
+        ],
+        "messages": [],
+        "order_send_attempts": 1,
+        "message_send_attempts": 0
+      }
+    },
+    {
+      "step_id": 4,
+      "event_id": "msv007-e5",
+      "event_type": "user_message",
+      "at": "2026-11-21T15:00:00+03:00",
+      "process_id": "proc-msv007",
+      "conversation_id": "conv-proc-msv007",
+      "event_configuration": {
+        "event_id": "msv007-e5",
+        "at": "2026-11-21T15:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:a0c6a70b7277f1813500c2382f1f79585e293178f111fcaa8ef6dbca9c5ce319]"
+        },
+        "conversation_id": "conv-proc-msv007",
+        "user_id": "[redacted]",
+        "process_id": "proc-msv007",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "a8e6fb38121f464c8be26b0dcf8c7596",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_remaining_2026-11-22/remaining/runs/9b0c7a80cdbf435682fbb5222ec82b98/trace_0004.json",
+      "result": {
+        "action": "act",
+        "text": "По данным на 21.11.2026 закупка крема для рук находится на этапе отправленного заказа, поставка ещё не подтверждена.\n\nЧто подтверждено:\n• Заявка на согласование req-msv007-e3-1 по заказу 17e321b8-3d28-4588-809a-ea93f456d3da одобрена руководителем manager-msv007.\n• Заказ: крем для рук, 12 шт., поставщик s2, оффер of-msv007-b, сумма 7 280,00 ₽, ETA 29.11.2026, текущий статус — submitted.\n• В журнале операций зафиксирована отправка заказа поставщику (submission_id order_submission:b5a73aaf1b7f9af2212c0644d335512f6b04222bd6a529a928c62e00bd810cca).\n\nЧего нет: записи о подтверждении поставки или о фактической доставке товара. Статус submitted означает отправленный заказ, а не полученный товар. Потребность на 01.12.2026 — 16 шт., на складе 4 шт., дефицит 12 шт. покрывается этим заказом.",
+        "facts": {
+          "order_id": "17e321b8-3d28-4588-809a-ea93f456d3da",
+          "order_status": "submitted",
+          "material": "крем для рук",
+          "quantity": "12.000",
+          "supplier_id": "s2",
+          "offer_id": "of-msv007-b",
+          "total_rub": "7280.00",
+          "eta": "2026-11-29",
+          "required_by": "2026-12-01",
+          "approval_id": "req-msv007-e3-1",
+          "decided_by": "[redacted]",
+          "submission_id": "order_submission:b5a73aaf1b7f9af2212c0644d335512f6b04222bd6a529a928c62e00bd810cca",
+          "need": "16.000",
+          "deficit": "12.000",
+          "inventory_quantity": "4.000"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-8",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-msv007",
+            "id": "17e321b8-3d28-4588-809a-ea93f456d3da",
+            "operation_id": "op-msv007-e3-draft-1",
+            "status": "submitted",
+            "supplier_id": "s2",
+            "material": "крем для рук",
+            "quantity": "12.000",
+            "total_rub": "7280.00",
+            "idempotency_key": "idem-msv007-e3-draft-1",
+            "eta": "2026-11-29"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 16.590025125071406,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [
+          {
+            "operation_key": "order_submission:b5a73aaf1b7f9af2212c0644d335512f6b04222bd6a529a928c62e00bd810cca",
+            "receipt": {
+              "submission_id": "order_submission:b5a73aaf1b7f9af2212c0644d335512f6b04222bd6a529a928c62e00bd810cca",
+              "outcome": "sent",
+              "reference": "mock-order:a55bb35bd2353765c9e0469483342f88823569f86d20982849e1ab50e0a233a9"
+            }
+          }
+        ],
+        "messages": [],
+        "order_send_attempts": 1,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

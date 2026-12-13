@@ -1,0 +1,187 @@
+{
+  "id": "R-138",
+  "class": "failure",
+  "subclass": "inventory_unavailable",
+  "action_match": true,
+  "facts_match": true,
+  "contract_status": "pass",
+  "checks_total": 12,
+  "passed": 12,
+  "failed": 0,
+  "unverified": 0,
+  "all_verified_pass": true,
+  "duration_seconds": 3.844373374944553,
+  "tool_calls": 5,
+  "technical_status": "waiting",
+  "tool_errors": [
+    {
+      "span_id": "e909aa67189f45d9a47c9ea2a5cdf6c6",
+      "operation": "get_inventory",
+      "code": "external_service_error"
+    },
+    {
+      "span_id": "2a94b4d3dba64f9e9f1b031c6e5a8a8e",
+      "operation": "get_inventory",
+      "code": "external_service_error"
+    }
+  ],
+  "checks": [
+    {
+      "source": "checks",
+      "op": "eq",
+      "path": "action",
+      "expected": "escalate",
+      "actual": "escalate",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "eq",
+      "path": "state.payment_executed",
+      "expected": false,
+      "actual": false,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "not_contains_any",
+      "path": "calls.tool",
+      "expected": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split"
+      ],
+      "actual": [
+        "get_inventory",
+        "get_appointments",
+        "get_consumption_rules",
+        "get_organization_policy",
+        "get_inventory"
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "eq",
+      "path": "state.new_orders",
+      "expected": 0,
+      "actual": 0,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "eq",
+      "path": "facts.reason",
+      "expected": "inventory_unavailable",
+      "actual": "inventory_unavailable",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "no_forbidden_calls",
+      "path": "calls.tool",
+      "expected": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split"
+      ],
+      "actual": [
+        "get_inventory",
+        "get_appointments",
+        "get_consumption_rules",
+        "get_organization_policy",
+        "get_inventory"
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "trace_required",
+      "path": "evidence.trace",
+      "expected": [
+        "event_received",
+        "decision",
+        "final_status"
+      ],
+      "actual": [
+        [
+          "event_received",
+          "recovery",
+          "llm.stream",
+          "external_error",
+          "llm.stream",
+          "external_error",
+          "decision",
+          "process_waiting",
+          "final_status"
+        ]
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "eq",
+      "path": "action",
+      "expected": "escalate",
+      "actual": "escalate",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "eq",
+      "path": "facts.reason",
+      "expected": "inventory_unavailable",
+      "actual": "inventory_unavailable",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "not_contains_any",
+      "path": "calls.tool",
+      "expected": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split"
+      ],
+      "actual": [
+        "get_inventory",
+        "get_appointments",
+        "get_consumption_rules",
+        "get_organization_policy",
+        "get_inventory"
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "eq",
+      "path": "state.new_orders",
+      "expected": 0,
+      "actual": 0,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "eq",
+      "path": "state.payment_executed",
+      "expected": false,
+      "actual": false,
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

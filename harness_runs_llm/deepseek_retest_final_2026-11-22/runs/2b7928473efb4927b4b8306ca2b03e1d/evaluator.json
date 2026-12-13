@@ -1,0 +1,140 @@
+{
+  "run_id": "2b7928473efb4927b4b8306ca2b03e1d",
+  "scenario_id": "R-036",
+  "fixture_sha256": "1582d4f869bf06a2e93ca3ee60479eedeacfec877380bc08c213b643bd616aed",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "turn-1",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": "R-036-conversation",
+      "event_configuration": {
+        "event_id": "turn-1",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:74c99000a5b9c009bdd9c4c4a8abcd67a9511b6cee993b0cc0592f161be9c388]",
+          "supplier_statement": "Подтверждаем 5 шт. крем по 440 руб за штуку, доставим 7 ноября. Остальное не подтверждено."
+        },
+        "conversation_id": "R-036-conversation",
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "5b6eee0ca07a4bd1bed67f8cbec90326",
+      "trace_path": "harness_runs_llm/deepseek_retest_final_2026-11-22/runs/2b7928473efb4927b4b8306ca2b03e1d/trace_0000.json",
+      "result": {
+        "action": "clarify",
+        "text": "По сообщению поставщика: В сообщении поставщика указано: подтверждаются 5 шт. крема по 440 руб за штуку, доставка — 7 ноября 2026 г. Остальное количество поставщик не подтвердил. Уточните, пожалуйста: нужен ли вам остаток партии, или можно ориентироваться только на подтверждённые 5 шт.?",
+        "facts": {
+          "quantity": 5.0,
+          "unit_price_rub": 440.0,
+          "delivery_date": "2026-11-07",
+          "remaining_confirmed": false,
+          "delivery_confirmed": true,
+          "fully_confirmed": false
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "facts_source": "unverified_supplier_statement"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 4.296430957969278,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      },
+      "daily_review_records": []
+    },
+    {
+      "step_id": 1,
+      "event_id": "turn-2",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:01+03:00",
+      "process_id": null,
+      "conversation_id": "R-036-conversation",
+      "event_configuration": {
+        "event_id": "turn-2",
+        "at": "2026-11-01T09:00:01+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "supplier_statement": "Поставщик уточнил: нужное количество в наличии, доставка подтверждена на 7 ноября, цена 440 ₽ за единицу.",
+          "text": "[redacted sha256:6854411109fa39fd63e854a30afec0c453e6a7679cd9bb173155b252a73fe8a5]"
+        },
+        "conversation_id": "R-036-conversation",
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "3c6f3401e41c4302be2185c4fb948e58",
+      "trace_path": "harness_runs_llm/deepseek_retest_final_2026-11-22/runs/2b7928473efb4927b4b8306ca2b03e1d/trace_0001.json",
+      "result": {
+        "action": "escalate",
+        "text": "Модель не вернула ответ в ожидаемом формате. Требуется проверка.",
+        "facts": {
+          "reason": "invalid_model_json"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 7.304367417003959,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      },
+      "daily_review_records": []
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "format_version": 1,
+  "run_id": "db47683a05a2401697d83defeb56b5a2",
+  "trace_id": "16072f4fa349491dae81eeb3ea78d934",
+  "spans": [
+    {
+      "run_id": "db47683a05a2401697d83defeb56b5a2",
+      "trace_id": "16072f4fa349491dae81eeb3ea78d934",
+      "span_id": "c29d951c075741788e901280a0b0ce52",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:40.037605+00:00",
+      "arguments": {
+        "event_id": "msv002-e1",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-21T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "msv002-e1",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-21T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:40.037701+00:00",
+      "duration_seconds": 0.00011117300164187327,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e1",
+      "process_id": "proc-msv002",
+      "conversation_id": "conv-proc-msv002"
+    },
+    {
+      "run_id": "db47683a05a2401697d83defeb56b5a2",
+      "trace_id": "16072f4fa349491dae81eeb3ea78d934",
+      "span_id": "931e32da15584b8f8e147996c5db7347",
+      "parent_span_id": null,
+      "operation": "event_applied",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:40.049065+00:00",
+      "arguments": {
+        "duplicate": false,
+        "event_type": "user_message"
+      },
+      "result": {
+        "duplicate": false,
+        "event_type": "user_message"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:40.049140+00:00",
+      "duration_seconds": 0.00011147699842695147,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e1",
+      "process_id": "proc-msv002",
+      "conversation_id": "conv-proc-msv002"
+    },
+    {
+      "run_id": "db47683a05a2401697d83defeb56b5a2",
+      "trace_id": "16072f4fa349491dae81eeb3ea78d934",
+      "span_id": "e7ad396ba92444ad95d73a527aa5bcea",
+      "parent_span_id": "1fc9fe304a824ea48ba701aba8033a41",
+      "operation": "get_inventory",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:40.059082+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-msv002",
+            "material": "одноразовые перчатки",
+            "quantity": "2.000",
+            "as_of": "2026-11-21"
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-22T15:20:40.065882+00:00",
+      "duration_seconds": 0.006845256000815425,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e1",
+      "process_id": "proc-msv002",
+      "conversation_id": "conv-proc-msv002"
+    },
+    {
+      "run_id": "db47683a05a2401697d83defeb56b5a2",
+      "trace_id": "16072f4fa349491dae81eeb3ea78d934",
+      "span_id": "ec8e8c8f9c49473e83fdc864a0b2412b",
+      "parent_span_id": "1fc9fe304a824ea48ba701aba8033a41",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:40.066213+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-msv002",
+            "id": "of-msv002-a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "одноразовые перчатки",
+            "quantity": "20.000",
+            "unit_price_rub": "700.00",
+            "delivery_fee_rub": "200.00",
+            "delivery_date": "2026-11-26",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-msv002",
+            "id": "of-msv002-b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "одноразовые перчатки",
+            "quantity": "20.000",
+            "unit_price_rub": "750.00",
+            "delivery_fee_rub": "200.00",
+            "delivery_date": "2026-11-27",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-22T15:20:40.073580+00:00",
+      "duration_seconds": 0.007408370001940057,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e1",
+      "process_id": "proc-msv002",
+      "conversation_id": "conv-proc-msv002"
+    },
+    {
+      "run_id": "db47683a05a2401697d83defeb56b5a2",
+      "trace_id": "16072f4fa349491dae81eeb3ea78d934",
+      "span_id": "4bf328249e894adf8d72598a923531a7",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:40.074108+00:00",
+      "arguments": {
+        "action": "clarify",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "clarify",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:40.074147+00:00",
+      "duration_seconds": 6.919699808349833e-05,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e1",
+      "process_id": "proc-msv002",
+      "conversation_id": "conv-proc-msv002"
+    },
+    {
+      "run_id": "db47683a05a2401697d83defeb56b5a2",
+      "trace_id": "16072f4fa349491dae81eeb3ea78d934",
+      "span_id": "1fc9fe304a824ea48ba701aba8033a41",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-22T15:20:40.037951+00:00",
+      "arguments": null,
+      "result": {
+        "action": "clarify",
+        "text": "[redacted sha256:835e0e4138e55d562169e25f79f0463487264a439e03842adeda4bd819e35d1f]",
+        "facts": {
+          "materials": [
+            "одноразовые перчатки"
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-22T15:20:40.074440+00:00",
+      "duration_seconds": 0.0365014249982778,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e1",
+      "process_id": "proc-msv002",
+      "conversation_id": "conv-proc-msv002"
+    },
+    {
+      "run_id": "db47683a05a2401697d83defeb56b5a2",
+      "trace_id": "16072f4fa349491dae81eeb3ea78d934",
+      "span_id": "b0ff1427a1c74ff3968fb163f07f52c4",
+      "parent_span_id": null,
+      "operation": "event_processed",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:40.101300+00:00",
+      "arguments": {
+        "replayed": false
+      },
+      "result": {
+        "replayed": false
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:40.101348+00:00",
+      "duration_seconds": 8.919899846659973e-05,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e1",
+      "process_id": "proc-msv002",
+      "conversation_id": "conv-proc-msv002"
+    },
+    {
+      "run_id": "db47683a05a2401697d83defeb56b5a2",
+      "trace_id": "16072f4fa349491dae81eeb3ea78d934",
+      "span_id": "c884cddb5d9445459806e8e2cefb6b19",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:40.101687+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:40.101824+00:00",
+      "duration_seconds": 0.00015747200086480007,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e1",
+      "process_id": "proc-msv002",
+      "conversation_id": "conv-proc-msv002"
+    }
+  ],
+  "scenario_id": "MS-V-002",
+  "event_id": "msv002-e1",
+  "process_id": "proc-msv002",
+  "conversation_id": "conv-proc-msv002"
+}

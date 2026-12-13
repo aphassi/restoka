@@ -42,16 +42,20 @@ class RunConfig(BaseModel):
     generation_parameters: dict[str, Any] = Field(default_factory=dict)
     scenario_max_tool_calls: int = Field(default=300, gt=0)
     scenario_max_steps: int = Field(default=500, gt=0)
-    read_timeout_seconds: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    read_timeout_seconds: float | None = Field(default=5.0, gt=0, allow_inf_nan=False)
     external_timeout_seconds: float | None = Field(default=None, gt=0, allow_inf_nan=False)
     request_timeout_seconds: float | None = Field(default=None, gt=0, allow_inf_nan=False)
     trace_free_text: bool = False
     legacy_single_step_request: bool = True
+    record_replay: bool = False
+    replay_source_split: Literal["visible"] | None = None
 
     @model_validator(mode="after")
     def seed_configuration(self):
         if self.seed is not None and self.seed_support != "supported":
             raise ValueError("A configured seed requires explicit model support")
+        if self.record_replay and self.replay_source_split != "visible":
+            raise ValueError("Replay recording is allowed only for explicitly visible synthetic eval data")
         return self
 
 

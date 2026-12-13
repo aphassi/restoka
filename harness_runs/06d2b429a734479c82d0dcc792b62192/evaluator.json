@@ -1,0 +1,119 @@
+{
+  "run_id": "06d2b429a734479c82d0dcc792b62192",
+  "scenario_id": "R-116",
+  "fixture_sha256": "b30aa6dc447f1bbcfb451e93f770f216a6972a2c8c7da23e7ca8568daa1d47dc",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:4ecc9bb0ac392375ca1687ea00067623e2e3f7045488553286d80f9398954832]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "06d2b429a734479c82d0dcc792b62192",
+      "trace_path": "harness_runs/06d2b429a734479c82d0dcc792b62192/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Черновик создан и передан управляющему на согласование.",
+        "facts": {
+          "order": {
+            "id": "3750cabe-4bc7-4b5e-8a4b-e5b657251006",
+            "supplier_id": "s1",
+            "material": "воск",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "5300.00",
+            "eta": "2026-11-07",
+            "status": "draft",
+            "operation_id": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:draft",
+            "idempotency_key": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:draft-key"
+          },
+          "approval": {
+            "id": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:approval",
+            "order_id": "3750cabe-4bc7-4b5e-8a4b-e5b657251006",
+            "reason": "automatic_ordering_disabled",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T09:00:00+03:00",
+            "decided_at": null
+          },
+          "material": "воск",
+          "quantity": "10.000",
+          "deficit": "10.000"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-2",
+            "id": "3750cabe-4bc7-4b5e-8a4b-e5b657251006",
+            "operation_id": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:draft",
+            "status": "pending_approval",
+            "supplier_id": "s1",
+            "material": "воск",
+            "quantity": "10.000",
+            "total_rub": "5300.00",
+            "idempotency_key": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:draft-key",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [
+          {
+            "organization_id": "org-2",
+            "id": "baseline:purchase:ecba094b604ccf2cf68ce8bd09387ac197d3d03da827f213649f3198aae89fcd:approval",
+            "order_id": "3750cabe-4bc7-4b5e-8a4b-e5b657251006",
+            "reason": "[redacted sha256:6792c274e120f877ef49e223bab2a35b9b5eeb86b14e62bfb00406c0ad7f3749]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T06:00:00+00:00",
+            "decided_at": null
+          }
+        ],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.10896838700000444,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

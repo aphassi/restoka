@@ -1,0 +1,208 @@
+{
+  "format_version": 1,
+  "run_id": "279e16caf0574b51ac1f5a76a513a0b8",
+  "trace_id": "279e16caf0574b51ac1f5a76a513a0b8",
+  "spans": [
+    {
+      "run_id": "279e16caf0574b51ac1f5a76a513a0b8",
+      "trace_id": "279e16caf0574b51ac1f5a76a513a0b8",
+      "span_id": "e1cd4661a6e84c339353099635a9c50f",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:25:37.187914+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:25:37.187987+00:00",
+      "duration_seconds": 0.00010106400009135541,
+      "scenario_id": "R-004",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "279e16caf0574b51ac1f5a76a513a0b8",
+      "trace_id": "279e16caf0574b51ac1f5a76a513a0b8",
+      "span_id": "1757ee9644b1437895b66500546096ed",
+      "parent_span_id": "acd553b490594673920869bc848ba8f6",
+      "operation": "get_inventory",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:25:37.188480+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-5",
+            "material": "полотенца одноразовые",
+            "quantity": "4.000",
+            "as_of": "2026-11-01"
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-21T12:25:37.194756+00:00",
+      "duration_seconds": 0.00630603800004792,
+      "scenario_id": "R-004",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "279e16caf0574b51ac1f5a76a513a0b8",
+      "trace_id": "279e16caf0574b51ac1f5a76a513a0b8",
+      "span_id": "606b54686f084f8cb59a36f5039f1648",
+      "parent_span_id": "acd553b490594673920869bc848ba8f6",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:25:37.195099+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-5",
+            "id": "of4a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "полотенца одноразовые",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-5",
+            "id": "of4b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "полотенца одноразовые",
+            "quantity": "30.000",
+            "unit_price_rub": "470.00",
+            "delivery_fee_rub": "600.00",
+            "delivery_date": "2026-11-09",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-21T12:25:37.200582+00:00",
+      "duration_seconds": 0.005529914999897301,
+      "scenario_id": "R-004",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "279e16caf0574b51ac1f5a76a513a0b8",
+      "trace_id": "279e16caf0574b51ac1f5a76a513a0b8",
+      "span_id": "0ef292f08d0f4c5dba3f1c102b6ba0c1",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:25:37.200992+00:00",
+      "arguments": {
+        "action": "clarify",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "clarify",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:25:37.201020+00:00",
+      "duration_seconds": 5.531599981623003e-05,
+      "scenario_id": "R-004",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "279e16caf0574b51ac1f5a76a513a0b8",
+      "trace_id": "279e16caf0574b51ac1f5a76a513a0b8",
+      "span_id": "acd553b490594673920869bc848ba8f6",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-21T12:25:37.188168+00:00",
+      "arguments": null,
+      "result": {
+        "action": "clarify",
+        "text": "[redacted sha256:835e0e4138e55d562169e25f79f0463487264a439e03842adeda4bd819e35d1f]",
+        "facts": {
+          "materials": [
+            "полотенца одноразовые"
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-21T12:25:37.201170+00:00",
+      "duration_seconds": 0.013013085000011415,
+      "scenario_id": "R-004",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "279e16caf0574b51ac1f5a76a513a0b8",
+      "trace_id": "279e16caf0574b51ac1f5a76a513a0b8",
+      "span_id": "11098610b36d4510988ea81032f93b82",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:25:37.212470+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:25:37.212525+00:00",
+      "duration_seconds": 8.423700001003454e-05,
+      "scenario_id": "R-004",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-004",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

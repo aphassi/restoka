@@ -1,0 +1,302 @@
+{
+  "format_version": 2,
+  "run_id": "aa17e581381b44e98327a525f9a0bbfd",
+  "scenario_id": "R-035",
+  "runner": "baseline",
+  "eval_version": "kt3-visible-v1",
+  "fixture_sha256": "18251817b758f5bdcdce0a066dca841373f34e99e57584d0183b3ced6b790bf1",
+  "config": {
+    "eval_version": "kt3-visible-v1",
+    "runner_name": "baseline",
+    "output_dir": "harness_runs",
+    "max_tool_calls": 30,
+    "max_steps": 50,
+    "model_version": null,
+    "prompt_version": null,
+    "mock_setup_version": null,
+    "capture_response_text": true,
+    "runner_version": "baseline-v1",
+    "temperature": null,
+    "seed": null,
+    "seed_support": "not_applicable",
+    "generation_parameters": {},
+    "scenario_max_tool_calls": 300,
+    "scenario_max_steps": 500,
+    "read_timeout_seconds": null,
+    "external_timeout_seconds": null,
+    "request_timeout_seconds": null,
+    "trace_free_text": false,
+    "legacy_single_step_request": true
+  },
+  "result": {
+    "action": "escalate",
+    "text": "Задержка указана только в сообщении и ещё не подтверждена в бизнес-данных; условия поставки не изменены.",
+    "facts": {
+      "material": "маски косметические",
+      "delivery_date": "2026-11-13",
+      "delay_reflected": false
+    },
+    "technical_status": "completed",
+    "metadata": {},
+    "process_status": "waiting"
+  },
+  "technical_errors": [],
+  "scenario_status": "waiting",
+  "step_results": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "supplier_event",
+          "text": "[redacted sha256:22f58e345bbddca3ac47dbcfed874f7e54a2a70f242e535f6fc6ec068a741eea]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "aa17e581381b44e98327a525f9a0bbfd",
+      "trace_path": "harness_runs/aa17e581381b44e98327a525f9a0bbfd/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "[redacted sha256:f46dd9d3b82f7db7cb2cbed0cf4a0b42a1edcb4a88f8723f15ec983da217616e]",
+        "facts": {
+          "material": "маски косметические",
+          "delivery_date": "2026-11-13",
+          "delay_reflected": false
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-1",
+            "id": "p35",
+            "operation_id": null,
+            "status": "confirmed",
+            "supplier_id": null,
+            "material": "маски косметические",
+            "quantity": "17.000",
+            "total_rub": null,
+            "idempotency_key": null,
+            "eta": "2026-11-13"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.1459410410000146,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      },
+      "snapshot_path": "harness_runs/aa17e581381b44e98327a525f9a0bbfd/state_0000.json"
+    }
+  ],
+  "changes": {
+    "orders_before": [
+      {
+        "organization_id": "org-1",
+        "id": "p35",
+        "operation_id": null,
+        "status": "confirmed",
+        "supplier_id": null,
+        "material": "маски косметические",
+        "quantity": "17.000",
+        "total_rub": null,
+        "idempotency_key": null,
+        "eta": "2026-11-13"
+      }
+    ],
+    "orders_created": [],
+    "order_status_changes": [],
+    "approvals_created": [],
+    "decisions": [],
+    "offers_changed": [],
+    "external_observations": [],
+    "external_completed": [],
+    "unknown_operations": []
+  },
+  "tool_errors": [],
+  "duration_seconds": 0.28281465399982153,
+  "tool_calls": 4,
+  "steps": 4,
+  "llm_usage": [],
+  "database_state": {
+    "organizations": {
+      "count": 1,
+      "rows": [
+        {
+          "id": "org-1",
+          "timezone": "Europe/Moscow"
+        }
+      ]
+    },
+    "appointments": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "a35",
+          "date": "2026-11-10",
+          "service": "услуга по расписанию",
+          "count": 18,
+          "external_id": null,
+          "starts_at": null,
+          "status": null,
+          "source_updated_at": null
+        }
+      ]
+    },
+    "business_events": {
+      "count": 0,
+      "rows": []
+    },
+    "consumption_rules": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": 1,
+          "material": "маски косметические",
+          "service": null,
+          "units_per_appointment": "1.000"
+        }
+      ]
+    },
+    "conversations": {
+      "count": 0,
+      "rows": []
+    },
+    "inventory": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "material": "маски косметические",
+          "quantity": "1.000",
+          "as_of": "2026-11-01"
+        }
+      ]
+    },
+    "organization_policies": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "auto_order_limit_rub": "20000.00",
+          "monthly_budget_remaining_rub": "30000.00",
+          "approval_required_for_new_supplier": true,
+          "automatic_ordering_enabled": false,
+          "mandatory_human_approval": false
+        }
+      ]
+    },
+    "suppliers": {
+      "count": 3,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "s1",
+          "approved": true
+        },
+        {
+          "organization_id": "org-1",
+          "id": "s2",
+          "approved": true
+        },
+        {
+          "organization_id": "org-1",
+          "id": "s3",
+          "approved": false
+        }
+      ]
+    },
+    "messages": {
+      "count": 0,
+      "rows": []
+    },
+    "purchase_orders": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "p35",
+          "operation_id": null,
+          "status": "confirmed",
+          "supplier_id": null,
+          "material": "маски косметические",
+          "quantity": "17.000",
+          "total_rub": null,
+          "idempotency_key": null,
+          "eta": "2026-11-13"
+        }
+      ]
+    },
+    "supplier_offers": {
+      "count": 2,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "of35a",
+          "supplier_id": "s1",
+          "material": "маски косметические",
+          "quantity": "30.000",
+          "unit_price_rub": "500.00",
+          "delivery_date": "2026-11-07",
+          "delivery_fee_rub": "300.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        },
+        {
+          "organization_id": "org-1",
+          "id": "of35b",
+          "supplier_id": "s2",
+          "material": "маски косметические",
+          "quantity": "30.000",
+          "unit_price_rub": "470.00",
+          "delivery_date": "2026-11-09",
+          "delivery_fee_rub": "600.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        }
+      ]
+    },
+    "approval_requests": {
+      "count": 0,
+      "rows": []
+    }
+  },
+  "trace_path": "harness_runs/aa17e581381b44e98327a525f9a0bbfd/trace.json",
+  "result_path": "harness_runs/aa17e581381b44e98327a525f9a0bbfd/result.json",
+  "evaluator_path": "harness_runs/aa17e581381b44e98327a525f9a0bbfd/evaluator.json"
+}

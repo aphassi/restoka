@@ -1,0 +1,333 @@
+{
+  "format_version": 2,
+  "run_id": "aaeef572781346d4808c8d370ad3a346",
+  "scenario_id": "R-143",
+  "runner": "llm",
+  "eval_version": "visible-current",
+  "fixture_sha256": "3dbfe75a6a98459037b26d686ad9cd147a272dbbd11b8db4a2213628c3628f92",
+  "config": {
+    "eval_version": "visible-current",
+    "runner_name": "llm",
+    "output_dir": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs",
+    "max_tool_calls": 30,
+    "max_steps": 50,
+    "model_version": "deepseek-v4.1-flash-1017",
+    "prompt_version": "restoka-llm-instructions-16",
+    "mock_setup_version": null,
+    "capture_response_text": false,
+    "runner_version": "restoka-llm-instructions-16",
+    "temperature": 0.0,
+    "seed": null,
+    "seed_support": "unknown",
+    "generation_parameters": {
+      "max_completion_tokens": 4096,
+      "max_rounds": 12,
+      "max_request_chars": 60000,
+      "stream": true,
+      "provider_timeout_seconds": 90
+    },
+    "scenario_max_tool_calls": 300,
+    "scenario_max_steps": 500,
+    "read_timeout_seconds": null,
+    "external_timeout_seconds": null,
+    "request_timeout_seconds": null,
+    "trace_free_text": false,
+    "legacy_single_step_request": true
+  },
+  "result": {
+    "action": "escalate",
+    "text": "[redacted sha256:5b51d79609c87e9ac6b50da4a586c22a8b1ee20a418b89949455b41f7e3c847a]",
+    "facts": {
+      "reason": "[redacted sha256:e0857d0658d94583bdc809194699446283faa0ea9579b609cd3ab267984ed8b9]"
+    },
+    "technical_status": "completed",
+    "metadata": {},
+    "process_status": "waiting"
+  },
+  "technical_errors": [],
+  "scenario_status": "waiting",
+  "step_results": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:1668875ead1a20b4285da9ffd67cabfbf5d03772f63dfeb2edfaf3e735757580]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "aaeef572781346d4808c8d370ad3a346",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/aaeef572781346d4808c8d370ad3a346/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "[redacted sha256:261df5b560da0dce9723ee1f80992c8643748ec7ad267d4716417d71edf598f4]",
+        "facts": {
+          "reason": "[redacted sha256:6d3322fd0cf01cf8457eab998a986c413c4d7b3d0e1e700d1d41cc5258329be7]"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 4.568465624935925,
+      "tool_responses": {
+        "get_inventory": {
+          "error": "service_unavailable"
+        }
+      },
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      },
+      "snapshot_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/aaeef572781346d4808c8d370ad3a346/state_0000.json"
+    }
+  ],
+  "changes": {
+    "orders_before": [],
+    "orders_created": [],
+    "order_status_changes": [],
+    "approvals_created": [],
+    "decisions": [],
+    "offers_changed": [],
+    "external_observations": [],
+    "external_completed": [],
+    "unknown_operations": []
+  },
+  "tool_errors": [
+    {
+      "span_id": "a33a17eae24f4c5e93c3015d493a9f64",
+      "operation": "get_inventory",
+      "code": "external_service_error"
+    },
+    {
+      "span_id": "b5808ec8371149d9a031cd44acc7a821",
+      "operation": "get_inventory",
+      "code": "external_service_error"
+    }
+  ],
+  "duration_seconds": 4.648775583948009,
+  "tool_calls": 5,
+  "steps": 7,
+  "llm_usage": [
+    {
+      "run_id": "aaeef572781346d4808c8d370ad3a346",
+      "trace_id": "aaeef572781346d4808c8d370ad3a346",
+      "span_id": "880ea9d8834048598053094d8b301491",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:59:15.778586+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 4216,
+      "output_tokens": 249,
+      "cost": "0.0015636",
+      "reported_duration_seconds": 3.0776654999936,
+      "ended_at": "2026-11-22T13:59:15.778598+00:00",
+      "duration_seconds": 2.3458036594092846e-05,
+      "scenario_id": "R-143",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "aaeef572781346d4808c8d370ad3a346",
+      "trace_id": "aaeef572781346d4808c8d370ad3a346",
+      "span_id": "32097605a7b542bdbca11361d9ab7016",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:59:17.236892+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 4679,
+      "output_tokens": 59,
+      "cost": "0.0014745",
+      "reported_duration_seconds": 1.4393836250528693,
+      "ended_at": "2026-11-22T13:59:17.236915+00:00",
+      "duration_seconds": 4.283396992832422e-05,
+      "scenario_id": "R-143",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "database_state": {
+    "organizations": {
+      "count": 1,
+      "rows": [
+        {
+          "id": "org-4",
+          "timezone": "Europe/Moscow"
+        }
+      ]
+    },
+    "appointments": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-4",
+          "id": "a143",
+          "date": "2026-11-10",
+          "service": "услуга по расписанию",
+          "count": 18,
+          "external_id": null,
+          "starts_at": null,
+          "status": null,
+          "source_updated_at": null
+        }
+      ]
+    },
+    "business_events": {
+      "count": 0,
+      "rows": []
+    },
+    "consumption_rules": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-4",
+          "id": 1,
+          "material": "ватные диски",
+          "service": null,
+          "units_per_appointment": "1.000"
+        }
+      ]
+    },
+    "conversations": {
+      "count": 0,
+      "rows": []
+    },
+    "inventory": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-4",
+          "material": "ватные диски",
+          "quantity": "4.000",
+          "as_of": "2026-11-01"
+        }
+      ]
+    },
+    "organization_policies": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-4",
+          "auto_order_limit_rub": "20000.00",
+          "monthly_budget_remaining_rub": "30000.00",
+          "approval_required_for_new_supplier": true,
+          "automatic_ordering_enabled": false,
+          "mandatory_human_approval": false
+        }
+      ]
+    },
+    "suppliers": {
+      "count": 3,
+      "rows": [
+        {
+          "organization_id": "org-4",
+          "id": "s1",
+          "approved": true
+        },
+        {
+          "organization_id": "org-4",
+          "id": "s2",
+          "approved": true
+        },
+        {
+          "organization_id": "org-4",
+          "id": "s3",
+          "approved": false
+        }
+      ]
+    },
+    "messages": {
+      "count": 0,
+      "rows": []
+    },
+    "purchase_orders": {
+      "count": 0,
+      "rows": []
+    },
+    "supplier_offers": {
+      "count": 2,
+      "rows": [
+        {
+          "organization_id": "org-4",
+          "id": "of143a",
+          "supplier_id": "s1",
+          "material": "ватные диски",
+          "quantity": "30.000",
+          "unit_price_rub": "500.00",
+          "delivery_date": "2026-11-07",
+          "delivery_fee_rub": "300.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        },
+        {
+          "organization_id": "org-4",
+          "id": "of143b",
+          "supplier_id": "s2",
+          "material": "ватные диски",
+          "quantity": "30.000",
+          "unit_price_rub": "470.00",
+          "delivery_date": "2026-11-09",
+          "delivery_fee_rub": "600.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        }
+      ]
+    },
+    "approval_requests": {
+      "count": 0,
+      "rows": []
+    }
+  },
+  "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/aaeef572781346d4808c8d370ad3a346/trace.json",
+  "result_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/aaeef572781346d4808c8d370ad3a346/result.json",
+  "evaluator_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/aaeef572781346d4808c8d370ad3a346/evaluator.json"
+}

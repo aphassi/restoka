@@ -1,0 +1,99 @@
+{
+  "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+  "scenario_id": "R-035",
+  "fixture_sha256": "18251817b758f5bdcdce0a066dca841373f34e99e57584d0183b3ced6b790bf1",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "supplier_event",
+          "text": "[redacted sha256:c1ed1a599b21c44e8381742d600e9ee317a8ec16e88fe275d6bd239781a8a294]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/81d24507e1df43048452c09c6a5b5aaa/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Проверила по текущим данным (снимок на 01.11.2026).\n\nПотребность в масках косметических на 10.11.2026 — 18 шт. (18 записей на услугу 10.11, по 1 шт.). На складе 1 шт., поступлений до 10.11 нет.\n\nДефицит: 17 шт., первая нехватка — 10.11.2026.\n\nЗаказ p35 (17 шт., статус confirmed) имеет срок поставки 13.11.2026, то есть приходит после даты потребности и в покрытие не входит — он помечен как требующий пересмотра (delivery_after_last_use).\n\nСообщение о переносе поставки на 13.11 пришло без идентификатора сообщения и без указания поставщика, поэтому как изменение условий конкретного предложения я его не применяла. Расчёт дефицита основан на текущих записях БД, где у p35 уже указан срок 13.11.2026.",
+        "facts": {
+          "material": "маски косметические",
+          "need": 18,
+          "deficit": 17,
+          "inventory_quantity": 1,
+          "first_shortage_date": "2026-11-10",
+          "orders_to_review": [
+            {
+              "order_id": "p35",
+              "status": "confirmed",
+              "quantity": 17,
+              "eta": "2026-11-13",
+              "reason": "delivery_after_last_use"
+            }
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-1",
+            "id": "p35",
+            "operation_id": null,
+            "status": "confirmed",
+            "supplier_id": null,
+            "material": "маски косметические",
+            "quantity": "17.000",
+            "total_rub": null,
+            "idempotency_key": null,
+            "eta": "2026-11-13"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 17.386509250034578,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

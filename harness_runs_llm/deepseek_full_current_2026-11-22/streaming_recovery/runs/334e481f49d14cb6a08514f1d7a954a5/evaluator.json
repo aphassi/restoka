@@ -1,0 +1,95 @@
+{
+  "run_id": "334e481f49d14cb6a08514f1d7a954a5",
+  "scenario_id": "R-055",
+  "fixture_sha256": "5d388563af454492ec13b92b3d9c9a22807ef606760e29cdfc77ccf3aa836755",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "supplier_event",
+          "text": "[redacted sha256:b1f7054cab7c89e2872166da7982187bdbbbb88e8143252593b37ec025f6e188]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "334e481f49d14cb6a08514f1d7a954a5",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/334e481f49d14cb6a08514f1d7a954a5/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Проверил по текущим данным (снимок на 01.11.2026).\n\nПотребность в геле: 14 ед. на 10.11.2026 (запись a55, 14 приёмов × 1 ед.). На складе 7 ед. Поставка по заказу p55 (статус confirmed) имеет ETA 13.11.2026 — то есть приходит уже после даты потребности, поэтому в покрытие на 10.11 она не входит.\n\nДефицит: 7 ед., первая нехватка — 10.11.2026. Заказ p55 сам по себе не изменился от переноса срока: в базе у него ETA 13.11.2026, и он не покрывает потребность 10.11.\n\nЕсли нужно закрыть эти 7 ед. до 10.11 — скажите, и я подберу/сравню актуальные предложения поставщиков. Пока это только расчёт, закупку не инициировал.",
+        "facts": {
+          "material": "гель",
+          "need": 14.0,
+          "deficit": 7.0,
+          "inventory_quantity": 7.0,
+          "inventory_as_of": "2026-11-01",
+          "first_shortage_date": "2026-11-10",
+          "incoming_quantity": 0.0,
+          "order_id": "p55",
+          "order_status": "confirmed",
+          "order_eta": "2026-11-13"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-1",
+            "id": "p55",
+            "operation_id": null,
+            "status": "confirmed",
+            "supplier_id": null,
+            "material": "гель",
+            "quantity": "7.000",
+            "total_rub": null,
+            "idempotency_key": null,
+            "eta": "2026-11-13"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 14.575877833995037,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

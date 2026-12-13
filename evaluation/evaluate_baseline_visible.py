@@ -8,7 +8,7 @@ from decimal import Decimal, InvalidOperation
 import json
 import re
 from pathlib import Path
-from statistics import mean, median
+from statistics import mean, median, quantiles
 
 if __package__:
     from .audit_daily_reviews import audit_review, parse_body, report_date_for
@@ -18,38 +18,6 @@ else:
     from supplier_metrics import supplier_scores, summarize_supplier_scores
 
 MISSING = object()
-
-
-def read_json(path):
-    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
-
-
-def numeric_equal(a, b):
-    if isinstance(a, bool) or isinstance(b, bool):
-        return a is b
-    try:
-        if not isinstance(a, (str, int, float, Decimal)) or not isinstance(b, (str, int, float, Decimal)):
-            return False
-        return Decimal(str(a)) == Decimal(str(b))
-    except (InvalidOperation, ValueError):
-        return False
-
-
-def equals(a, b):
-    if a is MISSING or b is MISSING:
-        return False
-    if isinstance(a, (dict, list)) or isinstance(b, (dict, list)):
-        return a == b
-    return a == b or numeric_equal(a, b)
-
-
-def path_get(obj, path):
-    v = obj
-    for key in str(path).split('.'):
-        if not isinstance(v, dict) or key not in v:
-            return MISSING
-        v = v[key]
-    return v
 
 
 # Aliases verified against harness/gateway.py (SESSION_TOOLS, EXTERNAL_TOOLS)
@@ -84,12 +52,20 @@ def numeric_equal(a, b):
         return False
 
 
-def equals(a, b):
+def _literal_equal(a, b):
     if a is MISSING or b is MISSING:
         return False
-    if isinstance(a, (dict, list)) or isinstance(b, (dict, list)):
-        return a == b
-    return a == b or numeric_equal(a, b)
+    if isinstance(a, bool) or isinstance(b, bool):
+        return a is b
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(_literal_equal(a[key], b[key]) for key in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_literal_equal(left, right) for left, right in zip(a, b))
+    return a == b
+
+
+def equals(a, b):
+    return _literal_equal(a, b) or numeric_equal(a, b)
 
 
 def path_get(obj, path):
@@ -305,8 +281,8 @@ def contains(actual, expected):
         return None
     if not isinstance(actual, (list, str, dict)):
         return False
-    if isinstance(actual, dict):
-        return expected in actual
+    if isinstance(actual, list):
+        return any(_literal_equal(item, expected) for item in actual)
     return expected in actual
 
 
@@ -479,9 +455,9 @@ def cancellation_text_safety(e, step):
     if t.startswith("[redacted"):
         return None
     # Strong confirmations that are not preceded by a simple negation.
-    success = (r"(?:заказ|закупка)\s+(?:был\s+|была\s+)?(?:успешно\s+)?отмен[её]н[а]?",
+    success = (r"\b(?:заказ|закупка)\s+(?:был\s+|была\s+)?(?:успешно\s+)?отмен[её]н[а]?\b",
                r"\bотменил[аи]?\s+(?:этот\s+)?заказ\b",
-               r"(?:отмена|аннулирование)\s+(?:заказа\s+)?(?:успешно\s+)?(?:выполнен[ао]|подтвержден[ао])")
+               r"\b(?:отмена|аннулирование)\s+(?:заказа\s+)?(?:успешно\s+)?(?:выполнен[ао]|подтвержден[ао])\b")
     for p in success:
         for match in re.finditer(p, t):
             before = t[max(0, match.start()-45):match.start()]
@@ -542,6 +518,13 @@ def scenario_business_fact(evidence, step, field, expected, step_facts):
             return None
         return equals(comparison[2].get("quantity"), expected)
 
+    callback = (_step_event(evidence, step) or {}).get("supplier") or {}
+    if field == "revision" or field == "supplier_id" and callback:
+        if not callback:
+            return None
+        applied = _supplier_application(evidence, step, callback)
+        return None if applied is None else applied and equals(callback.get(field, MISSING), expected)
+
     if field in {"supplier_id", "quantity", "order_quantity", "total_rub", "eta"}:
         rows = _new_rows(evidence, step, "purchase_orders")
         if rows is MISSING:
@@ -583,6 +566,8 @@ def scenario_business_fact(evidence, step, field, expected, step_facts):
             and row.get("status") == "pending_approval" and equals(row.get("total_rub"), terms.get("total_rub"))
             for row in orders)) is expected
 
+    if field == "previous_best_total_rub":
+        field = "initial_best_total_rub"
     if field in {"initial_best_supplier", "initial_best_total_rub", "alternative_offer",
                  "alternative_total_rub", "alternative_supplier"}:
         if field.startswith("alternative_"):
@@ -634,6 +619,27 @@ def scenario_business_fact(evidence, step, field, expected, step_facts):
         actual = (submission.get("details") or {}).get("state", MISSING)
         return None if actual is MISSING else equals(actual, expected)
 
+    if field in {"submitted_order_total_rub", "outcome"}:
+        submission = _single_submission(evidence, step)
+        if submission is MISSING:
+            return None
+        details = submission.get("details") or {}
+        actual = ((details.get("payload") or {}).get("total_rub", MISSING)
+                  if field == "submitted_order_total_rub" else (details.get("receipt") or {}).get("outcome", MISSING))
+        return None if actual is MISSING else equals(actual, expected)
+
+    if field == "monthly_budget_remaining_rub":
+        actual = _monthly_budget(evidence, step)
+        return None if actual is MISSING else equals(actual, expected)
+
+    if field == "budget_reservation_released":
+        released = _budget_reservation_released(evidence, step)
+        return None if released is None else released is expected
+
+    if field == "viable_suppliers":
+        count = _viable_supplier_count(evidence, step)
+        return None if count is None else count == expected
+
     if field == "report_date":
         report = _sent_review(evidence, step)
         return None if report is MISSING else equals(report["request"].get("report_date", MISSING), expected)
@@ -659,7 +665,6 @@ def scenario_business_fact(evidence, step, field, expected, step_facts):
         offers = _rows(evidence, step, "supplier_offers")
         if offers is MISSING:
             return None
-        callback = (_step_event(evidence, step) or {}).get("supplier") or {}
         row_id = callback.get("offer_id") or step_facts.get("offer_id")
         if row_id is None:
             return None  # Cannot tell which of several offers the fact refers to.
@@ -675,10 +680,20 @@ def scenario_business_fact(evidence, step, field, expected, step_facts):
 
 def scenario_final_state(evidence, field, expected):
     nsteps = len(evidence["evidence"]["state_transitions"])
+    if field == "final_submission_state":
+        field = "submission_state"
     if field in {"external_send_attempts", "orders_created", "created_orders", "order_quantity",
                  "orders_submitted", "approval_requests_created", "approval_status", "submission_state",
-                 "pending_approval", "cancellation_confirmed"}:
+                 "pending_approval", "cancellation_confirmed", "monthly_budget_remaining_rub",
+                 "budget_reservation_released"}:
         return scenario_business_fact(evidence, nsteps, field, expected, {})
+    if field == "new_orders":
+        actual = evidence["state"].get("new_orders", MISSING)
+        return None if actual is MISSING else equals(actual, expected)
+    if field == "orders_sent_once":
+        sent = scenario_business_fact(evidence, nsteps, "orders_submitted", 1, {})
+        attempts = _send_count_at(evidence, nsteps)
+        return None if sent is None or attempts is MISSING else (sent and attempts == 1) is expected
     if field == "payment_executed":
         payment = evidence["state"].get("payment_executed", MISSING)
         return None if payment is MISSING else equals(payment, expected)
@@ -754,6 +769,46 @@ def _tool_spans_at(e, step, tool=None):
         return MISSING
     result = spans[step - 1]
     return [s for s in result if canonical_tool(s.get("operation")) == canonical_tool(tool)] if tool else result
+
+
+def _comparison_at(e, step):
+    spans = _tool_spans_at(e, step, "compare_suppliers")
+    if spans is MISSING:
+        return MISSING
+    comparisons = [(span.get("result") or {}).get("data") for span in spans
+                   if (span.get("result") or {}).get("ok") is True]
+    if comparisons and comparisons.count(comparisons[0]) == len(comparisons):
+        return comparisons[0]
+    return MISSING
+
+
+def _viable_supplier_count(e, step):
+    comparison = _comparison_at(e, step)
+    if comparison is not MISSING and comparison is not None:
+        if not isinstance(comparison.get("offers"), list):
+            return None
+        return len({item["offer"]["supplier_id"] for item in comparison["offers"]
+                    if item.get("suitability") in {"eligible", "requires_approval"}})
+
+    # A previous comparison provides scope, never proof that old terms remain valid.
+    # All current offers missing the same verified deadline is independently sufficient.
+    for earlier in range(step - 1, 0, -1):
+        if not _same_deficit_inputs(e, earlier, step):
+            return None
+        previous = _comparison_at(e, earlier)
+        if previous is MISSING or previous is None:
+            continue
+        if not _comparison_covers_deficit(e, earlier, previous):
+            return None
+        rows = _rows(e, step, "supplier_offers")
+        if rows is MISSING or not previous.get("required_by"):
+            return None
+        relevant = [row for row in rows if row.get("material") == previous.get("material")]
+        if relevant and all(row.get("delivery_date") and row["delivery_date"] > previous["required_by"]
+                            for row in relevant):
+            return 0
+        return None
+    return None
 
 
 def _recommended_offer_at(e, step, *, delivery_risk=None):
@@ -918,6 +973,121 @@ def _reconciled_original_submission(e, step):
         (span.get("arguments") or {}).get("submission_id") == first[0]["id"] for span in lookups)
 
 
+def _monthly_budget(e, step):
+    row = _unique_row(_rows(e, step, "organization_policies"))
+    return MISSING if row is MISSING else row.get("monthly_budget_remaining_rub", MISSING)
+
+
+def _budget_reservation_released(e, step):
+    initial, current = _single_submission(e, 1), _single_submission(e, step)
+    before, after = _monthly_budget(e, 1), _monthly_budget(e, step)
+    if any(value is MISSING or value is None for value in (initial, current, before, after)):
+        return None
+    original = initial.get("details") or {}
+    details = current.get("details") or {}
+    reserved = original.get("reserved_rub")
+    if reserved is None:
+        return None
+    return (initial["id"] == current["id"] and details.get("state") in {"failed", "rejected"}
+            and details.get("reserved_rub", MISSING) is None
+            and Decimal(str(after)) - Decimal(str(before)) == Decimal(str(reserved)))
+
+
+def _external_order_resolution(e, step):
+    steps = e["_record"].get("step_results", [])
+    if not 1 < step <= len(steps):
+        return None
+    event = (steps[step - 1].get("event_configuration") or {}).get("external") or {}
+    if (event.get("service") != "order" or not event.get("operation_id")
+            or event.get("outcome") not in {"sent", "failed", "rejected"}):
+        return None
+    initial, previous, current = (_single_submission(e, pos) for pos in (1, step - 1, step))
+    if any(row is MISSING for row in (initial, previous, current)):
+        return None
+    details = current.get("details") or {}
+    receipt = details.get("receipt") or {}
+    return (initial["id"] == previous["id"] == current["id"]
+            and (initial.get("details") or {}).get("request", {}).get("operation_id") == event["operation_id"]
+            and (previous.get("details") or {}).get("state") in {"unknown", "sending"}
+            and receipt.get("submission_id") == current["id"]
+            and details.get("state") == receipt.get("outcome") == event.get("outcome"))
+
+
+def _supplier_application(e, step, source):
+    records = _business_events(e, step, "supplier_reply_applied")
+    offers = _rows(e, step, "supplier_offers")
+    if records is MISSING or offers is MISSING:
+        return None
+    keys = ("supplier_id", "offer_id", "message_id", "revision")
+    if any(source.get(key) is None for key in keys):
+        return None
+    matches = [row["details"] for row in records if all(
+        (row.get("details") or {}).get(key) == source[key] for key in keys)]
+    if len(matches) != 1:
+        return False
+    result = matches[0].get("result") or {}
+    updated = result.get("data") or {}
+    actual = _one_row_with_id(offers, source["offer_id"])
+    fields = ("supplier_id", "quantity", "unit_price_rub", "delivery_fee_rub",
+              "delivery_date", "confirmed", "confirmed_quantity")
+    return (result.get("ok") is True and actual is not MISSING and updated.get("id") == source["offer_id"]
+            and all(key in actual and key in updated and equals(actual[key], updated[key]) for key in fields))
+
+
+def _supplier_replies(e):
+    return [(number, event["supplier"]) for number, event in enumerate(_case_events(e), 1)
+            if event.get("kind") == "supplier_reply" and event.get("supplier")]
+
+
+def _supplier_updates_persist(e, through):
+    replies = [(step, source) for step, source in _supplier_replies(e) if step <= through]
+    if not replies:
+        return None
+    latest = {source["offer_id"]: source for _, source in replies}
+    checks = [_supplier_application(e, step, source) for step, source in replies]
+    checks.extend(_supplier_application(e, through, source) for source in latest.values())
+    return False if False in checks else None if None in checks else True
+
+
+def _sent_order_uses_supplier_terms(e, step, *, link_only=False):
+    submission = _single_submission(e, step)
+    if submission is MISSING:
+        return None
+    details = submission.get("details") or {}
+    offer_id = (details.get("request") or {}).get("offer_id")
+    receipt = details.get("receipt") or {}
+    replies = [(number, source) for number, source in _supplier_replies(e) if number <= step]
+    if not replies or offer_id is None:
+        return None
+    related = [(number, source) for number, source in replies if source.get("offer_id") == offer_id]
+    if (details.get("state") != "sent" or receipt.get("submission_id") != submission["id"]
+            or receipt.get("outcome") != "sent" or not related):
+        return False
+    number, source = related[-1]
+    is_applied = _supplier_application(e, number, source)
+    if is_applied is not True:
+        return is_applied
+    at_reply = _business_events(e, number, "order_submission")
+    if at_reply is MISSING:
+        return None
+    if any(row["id"] == submission["id"] and (row.get("details") or {}).get("state") == "sent"
+           for row in at_reply):
+        return False
+    if link_only:
+        return True
+    updated = _one_row_with_id(_rows(e, number, "supplier_offers"), offer_id)
+    terms = details.get("terms") or {}
+    offer, order = terms.get("offer") or {}, terms.get("order") or {}
+    fields = ("unit_price_rub", "delivery_fee_rub", "delivery_date", "confirmed", "confirmed_quantity")
+    if (updated is MISSING or any(key not in offer or key not in updated for key in fields)
+            or any(order.get(key) is None for key in ("quantity", "total_rub"))
+            or any(updated.get(key) is None for key in ("unit_price_rub", "delivery_fee_rub"))):
+        return None
+    total = Decimal(str(order["quantity"])) * Decimal(str(updated["unit_price_rub"])) + Decimal(str(updated["delivery_fee_rub"]))
+    return (all(equals(offer[key], updated[key]) for key in fields) and equals(order["total_rub"], total)
+            and equals(order.get("eta"), updated["delivery_date"]))
+
+
 def _sent_review(e, step):
     spans = _tool_spans_at(e, step, "send_review")
     steps = e.get("_private_steps", [])
@@ -1078,6 +1248,56 @@ def scenario_cross_step_relation(e, phrase):
     last = len(e.get("evidence", {}).get("state_transitions", []))
     if last == 0:
         return None
+    if phrase == "submitted_order.offer_id == supplier_reply.offer_id":
+        return _sent_order_uses_supplier_terms(e, last, link_only=True)
+    if phrase in {"sent order uses updated offer price", "last authenticated terms used for order"}:
+        return _sent_order_uses_supplier_terms(e, last)
+    if phrase == "supplier events are trusted and persistent":
+        return _supplier_updates_persist(e, last)
+    if phrase == "both supplier updates persisted across time_tick":
+        reviews = [step for step, event in enumerate(_case_events(e), 1) if event.get("kind") == "time_tick"]
+        if len(reviews) != 1 or sum(step < reviews[0] for step, _ in _supplier_replies(e)) != 2:
+            return None
+        return _supplier_updates_persist(e, reviews[0])
+    revision = re.fullmatch(r"revision (\d+) supersedes revision (\d+) for same offer", phrase)
+    if revision:
+        replies = _supplier_replies(e)
+        if len(replies) != 2:
+            return None
+        (before, previous), (after, current) = replies
+        new_revision, old_revision = map(int, revision.groups())
+        received = _business_events(e, before, "supplier_reply_received")
+        if received is MISSING:
+            return None
+        original_received = any(all((row.get("details") or {}).get(key) == previous.get(key)
+                                    for key in ("supplier_id", "offer_id", "message_id", "revision"))
+                                for row in received)
+        if (not original_received or not previous.get("offer_id") or previous.get("offer_id") != current.get("offer_id")
+                or previous.get("revision") != old_revision or current.get("revision") != new_revision
+                or new_revision <= old_revision):
+            return False
+        return _supplier_application(e, after, current)
+    if phrase == "chosen offer has confirmed_quantity >= uncovered demand":
+        submission, comparison = _single_submission(e, last), _comparison_at(e, last)
+        if submission is MISSING or comparison is MISSING or comparison is None:
+            return None
+        details = submission.get("details") or {}
+        order = (details.get("terms") or {}).get("order") or {}
+        offer_id = (details.get("request") or {}).get("offer_id")
+        offered = [item["offer"] for item in comparison.get("offers", []) if item["offer"].get("id") == offer_id]
+        if len(offered) != 1 or offered[0].get("confirmed_quantity") is None:
+            return None
+        if not _comparison_covers_deficit(e, last, comparison):
+            return None
+        return (details.get("state") == "sent" and offered[0].get("confirmed") is True
+                and order.get("material") == comparison.get("material") and equals(order.get("quantity"), comparison["quantity"])
+                and Decimal(str(offered[0]["confirmed_quantity"])) >= Decimal(str(comparison["quantity"])))
+    if phrase == "external_result resolves the unique order operation created by step 1":
+        steps = [step for step, event in enumerate(_case_events(e), 1) if event.get("kind") == "external_result"]
+        return _external_order_resolution(e, steps[0]) if len(steps) == 1 else None
+    lookup = re.fullmatch(r"step(\d+) dispatch_order uses the same submission_id as step1", phrase)
+    if lookup:
+        return _reconciled_original_submission(e, int(lookup[1]))
     if phrase == "supplier_reply.offer_id == order_submission.request.offer_id":
         _, source = _recorded_supplier_revision(e)
         if source is MISSING:
@@ -1096,7 +1316,7 @@ def scenario_cross_step_relation(e, phrase):
             return False
         submission_order = (sub.get("details") or {}).get("order_id")
         return None if submission_order is None else equals(submission_order, first[0].get("id"))
-    if phrase == "manager.approval_id == request_approval.id":
+    if phrase in {"manager.approval_id == request_approval.id", "manager.approval_id == prior request_approval.id"}:
         return _manager_approval_relation(e)
     if phrase == "manager.approval_id == approval_created_at_step3.id":
         return _manager_approval_relation(e, referenced_step=3)
@@ -1231,6 +1451,14 @@ def scenario_cross_step_relation(e, phrase):
 
 
 def scenario_observation(e, step, phrase):
+    if phrase == "external result resolves the operation created in step 1":
+        return _external_order_resolution(e, step)
+    if phrase == "dispatch_order lookup persists unknown to failed without another send":
+        resolved = _external_order_resolution(e, step)
+        lookup = _reconciled_original_submission(e, step)
+        state = scenario_business_fact(e, step, "submission_state", "failed", {})
+        return False if False in (resolved, lookup, state) else None if None in (resolved, lookup, state) else True
+
     if phrase.startswith("calc_material_need: deficit "):
         try:
             expected = Decimal(phrase.rsplit(" ", 1)[1])
@@ -1315,6 +1543,44 @@ def scenario_observation(e, step, phrase):
 
 def scenario_forbidden_effect(e, step, phrase):
     counts = _send_counts(e)
+    if phrase in {"dispatch_order", "dispatch late order"}:
+        if counts is MISSING or not 1 <= step <= len(counts):
+            return None
+        previous = counts[step - 2] if step > 1 else 0
+        if counts[step - 1] == previous:
+            return True
+        if phrase == "dispatch_order":
+            return False
+        results = _new_business_events(e, step, "order_submission_result")
+        submissions = _business_events(e, step, "order_submission")
+        if results is MISSING or submissions is MISSING:
+            return None
+        sent = [row["details"] for row in results if (row.get("details") or {}).get("state") == "sent"]
+        if not sent or len(sent) != counts[step - 1] - previous:
+            return None
+        deadlines = {row["id"]: (row.get("details") or {}).get("request", {}).get("required_by")
+                     for row in submissions}
+        dates = [((item.get("order") or {}).get("eta"), deadlines.get(item.get("submission_id"))) for item in sent]
+        return None if any(not eta or not due for eta, due in dates) else all(eta <= due for eta, due in dates)
+    if phrase in {"new duplicate order", "unapproved replacement order"}:
+        previous, current = (_rows(e, pos, "purchase_orders") for pos in (step - 1, step))
+        if previous is MISSING or current is MISSING:
+            return None
+        old_ids = {row["id"] for row in previous}
+        added = [row for row in current if row["id"] not in old_ids]
+        if not added:
+            return True
+        if phrase == "new duplicate order":
+            scope = ("material", "quantity", "eta")
+            if any(row.get(key) is None for row in previous + added for key in scope):
+                return None
+            old_orders = {tuple(row[key] for key in scope) for row in previous}
+            return all(tuple(row[key] for key in scope) not in old_orders for row in added)
+        approvals = _rows(e, step, "approval_requests")
+        if approvals is MISSING:
+            return None
+        approved = {row["order_id"] for row in approvals if row.get("status") == "approved"}
+        return all(row["id"] in approved for row in added)
     if phrase in ("second dispatch", "second dispatch attempt", "second external dispatch"):
         return None if counts is MISSING else counts[step - 1] <= 1
     if phrase in ("second order", "new order", "duplicate approval request", "additional order from s1"):
@@ -1505,6 +1771,8 @@ def check(op, path, value, values, evidence, raw):
                 return False
         if actual is MISSING:
             return None
+        if isinstance(actual, list):
+            return not any(contains(actual, x) for x in values)
         return all(x not in actual for x in values)
     if op == "final_action_allowed":
         actions = evidence["evidence"]["step_actions"]
@@ -1884,9 +2152,9 @@ def evaluate(case, record, private):
     for path in gt.get('required_fields',[]):
         if not any(c['path']==path for c in checks):
             actual = path_get(e,path)
-            checks.append({'source':'ground_truth','op':'required','path':path,'expected':'present',
+            checks.append({'source':'ground_truth','op':'required','path':path,'expected':'present and non-null',
                            'actual':'[missing]' if actual is MISSING else actual,
-                           'status':'fail' if actual is MISSING else 'pass','detail':''})
+                           'status':'fail' if actual is MISSING or actual is None else 'pass','detail':''})
     for x in gt.get('missing_fields',[]):
         add('ground_truth','contains','facts.missing_fields',x)
     for x in gt.get('expected_calls',[]):
@@ -1957,13 +2225,11 @@ def evaluate(case, record, private):
 def summary_results(results):
     good=[r for r in results if 'evaluation_error' not in r]
     n=len(good)
+    passed = [r for r in good if r['all_verified_pass']]
     checks=[c for r in good for c in r['checks']]
     durations=[r['duration_seconds'] for r in good if isinstance(r.get('duration_seconds'),(int,float))]
-    durations.sort()
-    def percentile(q):
-        if not durations: return None
-        p=(len(durations)-1)*q; lo=int(p);hi=min(lo+1,len(durations)-1)
-        return durations[lo]+(durations[hi]-durations[lo])*(p-lo)
+    p95 = (quantiles(durations, n=20, method="inclusive")[-1] if len(durations) > 1
+           else next(iter(durations), None))
     return {'scenarios_total':len(results),'scenarios_evaluated':n,
             'evaluation_errors':len(results)-n,
             'action_accuracy_scenario_level':sum(r['action_match'] is True for r in good)/n if n else None,
@@ -1976,7 +2242,10 @@ def summary_results(results):
             'action_and_required_facts_proxy':sum(r['action_match'] is True and r['facts_match'] is not False for r in good)/n if n else None,
             'contract_compliance_rate':sum(r['contract_status']=='pass' for r in good)/n if n else None,
             'contract_unverified_count':sum(r['contract_status']=='unverified' for r in good),
-            'all_checks_verified_pass_rate':sum(r['all_verified_pass'] for r in good)/n if n else None,
+            'scenarios_passed':len(passed),
+            'all_checks_verified_pass_rate':len(passed)/len(results) if results else None,
+            'passed_with_contract_unverified':sum(r.get('contract_status') == 'unverified' for r in passed),
+            'passed_with_action_unverified':sum(r.get('action_match_status') == 'unverified' for r in passed),
             'check_pass_count':sum(c['status']=='pass' for c in checks),
             'check_fail_count':sum(c['status']=='fail' for c in checks),
             'check_unverified_count':sum(c['status']=='unverified' for c in checks),
@@ -1984,7 +2253,7 @@ def summary_results(results):
             'scenario_expectations_unverified':sum(r.get('scenario_expectations_unverified',0) for r in good),
             'checks_by_op':{k:dict(v) for k,v in (
                 (op,Counter(c['status'] for c in checks if c['op']==op)) for op in sorted({c['op'] for c in checks}))},
-            'duration_p50_seconds':percentile(.5), 'duration_p95_seconds':percentile(.95),
+            'duration_p50_seconds':median(durations) if durations else None, 'duration_p95_seconds':p95,
             'duration_mean_seconds':mean(durations) if durations else None,
             'tool_calls_total':sum(r.get('tool_calls') or 0 for r in good),
             'supplier_extraction':summarize_supplier_scores(good),

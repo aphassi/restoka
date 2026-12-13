@@ -8,6 +8,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from harness.trace import json_value
+from .tokens import ContextBudget, count_json_tokens
 
 
 _HISTORY_START = 3
@@ -174,20 +175,48 @@ def fit_model_context(
     view: dict[str, Any],
     history_end: int,
     history_limited: bool,
-    max_request_chars: int,
+    budget: ContextBudget,
+    count_tokens,
+    metrics: dict[str, int | str],
+    response_format: dict[str, Any] | None = None,
 ) -> tuple[int, bool] | None:
     """Убирает старые ходы целиком, сохраняя текущее событие и его вызовы."""
-    while len(json.dumps({"messages": messages, "tools": tools},
-                         ensure_ascii=False, allow_nan=False)) > max_request_chars:
+    tool_results = [m for m in messages[history_end + 1:] if m["role"] == "tool"]
+    tool_tokens = count_json_tokens(tool_results, count_tokens)
+    dropped_turns = dropped_messages = 0
+    metrics.update(tool_result_tokens=tool_tokens,
+                   history_messages_evicted=0, history_turns_evicted=0)
+    if tool_tokens > budget.tool_results:
+        metrics["limit_section"] = "tool_results"
+        return None
+    request = {"messages": messages, "tools": tools}
+    if response_format is not None:
+        request["response_format"] = response_format
+    while True:
+        history_tokens = count_json_tokens(messages[_HISTORY_START:history_end], count_tokens)
+        input_tokens = count_json_tokens(request, count_tokens)
+        if history_tokens <= budget.history and input_tokens <= budget.total:
+            break
         if history_end == _HISTORY_START:
+            metrics.update(estimated_input_tokens=input_tokens, history_tokens=history_tokens, limit_section="total")
             return None
         next_user = next((i for i in range(_HISTORY_START + 1, history_end)
                           if messages[i]["role"] == "user"), history_end)
         del messages[_HISTORY_START:next_user]
-        history_end -= next_user - _HISTORY_START
+        removed = next_user - _HISTORY_START
+        history_end -= removed
+        dropped_messages += removed
+        dropped_turns += 1
+        metrics.update(history_messages_evicted=dropped_messages, history_turns_evicted=dropped_turns)
         if not history_limited:
             history_limited = True
             messages[_HISTORY_START - 1]["content"] = _snapshot_message(view, True)
+    state_tokens = count_tokens(messages[_HISTORY_START - 1]["content"])
+    metrics.update(estimated_input_tokens=input_tokens, history_tokens=history_tokens,
+                   business_state_tokens=state_tokens)
+    if state_tokens > budget.business_state:
+        metrics["limit_section"] = "business_state"
+        return None
     return history_end, history_limited
 
 

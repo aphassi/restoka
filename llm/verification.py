@@ -291,17 +291,20 @@ def _unverified_fact_fields(facts: dict[str, Any], snapshot: dict[str, Any],
         for row in _rows(snapshot, "inventory")
         if isinstance(row, dict) and row.get("as_of") is not None
     }
+    inventory_reads = []
     for name, data in successful_tools:
         if name == "get_inventory" and isinstance(data, list):
-            inventory_dates.update(_scalar(row["as_of"]) for row in data
-                                   if isinstance(row, dict) and row.get("as_of") is not None)
+            inventory_reads.extend(row for row in data if isinstance(row, dict))
         if name == "calc_material_need" and isinstance(data, dict):
             for material in data.get("materials", []):
                 if not isinstance(material, dict):
                     continue
                 inventory = material.get("inventory")
-                if isinstance(inventory, dict) and inventory.get("as_of") is not None:
-                    inventory_dates.add(_scalar(inventory["as_of"]))
+                if isinstance(inventory, dict):
+                    inventory_reads.append({"material": material.get("material"), **inventory})
+    inventory_dates.update(_scalar(row["as_of"]) for row in inventory_reads if row.get("as_of") is not None)
+    calculation = _single_material_calculation(successful_tools)
+    calculated_material = calculation[1].get("material") if calculation else None
 
     # Полное состояние таблицы purchase_orders — надёжное доказательство
     # отсутствия любых ожидающих заказов. Но пустой orders_to_review
@@ -358,6 +361,13 @@ def _unverified_fact_fields(facts: dict[str, Any], snapshot: dict[str, Any],
             supported = bool(canonical_key and (canonical_key, _scalar(value)) in pairs)
         if not supported and normalized_key == "inventory_as_of":
             supported = _scalar(value) in inventory_dates
+        if normalized_key in ("inventory.as_of", "inventory.quantity"):
+            field = normalized_key.removeprefix("inventory.")
+            material = record.get("material") or facts.get("material") or calculated_material
+            readings = [row for row in inventory_reads if row.get("material") and row.get(field) is not None
+                        and (material is None or _scalar(row["material"]) == _scalar(material))]
+            supported = (len({_scalar(row["material"]) for row in readings}) == 1
+                         and {_scalar(row[field]) for row in readings} == {_scalar(value)})
         if not supported and normalized_key == "pending_orders_count" and no_orders:
             supported = _scalar(value) == _scalar(0)
         if normalized_key == "orders_created":
@@ -437,21 +447,43 @@ def _unverified_text_amount(text: str, facts: dict[str, Any], snapshot: dict[str
     )
 
 
-def _include_single_material_quantities(facts: dict[str, Any],
-                                        successful_tools: list[tuple[str, Any]]) -> None:
-    """Дополняет факты потребностью и дефицитом из последнего расчёта одного материала."""
+def _single_material_calculation(
+    successful_tools: list[tuple[str, Any]],
+) -> tuple[dict[str, Any], dict[str, Any]] | None:
     for name, data in reversed(successful_tools):
         if name != "calc_material_need" or not isinstance(data, dict):
             continue
         materials = data.get("materials")
-        if not isinstance(materials, list) or len(materials) != 1:
-            return
-        material = materials[0]
-        if isinstance(material, dict):
-            for fact_key, source_key in (("need", "required_quantity"), ("deficit", "deficit")):
-                if material.get(source_key) is not None:
-                    facts.setdefault(fact_key, material[source_key])
+        if isinstance(materials, list) and len(materials) == 1 and isinstance(materials[0], dict):
+            return data, materials[0]
+        return None
+    return None
+
+
+def _include_single_material_quantities(facts: dict[str, Any],
+                                        successful_tools: list[tuple[str, Any]]) -> None:
+    """Заполняет скалярные need и deficit из расчёта для одного материала."""
+    calculation = _single_material_calculation(successful_tools)
+    if calculation is None:
         return
+    data, material = calculation
+    scope = {"material": material.get("material"),
+             "date_from": data.get("date_from"), "date_to": data.get("date_to")}
+    for fact_key, source_key in (("need", "required_quantity"), ("deficit", "deficit")):
+        value = material.get(source_key)
+        if value is None:
+            continue
+        reported = facts.get(fact_key)
+        if isinstance(reported, dict) and source_key in reported:
+            evidence = {**scope, source_key: value}
+            if all(evidence.get(key) is not None and _scalar(field) == _scalar(evidence[key])
+                   and (key not in scope or key not in facts or _scalar(facts[key]) == _scalar(field))
+                   for key, field in reported.items()):
+                for key in scope.keys() & reported.keys():
+                    facts.setdefault(key, evidence[key])
+                facts[fact_key] = value
+        else:
+            facts.setdefault(fact_key, value)
 
 
 def _recommended_supplier(successful_tools: list[tuple[str, Any]],

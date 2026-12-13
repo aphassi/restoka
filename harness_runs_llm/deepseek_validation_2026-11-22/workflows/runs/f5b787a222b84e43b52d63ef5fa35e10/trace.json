@@ -1,0 +1,413 @@
+{
+  "format_version": 1,
+  "run_id": "f5b787a222b84e43b52d63ef5fa35e10",
+  "trace_id": "f5b787a222b84e43b52d63ef5fa35e10",
+  "spans": [
+    {
+      "run_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "trace_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "span_id": "ea754497680e479c99f0a4f137612b69",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T02:00:52.678320+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T02:00:52.678368+00:00",
+      "duration_seconds": 7.449998520314693e-05,
+      "scenario_id": "R-023",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "trace_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "span_id": "cbb565245f2f433980ac145abd222e64",
+      "parent_span_id": null,
+      "operation": "recovery",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T02:00:52.686442+00:00",
+      "arguments": {
+        "source": "postgresql"
+      },
+      "result": {
+        "source": "postgresql"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T02:00:52.686472+00:00",
+      "duration_seconds": 5.36659499630332e-05,
+      "scenario_id": "R-023",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "trace_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "span_id": "1f66f69ca22a4f26b35220041f78c8ff",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T02:00:55.896696+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-4",
+      "input_tokens": 5361,
+      "output_tokens": 545,
+      "cost": "0.0022623",
+      "reported_duration_seconds": 3.2019759999820963,
+      "ended_at": "2026-11-22T02:00:55.896754+00:00",
+      "duration_seconds": 9.812507778406143e-05,
+      "scenario_id": "R-023",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "trace_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "span_id": "7232e7103a2c41faa17af9fac7d93d17",
+      "parent_span_id": "ed469441f7ce4d3cabf3b0a6dc45987b",
+      "operation": "compare_suppliers",
+      "kind": "tool",
+      "started_at": "2026-11-22T02:00:55.897178+00:00",
+      "arguments": {
+        "material": "ватные диски",
+        "quantity": 15,
+        "as_of": "2026-11-01",
+        "required_by": "2026-11-09"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-4",
+          "material": "ватные диски",
+          "quantity": "15",
+          "as_of": "2026-11-01",
+          "required_by": "2026-11-09",
+          "policy": {
+            "organization_id": "org-4",
+            "auto_order_limit_rub": "20000.00",
+            "monthly_budget_remaining_rub": "30000.00",
+            "approval_required_for_new_supplier": true,
+            "automatic_ordering_enabled": false,
+            "mandatory_human_approval": false
+          },
+          "offers": [
+            {
+              "offer": {
+                "organization_id": "org-4",
+                "id": "of23a",
+                "supplier_id": "s1",
+                "supplier_approved": true,
+                "material": "ватные диски",
+                "quantity": "30.000",
+                "unit_price_rub": "423.00",
+                "delivery_fee_rub": "200.00",
+                "delivery_date": "2026-11-07",
+                "confirmed": true,
+                "confirmed_quantity": null
+              },
+              "confirmed_available": "30.000",
+              "total_rub": "6545.00",
+              "suitability": "eligible",
+              "reasons": [],
+              "approval_required": false,
+              "approval_reasons": [],
+              "missing_policy_fields": [],
+              "commercial_suitability": "eligible",
+              "automatic_ordering_check": "blocked",
+              "automatic_ordering_reasons": [
+                "automatic_ordering_disabled"
+              ]
+            },
+            {
+              "offer": {
+                "organization_id": "org-4",
+                "id": "of23b",
+                "supplier_id": "s2",
+                "supplier_approved": true,
+                "material": "ватные диски",
+                "quantity": "30.000",
+                "unit_price_rub": "403.00",
+                "delivery_fee_rub": "600.00",
+                "delivery_date": "2026-11-09",
+                "confirmed": true,
+                "confirmed_quantity": null
+              },
+              "confirmed_available": "30.000",
+              "total_rub": "6645.00",
+              "suitability": "eligible",
+              "reasons": [],
+              "approval_required": false,
+              "approval_reasons": [],
+              "missing_policy_fields": [],
+              "commercial_suitability": "eligible",
+              "automatic_ordering_check": "blocked",
+              "automatic_ordering_reasons": [
+                "automatic_ordering_disabled"
+              ]
+            }
+          ],
+          "outcome": "offers_found",
+          "recommended_offer_id": "of23a"
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "compute",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T02:00:55.909202+00:00",
+      "duration_seconds": 0.012045750045217574,
+      "scenario_id": "R-023",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "trace_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "span_id": "6432fd64000e45a9bd1c84550ee453ed",
+      "parent_span_id": "ed469441f7ce4d3cabf3b0a6dc45987b",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-22T02:00:55.910000+00:00",
+      "arguments": {
+        "material": "ватные диски"
+      },
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-4",
+            "id": "of23a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "ватные диски",
+            "quantity": "30.000",
+            "unit_price_rub": "423.00",
+            "delivery_fee_rub": "200.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-4",
+            "id": "of23b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "ватные диски",
+            "quantity": "30.000",
+            "unit_price_rub": "403.00",
+            "delivery_fee_rub": "600.00",
+            "delivery_date": "2026-11-09",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T02:00:55.913844+00:00",
+      "duration_seconds": 0.0038768749218434095,
+      "scenario_id": "R-023",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "trace_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "span_id": "85311053b4a1408db9bcf8466e5b603b",
+      "parent_span_id": null,
+      "operation": "recovery",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T02:00:58.712182+00:00",
+      "arguments": {
+        "source": "postgresql"
+      },
+      "result": {
+        "source": "postgresql"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T02:00:58.712228+00:00",
+      "duration_seconds": 9.40829049795866e-05,
+      "scenario_id": "R-023",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "trace_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "span_id": "ee247a0e76a64c639bb2b70983a06d74",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T02:00:58.713160+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-4",
+      "input_tokens": 6291,
+      "output_tokens": 565,
+      "cost": "0.0025653",
+      "reported_duration_seconds": 2.784711084095761,
+      "ended_at": "2026-11-22T02:00:58.713170+00:00",
+      "duration_seconds": 1.979200169444084e-05,
+      "scenario_id": "R-023",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "trace_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "span_id": "faf1a59054794584833c6be8d7413b23",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T02:00:58.713702+00:00",
+      "arguments": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T02:00:58.713719+00:00",
+      "duration_seconds": 2.5165965780615807e-05,
+      "scenario_id": "R-023",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "trace_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "span_id": "ed469441f7ce4d3cabf3b0a6dc45987b",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-22T02:00:52.678529+00:00",
+      "arguments": null,
+      "result": {
+        "action": "act",
+        "text": "[redacted sha256:57e6d7bea83ebeb7d61addbb7a6ccce3a48faa07e126419b56db89615f8488d7]",
+        "facts": {
+          "material": "ватные диски",
+          "quantity": "15",
+          "as_of": "2026-11-01",
+          "required_by": "2026-11-09",
+          "chosen_supplier": "s1",
+          "recommended_offer_id": "of23a",
+          "offers": [
+            {
+              "offer_id": "of23a",
+              "supplier_id": "s1",
+              "unit_price_rub": "423.00",
+              "delivery_fee_rub": "200.00",
+              "total_rub": "6545.00",
+              "delivery_date": "2026-11-07",
+              "confirmed": true,
+              "confirmed_available": "30.000",
+              "suitability": "eligible",
+              "approval_required": false
+            },
+            {
+              "offer_id": "of23b",
+              "supplier_id": "s2",
+              "unit_price_rub": "403.00",
+              "delivery_fee_rub": "600.00",
+              "total_rub": "6645.00",
+              "delivery_date": "2026-11-09",
+              "confirmed": true,
+              "confirmed_available": "30.000",
+              "suitability": "eligible",
+              "approval_required": false
+            }
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-4",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-22T02:00:58.713840+00:00",
+      "duration_seconds": 6.035319708054885,
+      "scenario_id": "R-023",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "trace_id": "f5b787a222b84e43b52d63ef5fa35e10",
+      "span_id": "fd35c990265b45ec8504a4bf23623c23",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T02:00:58.725913+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T02:00:58.725986+00:00",
+      "duration_seconds": 0.00012462504673749208,
+      "scenario_id": "R-023",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-023",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

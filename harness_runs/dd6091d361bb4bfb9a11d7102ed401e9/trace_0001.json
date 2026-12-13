@@ -1,0 +1,318 @@
+{
+  "format_version": 1,
+  "run_id": "dd6091d361bb4bfb9a11d7102ed401e9",
+  "trace_id": "8b5d14720a674e59a58897a8f675cc33",
+  "spans": [
+    {
+      "run_id": "dd6091d361bb4bfb9a11d7102ed401e9",
+      "trace_id": "8b5d14720a674e59a58897a8f675cc33",
+      "span_id": "715450327bfe4e538b84076bd479c9f4",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:40.698133+00:00",
+      "arguments": {
+        "event_id": "msv003-e2",
+        "event_type": "supplier_reply",
+        "scenario_time": "2026-11-21T11:00:00+03:00",
+        "step_id": 1
+      },
+      "result": {
+        "event_id": "msv003-e2",
+        "event_type": "supplier_reply",
+        "scenario_time": "2026-11-21T11:00:00+03:00",
+        "step_id": 1
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:40.698253+00:00",
+      "duration_seconds": 0.00013666599988937378,
+      "scenario_id": "MS-V-003",
+      "event_id": "msv003-e2",
+      "process_id": "proc-msv003",
+      "conversation_id": null
+    },
+    {
+      "run_id": "dd6091d361bb4bfb9a11d7102ed401e9",
+      "trace_id": "8b5d14720a674e59a58897a8f675cc33",
+      "span_id": "6995806cb5e14d44a10848d7e1965f58",
+      "parent_span_id": null,
+      "operation": "event_applied",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:40.713387+00:00",
+      "arguments": {
+        "duplicate": false,
+        "event_type": "supplier_reply"
+      },
+      "result": {
+        "duplicate": false,
+        "event_type": "supplier_reply"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:40.713471+00:00",
+      "duration_seconds": 0.00015963999612722546,
+      "scenario_id": "MS-V-003",
+      "event_id": "msv003-e2",
+      "process_id": "proc-msv003",
+      "conversation_id": null
+    },
+    {
+      "run_id": "dd6091d361bb4bfb9a11d7102ed401e9",
+      "trace_id": "8b5d14720a674e59a58897a8f675cc33",
+      "span_id": "4f5cd499a7634935843e80df333b257b",
+      "parent_span_id": "3295baa840b7434aa4f8c57aa6a26392",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:40.713940+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-msv003",
+            "id": "of-msv003-a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "маски косметические",
+            "quantity": "20.000",
+            "unit_price_rub": "300.00",
+            "delivery_fee_rub": "200.00",
+            "delivery_date": "2026-11-27",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-msv003",
+            "id": "of-msv003-b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "маски косметические",
+            "quantity": "20.000",
+            "unit_price_rub": "550.00",
+            "delivery_fee_rub": "200.00",
+            "delivery_date": "2026-11-27",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-22T15:20:40.721726+00:00",
+      "duration_seconds": 0.007863696999265812,
+      "scenario_id": "MS-V-003",
+      "event_id": "msv003-e2",
+      "process_id": "proc-msv003",
+      "conversation_id": null
+    },
+    {
+      "run_id": "dd6091d361bb4bfb9a11d7102ed401e9",
+      "trace_id": "8b5d14720a674e59a58897a8f675cc33",
+      "span_id": "dcf3c78429f14ebea0a5879c599b99bb",
+      "parent_span_id": "3295baa840b7434aa4f8c57aa6a26392",
+      "operation": "get_supplier_reply",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:40.722257+00:00",
+      "arguments": {
+        "supplier_id": "s1",
+        "message_id": "msg-msv003-2"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-msv003",
+          "supplier_id": "s1",
+          "offer_id": "of-msv003-a",
+          "message_id": "msg-msv003-2",
+          "revision": 1,
+          "text": "[redacted sha256:05e434114abd4f21c3d24d02c395606e5ca3581ff7e79283e77ca6f6df902acc]"
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "message_id": "msg-msv003-2"
+      },
+      "ended_at": "2026-11-22T15:20:40.728102+00:00",
+      "duration_seconds": 0.005889077998290304,
+      "scenario_id": "MS-V-003",
+      "event_id": "msv003-e2",
+      "process_id": "proc-msv003",
+      "conversation_id": null
+    },
+    {
+      "run_id": "dd6091d361bb4bfb9a11d7102ed401e9",
+      "trace_id": "8b5d14720a674e59a58897a8f675cc33",
+      "span_id": "f3e627f101364c198b5119a0b00b8e32",
+      "parent_span_id": "3295baa840b7434aa4f8c57aa6a26392",
+      "operation": "process_supplier_reply",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:40.728885+00:00",
+      "arguments": {
+        "supplier_id": "s1",
+        "message_id": "msg-msv003-2",
+        "expected": {
+          "id": "of-msv003-a",
+          "supplier_id": "s1",
+          "material": "маски косметические",
+          "quantity": "20.000",
+          "unit_price_rub": "300.00",
+          "delivery_fee_rub": "200.00",
+          "delivery_date": "2026-11-27",
+          "confirmed": true,
+          "confirmed_quantity": null
+        },
+        "changes": {
+          "confirmed": true
+        }
+      },
+      "result": {
+        "ok": false,
+        "data": null,
+        "error": {
+          "code": "business_rule_violation",
+          "message": "[redacted sha256:ceca525a50e40f14a69f252db62e01e80e640943f15184b212c5e9eb4118262c]",
+          "operation_id": null,
+          "idempotency_key": null,
+          "operation_outcome": "not_started"
+        }
+      },
+      "error_code": "business_rule_violation",
+      "status": "error",
+      "tool_kind": "local_write",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "message_id": "msg-msv003-2"
+      },
+      "ended_at": "2026-11-22T15:20:40.779203+00:00",
+      "duration_seconds": 0.050364743001409806,
+      "scenario_id": "MS-V-003",
+      "event_id": "msv003-e2",
+      "process_id": "proc-msv003",
+      "conversation_id": null
+    },
+    {
+      "run_id": "dd6091d361bb4bfb9a11d7102ed401e9",
+      "trace_id": "8b5d14720a674e59a58897a8f675cc33",
+      "span_id": "3e9967f2d0524d37b52fbce5ea8ba134",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:40.779931+00:00",
+      "arguments": {
+        "action": "escalate",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "escalate",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:40.779979+00:00",
+      "duration_seconds": 8.665700443089008e-05,
+      "scenario_id": "MS-V-003",
+      "event_id": "msv003-e2",
+      "process_id": "proc-msv003",
+      "conversation_id": null
+    },
+    {
+      "run_id": "dd6091d361bb4bfb9a11d7102ed401e9",
+      "trace_id": "8b5d14720a674e59a58897a8f675cc33",
+      "span_id": "3295baa840b7434aa4f8c57aa6a26392",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-22T15:20:40.698555+00:00",
+      "arguments": null,
+      "result": {
+        "action": "escalate",
+        "text": "[redacted sha256:776b6cf549c995b480e96d68b47ba0ec90716fb5ff48562ac3b7bff8fb678058]",
+        "facts": {
+          "error": {
+            "code": "business_rule_violation",
+            "message": "[redacted sha256:776b6cf549c995b480e96d68b47ba0ec90716fb5ff48562ac3b7bff8fb678058]",
+            "operation_id": null,
+            "idempotency_key": null,
+            "operation_outcome": "not_started"
+          }
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-22T15:20:40.780297+00:00",
+      "duration_seconds": 0.08175758399738697,
+      "scenario_id": "MS-V-003",
+      "event_id": "msv003-e2",
+      "process_id": "proc-msv003",
+      "conversation_id": null
+    },
+    {
+      "run_id": "dd6091d361bb4bfb9a11d7102ed401e9",
+      "trace_id": "8b5d14720a674e59a58897a8f675cc33",
+      "span_id": "a239db8acd084d6ab99f7e58244f9134",
+      "parent_span_id": null,
+      "operation": "event_processed",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:40.808444+00:00",
+      "arguments": {
+        "replayed": false
+      },
+      "result": {
+        "replayed": false
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:40.808555+00:00",
+      "duration_seconds": 0.00015173199790297076,
+      "scenario_id": "MS-V-003",
+      "event_id": "msv003-e2",
+      "process_id": "proc-msv003",
+      "conversation_id": null
+    },
+    {
+      "run_id": "dd6091d361bb4bfb9a11d7102ed401e9",
+      "trace_id": "8b5d14720a674e59a58897a8f675cc33",
+      "span_id": "67aa955abd504ecaa081b9a4bd28ec52",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:40.808895+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:40.808932+00:00",
+      "duration_seconds": 6.136700540082529e-05,
+      "scenario_id": "MS-V-003",
+      "event_id": "msv003-e2",
+      "process_id": "proc-msv003",
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "MS-V-003",
+  "event_id": "msv003-e2",
+  "process_id": "proc-msv003",
+  "conversation_id": null
+}

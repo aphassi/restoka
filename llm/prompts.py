@@ -16,6 +16,8 @@ Manager approval comes from a trusted event. Avoid unrequested external effects.
 Use stable operation_id and idempotency_key for side-effecting tools. Clarify or
 escalate when authority or essential information is missing. Reconcile an
 uncertain external operation using its original identifier before retrying.
+Read-only tools handle transient retries internally. If a read still fails,
+use other verified evidence when it is sufficient or report the failure.
 
 Return one valid FinalDecision JSON object with no Markdown fences:
 - action: act, clarify, escalate, or refuse
@@ -52,8 +54,9 @@ offer and supplier ID. Do not modify the original order or create a replacement
 from this assessment."""
 
 _CALCULATION = """Use the tools' field names in facts. For a single material,
-facts.need is calc_material_need.required_quantity and facts.deficit is the
-shortage. Report quantities per material for multiple materials. When checking
+put the scalar quantity from calc_material_need.required_quantity in facts.need
+and the scalar shortage in facts.deficit. Put material and dates in separate fields.
+Report quantities per material for multiple materials. When checking
 for duplicates, read existing orders and calculate remaining shortage over the
 relevant schedule. For a read-only duplicate check, use appointments and
 consumption rules to identify the planned materials if the user did not name
@@ -65,8 +68,9 @@ appointments and use the calculated needs. A calculation cannot authorize a purc
 The calculation already accounts for
 confirmed orders that arrive in time. Include facts.deficit even when it is zero."""
 
-_USER_COMPARISON = """For a supplier comparison without a requested order quantity, use the calculated
-shortage when the schedule identifies a purchase need. Available offer quantity
+_USER_COMPARISON = """For a read-only supplier comparison without an explicit quantity or need date,
+check upcoming appointments and use calc_material_need when the schedule identifies a need.
+Use the calculated shortage and its need date. Available offer quantity
 is a capacity limit. Use the schedule to establish the need date when it is
 absent. Ask when the purchase scope cannot be determined. For a read-only
 comparison, facts.chosen_supplier is the supplier_id of the recommended offer,
@@ -79,14 +83,18 @@ facts.source_ids and use the verified supplier in facts.chosen_supplier."""
 _PURCHASE = """Before selecting an offer for a draft, compare current offers
 for the exact material, quantity and need date in this event. Use the current
 recommended_offer_id unless the request explicitly authorizes a different supplier. Earlier
-recommendations can predate a supplier update. Retry a transient inventory
-service error once and escalate if the service still fails. Missing or stale
+recommendations can predate a supplier update. Missing or stale
 inventory observations require a clarification for inventory.quantity. A
 failed creation or supplier send cannot establish a successful action."""
 
 _USER_REQUEST = """Distinguish a request for INFORMATION from a request to BUY.
 
-1. Clarify scope before taking any purchase action. A broad request for supplies
+1. When the user explicitly asks to check current stock and also requests a
+purchase, first use get_inventory. It can list stock without a material filter.
+If the stock source fails, report the operational failure before asking about
+purchase scope. A successful stock check does not authorize a purchase.
+
+Clarify scope before taking any purchase action. A broad request for supplies
 or more stock with no identified material, existing purchase, or explicit
 planning scope needs action=clarify and facts.missing_fields=["material_or_scope"].
 Urgency, a ticket reference and the contents of the database do not resolve
@@ -297,10 +305,23 @@ _EVENT_PROMPTS = {
     "table": (_TABLE_REQUEST,),
 }
 
+PROMPT_BLOCKS = {
+    "core": CORE_PROMPT, "order_lifecycle": _ORDER_LIFECYCLE, "order_status": _ORDER_STATUS,
+    "order_delivery_risk": _ORDER_DELIVERY_RISK, "calculation": _CALCULATION,
+    "user_comparison": _USER_COMPARISON, "purchase": _PURCHASE, "user_request": _USER_REQUEST,
+    "attached_proposal": _ATTACHED_PROPOSAL, "review": _REVIEW,
+    "structured_review": _STRUCTURED_REVIEW, "time_tick_review": _TIME_TICK_REVIEW,
+    "scheduled_wakeup": _SCHEDULED_WAKEUP, "supplier_notice": _SUPPLIER_NOTICE,
+    "supplier_reply": _SUPPLIER_REPLY, "manager_decision": _MANAGER_DECISION,
+    "external_result": _EXTERNAL_RESULT, "table_comparison": _TABLE_COMPARISON,
+    "table_request": _TABLE_REQUEST, "supplier_statement": _SUPPLIER_STATEMENT,
+}
+_PROMPT_NAMES = {body: name for name, body in PROMPT_BLOCKS.items()}
+
 
 def build_system_prompt(
     event: dict[str, Any], *, supplier_statement: bool, table_comparison: bool,
-    order_delivery_discrepancy: bool = False,
+    order_delivery_discrepancy: bool = False, overrides: dict[str, str] | None = None,
 ) -> str:
     """Use the existing extraction routes before selecting an event workflow."""
     if supplier_statement:
@@ -315,4 +336,7 @@ def build_system_prompt(
             sections += (_ATTACHED_PROPOSAL,)
         if kind == "user_message" and order_delivery_discrepancy:
             sections += (_ORDER_DELIVERY_RISK,)
-    return "\n\n".join((CORE_PROMPT, *sections))
+    content = (CORE_PROMPT, *sections)
+    if overrides:
+        content = tuple(overrides.get(_PROMPT_NAMES[body], body) for body in content)
+    return "\n\n".join(section for section in content if section)

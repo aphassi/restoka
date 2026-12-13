@@ -1,0 +1,111 @@
+{
+  "run_id": "6977031da64c4f0faf4f5c938c49db97",
+  "scenario_id": "R-145",
+  "fixture_sha256": "fb1404041d31428a7700f464cfc2384e3f9cf1c9233e6a5a69bce047bd5669e1",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:2a10a1cd560e75509b242446b949c430f41b32b380d2ebedcef275fe96b2d165]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "6977031da64c4f0faf4f5c938c49db97",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/6977031da64c4f0faf4f5c938c49db97/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Разобрал предложение s1 (оферта of145a), сверено с текущей базой.\n\nУсловия:\n• Материал: гель — 30 шт.\n• Цена: 500 ₽/шт., доставка 300 ₽.\n• Итого: 15 300 ₽.\n• Дата поставки: 7 ноября 2026.\n• Наличие: подтверждено поставщиком (30 шт.).\n• Поставщик одобрен, предложение проходит проверку по срокам и бюджету (лимит автозаказа 20 000 ₽, остаток бюджета 30 000 ₽), одобрение менеджера для этого предложения не требуется.\n\nСравнение: у s2 (of145b) дешевле — 14 700 ₽, но поставка 9 ноября, то есть позже требуемой даты 7 ноября, поэтому это предложение отклонено по сроку. Рекомендуемое предложение — of145a (s1).\n\nВажно: это только условия оферты. Заказ не создавался и не отправлялся — в базе нет ни черновика, ни заявки по этому материалу. Автоматические заказы в организации отключены.",
+        "facts": {
+          "material": "гель",
+          "quantity": "30",
+          "required_by": "2026-11-07",
+          "recommended_offer_id": "of145a",
+          "offers": [
+            {
+              "offer_id": "of145a",
+              "supplier_id": "s1",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "300.00",
+              "delivery_date": "2026-11-07",
+              "confirmed_available": "30.000",
+              "total_rub": "15300.00",
+              "suitability": "eligible",
+              "reasons": []
+            },
+            {
+              "offer_id": "of145b",
+              "supplier_id": "s2",
+              "unit_price_rub": "470.00",
+              "delivery_fee_rub": "600.00",
+              "delivery_date": "2026-11-09",
+              "confirmed_available": "30.000",
+              "total_rub": "14700.00",
+              "suitability": "rejected",
+              "reasons": [
+                "late_delivery"
+              ]
+            }
+          ],
+          "monthly_budget_remaining_rub": "30000.00",
+          "auto_order_limit_rub": "20000.00",
+          "automatic_ordering_enabled": false,
+          "chosen_supplier": "s1"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-7",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 10.435209332965314,
+      "tool_responses": {
+        "llm_structured_output": {
+          "raw": "{invalid JSON",
+          "validation_error": "json_syntax"
+        }
+      },
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

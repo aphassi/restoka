@@ -1,0 +1,472 @@
+{
+  "format_version": 2,
+  "run_id": "3f109a25ce3b479388460f7c77574538",
+  "scenario_id": "R-055",
+  "runner": "llm",
+  "eval_version": "visible-current",
+  "fixture_sha256": "5d388563af454492ec13b92b3d9c9a22807ef606760e29cdfc77ccf3aa836755",
+  "config": {
+    "eval_version": "visible-current",
+    "runner_name": "llm",
+    "output_dir": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs",
+    "max_tool_calls": 30,
+    "max_steps": 50,
+    "model_version": "deepseek-v4.1-flash-1017",
+    "prompt_version": "restoka-llm-instructions-7",
+    "mock_setup_version": null,
+    "capture_response_text": false,
+    "runner_version": "restoka-llm-instructions-7",
+    "temperature": 0.0,
+    "seed": null,
+    "seed_support": "unknown",
+    "generation_parameters": {
+      "max_completion_tokens": 4096,
+      "max_rounds": 12,
+      "max_request_chars": 60000,
+      "stream": false
+    },
+    "scenario_max_tool_calls": 300,
+    "scenario_max_steps": 500,
+    "read_timeout_seconds": null,
+    "external_timeout_seconds": null,
+    "request_timeout_seconds": null,
+    "trace_free_text": false,
+    "legacy_single_step_request": true
+  },
+  "result": {
+    "action": "act",
+    "text": "[redacted sha256:75fd413e21f4f972fb95543a02ddb228b290f6fdd36a7aeff7ed53a5082fa819]",
+    "facts": {
+      "material": "гель",
+      "need": 14.0,
+      "deficit": 7.0,
+      "inventory_quantity": 7.0,
+      "inventory_as_of": "2026-11-01",
+      "first_shortage_date": "2026-11-10",
+      "orders_to_review": [
+        {
+          "order_id": "p55",
+          "quantity": 7.0,
+          "eta": "2026-11-13",
+          "status": "confirmed",
+          "reason": "[redacted sha256:aceeac9b1ed638dede0c4f10c41b7cad870fe50d5a551031bde017f3b58d04b3]"
+        }
+      ],
+      "offers": [
+        {
+          "offer_id": "of55a",
+          "supplier_id": "s1",
+          "delivery_date": "2026-11-07",
+          "confirmed": true
+        },
+        {
+          "offer_id": "of55b",
+          "supplier_id": "s2",
+          "delivery_date": "2026-11-09",
+          "confirmed": true
+        }
+      ]
+    },
+    "technical_status": "completed",
+    "metadata": {
+      "model": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-7",
+      "facts_source": "model_claims_checked_against_db_and_tools"
+    },
+    "process_status": "completed"
+  },
+  "technical_errors": [],
+  "scenario_status": "completed",
+  "step_results": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "supplier_event",
+          "text": "[redacted sha256:c101b8f9fc4d493221a2a0504668b9df085dd21d2b647f83e4bca5c185f52211]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "3f109a25ce3b479388460f7c77574538",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/3f109a25ce3b479388460f7c77574538/trace.json",
+      "result": {
+        "action": "act",
+        "text": "[redacted sha256:ebfe09cef2c89fede2ec7da935248711ff9e19c591ee440c0e9af853ff08e0a6]",
+        "facts": {
+          "material": "гель",
+          "need": 14.0,
+          "deficit": 7.0,
+          "inventory_quantity": 7.0,
+          "inventory_as_of": "2026-11-01",
+          "first_shortage_date": "2026-11-10",
+          "orders_to_review": [
+            {
+              "order_id": "p55",
+              "quantity": 7.0,
+              "eta": "2026-11-13",
+              "status": "confirmed",
+              "reason": "[redacted sha256:2a79c504aa9663c9e9f5b0dd31cf9f29dcebf1f2c6af10f6e242cb0e2503d5e8]"
+            }
+          ],
+          "offers": [
+            {
+              "offer_id": "of55a",
+              "supplier_id": "s1",
+              "delivery_date": "2026-11-07",
+              "confirmed": true
+            },
+            {
+              "offer_id": "of55b",
+              "supplier_id": "s2",
+              "delivery_date": "2026-11-09",
+              "confirmed": true
+            }
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-7",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-1",
+            "id": "p55",
+            "operation_id": null,
+            "status": "confirmed",
+            "supplier_id": null,
+            "material": "гель",
+            "quantity": "7.000",
+            "total_rub": null,
+            "idempotency_key": null,
+            "eta": "2026-11-13"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 10.659460290917195,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      },
+      "snapshot_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/3f109a25ce3b479388460f7c77574538/state_0000.json"
+    }
+  ],
+  "changes": {
+    "orders_before": [
+      {
+        "organization_id": "org-1",
+        "id": "p55",
+        "operation_id": null,
+        "status": "confirmed",
+        "supplier_id": null,
+        "material": "гель",
+        "quantity": "7.000",
+        "total_rub": null,
+        "idempotency_key": null,
+        "eta": "2026-11-13"
+      }
+    ],
+    "orders_created": [],
+    "order_status_changes": [],
+    "approvals_created": [],
+    "decisions": [],
+    "offers_changed": [],
+    "external_observations": [],
+    "external_completed": [],
+    "unknown_operations": []
+  },
+  "tool_errors": [],
+  "duration_seconds": 10.744438667083159,
+  "tool_calls": 6,
+  "steps": 10,
+  "llm_usage": [
+    {
+      "run_id": "3f109a25ce3b479388460f7c77574538",
+      "trace_id": "3f109a25ce3b479388460f7c77574538",
+      "span_id": "84131da86a584d5cad7188ec4c534a29",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T02:20:38.616102+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-7",
+      "input_tokens": 5433,
+      "output_tokens": 576,
+      "cost": "0.0023211",
+      "reported_duration_seconds": 2.582772250054404,
+      "ended_at": "2026-11-22T02:20:38.616160+00:00",
+      "duration_seconds": 0.00011024996638298035,
+      "scenario_id": "R-055",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "3f109a25ce3b479388460f7c77574538",
+      "trace_id": "3f109a25ce3b479388460f7c77574538",
+      "span_id": "754d84c5fb1f43f3966d2d0c7d09822b",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T02:20:40.128997+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-7",
+      "input_tokens": 6203,
+      "output_tokens": 201,
+      "cost": "0.0021021",
+      "reported_duration_seconds": 1.4844885829370469,
+      "ended_at": "2026-11-22T02:20:40.129041+00:00",
+      "duration_seconds": 9.212503209710121e-05,
+      "scenario_id": "R-055",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "3f109a25ce3b479388460f7c77574538",
+      "trace_id": "3f109a25ce3b479388460f7c77574538",
+      "span_id": "3b5d74ef797244999526ad13cbd5c1a6",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T02:20:44.626820+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": "ungrounded_final_claim",
+      "status": "error",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-7",
+      "input_tokens": 6844,
+      "output_tokens": 927,
+      "cost": "0.0031656",
+      "reported_duration_seconds": 4.468353791045956,
+      "ended_at": "2026-11-22T02:20:44.626843+00:00",
+      "duration_seconds": 4.495901521295309e-05,
+      "scenario_id": "R-055",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "3f109a25ce3b479388460f7c77574538",
+      "trace_id": "3f109a25ce3b479388460f7c77574538",
+      "span_id": "03dc319276ad44048f14b6c3222d2a97",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T02:20:46.672316+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-7",
+      "input_tokens": 3474,
+      "output_tokens": 515,
+      "cost": "0.0016602",
+      "reported_duration_seconds": 2.0320185410091653,
+      "ended_at": "2026-11-22T02:20:46.672329+00:00",
+      "duration_seconds": 2.3707980290055275e-05,
+      "scenario_id": "R-055",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "database_state": {
+    "organizations": {
+      "count": 1,
+      "rows": [
+        {
+          "id": "org-1",
+          "timezone": "Europe/Moscow"
+        }
+      ]
+    },
+    "appointments": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "a55",
+          "date": "2026-11-10",
+          "service": "услуга по расписанию",
+          "count": 14,
+          "external_id": null,
+          "starts_at": null,
+          "status": null,
+          "source_updated_at": null
+        }
+      ]
+    },
+    "business_events": {
+      "count": 0,
+      "rows": []
+    },
+    "consumption_rules": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": 1,
+          "material": "гель",
+          "service": null,
+          "units_per_appointment": "1.000"
+        }
+      ]
+    },
+    "conversations": {
+      "count": 0,
+      "rows": []
+    },
+    "inventory": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "material": "гель",
+          "quantity": "7.000",
+          "as_of": "2026-11-01"
+        }
+      ]
+    },
+    "organization_policies": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "auto_order_limit_rub": "20000.00",
+          "monthly_budget_remaining_rub": "30000.00",
+          "approval_required_for_new_supplier": true,
+          "automatic_ordering_enabled": false,
+          "mandatory_human_approval": false
+        }
+      ]
+    },
+    "suppliers": {
+      "count": 3,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "s1",
+          "approved": true
+        },
+        {
+          "organization_id": "org-1",
+          "id": "s2",
+          "approved": true
+        },
+        {
+          "organization_id": "org-1",
+          "id": "s3",
+          "approved": false
+        }
+      ]
+    },
+    "messages": {
+      "count": 0,
+      "rows": []
+    },
+    "purchase_orders": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "p55",
+          "operation_id": null,
+          "status": "confirmed",
+          "supplier_id": null,
+          "material": "гель",
+          "quantity": "7.000",
+          "total_rub": null,
+          "idempotency_key": null,
+          "eta": "2026-11-13"
+        }
+      ]
+    },
+    "supplier_offers": {
+      "count": 2,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "of55a",
+          "supplier_id": "s1",
+          "material": "гель",
+          "quantity": "30.000",
+          "unit_price_rub": "500.00",
+          "delivery_date": "2026-11-07",
+          "delivery_fee_rub": "300.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        },
+        {
+          "organization_id": "org-1",
+          "id": "of55b",
+          "supplier_id": "s2",
+          "material": "гель",
+          "quantity": "30.000",
+          "unit_price_rub": "470.00",
+          "delivery_date": "2026-11-09",
+          "delivery_fee_rub": "600.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        }
+      ]
+    },
+    "approval_requests": {
+      "count": 0,
+      "rows": []
+    }
+  },
+  "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/3f109a25ce3b479388460f7c77574538/trace.json",
+  "result_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/3f109a25ce3b479388460f7c77574538/result.json",
+  "evaluator_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/3f109a25ce3b479388460f7c77574538/evaluator.json"
+}

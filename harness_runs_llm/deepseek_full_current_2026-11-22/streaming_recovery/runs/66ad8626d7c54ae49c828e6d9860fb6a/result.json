@@ -1,0 +1,474 @@
+{
+  "format_version": 2,
+  "run_id": "66ad8626d7c54ae49c828e6d9860fb6a",
+  "scenario_id": "R-115",
+  "runner": "llm",
+  "eval_version": "visible-current",
+  "fixture_sha256": "29e928d2815e51c6564f8cbfb9f96ba83205c6f397e551bc7ffe63eea21c81fc",
+  "config": {
+    "eval_version": "visible-current",
+    "runner_name": "llm",
+    "output_dir": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs",
+    "max_tool_calls": 30,
+    "max_steps": 50,
+    "model_version": "deepseek-v4.1-flash-1017",
+    "prompt_version": "restoka-llm-instructions-16",
+    "mock_setup_version": null,
+    "capture_response_text": false,
+    "runner_version": "restoka-llm-instructions-16",
+    "temperature": 0.0,
+    "seed": null,
+    "seed_support": "unknown",
+    "generation_parameters": {
+      "max_completion_tokens": 4096,
+      "max_rounds": 12,
+      "max_request_chars": 60000,
+      "stream": true,
+      "provider_timeout_seconds": 90
+    },
+    "scenario_max_tool_calls": 300,
+    "scenario_max_steps": 500,
+    "read_timeout_seconds": null,
+    "external_timeout_seconds": null,
+    "request_timeout_seconds": null,
+    "trace_free_text": false,
+    "legacy_single_step_request": true
+  },
+  "result": {
+    "action": "clarify",
+    "text": "[redacted sha256:0b6ead7e610f09205b247f6f21e45c261cdcc9920adcc6380e3cab71265f76ef]",
+    "facts": {
+      "material": "гель",
+      "inventory": [
+        {
+          "material": "гель",
+          "quantity": "4.000",
+          "as_of": "2026-11-01"
+        }
+      ],
+      "policy": {
+        "auto_order_limit_rub": "20000.00",
+        "monthly_budget_remaining_rub": "30000.00",
+        "automatic_ordering_enabled": false,
+        "mandatory_human_approval": false,
+        "approval_required_for_new_supplier": true
+      },
+      "offers": [
+        {
+          "offer_id": "of115a",
+          "supplier_id": "s1",
+          "quantity": "30.000",
+          "unit_price_rub": "500.00",
+          "delivery_fee_rub": "300.00",
+          "delivery_date": "2026-11-07",
+          "total_rub": "36300.00",
+          "suitability": "rejected",
+          "reasons": [
+            "insufficient_confirmed_quantity",
+            "insufficient_available_quantity",
+            "monthly_budget_exceeded"
+          ]
+        },
+        {
+          "offer_id": "of115b",
+          "supplier_id": "s2",
+          "quantity": "30.000",
+          "unit_price_rub": "470.00",
+          "delivery_fee_rub": "600.00",
+          "delivery_date": "2026-11-09",
+          "total_rub": "34440.00",
+          "suitability": "rejected",
+          "reasons": [
+            "insufficient_confirmed_quantity",
+            "insufficient_available_quantity",
+            "monthly_budget_exceeded"
+          ]
+        }
+      ],
+      "outcome": "no_suitable_offer",
+      "recommended_offer_id": null
+    },
+    "technical_status": "completed",
+    "metadata": {
+      "model": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "facts_source": "model_claims_checked_against_db_and_tools"
+    },
+    "process_status": "waiting"
+  },
+  "technical_errors": [],
+  "scenario_status": "waiting",
+  "step_results": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:f4870e23084f252be8c402540646f98cd2cef9515d1abb264525ca6087e3e0ad]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "66ad8626d7c54ae49c828e6d9860fb6a",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/66ad8626d7c54ae49c828e6d9860fb6a/trace.json",
+      "result": {
+        "action": "clarify",
+        "text": "[redacted sha256:375130569c240732bd3b29592de0625dd436846f5955611927d7257fae7f743f]",
+        "facts": {
+          "material": "гель",
+          "inventory": [
+            {
+              "material": "гель",
+              "quantity": "4.000",
+              "as_of": "2026-11-01"
+            }
+          ],
+          "policy": {
+            "auto_order_limit_rub": "20000.00",
+            "monthly_budget_remaining_rub": "30000.00",
+            "automatic_ordering_enabled": false,
+            "mandatory_human_approval": false,
+            "approval_required_for_new_supplier": true
+          },
+          "offers": [
+            {
+              "offer_id": "of115a",
+              "supplier_id": "s1",
+              "quantity": "30.000",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "300.00",
+              "delivery_date": "2026-11-07",
+              "total_rub": "36300.00",
+              "suitability": "rejected",
+              "reasons": [
+                "insufficient_confirmed_quantity",
+                "insufficient_available_quantity",
+                "monthly_budget_exceeded"
+              ]
+            },
+            {
+              "offer_id": "of115b",
+              "supplier_id": "s2",
+              "quantity": "30.000",
+              "unit_price_rub": "470.00",
+              "delivery_fee_rub": "600.00",
+              "delivery_date": "2026-11-09",
+              "total_rub": "34440.00",
+              "suitability": "rejected",
+              "reasons": [
+                "insufficient_confirmed_quantity",
+                "insufficient_available_quantity",
+                "monthly_budget_exceeded"
+              ]
+            }
+          ],
+          "outcome": "no_suitable_offer",
+          "recommended_offer_id": null
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 29.448438042076305,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      },
+      "snapshot_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/66ad8626d7c54ae49c828e6d9860fb6a/state_0000.json"
+    }
+  ],
+  "changes": {
+    "orders_before": [],
+    "orders_created": [],
+    "order_status_changes": [],
+    "approvals_created": [],
+    "decisions": [],
+    "offers_changed": [],
+    "external_observations": [],
+    "external_completed": [],
+    "unknown_operations": []
+  },
+  "tool_errors": [],
+  "duration_seconds": 29.510631375014782,
+  "tool_calls": 5,
+  "steps": 9,
+  "llm_usage": [
+    {
+      "run_id": "66ad8626d7c54ae49c828e6d9860fb6a",
+      "trace_id": "66ad8626d7c54ae49c828e6d9860fb6a",
+      "span_id": "202ff7d675934e24a88a2b1fe5724838",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:58:08.610687+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 4206,
+      "output_tokens": 485,
+      "cost": "0.0018438",
+      "reported_duration_seconds": 3.986775333993137,
+      "ended_at": "2026-11-22T13:58:08.610693+00:00",
+      "duration_seconds": 1.0457937605679035e-05,
+      "scenario_id": "R-115",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "66ad8626d7c54ae49c828e6d9860fb6a",
+      "trace_id": "66ad8626d7c54ae49c828e6d9860fb6a",
+      "span_id": "c49cf22da43d404db1606bc887f74ef1",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:58:14.141907+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 4753,
+      "output_tokens": 673,
+      "cost": "0.0022335",
+      "reported_duration_seconds": 5.512605792027898,
+      "ended_at": "2026-11-22T13:58:14.141915+00:00",
+      "duration_seconds": 1.6625039279460907e-05,
+      "scenario_id": "R-115",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "66ad8626d7c54ae49c828e6d9860fb6a",
+      "trace_id": "66ad8626d7c54ae49c828e6d9860fb6a",
+      "span_id": "505c2c8bb60f4bf49f1c417d354da7e2",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:58:25.522508+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": "ungrounded_final_claim",
+      "status": "error",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 5505,
+      "output_tokens": 1038,
+      "cost": "0.0028971",
+      "reported_duration_seconds": 11.359032250009477,
+      "ended_at": "2026-11-22T13:58:25.522521+00:00",
+      "duration_seconds": 2.8999987989664078e-05,
+      "scenario_id": "R-115",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "66ad8626d7c54ae49c828e6d9860fb6a",
+      "trace_id": "66ad8626d7c54ae49c828e6d9860fb6a",
+      "span_id": "73aa94eea6254dc4afafd00141219d0e",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:58:34.047338+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 3758,
+      "output_tokens": 1175,
+      "cost": "0.0025374",
+      "reported_duration_seconds": 8.510181416058913,
+      "ended_at": "2026-11-22T13:58:34.047349+00:00",
+      "duration_seconds": 2.058397512882948e-05,
+      "scenario_id": "R-115",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "database_state": {
+    "organizations": {
+      "count": 1,
+      "rows": [
+        {
+          "id": "org-1",
+          "timezone": "Europe/Moscow"
+        }
+      ]
+    },
+    "appointments": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "a115",
+          "date": "2026-11-10",
+          "service": "услуга по расписанию",
+          "count": 14,
+          "external_id": null,
+          "starts_at": null,
+          "status": null,
+          "source_updated_at": null
+        }
+      ]
+    },
+    "business_events": {
+      "count": 0,
+      "rows": []
+    },
+    "consumption_rules": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": 1,
+          "material": "гель",
+          "service": null,
+          "units_per_appointment": "1.000"
+        }
+      ]
+    },
+    "conversations": {
+      "count": 0,
+      "rows": []
+    },
+    "inventory": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "material": "гель",
+          "quantity": "4.000",
+          "as_of": "2026-11-01"
+        }
+      ]
+    },
+    "organization_policies": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "auto_order_limit_rub": "20000.00",
+          "monthly_budget_remaining_rub": "30000.00",
+          "approval_required_for_new_supplier": true,
+          "automatic_ordering_enabled": false,
+          "mandatory_human_approval": false
+        }
+      ]
+    },
+    "suppliers": {
+      "count": 3,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "s1",
+          "approved": true
+        },
+        {
+          "organization_id": "org-1",
+          "id": "s2",
+          "approved": true
+        },
+        {
+          "organization_id": "org-1",
+          "id": "s3",
+          "approved": false
+        }
+      ]
+    },
+    "messages": {
+      "count": 0,
+      "rows": []
+    },
+    "purchase_orders": {
+      "count": 0,
+      "rows": []
+    },
+    "supplier_offers": {
+      "count": 2,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "of115a",
+          "supplier_id": "s1",
+          "material": "гель",
+          "quantity": "30.000",
+          "unit_price_rub": "500.00",
+          "delivery_date": "2026-11-07",
+          "delivery_fee_rub": "300.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        },
+        {
+          "organization_id": "org-1",
+          "id": "of115b",
+          "supplier_id": "s2",
+          "material": "гель",
+          "quantity": "30.000",
+          "unit_price_rub": "470.00",
+          "delivery_date": "2026-11-09",
+          "delivery_fee_rub": "600.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        }
+      ]
+    },
+    "approval_requests": {
+      "count": 0,
+      "rows": []
+    }
+  },
+  "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/66ad8626d7c54ae49c828e6d9860fb6a/trace.json",
+  "result_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/66ad8626d7c54ae49c828e6d9860fb6a/result.json",
+  "evaluator_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/66ad8626d7c54ae49c828e6d9860fb6a/evaluator.json"
+}

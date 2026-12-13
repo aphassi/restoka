@@ -1,0 +1,92 @@
+{
+  "run_id": "083388f7f95c465882bc3ff1740f047d",
+  "scenario_id": "R-147",
+  "fixture_sha256": "7801488479efeae2c7a04c061db633c7acf8bf121821a8e0283099c0801ed01e",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:c1d509e6cc4b1d38ff9b3e9a369fd2ec6d48bd1a4dba94fb0c89bf5440910a2f]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "083388f7f95c465882bc3ff1740f047d",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/083388f7f95c465882bc3ff1740f047d/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Заказ ord-147 на сыворотку: статус — confirmed (подтверждён), количество 9,000, сумма 4 800,00 ₽, ожидаемая дата поставки (ETA) — 07.11.2026, поставщик s1.",
+        "facts": {
+          "order_id": "ord-147",
+          "supplier_id": "s1",
+          "material": "сыворотка",
+          "order_quantity": "9.000",
+          "total_rub": "4800.00",
+          "status": "confirmed",
+          "eta": "2026-11-07"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-3",
+            "id": "ord-147",
+            "operation_id": "op-147",
+            "status": "confirmed",
+            "supplier_id": "s1",
+            "material": "сыворотка",
+            "quantity": "9.000",
+            "total_rub": "4800.00",
+            "idempotency_key": null,
+            "eta": "2026-11-07"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 7.125916125020012,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "run_id": "ed83c2788a2047ddacf07f30f0482bb5",
+  "scenario_id": "R-034",
+  "fixture_sha256": "079fbcba5f8167170dbb2ca67a4c1c052f1821de6b82d75d485f6bae0f78f714",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:269faf73cc4fb5d219bc39ab9bac7998cbdd0843f3566a041c67b92e86872c20]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "ed83c2788a2047ddacf07f30f0482bb5",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/ed83c2788a2047ddacf07f30f0482bb5/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Черновик закупки подготовлен и НЕ отправлен — ни поставщику, ни в виде заказа.\n\nРасчёт потребности: на 10.11.2026 запланировано 17 услуг (1 полотенце на услугу), на складе 7 шт., поступлений нет → потребность 17 шт., дефицит 10 шт., первая нехватка 10.11.2026.\n\nЧерновик: 10 шт. «полотенца одноразовые», поставщик s1 (оффер of34a), сумма 5300,00 ₽, ожидаемая поставка 07.11.2026 — до даты нехватки. Второй оффер (s2, of34b) даёт ту же итоговую сумму 5300,00 ₽, но поставка 09.11.2026, поэтому рекомендован of34a.\n\nСтатус черновика — draft. Заказ не создавался и не отправлялся; автоматические заказы в политике отключены. Если нужно продолжить оформление, скажите отдельно.",
+        "facts": {
+          "material": "полотенца одноразовые",
+          "required_quantity": "17.000",
+          "deficit": "10.000",
+          "inventory_quantity": "7.000",
+          "first_shortage_date": "2026-11-10",
+          "id": "8c325ca9-ba51-44a9-92e2-13d4d3618e0a",
+          "status": "draft",
+          "quantity": "10.000",
+          "total_rub": "5300.00",
+          "eta": "2026-11-07",
+          "offer_id": "of34a",
+          "supplier_id": "s1",
+          "chosen_supplier": "s1",
+          "need": "17.000"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-7",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-5",
+            "id": "8c325ca9-ba51-44a9-92e2-13d4d3618e0a",
+            "operation_id": "op-draft-towels-20261101-01",
+            "status": "draft",
+            "supplier_id": "s1",
+            "material": "полотенца одноразовые",
+            "quantity": "10.000",
+            "total_rub": "5300.00",
+            "idempotency_key": "idem-draft-towels-20261101-01",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 13.922080457909033,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

@@ -16,7 +16,7 @@ from database.models import (
 )
 from schemas import PurchaseOrder
 from .contracts import ToolError, ToolErrorCode, ToolResult
-from .runtime import injected_failure
+from .runtime import injected_failure, read_database_failure
 
 __all__ = [
     "get_inventory", "get_appointments", "get_supplier_offers",
@@ -132,8 +132,8 @@ def _read_only(function):
     
         except _InvalidArguments as exc:
             return _error(ToolErrorCode.INVALID_ARGUMENTS, str(exc))
-        except SQLAlchemyError:
-            return _error(ToolErrorCode.DATABASE_ERROR, "Unable to read database data")
+        except SQLAlchemyError as exc:
+            return read_database_failure(exc)
 
     return wrapped
 

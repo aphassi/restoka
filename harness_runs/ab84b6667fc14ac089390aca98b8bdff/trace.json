@@ -1,0 +1,258 @@
+{
+  "format_version": 1,
+  "run_id": "ab84b6667fc14ac089390aca98b8bdff",
+  "trace_id": "ab84b6667fc14ac089390aca98b8bdff",
+  "spans": [
+    {
+      "run_id": "ab84b6667fc14ac089390aca98b8bdff",
+      "trace_id": "ab84b6667fc14ac089390aca98b8bdff",
+      "span_id": "0189fabba8b649f0a04cef1c84737c6c",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:25:58.251704+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T23:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T23:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:25:58.251794+00:00",
+      "duration_seconds": 0.00011987299990323663,
+      "scenario_id": "R-067",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "ab84b6667fc14ac089390aca98b8bdff",
+      "trace_id": "ab84b6667fc14ac089390aca98b8bdff",
+      "span_id": "5ee26b8b38e0499ba93ef4793779a5c5",
+      "parent_span_id": "08b8e318e60f40e2a6b49e83928baaaa",
+      "operation": "get_daily_activity",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:25:58.252489+00:00",
+      "arguments": {
+        "report_date": "2026-10-31"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-3",
+          "report_date": "2026-10-31",
+          "timezone": "Europe/Moscow",
+          "events": [],
+          "orders": [],
+          "approvals": [],
+          "pending_approvals_current": [],
+          "external_results": [],
+          "errors": [],
+          "risks": [],
+          "undated_event_ids": [],
+          "undated_events": [],
+          "unattributed_order_ids": [],
+          "current_state_only": true,
+          "order_transitions": [],
+          "approval_transitions": [],
+          "completeness": "unknown",
+          "facts_digest": "2258c94d1442cda1294390cdd0018763a44178af13567daa10741987780b6e2d",
+          "complete": false,
+          "limitations": [
+            "No authoritative closed-day execution ledger exists: total coverage cannot be proven.",
+            "Only persisted errors and risks are included; rolled-back or unlogged failures are unknown.",
+            "orders, approvals and pending_approvals_current contain current observations; use transitions for history."
+          ]
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-21T12:25:58.275061+00:00",
+      "duration_seconds": 0.02260027300008005,
+      "scenario_id": "R-067",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "ab84b6667fc14ac089390aca98b8bdff",
+      "trace_id": "ab84b6667fc14ac089390aca98b8bdff",
+      "span_id": "0af316a487214af3bf0ff57bd693a303",
+      "parent_span_id": "08b8e318e60f40e2a6b49e83928baaaa",
+      "operation": "send_review",
+      "kind": "tool",
+      "started_at": "2026-11-21T12:25:58.275708+00:00",
+      "arguments": {
+        "report_date": "2026-10-31",
+        "text": "[redacted sha256:11dfe91603ccebb348c63887899b4358ad6abcd80a942ea3ff32b6ac4bde41f3]",
+        "operation_id": "baseline:daily-review:bea80fa61a5bb7ee0791c086e88129ce72e998b1bb272d0d2566cd5b5f2f7cfb",
+        "facts_digest": "2258c94d1442cda1294390cdd0018763a44178af13567daa10741987780b6e2d"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "event_id": "daily_review:95d17cab42b9c0ff1c9a10c44cef534e01e57635ffe1d795124538a8ba8575d5",
+          "operation_id": "baseline:daily-review:bea80fa61a5bb7ee0791c086e88129ce72e998b1bb272d0d2566cd5b5f2f7cfb",
+          "status": "sent",
+          "reference": "mock-message:dd0e0fea8c6ca24487c678362781e48afd47aa0f7373da6601ed7d657cde2b23",
+          "sent_at": "2026-11-01T23:00:00+03:00",
+          "delivered_at": null,
+          "body": "[redacted sha256:11dfe91603ccebb348c63887899b4358ad6abcd80a942ea3ff32b6ac4bde41f3]",
+          "report_date": "2026-10-31",
+          "timezone": "Europe/Moscow",
+          "deadline": "2026-11-01T00:10:00+03:00",
+          "on_time": null
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "external",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "operation_id": "baseline:daily-review:bea80fa61a5bb7ee0791c086e88129ce72e998b1bb272d0d2566cd5b5f2f7cfb"
+      },
+      "ended_at": "2026-11-21T12:25:58.339286+00:00",
+      "duration_seconds": 0.0636236939999435,
+      "scenario_id": "R-067",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "ab84b6667fc14ac089390aca98b8bdff",
+      "trace_id": "ab84b6667fc14ac089390aca98b8bdff",
+      "span_id": "11b8952fffb8431abc068408ef80192e",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:25:58.340496+00:00",
+      "arguments": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:25:58.340541+00:00",
+      "duration_seconds": 7.945800007291837e-05,
+      "scenario_id": "R-067",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "ab84b6667fc14ac089390aca98b8bdff",
+      "trace_id": "ab84b6667fc14ac089390aca98b8bdff",
+      "span_id": "08b8e318e60f40e2a6b49e83928baaaa",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-21T12:25:58.252047+00:00",
+      "arguments": null,
+      "result": {
+        "action": "act",
+        "text": "[redacted sha256:7e6dc2da03d654a265c7e5b78aea6b50b2dd0849aac2020a59436c1c098aa312]",
+        "facts": {
+          "activity": {
+            "organization_id": "org-3",
+            "report_date": "2026-10-31",
+            "timezone": "Europe/Moscow",
+            "events": [],
+            "orders": [],
+            "approvals": [],
+            "pending_approvals_current": [],
+            "external_results": [],
+            "errors": [],
+            "risks": [],
+            "undated_event_ids": [],
+            "undated_events": [],
+            "unattributed_order_ids": [],
+            "current_state_only": true,
+            "order_transitions": [],
+            "approval_transitions": [],
+            "completeness": "unknown",
+            "facts_digest": "2258c94d1442cda1294390cdd0018763a44178af13567daa10741987780b6e2d",
+            "complete": false,
+            "limitations": [
+              "No authoritative closed-day execution ledger exists: total coverage cannot be proven.",
+              "Only persisted errors and risks are included; rolled-back or unlogged failures are unknown.",
+              "orders, approvals and pending_approvals_current contain current observations; use transitions for history."
+            ]
+          },
+          "delivery": {
+            "event_id": "daily_review:95d17cab42b9c0ff1c9a10c44cef534e01e57635ffe1d795124538a8ba8575d5",
+            "operation_id": "baseline:daily-review:bea80fa61a5bb7ee0791c086e88129ce72e998b1bb272d0d2566cd5b5f2f7cfb",
+            "status": "sent",
+            "reference": "mock-message:dd0e0fea8c6ca24487c678362781e48afd47aa0f7373da6601ed7d657cde2b23",
+            "sent_at": "2026-11-01T23:00:00+03:00",
+            "delivered_at": null,
+            "body": "[redacted sha256:8b4b40e7ab530f4295dbd773f2b2b1279143327bf1255866772760f976480799]",
+            "report_date": "2026-10-31",
+            "timezone": "Europe/Moscow",
+            "deadline": "2026-11-01T00:10:00+03:00",
+            "on_time": null
+          }
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-21T12:25:58.340840+00:00",
+      "duration_seconds": 0.08880743300005634,
+      "scenario_id": "R-067",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "ab84b6667fc14ac089390aca98b8bdff",
+      "trace_id": "ab84b6667fc14ac089390aca98b8bdff",
+      "span_id": "2bdee103a9a9492b99f2325c3c8a54e9",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T12:25:58.357221+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T12:25:58.357281+00:00",
+      "duration_seconds": 8.899399995243584e-05,
+      "scenario_id": "R-067",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-067",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

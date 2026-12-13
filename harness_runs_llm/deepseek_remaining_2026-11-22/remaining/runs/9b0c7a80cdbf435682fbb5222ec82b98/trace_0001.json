@@ -1,0 +1,887 @@
+{
+  "format_version": 1,
+  "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+  "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+  "spans": [
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "0666f638b7ae484f869f497d7dde6790",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:51:29.455529+00:00",
+      "arguments": {
+        "event_id": "msv007-e2",
+        "event_type": "supplier_reply",
+        "scenario_time": "2026-11-21T11:00:00+03:00",
+        "step_id": 1
+      },
+      "result": {
+        "event_id": "msv007-e2",
+        "event_type": "supplier_reply",
+        "scenario_time": "2026-11-21T11:00:00+03:00",
+        "step_id": 1
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:51:29.455566+00:00",
+      "duration_seconds": 4.541594535112381e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "0f8db96eb1444f8e87bffc7251ab2c44",
+      "parent_span_id": null,
+      "operation": "event_applied",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:51:29.461470+00:00",
+      "arguments": {
+        "duplicate": false,
+        "event_type": "supplier_reply"
+      },
+      "result": {
+        "duplicate": false,
+        "event_type": "supplier_reply"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:51:29.461503+00:00",
+      "duration_seconds": 5.162495654076338e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "44d1981d323148babf72336720860739",
+      "parent_span_id": null,
+      "operation": "recovery",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:51:29.468129+00:00",
+      "arguments": {
+        "source": "postgresql"
+      },
+      "result": {
+        "source": "postgresql"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:51:29.468154+00:00",
+      "duration_seconds": 4.187505692243576e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "b75253d07a844af58300cee542ce2395",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T06:51:30.952743+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-8",
+      "input_tokens": 5553,
+      "output_tokens": 119,
+      "cost": "0.0018087",
+      "reported_duration_seconds": 1.4785380829125643,
+      "ended_at": "2026-11-22T06:51:30.952801+00:00",
+      "duration_seconds": 0.00012408301699906588,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "6745ae2a60e14e7d91a81d06e44e9a32",
+      "parent_span_id": "4067fa5d6a3b4616bb2f3e0822c57546",
+      "operation": "get_supplier_reply",
+      "kind": "tool",
+      "started_at": "2026-11-22T06:51:30.953471+00:00",
+      "arguments": {
+        "supplier_id": "s1",
+        "message_id": "msg-msv007-2"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-msv007",
+          "supplier_id": "s1",
+          "offer_id": "of-msv007-a",
+          "message_id": "msg-msv007-2",
+          "revision": 1,
+          "text": "[redacted sha256:f8907726224bc8cb429810cacd11d3ccd4c35d7752d45b2e245f3ab2c3c86e66]"
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "message_id": "msg-msv007-2"
+      },
+      "ended_at": "2026-11-22T06:51:30.960087+00:00",
+      "duration_seconds": 0.006644624983891845,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "a5a115c9c1534099badcdedff043d3ab",
+      "parent_span_id": "4067fa5d6a3b4616bb2f3e0822c57546",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-22T06:51:30.960478+00:00",
+      "arguments": {
+        "offer_id": "of-msv007-a"
+      },
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-msv007",
+            "id": "of-msv007-a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "крем для рук",
+            "quantity": "30.000",
+            "unit_price_rub": "330.00",
+            "delivery_fee_rub": "200.00",
+            "delivery_date": "2026-11-30",
+            "confirmed": false,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T06:51:30.965541+00:00",
+      "duration_seconds": 0.005088833044283092,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "fed2ea1301234a49b8d9064b2a3cd27b",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T06:51:34.245064+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-8",
+      "input_tokens": 5902,
+      "output_tokens": 554,
+      "cost": "0.0024354",
+      "reported_duration_seconds": 3.2786742920288816,
+      "ended_at": "2026-11-22T06:51:34.245125+00:00",
+      "duration_seconds": 0.00012924999464303255,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "1265b5e1b1004a26813dd47db9f60c9b",
+      "parent_span_id": "4067fa5d6a3b4616bb2f3e0822c57546",
+      "operation": "process_supplier_reply",
+      "kind": "tool",
+      "started_at": "2026-11-22T06:51:34.245787+00:00",
+      "arguments": {
+        "supplier_id": "s1",
+        "message_id": "msg-msv007-2",
+        "expected": {
+          "id": "of-msv007-a",
+          "supplier_id": "s1",
+          "material": "крем для рук",
+          "quantity": "30.000",
+          "unit_price_rub": "330.00",
+          "delivery_fee_rub": "200.00",
+          "delivery_date": "2026-11-30",
+          "confirmed": false,
+          "confirmed_quantity": null
+        },
+        "changes": {
+          "unit_price_rub": "360.00",
+          "confirmed": true,
+          "confirmed_quantity": "30.000"
+        }
+      },
+      "result": {
+        "ok": false,
+        "data": null,
+        "error": {
+          "code": "business_rule_violation",
+          "message": "[redacted sha256:ceca525a50e40f14a69f252db62e01e80e640943f15184b212c5e9eb4118262c]",
+          "operation_id": null,
+          "idempotency_key": null,
+          "operation_outcome": "not_started"
+        }
+      },
+      "error_code": "business_rule_violation",
+      "status": "error",
+      "tool_kind": "local_write",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "message_id": "msg-msv007-2"
+      },
+      "ended_at": "2026-11-22T06:51:34.272500+00:00",
+      "duration_seconds": 0.0267384999897331,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "276651b0a0994bf2bc5888fb279b867b",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T06:51:35.870303+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-8",
+      "input_tokens": 6185,
+      "output_tokens": 151,
+      "cost": "0.0020367",
+      "reported_duration_seconds": 1.596939167007804,
+      "ended_at": "2026-11-22T06:51:35.870348+00:00",
+      "duration_seconds": 8.745805826038122e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "bdda9428cb2347d5a99c589392567a11",
+      "parent_span_id": "4067fa5d6a3b4616bb2f3e0822c57546",
+      "operation": "receive_supplier_reply",
+      "kind": "tool",
+      "started_at": "2026-11-22T06:51:35.870783+00:00",
+      "arguments": {
+        "supplier_id": "s1",
+        "message_id": "msg-msv007-2"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-msv007",
+          "supplier_id": "s1",
+          "offer_id": "of-msv007-a",
+          "message_id": "msg-msv007-2",
+          "revision": 1,
+          "text": "[redacted sha256:f8907726224bc8cb429810cacd11d3ccd4c35d7752d45b2e245f3ab2c3c86e66]"
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "local_write",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "message_id": "msg-msv007-2"
+      },
+      "ended_at": "2026-11-22T06:51:35.879979+00:00",
+      "duration_seconds": 0.00921695795841515,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "c7fcb9468bea4d579c0c0d5d39a38e92",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T06:51:37.616686+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-8",
+      "input_tokens": 6368,
+      "output_tokens": 222,
+      "cost": "0.0021768",
+      "reported_duration_seconds": 1.7358402500394732,
+      "ended_at": "2026-11-22T06:51:37.616746+00:00",
+      "duration_seconds": 0.00011820800136774778,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "06923b93eb8846cb9ba0157caed16b5d",
+      "parent_span_id": "4067fa5d6a3b4616bb2f3e0822c57546",
+      "operation": "process_supplier_reply",
+      "kind": "tool",
+      "started_at": "2026-11-22T06:51:37.617409+00:00",
+      "arguments": {
+        "changes": {
+          "confirmed": true,
+          "confirmed_quantity": "30.000",
+          "unit_price_rub": "360.00"
+        },
+        "expected": {
+          "confirmed": false,
+          "confirmed_quantity": null,
+          "delivery_date": "2026-11-30",
+          "delivery_fee_rub": "200.00",
+          "id": "of-msv007-a",
+          "material": "крем для рук",
+          "quantity": "30.000",
+          "supplier_id": "s1",
+          "unit_price_rub": "330.00"
+        },
+        "message_id": "msg-msv007-2",
+        "supplier_id": "s1"
+      },
+      "result": {
+        "ok": false,
+        "data": null,
+        "error": {
+          "code": "business_rule_violation",
+          "message": "[redacted sha256:ceca525a50e40f14a69f252db62e01e80e640943f15184b212c5e9eb4118262c]",
+          "operation_id": null,
+          "idempotency_key": null,
+          "operation_outcome": "not_started"
+        }
+      },
+      "error_code": "business_rule_violation",
+      "status": "error",
+      "tool_kind": "local_write",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "message_id": "msg-msv007-2"
+      },
+      "ended_at": "2026-11-22T06:51:37.639746+00:00",
+      "duration_seconds": 0.02236783306580037,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "c6a97fca8159450ab107cc3a52d61185",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T06:51:41.186581+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-8",
+      "input_tokens": 6652,
+      "output_tokens": 407,
+      "cost": "0.002484",
+      "reported_duration_seconds": 3.5457044999348,
+      "ended_at": "2026-11-22T06:51:41.186597+00:00",
+      "duration_seconds": 3.1084055081009865e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "26d826debe984648a80c342a70741c4d",
+      "parent_span_id": "4067fa5d6a3b4616bb2f3e0822c57546",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-22T06:51:41.186894+00:00",
+      "arguments": {
+        "offer_id": "of-msv007-a"
+      },
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-msv007",
+            "id": "of-msv007-a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "крем для рук",
+            "quantity": "30.000",
+            "unit_price_rub": "330.00",
+            "delivery_fee_rub": "200.00",
+            "delivery_date": "2026-11-30",
+            "confirmed": false,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T06:51:41.191371+00:00",
+      "duration_seconds": 0.0045010000467300415,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "b1fb1c598c144b6899640d3f65c3b669",
+      "parent_span_id": "4067fa5d6a3b4616bb2f3e0822c57546",
+      "operation": "get_supplier_reply",
+      "kind": "tool",
+      "started_at": "2026-11-22T06:51:41.191558+00:00",
+      "arguments": {
+        "message_id": "msg-msv007-2",
+        "supplier_id": "s1"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-msv007",
+          "supplier_id": "s1",
+          "offer_id": "of-msv007-a",
+          "message_id": "msg-msv007-2",
+          "revision": 1,
+          "text": "[redacted sha256:f8907726224bc8cb429810cacd11d3ccd4c35d7752d45b2e245f3ab2c3c86e66]"
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "message_id": "msg-msv007-2"
+      },
+      "ended_at": "2026-11-22T06:51:41.194024+00:00",
+      "duration_seconds": 0.0024777499493211508,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "adf3dabbdeee424884ab1bd6ca97da8e",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T06:51:48.172587+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-8",
+      "input_tokens": 7001,
+      "output_tokens": 864,
+      "cost": "0.0031371",
+      "reported_duration_seconds": 6.97808133403305,
+      "ended_at": "2026-11-22T06:51:48.172633+00:00",
+      "duration_seconds": 8.987507317215204e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "ca4898dd94af4ef8be7516f303b658f0",
+      "parent_span_id": "4067fa5d6a3b4616bb2f3e0822c57546",
+      "operation": "process_supplier_reply",
+      "kind": "tool",
+      "started_at": "2026-11-22T06:51:48.173107+00:00",
+      "arguments": {
+        "changes": {
+          "confirmed": true,
+          "unit_price_rub": "360.00"
+        },
+        "expected": {
+          "confirmed": false,
+          "confirmed_quantity": null,
+          "delivery_date": "2026-11-30",
+          "delivery_fee_rub": "200.00",
+          "id": "of-msv007-a",
+          "material": "крем для рук",
+          "quantity": "30.000",
+          "supplier_id": "s1",
+          "unit_price_rub": "330.00"
+        },
+        "message_id": "msg-msv007-2",
+        "supplier_id": "s1"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-msv007",
+          "id": "of-msv007-a",
+          "supplier_id": "s1",
+          "supplier_approved": true,
+          "material": "крем для рук",
+          "quantity": "30.000",
+          "unit_price_rub": "360.00",
+          "delivery_fee_rub": "200.00",
+          "delivery_date": "2026-11-30",
+          "confirmed": true,
+          "confirmed_quantity": null
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "local_write",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "message_id": "msg-msv007-2"
+      },
+      "ended_at": "2026-11-22T06:51:48.200752+00:00",
+      "duration_seconds": 0.027665874920785427,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "e62fab1d7e284f5da8eec2146b268259",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T06:51:50.988734+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-8",
+      "input_tokens": 7332,
+      "output_tokens": 286,
+      "cost": "0.0025428",
+      "reported_duration_seconds": 2.7869294580304995,
+      "ended_at": "2026-11-22T06:51:50.988774+00:00",
+      "duration_seconds": 7.420801557600498e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "43b3db2446eb4d87aa057e77c83bc979",
+      "parent_span_id": "4067fa5d6a3b4616bb2f3e0822c57546",
+      "operation": "get_pending_orders",
+      "kind": "tool",
+      "started_at": "2026-11-22T06:51:50.989114+00:00",
+      "arguments": {
+        "material": "крем для рук",
+        "statuses": [
+          "draft",
+          "submitted",
+          "confirmed",
+          "pending_approval"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "data": [],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T06:51:50.995397+00:00",
+      "duration_seconds": 0.006306000053882599,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "a38cc95db4a74375831df53a60c4543b",
+      "parent_span_id": null,
+      "operation": "recovery",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:51:54.723262+00:00",
+      "arguments": {
+        "source": "postgresql"
+      },
+      "result": {
+        "source": "postgresql"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:51:54.723303+00:00",
+      "duration_seconds": 6.737501826137304e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "0d259087b10141dc922942aed57e792e",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T06:51:54.724284+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": "ungrounded_final_claim",
+      "status": "error",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-8",
+      "input_tokens": 7435,
+      "output_tokens": 516,
+      "cost": "0.0028497",
+      "reported_duration_seconds": 3.71495829091873,
+      "ended_at": "2026-11-22T06:51:54.724296+00:00",
+      "duration_seconds": 2.1958956494927406e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "0992ebb52c55468abbd83d28761577ca",
+      "parent_span_id": null,
+      "operation": "recovery",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:51:56.873801+00:00",
+      "arguments": {
+        "source": "postgresql"
+      },
+      "result": {
+        "source": "postgresql"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:51:56.873838+00:00",
+      "duration_seconds": 6.391701754182577e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "1dced4d0f098400482ea2dba2deca679",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T06:51:56.874641+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-8",
+      "input_tokens": 3770,
+      "output_tokens": 257,
+      "cost": "0.0014394",
+      "reported_duration_seconds": 2.135035083978437,
+      "ended_at": "2026-11-22T06:51:56.874651+00:00",
+      "duration_seconds": 1.7000013031065464e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "4a0b34a203cc488d8bc6a609ca55efaa",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:51:56.875076+00:00",
+      "arguments": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:51:56.875095+00:00",
+      "duration_seconds": 2.5250017642974854e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "4067fa5d6a3b4616bb2f3e0822c57546",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-22T06:51:29.455746+00:00",
+      "arguments": null,
+      "result": {
+        "action": "act",
+        "text": "[redacted sha256:9d795412bb73f5352938ac7acdf1c5439118534cee4c687fcf42dfd8f78e991b]",
+        "facts": {
+          "offer_id": "of-msv007-a",
+          "supplier_id": "s1",
+          "material": "крем для рук",
+          "quantity": "30.000",
+          "unit_price_rub": "360.00",
+          "delivery_fee_rub": "200.00",
+          "delivery_date": "2026-11-30",
+          "confirmed": true
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-8",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-22T06:51:56.875230+00:00",
+      "duration_seconds": 27.41949029196985,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "1f4f043337a94ac8aaf1a67c1bfb53f4",
+      "parent_span_id": null,
+      "operation": "event_processed",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:51:56.886886+00:00",
+      "arguments": {
+        "replayed": false
+      },
+      "result": {
+        "replayed": false
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:51:56.886904+00:00",
+      "duration_seconds": 3.545789513736963e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "9b0c7a80cdbf435682fbb5222ec82b98",
+      "trace_id": "aa0a13be744a428f9e184e10bb56f6eb",
+      "span_id": "67a70b6f90eb429386e5d34b02c919b0",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T06:51:56.887053+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T06:51:56.887069+00:00",
+      "duration_seconds": 2.3209024220705032e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "MS-V-007",
+  "event_id": "msv007-e2",
+  "process_id": "proc-msv007",
+  "conversation_id": null
+}

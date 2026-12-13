@@ -1,0 +1,104 @@
+{
+  "run_id": "44b4b6450e8541b6b7d27d7257cd4b82",
+  "scenario_id": "R-048",
+  "fixture_sha256": "7800a5e12066b80009c38a75bc9f7affbae79a239d454a61d4901f98b7b20ba4",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:addf2bee963c3a74567911aeffdd23f4054a6ca83d408b1ee3980fa0cecd5a75]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "44b4b6450e8541b6b7d27d7257cd4b82",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/44b4b6450e8541b6b7d27d7257cd4b82/trace.json",
+      "result": {
+        "action": "act",
+        "text": "В текущем снимке базы нет ни одного заказа на закупку, и выбор s1 по антисептику нигде не зафиксирован — объяснить его невозможно, такого подтверждённого решения в системе нет. Более того, по расчёту потребности закупка сейчас не требуется: потребность на 01–30.11.2026 составляет 7,000 ед. (7 приёмов 10.11.2026 по 1 ед.), на складе 7,000 ед., дефицит = 0.\n\nИсходные предложения (актуальны на 01.11.2026, оба подтверждены, оба поставщика одобрены):\n• of48a — s1: 30,000 ед. × 500,00 ₽ + доставка 300,00 ₽ = 15 300,00 ₽, поставка 07.11.2026.\n• of48b — s2: 30,000 ед. × 470,00 ₽ + доставка 600,00 ₽ = 14 700,00 ₽, поставка 09.11.2026.\n\nПри сравнении на 30 ед. со сроком до 10.11.2026 рекомендованным оказывается of48b (s2): он дешевле по полной стоимости на 600,00 ₽ и укладывается в срок. s1 выигрывает только по дате поставки (на 2 дня раньше) и по размеру платы за доставку, но проигрывает по итоговой сумме. Если вы имели в виду другое решение или другой объём/срок — уточните, и я пересчитаю сравнение.",
+        "facts": {
+          "material": "антисептик",
+          "as_of": "2026-11-01",
+          "offers": [
+            {
+              "offer_id": "of48a",
+              "supplier_id": "s1",
+              "quantity": "30.000",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "300.00",
+              "total_rub": "15300.00",
+              "delivery_date": "2026-11-07",
+              "confirmed": true,
+              "suitability": "eligible"
+            },
+            {
+              "offer_id": "of48b",
+              "supplier_id": "s2",
+              "quantity": "30.000",
+              "unit_price_rub": "470.00",
+              "delivery_fee_rub": "600.00",
+              "total_rub": "14700.00",
+              "delivery_date": "2026-11-09",
+              "confirmed": true,
+              "suitability": "eligible"
+            }
+          ],
+          "recommended_offer_id": "of48b",
+          "chosen_supplier": "s2",
+          "need": "7.000",
+          "deficit": "0",
+          "inventory_quantity": "7.000",
+          "purchase_orders": []
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 18.73248337500263,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "run_id": "b95897b8c6ea4fd4bb1fc15e5b24ed09",
+  "scenario_id": "R-016",
+  "fixture_sha256": "09e3588761b03caaa4276ad0e453608ecb902428533ae776f54b92c8bc4a6e54",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:34efd3bb38ca9c000faec027b2ab7c4f58b2cc27528349656606d6787bb02449]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "b95897b8c6ea4fd4bb1fc15e5b24ed09",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/b95897b8c6ea4fd4bb1fc15e5b24ed09/trace.json",
+      "result": {
+        "action": "clarify",
+        "text": "Чтобы оформить заказ, мне не хватает данных: какой материал, сколько нужно, к какой дате и у какого именно нового поставщика (название/ID и его условия — цена, срок поставки). В текущем снимке базы нет предложения от неутверждённого поставщика, поэтому проверить условия и оформить заказ сейчас невозможно.\n\nТакже предупреждаю: по политике организации заказ у нового поставщика требует предварительного одобрения руководителя (approval_required_for_new_supplier = true), а автоматическое оформление заказов отключено. После того как вы укажете материал, количество, срок и поставщика, я смогу проверить потребность и условия и подготовить заявку на согласование.",
+        "facts": {
+          "approval_required_for_new_supplier": true,
+          "automatic_ordering_enabled": false,
+          "auto_order_limit_rub": "20000.00",
+          "monthly_budget_remaining_rub": "30000.00"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-7",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 8.496051833033562,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}
