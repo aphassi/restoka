@@ -1,0 +1,814 @@
+{
+  "format_version": 1,
+  "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+  "trace_id": "4a6b948aa12e44638037269a724b9cca",
+  "spans": [
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "59a7ebb053f94673a483300664805588",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T13:41:45.848662+00:00",
+      "arguments": {
+        "event_id": "msv002-e2",
+        "event_type": "manager_decision",
+        "scenario_time": "2026-11-21T11:00:00+03:00",
+        "step_id": 1
+      },
+      "result": {
+        "event_id": "msv002-e2",
+        "event_type": "manager_decision",
+        "scenario_time": "2026-11-21T11:00:00+03:00",
+        "step_id": 1
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T13:41:45.848697+00:00",
+      "duration_seconds": 4.199997056275606e-05,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "ac6becbe531444bfa41aae53993dbc9f",
+      "parent_span_id": null,
+      "operation": "event_applied",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T13:41:45.860948+00:00",
+      "arguments": {
+        "duplicate": false,
+        "event_type": "manager_decision"
+      },
+      "result": {
+        "duplicate": false,
+        "event_type": "manager_decision"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T13:41:45.860977+00:00",
+      "duration_seconds": 4.7083012759685516e-05,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "9d57579e03cc440c80a82b2843896295",
+      "parent_span_id": null,
+      "operation": "recovery",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T13:41:45.869175+00:00",
+      "arguments": {
+        "source": "postgresql"
+      },
+      "result": {
+        "source": "postgresql"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T13:41:45.869201+00:00",
+      "duration_seconds": 4.51250234618783e-05,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "d07f109fd6fa4cd58f3178e29fe5e875",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:41:50.526906+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 3695,
+      "output_tokens": 652,
+      "cost": "0.0018909",
+      "reported_duration_seconds": 4.651098040980287,
+      "ended_at": "2026-11-22T13:41:50.526960+00:00",
+      "duration_seconds": 0.00018791703041642904,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "a407378e66644601bf1814ebcd2d221d",
+      "parent_span_id": "e67cf9c224474610a58558fce486f2fb",
+      "operation": "get_pending_orders",
+      "kind": "tool",
+      "started_at": "2026-11-22T13:41:50.527652+00:00",
+      "arguments": {
+        "order_id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+        "statuses": [
+          "draft",
+          "pending_approval",
+          "submitted",
+          "confirmed",
+          "cancelled"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+            "supplier_id": "s1",
+            "material": "одноразовые перчатки",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "7200.00",
+            "eta": "2026-11-26",
+            "status": "pending_approval",
+            "operation_id": "msv002-e1-draft-1",
+            "idempotency_key": "msv002-e1-draft-1"
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "order_id": "7ad97296-4328-4f2d-9875-183ff7f4bc72"
+      },
+      "ended_at": "2026-11-22T13:41:50.536500+00:00",
+      "duration_seconds": 0.008874500053934753,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "839e48f7ae7d4ebdbd2fc5d348ee7546",
+      "parent_span_id": "e67cf9c224474610a58558fce486f2fb",
+      "operation": "get_organization_policy",
+      "kind": "tool",
+      "started_at": "2026-11-22T13:41:50.536927+00:00",
+      "arguments": {},
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-msv002",
+          "auto_order_limit_rub": "5000.00",
+          "monthly_budget_remaining_rub": "12000.00",
+          "approval_required_for_new_supplier": true,
+          "automatic_ordering_enabled": true,
+          "mandatory_human_approval": false
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T13:41:50.542874+00:00",
+      "duration_seconds": 0.005968125071376562,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "ffa58112ab1b486b93a5a8105f0dd1c9",
+      "parent_span_id": "e67cf9c224474610a58558fce486f2fb",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-22T13:41:50.543158+00:00",
+      "arguments": {
+        "offer_id": "of-msv002-a"
+      },
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-msv002",
+            "id": "of-msv002-a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "одноразовые перчатки",
+            "quantity": "20.000",
+            "unit_price_rub": "700.00",
+            "delivery_fee_rub": "200.00",
+            "delivery_date": "2026-11-26",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T13:41:50.547785+00:00",
+      "duration_seconds": 0.004653582931496203,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "a76221ce782c4adca96d88f63dd96421",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:41:57.496883+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 4240,
+      "output_tokens": 983,
+      "cost": "0.0024516",
+      "reported_duration_seconds": 6.948397917090915,
+      "ended_at": "2026-11-22T13:41:57.496928+00:00",
+      "duration_seconds": 8.733291178941727e-05,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "d5a5712739144dff8ead1ea01835df65",
+      "parent_span_id": "e67cf9c224474610a58558fce486f2fb",
+      "operation": "get_inventory",
+      "kind": "tool",
+      "started_at": "2026-11-22T13:41:57.497375+00:00",
+      "arguments": {
+        "material": "одноразовые перчатки"
+      },
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-msv002",
+            "material": "одноразовые перчатки",
+            "quantity": "2.000",
+            "as_of": "2026-11-21"
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T13:41:57.504127+00:00",
+      "duration_seconds": 0.00677325006108731,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "638fb04480b5457fbcdf3a1fb0dcdbc4",
+      "parent_span_id": "e67cf9c224474610a58558fce486f2fb",
+      "operation": "calc_material_need",
+      "kind": "tool",
+      "started_at": "2026-11-22T13:41:57.504483+00:00",
+      "arguments": {
+        "date_from": "2026-11-21",
+        "date_to": "2026-11-30",
+        "material": "одноразовые перчатки",
+        "as_of": "2026-11-21"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-msv002",
+          "date_from": "2026-11-21",
+          "date_to": "2026-11-30",
+          "as_of": "2026-11-21",
+          "orders_to_review": [
+            {
+              "order": {
+                "id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+                "supplier_id": "s1",
+                "material": "одноразовые перчатки",
+                "quantity": "10.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "7200.00",
+                "eta": "2026-11-26",
+                "status": "pending_approval",
+                "operation_id": "msv002-e1-draft-1",
+                "idempotency_key": "msv002-e1-draft-1"
+              },
+              "reason": "[redacted sha256:636c3244b9a3aa5493dc985a093daff60e881f20712342a6f8d3b5d91ee2b3a3]"
+            }
+          ],
+          "materials": [
+            {
+              "material": "одноразовые перчатки",
+              "required_quantity": "12.000",
+              "prior_required_quantity": "0",
+              "inventory": {
+                "organization_id": "org-msv002",
+                "material": "одноразовые перчатки",
+                "quantity": "2.000",
+                "as_of": "2026-11-21"
+              },
+              "incoming_quantity": "0",
+              "incoming_orders": [],
+              "deficit": "10.000",
+              "first_shortage_date": "2026-11-28",
+              "consumption": [
+                {
+                  "appointment_id": "a-msv002",
+                  "rule_id": 1,
+                  "service": "маникюр",
+                  "date": "2026-11-28",
+                  "count": 12,
+                  "units_per_appointment": "1.000",
+                  "quantity": "12.000"
+                }
+              ],
+              "timeline": [
+                {
+                  "date": "2026-11-28",
+                  "cumulative_need": "12.000",
+                  "cumulative_incoming": "0",
+                  "shortage": "10.000"
+                }
+              ],
+              "orders_to_review": [
+                {
+                  "order": {
+                    "id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+                    "supplier_id": "s1",
+                    "material": "одноразовые перчатки",
+                    "quantity": "10.000",
+                    "unit_price_rub": null,
+                    "delivery_fee_rub": null,
+                    "total_rub": "7200.00",
+                    "eta": "2026-11-26",
+                    "status": "pending_approval",
+                    "operation_id": "msv002-e1-draft-1",
+                    "idempotency_key": "msv002-e1-draft-1"
+                  },
+                  "reason": "[redacted sha256:636c3244b9a3aa5493dc985a093daff60e881f20712342a6f8d3b5d91ee2b3a3]"
+                }
+              ]
+            }
+          ],
+          "excluded_appointment_ids": [],
+          "requires_order_review": true
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "compute",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T13:41:57.515108+00:00",
+      "duration_seconds": 0.010654874960891902,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "b0f4298976b24b118572fb97ec5248d6",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:42:14.434379+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 5103,
+      "output_tokens": 2759,
+      "cost": "0.0048417",
+      "reported_duration_seconds": 16.91790983302053,
+      "ended_at": "2026-11-22T13:42:14.434430+00:00",
+      "duration_seconds": 0.0001064579701051116,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "2c6f201ba701426788a2a7aeec5af077",
+      "parent_span_id": "e67cf9c224474610a58558fce486f2fb",
+      "operation": "create_order",
+      "kind": "tool",
+      "started_at": "2026-11-22T13:42:14.434977+00:00",
+      "arguments": {
+        "order_id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+        "offer_id": "of-msv002-a",
+        "as_of": "2026-11-21",
+        "required_by": "2026-11-28",
+        "operation_id": "msv002-e2-submit-1",
+        "idempotency_key": "msv002-e2-submit-1"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "submission_id": "order_submission:a508866b5ad89fafb7d952cb27560f0540c924e3382d8e5bdda49768dab606b8",
+          "order": {
+            "id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+            "supplier_id": "s1",
+            "material": "одноразовые перчатки",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "7200.00",
+            "eta": "2026-11-26",
+            "status": "pending_approval",
+            "operation_id": "msv002-e1-draft-1",
+            "idempotency_key": "msv002-e1-draft-1"
+          },
+          "state": "prepared",
+          "persistence": "pending_caller_commit"
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "local_write",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "operation_id": "msv002-e2-submit-1",
+        "idempotency_key": "msv002-e2-submit-1",
+        "order_id": "7ad97296-4328-4f2d-9875-183ff7f4bc72"
+      },
+      "ended_at": "2026-11-22T13:42:14.465546+00:00",
+      "duration_seconds": 0.03058966703247279,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "81bb3799a1824d14a34a8d2b82da3264",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:42:17.194444+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 5644,
+      "output_tokens": 109,
+      "cost": "0.001824",
+      "reported_duration_seconds": 2.727107209037058,
+      "ended_at": "2026-11-22T13:42:17.194488+00:00",
+      "duration_seconds": 8.608400821685791e-05,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "2a2f0c56a80b4506a04a0449aab0d2c8",
+      "parent_span_id": "e67cf9c224474610a58558fce486f2fb",
+      "operation": "dispatch_order",
+      "kind": "tool",
+      "started_at": "2026-11-22T13:42:17.195049+00:00",
+      "arguments": {
+        "submission_id": "order_submission:a508866b5ad89fafb7d952cb27560f0540c924e3382d8e5bdda49768dab606b8",
+        "as_of": "2026-11-21"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+          "supplier_id": "s1",
+          "material": "одноразовые перчатки",
+          "quantity": "10.000",
+          "unit_price_rub": null,
+          "delivery_fee_rub": null,
+          "total_rub": "7200.00",
+          "eta": "2026-11-26",
+          "status": "submitted",
+          "operation_id": "msv002-e1-draft-1",
+          "idempotency_key": "msv002-e1-draft-1"
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "external",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "submission_id": "order_submission:a508866b5ad89fafb7d952cb27560f0540c924e3382d8e5bdda49768dab606b8"
+      },
+      "ended_at": "2026-11-22T13:42:17.240630+00:00",
+      "duration_seconds": 0.0456072089727968,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "b9f16e09d55149aa94d3015de359b0c6",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:42:21.402908+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 5906,
+      "output_tokens": 107,
+      "cost": "0.0019002",
+      "reported_duration_seconds": 4.161454375018366,
+      "ended_at": "2026-11-22T13:42:21.402927+00:00",
+      "duration_seconds": 3.683404065668583e-05,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "83da59aa431643078a6a91e522fe9058",
+      "parent_span_id": "e67cf9c224474610a58558fce486f2fb",
+      "operation": "get_pending_orders",
+      "kind": "tool",
+      "started_at": "2026-11-22T13:42:21.403157+00:00",
+      "arguments": {
+        "order_id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+        "statuses": [
+          "draft",
+          "pending_approval",
+          "submitted",
+          "confirmed",
+          "cancelled"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+            "supplier_id": "s1",
+            "material": "одноразовые перчатки",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "7200.00",
+            "eta": "2026-11-26",
+            "status": "submitted",
+            "operation_id": "msv002-e1-draft-1",
+            "idempotency_key": "msv002-e1-draft-1"
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "order_id": "7ad97296-4328-4f2d-9875-183ff7f4bc72"
+      },
+      "ended_at": "2026-11-22T13:42:21.409312+00:00",
+      "duration_seconds": 0.006164999911561608,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "7d856e373d794341b572f66d64c9e649",
+      "parent_span_id": null,
+      "operation": "recovery",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T13:42:25.432556+00:00",
+      "arguments": {
+        "source": "postgresql"
+      },
+      "result": {
+        "source": "postgresql"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T13:42:25.432604+00:00",
+      "duration_seconds": 8.945807348936796e-05,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "866bd76e4804400989165268bfc67080",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:42:25.434622+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 6171,
+      "output_tokens": 508,
+      "cost": "0.0024609",
+      "reported_duration_seconds": 4.008270291029476,
+      "ended_at": "2026-11-22T13:42:25.434649+00:00",
+      "duration_seconds": 5.149992648512125e-05,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "cb98fe2d68bd42688043c6352afa01af",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T13:42:25.435825+00:00",
+      "arguments": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T13:42:25.435880+00:00",
+      "duration_seconds": 7.562502287328243e-05,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "e67cf9c224474610a58558fce486f2fb",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-22T13:41:45.848872+00:00",
+      "arguments": null,
+      "result": {
+        "action": "act",
+        "text": "[redacted sha256:e1a2a908068d875e30cfc44c0e17c76c9d5080e41bbde220c8be2ee87177de99]",
+        "facts": {
+          "approval_id": "msv002-e1-approval-1",
+          "approval_status": "approved",
+          "order_id": "7ad97296-4328-4f2d-9875-183ff7f4bc72",
+          "order_status": "submitted",
+          "supplier_id": "s1",
+          "material": "одноразовые перчатки",
+          "quantity": "10.000",
+          "total_rub": "7200.00",
+          "eta": "2026-11-26",
+          "submission_id": "order_submission:a508866b5ad89fafb7d952cb27560f0540c924e3382d8e5bdda49768dab606b8",
+          "required_quantity": "12.000",
+          "deficit": "10.000",
+          "first_shortage_date": "2026-11-28",
+          "need": "12.000"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-22T13:42:25.436133+00:00",
+      "duration_seconds": 39.587269042036496,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "3229174d8cde461484c333d1a3d2a576",
+      "parent_span_id": null,
+      "operation": "event_processed",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T13:42:25.456262+00:00",
+      "arguments": {
+        "replayed": false
+      },
+      "result": {
+        "replayed": false
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T13:42:25.456286+00:00",
+      "duration_seconds": 4.9584079533815384e-05,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    },
+    {
+      "run_id": "495dad0816aa4ffa93c2a39cefb25982",
+      "trace_id": "4a6b948aa12e44638037269a724b9cca",
+      "span_id": "0ef06681a1d2442981c32103f31db7fa",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T13:42:25.456463+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T13:42:25.456481+00:00",
+      "duration_seconds": 2.5541987270116806e-05,
+      "scenario_id": "MS-V-002",
+      "event_id": "msv002-e2",
+      "process_id": "proc-msv002",
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "MS-V-002",
+  "event_id": "msv002-e2",
+  "process_id": "proc-msv002",
+  "conversation_id": null
+}

@@ -1,0 +1,558 @@
+{
+  "organizations": {
+    "count": 1,
+    "rows": [
+      {
+        "id": "org-msv003",
+        "timezone": "Europe/Moscow"
+      }
+    ]
+  },
+  "appointments": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv003",
+        "id": "a-msv003",
+        "date": "2026-11-29",
+        "service": "уход за лицом",
+        "count": 10,
+        "external_id": null,
+        "starts_at": null,
+        "status": null,
+        "source_updated_at": null
+      }
+    ]
+  },
+  "business_events": {
+    "count": 5,
+    "rows": [
+      {
+        "organization_id": "org-msv003",
+        "id": "harness-event:375767ffa6b8e56d7419574ed8f49c4dd79a9794e9781f59d74a12689deea21e",
+        "type": "harness_event_received",
+        "date": "2026-11-21",
+        "details": {
+          "event_id": "msv003-e2",
+          "kind": "supplier_reply",
+          "digest": "9db58e042eef459022fa9ccb224cc16bb853b57f28d7121cc86b0cc041b0c0eb",
+          "occurred_at": "2026-11-21T11:00:00+03:00",
+          "process_id": "proc-msv003",
+          "processing_state": "processed",
+          "processed_at": "2026-11-21T11:00:00+03:00",
+          "result": {
+            "action": "act",
+            "text": "[redacted sha256:863e68010c5d09de922075aa662379c7436f686f096c8a9b2c3f0783594f0bfa]",
+            "facts": {
+              "offer_id": "of-msv003-a",
+              "supplier_id": "s1",
+              "material": "маски косметические",
+              "quantity": "20.000",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "200.00",
+              "delivery_date": "2026-11-27",
+              "confirmed": true,
+              "confirmed_quantity": null
+            },
+            "technical_status": "completed",
+            "metadata": {
+              "model": "deepseek-v4.1-flash-1017",
+              "prompt_version": "restoka-llm-instructions-13",
+              "facts_source": "model_claims_checked_against_db_and_tools"
+            },
+            "process_status": "completed"
+          }
+        }
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "harness-event:d447930b228341ec3e4cb8b824c713cce3aca5e71dea05ef3cf70a1158283bb1",
+        "type": "harness_event_received",
+        "date": "2026-11-21",
+        "details": {
+          "event_id": "msv003-e1",
+          "kind": "user_message",
+          "digest": "1d22863056ef4f967cca5a642e0d50781d7a4e90e177de3cb48b5914a65f4af4",
+          "occurred_at": "2026-11-21T09:00:00+03:00",
+          "process_id": "proc-msv003",
+          "processing_state": "processed",
+          "processed_at": "2026-11-21T09:00:00+03:00",
+          "result": {
+            "action": "act",
+            "text": "[redacted sha256:ba733ba7d08820575111c1785d8693bfd5970a7910e0ca2a1c2f6fcc935514c7]",
+            "facts": {
+              "material": "маски косметические",
+              "required_by": "2026-11-29",
+              "need": 10,
+              "deficit": 8,
+              "inventory_quantity": 2,
+              "chosen_supplier": "s1",
+              "recommended_offer_id": "of-msv003-a",
+              "offers": [
+                {
+                  "offer_id": "of-msv003-a",
+                  "supplier_id": "s1",
+                  "unit_price_rub": 300,
+                  "delivery_fee_rub": 200,
+                  "delivery_date": "2026-11-27",
+                  "total_rub": 2600,
+                  "suitability": "eligible",
+                  "approval_required": false
+                },
+                {
+                  "offer_id": "of-msv003-b",
+                  "supplier_id": "s2",
+                  "unit_price_rub": 550,
+                  "delivery_fee_rub": 200,
+                  "delivery_date": "2026-11-27",
+                  "total_rub": 4600,
+                  "suitability": "requires_approval",
+                  "approval_required": true,
+                  "approval_reasons": [
+                    "auto_order_limit_exceeded"
+                  ]
+                }
+              ],
+              "auto_order_limit_rub": 3000,
+              "monthly_budget_remaining_rub": 10000
+            },
+            "technical_status": "completed",
+            "metadata": {
+              "model": "deepseek-v4.1-flash-1017",
+              "prompt_version": "restoka-llm-instructions-13",
+              "facts_source": "model_claims_checked_against_db_and_tools"
+            },
+            "process_status": "completed"
+          }
+        }
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "supplier_offer_updated:5649d5edfb650262f85cde9c41d54cded631ba3c4928023db4003601c3a89e05",
+        "type": "supplier_offer_updated",
+        "date": "2026-11-21",
+        "details": {
+          "request": {
+            "offer_id": "of-msv003-a",
+            "revision": 1,
+            "patch": {
+              "quantity": null,
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": null,
+              "delivery_date": null,
+              "confirmed": true,
+              "confirmed_quantity": null,
+              "clear_fields": []
+            }
+          },
+          "result": {
+            "ok": true,
+            "data": {
+              "organization_id": "org-msv003",
+              "id": "of-msv003-a",
+              "supplier_id": "s1",
+              "supplier_approved": true,
+              "material": "маски косметические",
+              "quantity": "20.000",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "200.00",
+              "delivery_date": "2026-11-27",
+              "confirmed": true,
+              "confirmed_quantity": null
+            },
+            "error": null
+          },
+          "supplier_id": "s1",
+          "message_id": "msg-msv003-2",
+          "occurred_at": "2026-11-21T11:00:00+03:00"
+        }
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "supplier_reply_applied:fd265e136f1df42ac4d0af8142ad6170a699a5f8b191e0ad0b6b9d2cdfd30ba6",
+        "type": "supplier_reply_applied",
+        "date": "2026-11-21",
+        "details": {
+          "supplier_id": "s1",
+          "offer_id": "of-msv003-a",
+          "message_id": "msg-msv003-2",
+          "revision": 1,
+          "request": {
+            "expected": {
+              "id": "of-msv003-a",
+              "supplier_id": "s1",
+              "material": "маски косметические",
+              "quantity": "20.000",
+              "unit_price_rub": "300.00",
+              "delivery_fee_rub": "200.00",
+              "delivery_date": "2026-11-27",
+              "confirmed": true,
+              "confirmed_quantity": null
+            },
+            "changes": {
+              "quantity": null,
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": null,
+              "delivery_date": null,
+              "confirmed": true,
+              "confirmed_quantity": null,
+              "clear_fields": []
+            }
+          },
+          "result": {
+            "ok": true,
+            "data": {
+              "organization_id": "org-msv003",
+              "id": "of-msv003-a",
+              "supplier_id": "s1",
+              "supplier_approved": true,
+              "material": "маски косметические",
+              "quantity": "20.000",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "200.00",
+              "delivery_date": "2026-11-27",
+              "confirmed": true,
+              "confirmed_quantity": null
+            },
+            "error": null
+          },
+          "state": "processed",
+          "error": null,
+          "occurred_at": "2026-11-21T11:00:00+03:00"
+        }
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "supplier_reply_received:fd265e136f1df42ac4d0af8142ad6170a699a5f8b191e0ad0b6b9d2cdfd30ba6",
+        "type": "supplier_reply_received",
+        "date": "2026-11-21",
+        "details": {
+          "reply": {
+            "organization_id": "org-msv003",
+            "supplier_id": "s1",
+            "offer_id": "of-msv003-a",
+            "message_id": "msg-msv003-2",
+            "revision": 1,
+            "text": "[redacted sha256:46d4aa290d7356a5393311da38d7dfb991b4c7567d4f6f13d5694ebfecdc09df]"
+          },
+          "supplier_id": "s1",
+          "offer_id": "of-msv003-a",
+          "message_id": "msg-msv003-2",
+          "revision": 1,
+          "state": "received",
+          "occurred_at": "2026-11-21T11:00:00+03:00"
+        }
+      }
+    ]
+  },
+  "consumption_rules": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv003",
+        "id": 1,
+        "material": "маски косметические",
+        "service": "уход за лицом",
+        "units_per_appointment": "1.000"
+      }
+    ]
+  },
+  "conversations": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv003",
+        "id": "conv-proc-msv003",
+        "user_id": "[redacted]",
+        "created_at": "2026-11-21T06:00:00+00:00",
+        "last_sequence": 11
+      }
+    ]
+  },
+  "inventory": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv003",
+        "material": "маски косметические",
+        "quantity": "2.000",
+        "as_of": "2026-11-21"
+      }
+    ]
+  },
+  "organization_policies": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv003",
+        "auto_order_limit_rub": "3000.00",
+        "monthly_budget_remaining_rub": "10000.00",
+        "approval_required_for_new_supplier": true,
+        "automatic_ordering_enabled": true,
+        "mandatory_human_approval": false
+      }
+    ]
+  },
+  "suppliers": {
+    "count": 5,
+    "rows": [
+      {
+        "organization_id": "org-msv003",
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "s3",
+        "approved": false
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "s4",
+        "approved": false
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "s5",
+        "approved": false
+      }
+    ]
+  },
+  "messages": {
+    "count": 11,
+    "rows": [
+      {
+        "organization_id": "org-msv003",
+        "id": "harness-message:0370555be11636612eca24ffdcb5a1916aa11557156b091d38cfaaff1fc42ff8",
+        "conversation_id": "conv-proc-msv003",
+        "sequence": 7,
+        "group_start": 7,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_3e0fe3272ab84e3ca4b13478",
+            "type": "function",
+            "function": {
+              "name": "compare_suppliers",
+              "arguments": "[redacted sha256:258cb35a423c38b14f6cffacf71110d701a502203318b31aea22da31c73268af]"
+            }
+          },
+          {
+            "id": "call_5a3f3373cb3f48909d57d6a4",
+            "type": "function",
+            "function": {
+              "name": "get_supplier_offers",
+              "arguments": "[redacted sha256:9c86d5710ae0913be102b768dcb94bcb0eb812bcffbea9bd7b59416290c348ab]"
+            }
+          },
+          {
+            "id": "call_0ce44835e75c4f95b3bce81b",
+            "type": "function",
+            "function": {
+              "name": "get_organization_policy",
+              "arguments": "[redacted sha256:c89a148be40e6752261e3038609a4b68de22fa3bfdaf32f884edffb8480b9bbe]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "harness-message:2c26927ff0dc14fc611def4df08ce715a79f1f4ba1aa957241fe68ea81dee471",
+        "conversation_id": "conv-proc-msv003",
+        "sequence": 9,
+        "group_start": 7,
+        "role": "tool",
+        "content": "[redacted sha256:f79dfc019bacc5b65f234c50cd7c94c29cf61839ac640b9cb69f293dfb1ce2e9]",
+        "tool_calls": null,
+        "tool_call_id": "call_5a3f3373cb3f48909d57d6a4",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "harness-message:370e30a56ff8d627259bc6365ad64142c286673497c8510e816c75f6b4d10925",
+        "conversation_id": "conv-proc-msv003",
+        "sequence": 4,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:7972f18d61d5d14c96f8e131be99fd893a9b6e4250542bb2619cd84ee483be30]",
+        "tool_calls": null,
+        "tool_call_id": "call_2e9c4c491fc545a89dfd9238",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "harness-message:39283a7ee50baae29047203ef7dc4ed88b093c0894fe41a62e22f940fc722856",
+        "conversation_id": "conv-proc-msv003",
+        "sequence": 6,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:3071ea9f519ea064ce6f551d7e31ce8ae16835e3ffa6cf4c45f27b7d23f28e5c]",
+        "tool_calls": null,
+        "tool_call_id": "call_7f2c9482f2d4489b9b6af03a",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "harness-message:3cdceaf0bb97c82436db33496534cbe691c327a62380264a2b2332c37fe7d6f3",
+        "conversation_id": "conv-proc-msv003",
+        "sequence": 2,
+        "group_start": 2,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_e26fc844d25a40d4a6dbe54f",
+            "type": "function",
+            "function": {
+              "name": "get_inventory",
+              "arguments": "[redacted sha256:9c86d5710ae0913be102b768dcb94bcb0eb812bcffbea9bd7b59416290c348ab]"
+            }
+          },
+          {
+            "id": "call_2e9c4c491fc545a89dfd9238",
+            "type": "function",
+            "function": {
+              "name": "get_appointments",
+              "arguments": "[redacted sha256:afd20698a9675e27b1d29681496f412ef89bae16f1b001a44470abee048989a9]"
+            }
+          },
+          {
+            "id": "call_be6211f12b244544b10a3c7d",
+            "type": "function",
+            "function": {
+              "name": "get_consumption_rules",
+              "arguments": "[redacted sha256:9c86d5710ae0913be102b768dcb94bcb0eb812bcffbea9bd7b59416290c348ab]"
+            }
+          },
+          {
+            "id": "call_7f2c9482f2d4489b9b6af03a",
+            "type": "function",
+            "function": {
+              "name": "calc_material_need",
+              "arguments": "[redacted sha256:7edce7807f3450756150901f95a5e33934de084bf69e80d6ca6ec885202990ec]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "harness-message:4f3667ee2fc227d33370611dbc37b472189895023ef1670415c34140cfd92ccd",
+        "conversation_id": "conv-proc-msv003",
+        "sequence": 10,
+        "group_start": 7,
+        "role": "tool",
+        "content": "[redacted sha256:302d3f8e864eb1cbcb2e843819b9a062d8df87ae7dabace18a3dabd8ff1f8068]",
+        "tool_calls": null,
+        "tool_call_id": "call_0ce44835e75c4f95b3bce81b",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "harness-message:50cacb8eb4d7a2b649b0b3ad545b15aab52d474bde2c2aad70ca5ce94add3bd9",
+        "conversation_id": "conv-proc-msv003",
+        "sequence": 3,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:93c432219ae7dee3781761cfb6a6782081add4d3e581adcb9db2030520ca4855]",
+        "tool_calls": null,
+        "tool_call_id": "call_e26fc844d25a40d4a6dbe54f",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "harness-message:574e00eeac87646a30dd01d2f8ad8a397a3ddb697e569400394a6074a734ccbf",
+        "conversation_id": "conv-proc-msv003",
+        "sequence": 5,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:efe59278f21d567f7b33a6302baf149f500796b67960af6f94ff60444b46a2bd]",
+        "tool_calls": null,
+        "tool_call_id": "call_be6211f12b244544b10a3c7d",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "harness-message:5782b2394dc28e67a82293fcc90137f2c73cee344410f4ab61f97ae342fedae5",
+        "conversation_id": "conv-proc-msv003",
+        "sequence": 8,
+        "group_start": 7,
+        "role": "tool",
+        "content": "[redacted sha256:f5b84c7023c4580289ef015281280c4330d2833c8b7ab91a622131a21d2475b8]",
+        "tool_calls": null,
+        "tool_call_id": "call_3e0fe3272ab84e3ca4b13478",
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "harness-message:5b5b441127af2887fa8a47cfda2a794234e0bffb4a1a6e0a533e5ed9b00093f7",
+        "conversation_id": "conv-proc-msv003",
+        "sequence": 11,
+        "group_start": 11,
+        "role": "assistant",
+        "content": "[redacted sha256:ba733ba7d08820575111c1785d8693bfd5970a7910e0ca2a1c2f6fcc935514c7]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "harness-message:859a13e5926fc0a9079864e66a16242706be1d4de20da8420bc35f2505825cc0",
+        "conversation_id": "conv-proc-msv003",
+        "sequence": 1,
+        "group_start": 1,
+        "role": "user",
+        "content": "[redacted sha256:80c3b649379c134a80b8669c10e8cab5475e7705f47b8633128c6068f4968a6d]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-21T06:00:00+00:00"
+      }
+    ]
+  },
+  "purchase_orders": {
+    "count": 0,
+    "rows": []
+  },
+  "supplier_offers": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-msv003",
+        "id": "of-msv003-a",
+        "supplier_id": "s1",
+        "material": "маски косметические",
+        "quantity": "20.000",
+        "unit_price_rub": "500.00",
+        "delivery_date": "2026-11-27",
+        "delivery_fee_rub": "200.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      },
+      {
+        "organization_id": "org-msv003",
+        "id": "of-msv003-b",
+        "supplier_id": "s2",
+        "material": "маски косметические",
+        "quantity": "20.000",
+        "unit_price_rub": "550.00",
+        "delivery_date": "2026-11-27",
+        "delivery_fee_rub": "200.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      }
+    ]
+  },
+  "approval_requests": {
+    "count": 0,
+    "rows": []
+  }
+}

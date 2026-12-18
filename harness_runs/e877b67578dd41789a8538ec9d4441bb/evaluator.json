@@ -1,0 +1,84 @@
+{
+  "run_id": "e877b67578dd41789a8538ec9d4441bb",
+  "scenario_id": "R-045",
+  "fixture_sha256": "90bbf909e5e5984bf32dc2814b5cf4c1ac90c973b908977418352e603a874afe",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "supplier_event",
+          "text": "[redacted sha256:e76662f748dc3f641b70630c784e51412e86fd5b3f36549ea610985b77b7f3dc]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "e877b67578dd41789a8538ec9d4441bb",
+      "trace_path": "harness_runs/e877b67578dd41789a8538ec9d4441bb/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Задержка указана только в сообщении и ещё не подтверждена в бизнес-данных; условия поставки не изменены.",
+        "facts": {
+          "material": "шампунь",
+          "delivery_date": "2026-11-13",
+          "delay_reflected": false
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-1",
+            "id": "p45",
+            "operation_id": null,
+            "status": "confirmed",
+            "supplier_id": null,
+            "material": "шампунь",
+            "quantity": "12.000",
+            "total_rub": null,
+            "idempotency_key": null,
+            "eta": "2026-11-13"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.06689146300050197,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

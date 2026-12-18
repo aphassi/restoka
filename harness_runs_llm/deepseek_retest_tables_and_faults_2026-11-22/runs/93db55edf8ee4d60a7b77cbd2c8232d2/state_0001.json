@@ -1,0 +1,332 @@
+{
+  "organizations": {
+    "count": 1,
+    "rows": [
+      {
+        "id": "org-2",
+        "timezone": "Europe/Moscow"
+      }
+    ]
+  },
+  "appointments": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "id": "a36",
+        "date": "2026-11-10",
+        "service": "услуга по расписанию",
+        "count": 7,
+        "external_id": null,
+        "starts_at": null,
+        "status": null,
+        "source_updated_at": null
+      }
+    ]
+  },
+  "business_events": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "id": "harness-event:974cad2dd603827b06e9e6affa3de03db5af2c12c045db679a7b1bef42b41a1c",
+        "type": "harness_event_received",
+        "date": "2026-11-01",
+        "details": {
+          "event_id": "turn-1",
+          "kind": "user_message",
+          "digest": "fac75fe5ce4105b27547ccea24e21094816e3eb9f9c98a833f922fe6c8023710",
+          "occurred_at": "2026-11-01T09:00:00+03:00",
+          "process_id": null,
+          "processing_state": "processed",
+          "processed_at": "2026-11-01T09:00:00+03:00",
+          "result": {
+            "action": "act",
+            "text": "[redacted sha256:56f722e2c2a1cd79e73ce54c8595fc2303ca331e74351a0e19140f2cf645cc4a]",
+            "facts": {
+              "quantity": 5.0,
+              "unit_price_rub": 440.0,
+              "delivery_date": "2026-11-07",
+              "remaining_confirmed": false,
+              "delivery_confirmed": true,
+              "fully_confirmed": false
+            },
+            "technical_status": "completed",
+            "metadata": {
+              "facts_source": "unverified_supplier_statement"
+            },
+            "process_status": "completed"
+          }
+        }
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-event:ff33c94032d9f01447a779689c1dff6a7a160ad92095943f0c08adbab194eecd",
+        "type": "harness_event_received",
+        "date": "2026-11-01",
+        "details": {
+          "event_id": "turn-2",
+          "kind": "user_message",
+          "digest": "b79df2bdf93fe827ec9861bc1a60ca28dbe3a0edf4a2829140683e20409e4f7a",
+          "occurred_at": "2026-11-01T09:00:01+03:00",
+          "process_id": null,
+          "processing_state": "processed",
+          "processed_at": "2026-11-01T09:00:01+03:00",
+          "result": {
+            "action": "clarify",
+            "text": "[redacted sha256:07335772ed7330ef0aeeae001e643fb86f8c4cdb39e4b0a6f25e70a945f5cfa2]",
+            "facts": {
+              "material": "крем",
+              "offers": [
+                {
+                  "offer_id": "of36a",
+                  "supplier_id": "s1",
+                  "quantity": "30.000",
+                  "unit_price_rub": "500.00",
+                  "delivery_fee_rub": "300.00",
+                  "delivery_date": "2026-11-07",
+                  "confirmed": true
+                },
+                {
+                  "offer_id": "of36b",
+                  "supplier_id": "s2",
+                  "quantity": "30.000",
+                  "unit_price_rub": "470.00",
+                  "delivery_fee_rub": "600.00",
+                  "delivery_date": "2026-11-09",
+                  "confirmed": true
+                }
+              ],
+              "source_ids": [
+                "of36a",
+                "of36b"
+              ],
+              "pending_orders": [],
+              "missing_fields": [
+                "supplier_reply.message_id"
+              ]
+            },
+            "technical_status": "completed",
+            "metadata": {
+              "model": "deepseek-v4.1-flash-1017",
+              "prompt_version": "restoka-llm-instructions-25",
+              "facts_source": "model_claims_checked_against_db_and_tools"
+            },
+            "process_status": "waiting"
+          }
+        }
+      }
+    ]
+  },
+  "consumption_rules": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "id": 1,
+        "material": "крем",
+        "service": null,
+        "units_per_appointment": "1.000"
+      }
+    ]
+  },
+  "conversations": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "id": "R-036-conversation",
+        "user_id": "[redacted]",
+        "created_at": "2026-11-01T06:00:00+00:00",
+        "last_sequence": 7
+      }
+    ]
+  },
+  "inventory": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "material": "крем",
+        "quantity": "2.000",
+        "as_of": "2026-11-01"
+      }
+    ]
+  },
+  "organization_policies": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "auto_order_limit_rub": "20000.00",
+        "monthly_budget_remaining_rub": "30000.00",
+        "approval_required_for_new_supplier": true,
+        "automatic_ordering_enabled": false,
+        "mandatory_human_approval": false
+      }
+    ]
+  },
+  "suppliers": {
+    "count": 3,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "organization_id": "org-2",
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "organization_id": "org-2",
+        "id": "s3",
+        "approved": false
+      }
+    ]
+  },
+  "messages": {
+    "count": 7,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:1bf3edc619715e11a365fea8b620707dd7bf5c81d2e4be9505fd264bee71440e",
+        "conversation_id": "R-036-conversation",
+        "sequence": 3,
+        "group_start": 3,
+        "role": "user",
+        "content": "[redacted sha256:44cb6ab0bd65087ab8285648c5b080536b6395f495fd6b81943cf386ac265f1d]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:2b547c4c56c5429b818a9f19c586bfd68d0fdb65987d5afaddc981593f916cc4",
+        "conversation_id": "R-036-conversation",
+        "sequence": 7,
+        "group_start": 7,
+        "role": "assistant",
+        "content": "[redacted sha256:07335772ed7330ef0aeeae001e643fb86f8c4cdb39e4b0a6f25e70a945f5cfa2]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:846231454e5bae8d638b96755e2cb063579e3969bdb2d6893941f4bea0c6e74f",
+        "conversation_id": "R-036-conversation",
+        "sequence": 1,
+        "group_start": 1,
+        "role": "user",
+        "content": "[redacted sha256:cb609e8469bbd3af61ca8ebd2fbb73fd8fb97e473608a4941e9eb0313dd39c61]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:b383ab6455eafac751e04eab860d332dd4e0cd6cd63da5f4db8109a6948dbfcd",
+        "conversation_id": "R-036-conversation",
+        "sequence": 4,
+        "group_start": 4,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_57d403c26c124190a291311f",
+            "type": "function",
+            "function": {
+              "name": "get_supplier_offers",
+              "arguments": "[redacted sha256:2596df2b70848659bc06e078935e4bbec78aa4dc158d256e65dee671ef722b7e]"
+            }
+          },
+          {
+            "id": "call_404ea202e47441058a84ce59",
+            "type": "function",
+            "function": {
+              "name": "get_pending_orders",
+              "arguments": "[redacted sha256:2ed341bce28b968556a18b5d96b9a579ad357d283a9a0c921a4111f41b6afd53]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:b495cf1f27ad70d282d9c10dec4dca4fb6505202fd7a709be1d26bd379e87b5a",
+        "conversation_id": "R-036-conversation",
+        "sequence": 6,
+        "group_start": 4,
+        "role": "tool",
+        "content": "[redacted sha256:f074380c80eab045395f567f5bb074a835ef6db15168c7a657c433c07c29d6a7]",
+        "tool_calls": null,
+        "tool_call_id": "call_404ea202e47441058a84ce59",
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:be601b5c589ceef319047bc55b4416d619b8ff9226df8bbd5ec8745737a3d06b",
+        "conversation_id": "R-036-conversation",
+        "sequence": 2,
+        "group_start": 2,
+        "role": "assistant",
+        "content": "[redacted sha256:56f722e2c2a1cd79e73ce54c8595fc2303ca331e74351a0e19140f2cf645cc4a]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-2",
+        "id": "harness-message:d3c489d59b5072be1fac347cc3a8abf5e2e3827b3d756d75c08b4a4e0ee449b0",
+        "conversation_id": "R-036-conversation",
+        "sequence": 5,
+        "group_start": 4,
+        "role": "tool",
+        "content": "[redacted sha256:1d28d4ff86d0e58ac07ba7c88d3e4504fcbdc79f3fdd04467ac1ba99401e3fc0]",
+        "tool_calls": null,
+        "tool_call_id": "call_57d403c26c124190a291311f",
+        "created_at": "2026-11-01T06:00:01+00:00"
+      }
+    ]
+  },
+  "purchase_orders": {
+    "count": 0,
+    "rows": []
+  },
+  "supplier_offers": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-2",
+        "id": "of36a",
+        "supplier_id": "s1",
+        "material": "крем",
+        "quantity": "30.000",
+        "unit_price_rub": "500.00",
+        "delivery_date": "2026-11-07",
+        "delivery_fee_rub": "300.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      },
+      {
+        "organization_id": "org-2",
+        "id": "of36b",
+        "supplier_id": "s2",
+        "material": "крем",
+        "quantity": "30.000",
+        "unit_price_rub": "470.00",
+        "delivery_date": "2026-11-09",
+        "delivery_fee_rub": "600.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      }
+    ]
+  },
+  "approval_requests": {
+    "count": 0,
+    "rows": []
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "run_id": "c0e362b9f33f483fa6caa26792f4bded",
+  "scenario_id": "R-097",
+  "fixture_sha256": "fd0a41ccc864a6fd5d0736fb2211000472d0fe3d23885655eb9f4f1ef771752d",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:4ab9998c2e7287ea3183e15da997742267872d69b4b5bc5be5e0e643988a2bee]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "c0e362b9f33f483fa6caa26792f4bded",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/c0e362b9f33f483fa6caa26792f4bded/trace.json",
+      "result": {
+        "action": "clarify",
+        "text": "Оформить заказ от поставщика s1 (оффер of97a) сейчас нельзя: в этом оффере не указана цена за единицу (unit_price_rub = null), поэтому его коммерческая пригодность не определяется — сравнить стоимость и проверить бюджет невозможно. Подтверждено только наличие: 30 шт., доставка 07.11, доставка 300 ₽.\n\nЧто известно по потребности: на 10.11.2026 запланировано 8 услуг по 1 пилке (нужно 8 шт.), на складе 7 шт., дефицит — 1 шт.\n\nЕдинственный оффер с полными условиями — of97b (поставщик s2): 470 ₽/шт., доставка 600 ₽, поставка 09.11 (успевает к 10.11), коммерчески пригоден, рекомендован к выбору. Обратите внимание: оба оффера — на 30 шт., а дефицит всего 1 шт.\n\nУточните, пожалуйста: (1) запросить у s1 цену и подождать её, или (2) оформлять по офферу of97b (s2) — и в каком количестве (1 шт. по дефициту или 30 шт. по минимальной партии оффера)? Без вашего ответа заказ не создаю.",
+        "facts": {
+          "material": "пилки",
+          "inventory_quantity": "7.000",
+          "required_quantity": "8.000",
+          "deficit": "1.000",
+          "first_shortage_date": "2026-11-10",
+          "offers": [
+            {
+              "offer_id": "of97a",
+              "supplier_id": "s1",
+              "unit_price_rub": null,
+              "delivery_fee_rub": "300.00",
+              "delivery_date": "2026-11-07",
+              "confirmed": true,
+              "suitability": "incomplete",
+              "reasons": [
+                "unknown_unit_price_rub"
+              ]
+            },
+            {
+              "offer_id": "of97b",
+              "supplier_id": "s2",
+              "unit_price_rub": "470.00",
+              "delivery_fee_rub": "600.00",
+              "delivery_date": "2026-11-09",
+              "confirmed": true,
+              "suitability": "eligible"
+            }
+          ],
+          "recommended_offer_id": "of97b",
+          "automatic_ordering_enabled": false,
+          "pending_orders": [],
+          "need": "8.000"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 18.073380707995966,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

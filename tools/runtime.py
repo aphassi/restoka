@@ -6,10 +6,25 @@ import copy
 from types import MappingProxyType
 from typing import Any, Mapping
 
+from sqlalchemy.exc import DBAPIError, SQLAlchemyError
+
 from .contracts import ToolError, ToolErrorCode, ToolResult
 
 
 _responses = ContextVar("restoka_trusted_tool_responses", default=MappingProxyType({}))
+READ_UNAVAILABLE_CODES = frozenset({ToolErrorCode.EXTERNAL_SERVICE_ERROR, ToolErrorCode.TIMEOUT})
+
+
+def read_database_failure(exc: SQLAlchemyError) -> ToolResult:
+    state = getattr(getattr(exc, "orig", None), "sqlstate", None)
+    if state in {"57014", "25P04"}:
+        code, message = ToolErrorCode.TIMEOUT, "PostgreSQL read deadline exceeded"
+    elif (isinstance(exc, DBAPIError) and exc.connection_invalidated
+          or state in {"08001", "08003", "08006", "40001", "40P01", "57P01", "57P02", "57P03"}):
+        code, message = ToolErrorCode.EXTERNAL_SERVICE_ERROR, "Database temporarily unavailable"
+    else:
+        code, message = ToolErrorCode.DATABASE_ERROR, "Unable to read database data"
+    return ToolResult(ok=False, error=ToolError(code=code, message=message, operation_outcome="failed"))
 
 
 @contextmanager

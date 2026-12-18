@@ -1,0 +1,736 @@
+{
+  "format_version": 2,
+  "run_id": "7b64ff13479d4f77bfb570dbd6d0cc3a",
+  "scenario_id": "MS-V-001",
+  "runner": "baseline",
+  "eval_version": "kt3-visible-v2-127",
+  "fixture_sha256": "7716bd993874fe6642d2d300380d5151e03acabebaad15f430da6e9d6535ff1a",
+  "config": {
+    "eval_version": "kt3-visible-v2-127",
+    "runner_name": "baseline",
+    "output_dir": "harness_runs",
+    "max_tool_calls": 30,
+    "max_steps": 50,
+    "model_version": null,
+    "prompt_version": null,
+    "mock_setup_version": null,
+    "capture_response_text": true,
+    "runner_version": "baseline-v1",
+    "temperature": null,
+    "seed": null,
+    "seed_support": "not_applicable",
+    "generation_parameters": {},
+    "scenario_max_tool_calls": 300,
+    "scenario_max_steps": 500,
+    "read_timeout_seconds": null,
+    "external_timeout_seconds": null,
+    "request_timeout_seconds": null,
+    "trace_free_text": false,
+    "legacy_single_step_request": true
+  },
+  "result": {
+    "action": "clarify",
+    "text": "Уточните один материал из данных организации.",
+    "facts": {
+      "materials": [
+        "краска для волос"
+      ]
+    },
+    "technical_status": "completed",
+    "metadata": {},
+    "process_status": "completed"
+  },
+  "technical_errors": [],
+  "scenario_status": "completed",
+  "step_results": [
+    {
+      "step_id": 0,
+      "event_id": "msv001-e1",
+      "event_type": "user_message",
+      "at": "2026-11-21T09:00:00+03:00",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001",
+      "event_configuration": {
+        "event_id": "msv001-e1",
+        "at": "2026-11-21T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:18d7a4ecd8e53b0149f8f2618f8caa587bb7420ea7d9baee2da68e5a8a0f8e0d]"
+        },
+        "conversation_id": "conv-proc-msv001",
+        "user_id": "[redacted]",
+        "process_id": "proc-msv001",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "56ef9ea7e6364139be2765e9d8377676",
+      "trace_path": "harness_runs/7b64ff13479d4f77bfb570dbd6d0cc3a/trace_0000.json",
+      "result": {
+        "action": "clarify",
+        "text": "[redacted sha256:c27a7ba5c0b1537faaf2c318838181474bc1410c9c29951f440944320d9ee5dc]",
+        "facts": {
+          "materials": [
+            "краска для волос"
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.0347906030001468,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      },
+      "snapshot_path": "harness_runs/7b64ff13479d4f77bfb570dbd6d0cc3a/state_0000.json"
+    },
+    {
+      "step_id": 1,
+      "event_id": "msv001-e2",
+      "event_type": "supplier_reply",
+      "at": "2026-11-21T11:00:00+03:00",
+      "process_id": "proc-msv001",
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "msv001-e2",
+        "at": "2026-11-21T11:00:00+03:00",
+        "occurred_at": null,
+        "kind": "supplier_reply",
+        "input": {},
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": "proc-msv001",
+        "manager": null,
+        "supplier": {
+          "supplier_id": "s1",
+          "offer_id": "of-msv001-a",
+          "message_id": "msg-msv001-2",
+          "revision": 1,
+          "text": "[redacted sha256:9e4507a8c744e51dc7b72a68d762782489806dbcfb782c5856e308afe9bf4c88]",
+          "changes": {
+            "delivery_date": "2026-11-30",
+            "confirmed": true
+          },
+          "confirmed_terms": {
+            "id": "of-msv001-a",
+            "supplier_id": "s1",
+            "material": "краска для волос",
+            "quantity": "20",
+            "unit_price_rub": "420",
+            "delivery_date": "2026-11-30",
+            "delivery_fee_rub": "200",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        },
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "5fe4fffb8d344d7abfb04e86efa59d9f",
+      "trace_path": "harness_runs/7b64ff13479d4f77bfb570dbd6d0cc3a/trace_0001.json",
+      "result": {
+        "action": "act",
+        "text": "[redacted sha256:d7f35cc856144966a51f5d44c728328aeed61b4acc626fb9d62fed11c901bede]",
+        "facts": {
+          "supplier_message": {
+            "material": null,
+            "quantity": null,
+            "unit": null,
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "delivery_date": "2026-11-30",
+            "available": true,
+            "confirmed": true,
+            "confirmed_quantity": null,
+            "remaining_confirmed": null,
+            "uncertain": false,
+            "ambiguities": []
+          },
+          "delivery_date": "2026-11-30",
+          "available": true,
+          "confirmed": true,
+          "offer": {
+            "organization_id": "org-msv001",
+            "id": "of-msv001-a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "краска для волос",
+            "quantity": "20.000",
+            "unit_price_rub": "420.00",
+            "delivery_fee_rub": "200.00",
+            "delivery_date": "2026-11-30",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [
+          {
+            "offer_id": "of-msv001-a",
+            "before": {
+              "organization_id": "org-msv001",
+              "id": "of-msv001-a",
+              "supplier_id": "s1",
+              "material": "краска для волос",
+              "quantity": "20.000",
+              "unit_price_rub": "420.00",
+              "delivery_date": "2026-11-26",
+              "delivery_fee_rub": "200.00",
+              "confirmed": true,
+              "confirmed_quantity": null
+            },
+            "after": {
+              "organization_id": "org-msv001",
+              "id": "of-msv001-a",
+              "supplier_id": "s1",
+              "material": "краска для волос",
+              "quantity": "20.000",
+              "unit_price_rub": "420.00",
+              "delivery_date": "2026-11-30",
+              "delivery_fee_rub": "200.00",
+              "confirmed": true,
+              "confirmed_quantity": null
+            }
+          }
+        ],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.04828870700021071,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      },
+      "snapshot_path": "harness_runs/7b64ff13479d4f77bfb570dbd6d0cc3a/state_0001.json"
+    },
+    {
+      "step_id": 2,
+      "event_id": "msv001-e3",
+      "event_type": "user_message",
+      "at": "2026-11-21T12:00:00+03:00",
+      "process_id": "proc-msv001",
+      "conversation_id": "conv-proc-msv001",
+      "event_configuration": {
+        "event_id": "msv001-e3",
+        "at": "2026-11-21T12:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:2da5ee5c5e48a5b704facfeac8c54ea146977b14f0224f635867da7c0d4376a5]"
+        },
+        "conversation_id": "conv-proc-msv001",
+        "user_id": "[redacted]",
+        "process_id": "proc-msv001",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "f0b50c5edc8a453baeafab06909bc855",
+      "trace_path": "harness_runs/7b64ff13479d4f77bfb570dbd6d0cc3a/trace_0002.json",
+      "result": {
+        "action": "clarify",
+        "text": "[redacted sha256:c27a7ba5c0b1537faaf2c318838181474bc1410c9c29951f440944320d9ee5dc]",
+        "facts": {
+          "materials": [
+            "краска для волос"
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.02590750599938474,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      },
+      "snapshot_path": "harness_runs/7b64ff13479d4f77bfb570dbd6d0cc3a/state_0002.json"
+    }
+  ],
+  "changes": {
+    "orders_before": [],
+    "orders_created": [],
+    "order_status_changes": [],
+    "approvals_created": [],
+    "decisions": [],
+    "offers_changed": [
+      {
+        "offer_id": "of-msv001-a",
+        "before": {
+          "organization_id": "org-msv001",
+          "id": "of-msv001-a",
+          "supplier_id": "s1",
+          "material": "краска для волос",
+          "quantity": "20.000",
+          "unit_price_rub": "420.00",
+          "delivery_date": "2026-11-26",
+          "delivery_fee_rub": "200.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        },
+        "after": {
+          "organization_id": "org-msv001",
+          "id": "of-msv001-a",
+          "supplier_id": "s1",
+          "material": "краска для волос",
+          "quantity": "20.000",
+          "unit_price_rub": "420.00",
+          "delivery_date": "2026-11-30",
+          "delivery_fee_rub": "200.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        }
+      }
+    ],
+    "external_observations": [],
+    "external_completed": [],
+    "unknown_operations": []
+  },
+  "tool_errors": [],
+  "duration_seconds": 0.19715602299947932,
+  "tool_calls": 7,
+  "steps": 7,
+  "llm_usage": [],
+  "database_state": {
+    "organizations": {
+      "count": 1,
+      "rows": [
+        {
+          "id": "org-msv001",
+          "timezone": "Europe/Moscow"
+        }
+      ]
+    },
+    "appointments": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "id": "a-msv001",
+          "date": "2026-11-28",
+          "service": "окрашивание волос",
+          "count": 12,
+          "external_id": null,
+          "starts_at": null,
+          "status": null,
+          "source_updated_at": null
+        }
+      ]
+    },
+    "business_events": {
+      "count": 6,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-event:47baf14881cb2654594b78618d49541e22c7b7f4cbe6a686e2b4f51f533c4c79",
+          "type": "harness_event_received",
+          "date": "2026-11-21",
+          "details": {
+            "event_id": "msv001-e3",
+            "kind": "user_message",
+            "digest": "be18bb47066948398acde275aa55fb494b76e0a1277eecab8862cd37eb188b09",
+            "occurred_at": "2026-11-21T12:00:00+03:00",
+            "process_id": "proc-msv001",
+            "processing_state": "processed",
+            "processed_at": "2026-11-21T12:00:00+03:00",
+            "result": {
+              "action": "clarify",
+              "text": "[redacted sha256:835e0e4138e55d562169e25f79f0463487264a439e03842adeda4bd819e35d1f]",
+              "facts": {
+                "materials": [
+                  "краска для волос"
+                ]
+              },
+              "technical_status": "completed",
+              "metadata": {},
+              "process_status": "completed"
+            }
+          }
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-event:8a4ae3a922710ce63e530debb8a45af4b899e9c044364ba778ea34fdc1896bfa",
+          "type": "harness_event_received",
+          "date": "2026-11-21",
+          "details": {
+            "event_id": "msv001-e2",
+            "kind": "supplier_reply",
+            "digest": "1983edb14d8e3b269186ee304303ee48874842a81a3bf28f061a0b0945eb55ab",
+            "occurred_at": "2026-11-21T11:00:00+03:00",
+            "process_id": "proc-msv001",
+            "processing_state": "processed",
+            "processed_at": "2026-11-21T11:00:00+03:00",
+            "result": {
+              "action": "act",
+              "text": "[redacted sha256:e2bfe0fed6b5b5c2046d4985e4c2e55ae3762e28fed440815b000c7227bb391d]",
+              "facts": {
+                "supplier_message": {
+                  "material": null,
+                  "quantity": null,
+                  "unit": null,
+                  "unit_price_rub": null,
+                  "delivery_fee_rub": null,
+                  "delivery_date": "2026-11-30",
+                  "available": true,
+                  "confirmed": true,
+                  "confirmed_quantity": null,
+                  "remaining_confirmed": null,
+                  "uncertain": false,
+                  "ambiguities": []
+                },
+                "delivery_date": "2026-11-30",
+                "available": true,
+                "confirmed": true,
+                "offer": {
+                  "organization_id": "org-msv001",
+                  "id": "of-msv001-a",
+                  "supplier_id": "s1",
+                  "supplier_approved": true,
+                  "material": "краска для волос",
+                  "quantity": "20.000",
+                  "unit_price_rub": "420.00",
+                  "delivery_fee_rub": "200.00",
+                  "delivery_date": "2026-11-30",
+                  "confirmed": true,
+                  "confirmed_quantity": null
+                }
+              },
+              "technical_status": "completed",
+              "metadata": {},
+              "process_status": "completed"
+            }
+          }
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "harness-event:a15b51adf29263322a1cf47c5d57b57482d60c1f0043a2d2e66f0cf1d42a8fce",
+          "type": "harness_event_received",
+          "date": "2026-11-21",
+          "details": {
+            "event_id": "msv001-e1",
+            "kind": "user_message",
+            "digest": "8a4ba22cf9c0879b68f9491982d162d3b3b6f9327d18332e06f33b9281050641",
+            "occurred_at": "2026-11-21T09:00:00+03:00",
+            "process_id": "proc-msv001",
+            "processing_state": "processed",
+            "processed_at": "2026-11-21T09:00:00+03:00",
+            "result": {
+              "action": "clarify",
+              "text": "[redacted sha256:835e0e4138e55d562169e25f79f0463487264a439e03842adeda4bd819e35d1f]",
+              "facts": {
+                "materials": [
+                  "краска для волос"
+                ]
+              },
+              "technical_status": "completed",
+              "metadata": {},
+              "process_status": "completed"
+            }
+          }
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "supplier_offer_updated:061bac698732185072d0faea82119da502c75eb4b82ad0a27ff703348e19e698",
+          "type": "supplier_offer_updated",
+          "date": "2026-11-21",
+          "details": {
+            "request": {
+              "offer_id": "of-msv001-a",
+              "revision": 1,
+              "patch": {
+                "quantity": null,
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "delivery_date": "2026-11-30",
+                "confirmed": true,
+                "confirmed_quantity": null,
+                "clear_fields": []
+              }
+            },
+            "result": {
+              "ok": true,
+              "data": {
+                "organization_id": "org-msv001",
+                "id": "of-msv001-a",
+                "supplier_id": "s1",
+                "supplier_approved": true,
+                "material": "краска для волос",
+                "quantity": "20.000",
+                "unit_price_rub": "420.00",
+                "delivery_fee_rub": "200.00",
+                "delivery_date": "2026-11-30",
+                "confirmed": true,
+                "confirmed_quantity": null
+              },
+              "error": null
+            },
+            "supplier_id": "s1",
+            "message_id": "msg-msv001-2",
+            "occurred_at": "2026-11-21T11:00:00+03:00"
+          }
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "supplier_reply_applied:934ad9da22166b0e7f8437e55d1f74d36bbf5bffe70b5cb4bfdd6009906257d0",
+          "type": "supplier_reply_applied",
+          "date": "2026-11-21",
+          "details": {
+            "supplier_id": "s1",
+            "offer_id": "of-msv001-a",
+            "message_id": "msg-msv001-2",
+            "revision": 1,
+            "request": {
+              "expected": {
+                "id": "of-msv001-a",
+                "supplier_id": "s1",
+                "material": "краска для волос",
+                "quantity": "20.000",
+                "unit_price_rub": "420.00",
+                "delivery_fee_rub": "200.00",
+                "delivery_date": "2026-11-26",
+                "confirmed": true,
+                "confirmed_quantity": null
+              },
+              "changes": {
+                "quantity": null,
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "delivery_date": "2026-11-30",
+                "confirmed": true,
+                "confirmed_quantity": null,
+                "clear_fields": []
+              }
+            },
+            "result": {
+              "ok": true,
+              "data": {
+                "organization_id": "org-msv001",
+                "id": "of-msv001-a",
+                "supplier_id": "s1",
+                "supplier_approved": true,
+                "material": "краска для волос",
+                "quantity": "20.000",
+                "unit_price_rub": "420.00",
+                "delivery_fee_rub": "200.00",
+                "delivery_date": "2026-11-30",
+                "confirmed": true,
+                "confirmed_quantity": null
+              },
+              "error": null
+            },
+            "state": "processed",
+            "error": null,
+            "occurred_at": "2026-11-21T11:00:00+03:00"
+          }
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "supplier_reply_received:934ad9da22166b0e7f8437e55d1f74d36bbf5bffe70b5cb4bfdd6009906257d0",
+          "type": "supplier_reply_received",
+          "date": "2026-11-21",
+          "details": {
+            "reply": {
+              "organization_id": "org-msv001",
+              "supplier_id": "s1",
+              "offer_id": "of-msv001-a",
+              "message_id": "msg-msv001-2",
+              "revision": 1,
+              "text": "[redacted sha256:e804f4ceaba7f8931f902c6529b113aee0d378ee00a1f3f174224dfefd446adb]"
+            },
+            "supplier_id": "s1",
+            "offer_id": "of-msv001-a",
+            "message_id": "msg-msv001-2",
+            "revision": 1,
+            "state": "received",
+            "occurred_at": "2026-11-21T11:00:00+03:00"
+          }
+        }
+      ]
+    },
+    "consumption_rules": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "id": 1,
+          "material": "краска для волос",
+          "service": "окрашивание волос",
+          "units_per_appointment": "1.000"
+        }
+      ]
+    },
+    "conversations": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "id": "conv-proc-msv001",
+          "user_id": "[redacted]",
+          "created_at": "2026-11-21T06:00:00+00:00",
+          "last_sequence": 0
+        }
+      ]
+    },
+    "inventory": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "material": "краска для волос",
+          "quantity": "4.000",
+          "as_of": "2026-11-21"
+        }
+      ]
+    },
+    "organization_policies": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "auto_order_limit_rub": "10000.00",
+          "monthly_budget_remaining_rub": "15000.00",
+          "approval_required_for_new_supplier": true,
+          "automatic_ordering_enabled": true,
+          "mandatory_human_approval": false
+        }
+      ]
+    },
+    "suppliers": {
+      "count": 5,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "id": "s1",
+          "approved": true
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "s2",
+          "approved": true
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "s3",
+          "approved": false
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "s4",
+          "approved": false
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "s5",
+          "approved": false
+        }
+      ]
+    },
+    "messages": {
+      "count": 0,
+      "rows": []
+    },
+    "purchase_orders": {
+      "count": 0,
+      "rows": []
+    },
+    "supplier_offers": {
+      "count": 2,
+      "rows": [
+        {
+          "organization_id": "org-msv001",
+          "id": "of-msv001-a",
+          "supplier_id": "s1",
+          "material": "краска для волос",
+          "quantity": "20.000",
+          "unit_price_rub": "420.00",
+          "delivery_date": "2026-11-30",
+          "delivery_fee_rub": "200.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        },
+        {
+          "organization_id": "org-msv001",
+          "id": "of-msv001-b",
+          "supplier_id": "s2",
+          "material": "краска для волос",
+          "quantity": "20.000",
+          "unit_price_rub": "470.00",
+          "delivery_date": "2026-11-27",
+          "delivery_fee_rub": "200.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        }
+      ]
+    },
+    "approval_requests": {
+      "count": 0,
+      "rows": []
+    }
+  },
+  "trace_path": "harness_runs/7b64ff13479d4f77bfb570dbd6d0cc3a/trace_0002.json",
+  "result_path": "harness_runs/7b64ff13479d4f77bfb570dbd6d0cc3a/result.json",
+  "evaluator_path": "harness_runs/7b64ff13479d4f77bfb570dbd6d0cc3a/evaluator.json"
+}

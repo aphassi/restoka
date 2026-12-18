@@ -1,0 +1,183 @@
+{
+  "format_version": 1,
+  "run_id": "856cba6103f046ed9f0c7d5220d4c247",
+  "trace_id": "856cba6103f046ed9f0c7d5220d4c247",
+  "spans": [
+    {
+      "run_id": "856cba6103f046ed9f0c7d5220d4c247",
+      "trace_id": "856cba6103f046ed9f0c7d5220d4c247",
+      "span_id": "93ad8fd5665c43cb97e25405a739cf17",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:37.880296+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:37.880380+00:00",
+      "duration_seconds": 0.00010867200035136193,
+      "scenario_id": "R-142",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "856cba6103f046ed9f0c7d5220d4c247",
+      "trace_id": "856cba6103f046ed9f0c7d5220d4c247",
+      "span_id": "197614ad4c764060b9cf3c5f1299c3e2",
+      "parent_span_id": "b4e51ca2101e413bbd582fe85a042524",
+      "operation": "get_pending_orders",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:37.881488+00:00",
+      "arguments": {
+        "statuses": [
+          "draft",
+          "pending_approval",
+          "submitted",
+          "confirmed",
+          "delivered"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "id": "ord-142",
+            "supplier_id": "s1",
+            "material": "пилки",
+            "quantity": "14.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "7300.00",
+            "eta": "2026-11-07",
+            "status": "confirmed",
+            "operation_id": "op-142",
+            "idempotency_key": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T15:20:37.891434+00:00",
+      "duration_seconds": 0.009976636996725574,
+      "scenario_id": "R-142",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "856cba6103f046ed9f0c7d5220d4c247",
+      "trace_id": "856cba6103f046ed9f0c7d5220d4c247",
+      "span_id": "a2539c9846f94e1a887985389a26d3ae",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:37.891807+00:00",
+      "arguments": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:37.891835+00:00",
+      "duration_seconds": 5.232799594523385e-05,
+      "scenario_id": "R-142",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "856cba6103f046ed9f0c7d5220d4c247",
+      "trace_id": "856cba6103f046ed9f0c7d5220d4c247",
+      "span_id": "b4e51ca2101e413bbd582fe85a042524",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-22T15:20:37.881031+00:00",
+      "arguments": null,
+      "result": {
+        "action": "act",
+        "text": "[redacted sha256:0826eab6e867cf70c4ad8d5756d6d022476cadeb23a7a9d2f6feca4fb57834fa]",
+        "facts": {
+          "orders": [
+            {
+              "id": "ord-142",
+              "supplier_id": "s1",
+              "material": "пилки",
+              "quantity": "14.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "7300.00",
+              "eta": "2026-11-07",
+              "status": "confirmed",
+              "operation_id": "op-142",
+              "idempotency_key": null
+            }
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-22T15:20:37.891993+00:00",
+      "duration_seconds": 0.01098733399703633,
+      "scenario_id": "R-142",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "856cba6103f046ed9f0c7d5220d4c247",
+      "trace_id": "856cba6103f046ed9f0c7d5220d4c247",
+      "span_id": "bca079ef594a4fa486ff1128026e39c9",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:37.905583+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:37.905638+00:00",
+      "duration_seconds": 8.109400368994102e-05,
+      "scenario_id": "R-142",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-142",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

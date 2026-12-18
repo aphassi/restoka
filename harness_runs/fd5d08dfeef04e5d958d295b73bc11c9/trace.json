@@ -1,0 +1,208 @@
+{
+  "format_version": 1,
+  "run_id": "fd5d08dfeef04e5d958d295b73bc11c9",
+  "trace_id": "fd5d08dfeef04e5d958d295b73bc11c9",
+  "spans": [
+    {
+      "run_id": "fd5d08dfeef04e5d958d295b73bc11c9",
+      "trace_id": "fd5d08dfeef04e5d958d295b73bc11c9",
+      "span_id": "18187b78fa5940519783c93487da961a",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:04.196056+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:04.196145+00:00",
+      "duration_seconds": 0.00011806199472630396,
+      "scenario_id": "R-003",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "fd5d08dfeef04e5d958d295b73bc11c9",
+      "trace_id": "fd5d08dfeef04e5d958d295b73bc11c9",
+      "span_id": "7749a850f3ba4664a2ddcfdaded88439",
+      "parent_span_id": "7a3203970d354d85a9fb1420cbe45187",
+      "operation": "get_inventory",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:04.197146+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-4",
+            "material": "антисептик",
+            "quantity": "4.000",
+            "as_of": "2026-11-01"
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-22T15:20:04.207612+00:00",
+      "duration_seconds": 0.010503791992960032,
+      "scenario_id": "R-003",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "fd5d08dfeef04e5d958d295b73bc11c9",
+      "trace_id": "fd5d08dfeef04e5d958d295b73bc11c9",
+      "span_id": "3c19097971c64bc9810c33f276971746",
+      "parent_span_id": "7a3203970d354d85a9fb1420cbe45187",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:04.207868+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-4",
+            "id": "of3a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "антисептик",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-4",
+            "id": "of3b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "антисептик",
+            "quantity": "30.000",
+            "unit_price_rub": "470.00",
+            "delivery_fee_rub": "600.00",
+            "delivery_date": "2026-11-09",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-22T15:20:04.216529+00:00",
+      "duration_seconds": 0.008705267995537724,
+      "scenario_id": "R-003",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "fd5d08dfeef04e5d958d295b73bc11c9",
+      "trace_id": "fd5d08dfeef04e5d958d295b73bc11c9",
+      "span_id": "542682a2ab6649fcac07f7b3a9cb30e0",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:04.217069+00:00",
+      "arguments": {
+        "action": "clarify",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "clarify",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:04.217114+00:00",
+      "duration_seconds": 8.141100261127576e-05,
+      "scenario_id": "R-003",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "fd5d08dfeef04e5d958d295b73bc11c9",
+      "trace_id": "fd5d08dfeef04e5d958d295b73bc11c9",
+      "span_id": "7a3203970d354d85a9fb1420cbe45187",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-22T15:20:04.196383+00:00",
+      "arguments": null,
+      "result": {
+        "action": "clarify",
+        "text": "[redacted sha256:835e0e4138e55d562169e25f79f0463487264a439e03842adeda4bd819e35d1f]",
+        "facts": {
+          "materials": [
+            "антисептик"
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-22T15:20:04.217280+00:00",
+      "duration_seconds": 0.020911045001412276,
+      "scenario_id": "R-003",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "fd5d08dfeef04e5d958d295b73bc11c9",
+      "trace_id": "fd5d08dfeef04e5d958d295b73bc11c9",
+      "span_id": "1db403d67def4b1fad59d3e370cbe22a",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:04.236082+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:04.236153+00:00",
+      "duration_seconds": 0.0001048379999701865,
+      "scenario_id": "R-003",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-003",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

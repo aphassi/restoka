@@ -1,0 +1,612 @@
+{
+  "organizations": {
+    "count": 1,
+    "rows": [
+      {
+        "id": "org-5",
+        "timezone": "Europe/Moscow"
+      }
+    ]
+  },
+  "appointments": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "id": "a14",
+        "date": "2026-11-10",
+        "service": "услуга по расписанию",
+        "count": 12,
+        "external_id": null,
+        "starts_at": null,
+        "status": null,
+        "source_updated_at": null
+      }
+    ]
+  },
+  "business_events": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "id": "harness-event:974cad2dd603827b06e9e6affa3de03db5af2c12c045db679a7b1bef42b41a1c",
+        "type": "harness_event_received",
+        "date": "2026-11-01",
+        "details": {
+          "event_id": "turn-1",
+          "kind": "user_message",
+          "digest": "7f1e1121a4f281dc2bea5691815d8761577b3f15ac052f88d0f143f025489172",
+          "occurred_at": "2026-11-01T09:00:00+03:00",
+          "process_id": null,
+          "processing_state": "processed",
+          "processed_at": "2026-11-01T09:00:00+03:00",
+          "result": {
+            "action": "clarify",
+            "text": "[redacted sha256:2fedffc9d058ba4271e2b9c0276a52c90d182321028d12fc98bbec6d06f03c4f]",
+            "facts": {
+              "material": "краситель для бровей",
+              "need": 12,
+              "deficit": 8,
+              "first_shortage_date": "2026-11-10",
+              "inventory_quantity": "4.000",
+              "recommended_offer_id": "of14b",
+              "offers": [
+                {
+                  "offer_id": "of14b",
+                  "supplier_id": "s2",
+                  "unit_price_rub": "470.00",
+                  "delivery_fee_rub": "600.00",
+                  "delivery_date": "2026-11-09",
+                  "confirmed": true,
+                  "total_rub": "4360.00",
+                  "suitability": "eligible"
+                },
+                {
+                  "offer_id": "of14a",
+                  "supplier_id": "s1",
+                  "unit_price_rub": "500.00",
+                  "delivery_fee_rub": "300.00",
+                  "delivery_date": null,
+                  "confirmed": false,
+                  "total_rub": "4300.00",
+                  "suitability": "incomplete"
+                }
+              ],
+              "pending_orders": []
+            },
+            "technical_status": "completed",
+            "metadata": {
+              "model": "deepseek-v4.1-flash-1017",
+              "prompt_version": "restoka-llm-instructions-16",
+              "facts_source": "model_claims_checked_against_db_and_tools"
+            },
+            "process_status": "waiting"
+          }
+        }
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-event:ff33c94032d9f01447a779689c1dff6a7a160ad92095943f0c08adbab194eecd",
+        "type": "harness_event_received",
+        "date": "2026-11-01",
+        "details": {
+          "event_id": "turn-2",
+          "kind": "user_message",
+          "digest": "6f5f6c54d9ed01ee80b7c694ee79f62dfc9063d2393fcdcc7ddfea88c67bfdb5",
+          "occurred_at": "2026-11-01T09:00:01+03:00",
+          "process_id": null,
+          "processing_state": "processed",
+          "processed_at": "2026-11-01T09:00:01+03:00",
+          "result": {
+            "action": "act",
+            "text": "[redacted sha256:1a79ab37d33680ba4803d8bc82ebf89f58b35e819668920579d2d8218c6c0764]",
+            "facts": {
+              "material": "краситель для бровей",
+              "need": "12.000",
+              "deficit": "8.000",
+              "first_shortage_date": "2026-11-10",
+              "inventory_quantity": "4.000",
+              "chosen_supplier": "s2"
+            },
+            "technical_status": "completed",
+            "metadata": {
+              "model": "deepseek-v4.1-flash-1017",
+              "prompt_version": "restoka-llm-instructions-16",
+              "facts_source": "model_claims_checked_against_db_and_tools"
+            },
+            "process_status": "completed"
+          }
+        }
+      }
+    ]
+  },
+  "consumption_rules": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "id": 1,
+        "material": "краситель для бровей",
+        "service": null,
+        "units_per_appointment": "1.000"
+      }
+    ]
+  },
+  "conversations": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "id": "R-014-conversation",
+        "user_id": "[redacted]",
+        "created_at": "2026-11-01T06:00:00+00:00",
+        "last_sequence": 23
+      }
+    ]
+  },
+  "inventory": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "material": "краситель для бровей",
+        "quantity": "4.000",
+        "as_of": "2026-11-01"
+      }
+    ]
+  },
+  "organization_policies": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "auto_order_limit_rub": "20000.00",
+        "monthly_budget_remaining_rub": "30000.00",
+        "approval_required_for_new_supplier": true,
+        "automatic_ordering_enabled": false,
+        "mandatory_human_approval": false
+      }
+    ]
+  },
+  "suppliers": {
+    "count": 3,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "organization_id": "org-5",
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "organization_id": "org-5",
+        "id": "s3",
+        "approved": false
+      }
+    ]
+  },
+  "messages": {
+    "count": 23,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:01b5a34a8ed6140497e7972cafec2211e1c094c83027d3ae63f73ad8f6d6ff5f",
+        "conversation_id": "R-014-conversation",
+        "sequence": 12,
+        "group_start": 12,
+        "role": "assistant",
+        "content": "[redacted sha256:2fedffc9d058ba4271e2b9c0276a52c90d182321028d12fc98bbec6d06f03c4f]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:0227ff48fef9584002ae753ed3a2f7d9c13a612d9e128a170ed997b65a5a30c2",
+        "conversation_id": "R-014-conversation",
+        "sequence": 20,
+        "group_start": 19,
+        "role": "tool",
+        "content": "[redacted sha256:5df87cdff08b26fb4e10d380b31286617d22eee256a8e561faac9486c2e1618d]",
+        "tool_calls": null,
+        "tool_call_id": "call_a601d1334d584d0d90c8d218",
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:06e1e9416a5c4d994414612401ddbd089925931daeddaa5da3f42f4393783912",
+        "conversation_id": "R-014-conversation",
+        "sequence": 15,
+        "group_start": 14,
+        "role": "tool",
+        "content": "[redacted sha256:fd1158a620c01535593b622d0a2e78ccf0117dd08e5d2f05dfe2ac99b80c9e00]",
+        "tool_calls": null,
+        "tool_call_id": "call_eaaefaa542324b4d987c9573",
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:11a44b5ffc32a6f64b98bd2ec1ce083cdec1d31e73bc6b66713b270957cc088f",
+        "conversation_id": "R-014-conversation",
+        "sequence": 19,
+        "group_start": 19,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_a601d1334d584d0d90c8d218",
+            "type": "function",
+            "function": {
+              "name": "get_organization_policy",
+              "arguments": "[redacted sha256:c89a148be40e6752261e3038609a4b68de22fa3bfdaf32f884edffb8480b9bbe]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:17395e086d3e3eac3448826497aeb9d2d586c4dc7bc9bc881188c5ad0e848433",
+        "conversation_id": "R-014-conversation",
+        "sequence": 1,
+        "group_start": 1,
+        "role": "user",
+        "content": "[redacted sha256:8aa5e95d17e8f08a22996662e84731fa8495d995ab3a5cb413084a990157dd8d]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:1e8e22b46b785fd6029cf9b69a8f721b7376417feb6d89ae9799e66f5d53b129",
+        "conversation_id": "R-014-conversation",
+        "sequence": 13,
+        "group_start": 13,
+        "role": "user",
+        "content": "[redacted sha256:071dbbd38827c620dc095dc0c3aca4f08ed70de0a9476a7625b467c0367d8092]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:2c5cbac375eb18bc926702d6dc99f27ee319b61b39bba33ce3ea6060ba70bc96",
+        "conversation_id": "R-014-conversation",
+        "sequence": 11,
+        "group_start": 9,
+        "role": "tool",
+        "content": "[redacted sha256:26247e7eeed8e2d0e8ad660fa820105b172d2a36c60cd53657be958a408fcf1a]",
+        "tool_calls": null,
+        "tool_call_id": "call_1762217d30904329a64227bd",
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:2efbcb22ceec45862176ae2341001711b1361574c5301af75d4b74e7cae53d8f",
+        "conversation_id": "R-014-conversation",
+        "sequence": 7,
+        "group_start": 6,
+        "role": "tool",
+        "content": "[redacted sha256:ad94e8170f1f221b0cc355bad340b4a29f9c363c3420b2c59cfedff5affc1027]",
+        "tool_calls": null,
+        "tool_call_id": "call_f5f08f34b0164cd98fecbb51",
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:34875f16234b523d7e1f0c720f7af6619bb0604582edfa3b6efc40485cf60f5d",
+        "conversation_id": "R-014-conversation",
+        "sequence": 17,
+        "group_start": 17,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_f0ef113d87dc406397d8df51",
+            "type": "function",
+            "function": {
+              "name": "compare_suppliers",
+              "arguments": "[redacted sha256:718abff6c2c8c845aa0aca640ff51471c09a7d514b5e337dd921845767b0406e]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:3525626b11971ffd73d97670473b01862084f260ac2fd2f7c18299b64900a23e",
+        "conversation_id": "R-014-conversation",
+        "sequence": 3,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:f8fe751ed9a2683402d5955c747ed5258e9a8735b0fbda7bd0b43fb79e8d171a]",
+        "tool_calls": null,
+        "tool_call_id": "call_e717cf9b1da947479d1e6db0",
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:52c09b8664dab2dd508b79ddc937a9b6ea5d0c8d20d6d855f3838aa0ac5704d2",
+        "conversation_id": "R-014-conversation",
+        "sequence": 16,
+        "group_start": 14,
+        "role": "tool",
+        "content": "[redacted sha256:59d75ff434deca407df95920bc781d9eb71149d4dec711e0a75d0ce593d0f2ea]",
+        "tool_calls": null,
+        "tool_call_id": "call_d49f0c338ab747a49cbed731",
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:64245853e984abe2a33461ff7692a3b7d97c02c2b27f71ca6a38fe9c3243d7ad",
+        "conversation_id": "R-014-conversation",
+        "sequence": 18,
+        "group_start": 17,
+        "role": "tool",
+        "content": "[redacted sha256:26247e7eeed8e2d0e8ad660fa820105b172d2a36c60cd53657be958a408fcf1a]",
+        "tool_calls": null,
+        "tool_call_id": "call_f0ef113d87dc406397d8df51",
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:82df1a3e24a0869cbe821ffd46b2ef5e4dc45f20e60f0108ae67304d6e571bc5",
+        "conversation_id": "R-014-conversation",
+        "sequence": 23,
+        "group_start": 23,
+        "role": "assistant",
+        "content": "[redacted sha256:1a79ab37d33680ba4803d8bc82ebf89f58b35e819668920579d2d8218c6c0764]",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:8490934c38805561c7a14478a2bb0e701ea0e63806ada28eb1768873d3138b43",
+        "conversation_id": "R-014-conversation",
+        "sequence": 9,
+        "group_start": 9,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_38e6ad4c713544b49398ed77",
+            "type": "function",
+            "function": {
+              "name": "calc_material_need",
+              "arguments": "[redacted sha256:88a60e02b1b664896761030c64725f051f3c50763b048e9ea5691ce21219761c]"
+            }
+          },
+          {
+            "id": "call_1762217d30904329a64227bd",
+            "type": "function",
+            "function": {
+              "name": "compare_suppliers",
+              "arguments": "[redacted sha256:6dd4234fa780f6edd1c5eddfd5c38a397a882d71b448a85cdc4fb4966adba9cd]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:93ee2819a321364053ed47c2312fd0938098d37cb89331df6e58dac6c8516a33",
+        "conversation_id": "R-014-conversation",
+        "sequence": 22,
+        "group_start": 21,
+        "role": "tool",
+        "content": "[redacted sha256:d436be5dbec49a478ab703277562dbb98fa2f994bff02b632b06ec99c15d69ae]",
+        "tool_calls": null,
+        "tool_call_id": "call_8e612d0593644eefa41916dc",
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:a2b5248fba7f223855e9f4b01af0b55c1caff1fa755cedb70313b0174690c716",
+        "conversation_id": "R-014-conversation",
+        "sequence": 8,
+        "group_start": 6,
+        "role": "tool",
+        "content": "[redacted sha256:b1ef6a6e0e4e91184289c1d71b4861fe04895ea1c67a4f3930272b388911d325]",
+        "tool_calls": null,
+        "tool_call_id": "call_2d7158cffdb04d989964d3ab",
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:a30ea2816f106c8a965a0911b98249b8f4ff170366ca17d6121058dacfa43650",
+        "conversation_id": "R-014-conversation",
+        "sequence": 21,
+        "group_start": 21,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_8e612d0593644eefa41916dc",
+            "type": "function",
+            "function": {
+              "name": "get_inventory",
+              "arguments": "[redacted sha256:e3c1b5c868ff7b1863bf79a6e83843e6f444bce2b29a5b131d56f2808442ae2a]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:01+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:ac2b9af2b48601e6f04bb2212b055d47589575e63f31f63e5138aaba99c27812",
+        "conversation_id": "R-014-conversation",
+        "sequence": 4,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:d436be5dbec49a478ab703277562dbb98fa2f994bff02b632b06ec99c15d69ae]",
+        "tool_calls": null,
+        "tool_call_id": "call_fdbc82eab2e24720b27d0a97",
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:bae605b535a46159b4b8f3557a3db893f7592b4eb264adc661e5c7e99fe2de8b",
+        "conversation_id": "R-014-conversation",
+        "sequence": 2,
+        "group_start": 2,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_e717cf9b1da947479d1e6db0",
+            "type": "function",
+            "function": {
+              "name": "get_supplier_offers",
+              "arguments": "[redacted sha256:dd6f5ec9aea1de7743c859dd4e45d5e0690f42773e91b82a93a5dc280312de7f]"
+            }
+          },
+          {
+            "id": "call_fdbc82eab2e24720b27d0a97",
+            "type": "function",
+            "function": {
+              "name": "get_inventory",
+              "arguments": "[redacted sha256:8f4a0c15987d4cd2cd2a9e0a65f6e9301d3cd34ee80f90736a44e82ae94b44a1]"
+            }
+          },
+          {
+            "id": "call_e5aa0c58cdd0409584e2a20b",
+            "type": "function",
+            "function": {
+              "name": "get_pending_orders",
+              "arguments": "[redacted sha256:9549c04af48c1831ae05ef5ae16efdf6f7f794dd54c79b3c750eae69f438dbfc]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:de4dfbcbc0381ff78eda1cc36a4c667d4c54c377df14fd74928177015099e878",
+        "conversation_id": "R-014-conversation",
+        "sequence": 5,
+        "group_start": 2,
+        "role": "tool",
+        "content": "[redacted sha256:f074380c80eab045395f567f5bb074a835ef6db15168c7a657c433c07c29d6a7]",
+        "tool_calls": null,
+        "tool_call_id": "call_e5aa0c58cdd0409584e2a20b",
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:e28ce2c59ffc620046ce2a8326ffde801a78beed406b7e22e173892aab76f94f",
+        "conversation_id": "R-014-conversation",
+        "sequence": 10,
+        "group_start": 9,
+        "role": "tool",
+        "content": "[redacted sha256:eecd6796787875e62a90c8c0f9fe6fa86b7362cca7467a7d628cd4e24c973f17]",
+        "tool_calls": null,
+        "tool_call_id": "call_38e6ad4c713544b49398ed77",
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:ef7e6293f11475fbd5fac517d33cce9dd486f96ee0145e9aa5f9e7ae3e6651b2",
+        "conversation_id": "R-014-conversation",
+        "sequence": 6,
+        "group_start": 6,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_f5f08f34b0164cd98fecbb51",
+            "type": "function",
+            "function": {
+              "name": "get_appointments",
+              "arguments": "[redacted sha256:9a5f00a7eca0ecdb64afd383a43585415fea1befc46e03f7253a55d11cf518df]"
+            }
+          },
+          {
+            "id": "call_2d7158cffdb04d989964d3ab",
+            "type": "function",
+            "function": {
+              "name": "get_consumption_rules",
+              "arguments": "[redacted sha256:1de076409c85ebc924106335a31de48b47f9c744f12ee984b6084ea519dca1de]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:00+00:00"
+      },
+      {
+        "organization_id": "org-5",
+        "id": "harness-message:fc9646fc6f76f67335a3fcb1c006fdf8015357876bdb7a3e71c206da41080993",
+        "conversation_id": "R-014-conversation",
+        "sequence": 14,
+        "group_start": 14,
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_eaaefaa542324b4d987c9573",
+            "type": "function",
+            "function": {
+              "name": "get_supplier_offers",
+              "arguments": "[redacted sha256:699777fb0afca619764b49d71c3d371958a71de1cae193aca62b159567d81252]"
+            }
+          },
+          {
+            "id": "call_d49f0c338ab747a49cbed731",
+            "type": "function",
+            "function": {
+              "name": "get_supplier_offers",
+              "arguments": "[redacted sha256:ed4a29f8715846741de7c411eba1e7893ab5591409a1f315854e58865622d7f7]"
+            }
+          }
+        ],
+        "tool_call_id": null,
+        "created_at": "2026-11-01T06:00:01+00:00"
+      }
+    ]
+  },
+  "purchase_orders": {
+    "count": 0,
+    "rows": []
+  },
+  "supplier_offers": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-5",
+        "id": "of14a",
+        "supplier_id": "s1",
+        "material": "краситель для бровей",
+        "quantity": "30.000",
+        "unit_price_rub": "500.00",
+        "delivery_date": null,
+        "delivery_fee_rub": "300.00",
+        "confirmed": false,
+        "confirmed_quantity": null
+      },
+      {
+        "organization_id": "org-5",
+        "id": "of14b",
+        "supplier_id": "s2",
+        "material": "краситель для бровей",
+        "quantity": "30.000",
+        "unit_price_rub": "470.00",
+        "delivery_date": "2026-11-09",
+        "delivery_fee_rub": "600.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      }
+    ]
+  },
+  "approval_requests": {
+    "count": 0,
+    "rows": []
+  }
+}

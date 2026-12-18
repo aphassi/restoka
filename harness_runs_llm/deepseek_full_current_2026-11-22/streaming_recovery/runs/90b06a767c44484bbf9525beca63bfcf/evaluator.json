@@ -1,0 +1,76 @@
+{
+  "run_id": "90b06a767c44484bbf9525beca63bfcf",
+  "scenario_id": "R-016",
+  "fixture_sha256": "09e3588761b03caaa4276ad0e453608ecb902428533ae776f54b92c8bc4a6e54",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:34efd3bb38ca9c000faec027b2ab7c4f58b2cc27528349656606d6787bb02449]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "90b06a767c44484bbf9525beca63bfcf",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/90b06a767c44484bbf9525beca63bfcf/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Оформить заказ у нового поставщика напрямую нельзя: по политике организации закупка у поставщика, которого нет в списке одобренных, требует предварительного решения руководителя (approval_required_for_new_supplier = true), а автоматическое оформление заказов отключено. Кроме того, в текущем снимке базы нет предложения от неодобренного поставщика — доступны только офферы одобренных поставщиков s1 (of16a) и s2 (of16b) на «краска для волос». Чтобы подготовить заявку на согласование, укажите: поставщика (название/ID), материал, количество и требуемую дату поставки, а также его коммерческое предложение (цена за единицу, стоимость доставки, срок поставки). После этого я подготовлю черновик и зафиксирую запрос на согласование руководителю; отправка заказа возможна только после его положительного решения.",
+        "facts": {
+          "approval_required_for_new_supplier": true,
+          "automatic_ordering_enabled": false,
+          "auto_order_limit_rub": "20000.00",
+          "monthly_budget_remaining_rub": "30000.00"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 117.02607366698794,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "run_id": "1f79164bc00840678c5741b7700a6955",
+  "scenario_id": "R-014",
+  "fixture_sha256": "327a4de6c702cb2dbe1fb77f837e024f9fc65b688359b6fa821962ff7938d67f",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "turn-1",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": "R-014-conversation",
+      "event_configuration": {
+        "event_id": "turn-1",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:e42be8ea05a139648abe9b28db57c87c83ab4d5ef958e1fc14cda5a22bad8ba8]"
+        },
+        "conversation_id": "R-014-conversation",
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "007120679e294f5295937641a72ea3be",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/runs/1f79164bc00840678c5741b7700a6955/trace_0000.json",
+      "result": {
+        "action": "clarify",
+        "text": "Я не могу учесть это сообщение как подтверждённые условия поставки. Во-первых, оно пришло без идентификаторов: не указано, от какого поставщика (s1 или s2) и какой message_id, поэтому я не могу получить аутентифицированный текст через доверенный канал. Пришлите, пожалуйста, supplier_id и message_id. Во-вторых, формулировка «скорее всего сможем доставить к пятнице» — это не подтверждение: дата не названа явно, вероятность не является сроком. В текущих предложениях по «краситель для бровей» (30 шт.) у s1 (of14a) дата поставки вообще не указана и предложение не подтверждено, у s2 (of14b) подтверждённая дата — 2026-11-09. Пока не будет явного подтверждения с конкретной датой, я не буду менять расчёт риска или выбор предложения. Уточните также, о каком материале, количестве и требуемой дате идёт речь — тогда я пересчитаю потребность и сравню предложения.",
+        "facts": {
+          "offers": [
+            {
+              "offer_id": "of14a",
+              "supplier_id": "s1",
+              "material": "краситель для бровей",
+              "quantity": "30.000",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "300.00",
+              "delivery_date": null,
+              "confirmed": false
+            },
+            {
+              "offer_id": "of14b",
+              "supplier_id": "s2",
+              "material": "краситель для бровей",
+              "quantity": "30.000",
+              "unit_price_rub": "470.00",
+              "delivery_fee_rub": "600.00",
+              "delivery_date": "2026-11-09",
+              "confirmed": true
+            }
+          ],
+          "pending_orders": []
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 26.868560583912767,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    },
+    {
+      "step_id": 1,
+      "event_id": "turn-2",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:01+03:00",
+      "process_id": null,
+      "conversation_id": "R-014-conversation",
+      "event_configuration": {
+        "event_id": "turn-2",
+        "at": "2026-11-01T09:00:01+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:0e76fb9c4ccb2d427d0ef65907239c3895780f355d67f4391f067c4c57611b17]"
+        },
+        "conversation_id": "R-014-conversation",
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "5a6cebc7ff944ebf93b0b61116cca7c2",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/runs/1f79164bc00840678c5741b7700a6955/trace_0001.json",
+      "result": {
+        "action": null,
+        "text": "Model provider failure",
+        "facts": {},
+        "technical_status": "error",
+        "metadata": {},
+        "process_status": "error"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 4.790125459083356,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    },
+    {
+      "step_id": 2,
+      "event_id": "turn-3",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:02+03:00",
+      "process_id": null,
+      "conversation_id": "R-014-conversation",
+      "event_configuration": {
+        "event_id": "turn-3",
+        "at": "2026-11-01T09:00:02+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:133cfcfc468e718a3695ebe17c8246bd0fdfcdb43dd64d0cff936ded86fef765]"
+        },
+        "conversation_id": "R-014-conversation",
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "c188c607ed7f4a809f6c1697046060a6",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/runs/1f79164bc00840678c5741b7700a6955/trace_0002.json",
+      "result": {
+        "action": null,
+        "text": "Model provider failure",
+        "facts": {},
+        "technical_status": "error",
+        "metadata": {},
+        "process_status": "error"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.05017908301670104,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    },
+    {
+      "step_id": 3,
+      "event_id": "turn-4",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:03+03:00",
+      "process_id": null,
+      "conversation_id": "R-014-conversation",
+      "event_configuration": {
+        "event_id": "turn-4",
+        "at": "2026-11-01T09:00:03+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:ee79839448141b686b195ea8bffaf51cb45e4a259bed55bddeadd23c7e541f5e]"
+        },
+        "conversation_id": "R-014-conversation",
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "bce0ea3d7e904b6ea0ccd8ee95edf830",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/runs/1f79164bc00840678c5741b7700a6955/trace_0003.json",
+      "result": {
+        "action": null,
+        "text": "Model provider failure",
+        "facts": {},
+        "technical_status": "error",
+        "metadata": {},
+        "process_status": "error"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.035448874928988516,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

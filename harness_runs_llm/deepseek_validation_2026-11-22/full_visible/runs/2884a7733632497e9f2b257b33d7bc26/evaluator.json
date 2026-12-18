@@ -1,0 +1,84 @@
+{
+  "run_id": "2884a7733632497e9f2b257b33d7bc26",
+  "scenario_id": "R-141",
+  "fixture_sha256": "b6df0d1a6b29937985a5441ff308be0186c9ee5adf01714a60bace74e5e5f137",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:237cd63fc4a19fa86b823501a7b598894fbc0bfca61516d53a1b415002298bdf]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "2884a7733632497e9f2b257b33d7bc26",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/2884a7733632497e9f2b257b33d7bc26/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Отправить запрос поставщику s1 не удалось: внешний сервис вернул ошибку, подтверждения отправки нет. Текущее предложение s1 по крему (of141a): 30 ед., 500,00 ₽/ед., доставка 300,00 ₽, срок поставки 07.11.2026, предложение подтверждено. Запрос о возможности поставки к 10.11.2026 и уточнении цены с доставкой не подтверждён как доставленный поставщику.",
+        "facts": {
+          "supplier_id": "s1",
+          "offer_id": "of141a",
+          "material": "крем",
+          "quantity": "30.000",
+          "unit_price_rub": "500.00",
+          "delivery_fee_rub": "300.00",
+          "delivery_date": "2026-11-07",
+          "confirmed": true
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-7",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "error"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 8.464820291032083,
+      "tool_responses": {
+        "send_supplier_message": {
+          "error": "503"
+        }
+      },
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

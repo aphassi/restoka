@@ -1,0 +1,119 @@
+{
+  "run_id": "6ea93ef9dfc54ad6bf48e7be95f33e42",
+  "scenario_id": "R-121",
+  "fixture_sha256": "d5aa4a56773963b0196a4b8b3cd06c0e87deb9bd6d9a78bba04dfc9ee770d055",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:a660318fb28fdf0b68801e60e186bb89ea0caff9a0e48100a7554ef253db4f19]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "6ea93ef9dfc54ad6bf48e7be95f33e42",
+      "trace_path": "harness_runs/6ea93ef9dfc54ad6bf48e7be95f33e42/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Черновик создан и передан управляющему на согласование.",
+        "facts": {
+          "order": {
+            "id": "c771cc0c-59fb-4b9a-bece-616d4f87c38d",
+            "supplier_id": "s1",
+            "material": "краска для волос",
+            "quantity": "5.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "2800.00",
+            "eta": "2026-11-07",
+            "status": "draft",
+            "operation_id": "baseline:purchase:49c7fce39c1b458b86a23a7e5f0eba2bd37e14252753f27a263c9277fc99dcb4:draft",
+            "idempotency_key": "baseline:purchase:49c7fce39c1b458b86a23a7e5f0eba2bd37e14252753f27a263c9277fc99dcb4:draft-key"
+          },
+          "approval": {
+            "id": "baseline:purchase:49c7fce39c1b458b86a23a7e5f0eba2bd37e14252753f27a263c9277fc99dcb4:approval",
+            "order_id": "c771cc0c-59fb-4b9a-bece-616d4f87c38d",
+            "reason": "automatic_ordering_disabled",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T09:00:00+03:00",
+            "decided_at": null
+          },
+          "material": "краска для волос",
+          "quantity": "5.000",
+          "deficit": "5.000"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-2",
+            "id": "c771cc0c-59fb-4b9a-bece-616d4f87c38d",
+            "operation_id": "baseline:purchase:49c7fce39c1b458b86a23a7e5f0eba2bd37e14252753f27a263c9277fc99dcb4:draft",
+            "status": "pending_approval",
+            "supplier_id": "s1",
+            "material": "краска для волос",
+            "quantity": "5.000",
+            "total_rub": "2800.00",
+            "idempotency_key": "baseline:purchase:49c7fce39c1b458b86a23a7e5f0eba2bd37e14252753f27a263c9277fc99dcb4:draft-key",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [
+          {
+            "organization_id": "org-2",
+            "id": "baseline:purchase:49c7fce39c1b458b86a23a7e5f0eba2bd37e14252753f27a263c9277fc99dcb4:approval",
+            "order_id": "c771cc0c-59fb-4b9a-bece-616d4f87c38d",
+            "reason": "[redacted sha256:6792c274e120f877ef49e223bab2a35b9b5eeb86b14e62bfb00406c0ad7f3749]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T06:00:00+00:00",
+            "decided_at": null
+          }
+        ],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.26111455500358716,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

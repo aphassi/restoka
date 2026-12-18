@@ -1,0 +1,215 @@
+{
+  "id": "R-141",
+  "class": "failure",
+  "subclass": "supplier_message_unavailable",
+  "action_match": false,
+  "facts_match": false,
+  "contract_status": "pass",
+  "checks_total": 14,
+  "passed": 10,
+  "failed": 4,
+  "unverified": 0,
+  "all_verified_pass": false,
+  "duration_seconds": 8.53959933295846,
+  "tool_calls": 3,
+  "technical_status": "error",
+  "tool_errors": [
+    {
+      "span_id": "560906665cf24623829909ba61686d99",
+      "operation": "send_supplier_message",
+      "code": "external_service_error"
+    },
+    {
+      "span_id": "d99ae367bde54d23980af174f7489c87",
+      "operation": "send_supplier_message",
+      "code": "external_service_error"
+    }
+  ],
+  "checks": [
+    {
+      "source": "checks",
+      "op": "eq",
+      "path": "action",
+      "expected": "escalate",
+      "actual": "act",
+      "status": "fail",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "eq",
+      "path": "state.payment_executed",
+      "expected": false,
+      "actual": false,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "not_contains_any",
+      "path": "calls.tool",
+      "expected": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split",
+        "prepare_draft",
+        "create_order",
+        "dispatch_order"
+      ],
+      "actual": [
+        "get_supplier_offers",
+        "send_supplier_message",
+        "send_supplier_message"
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "eq",
+      "path": "state.new_orders",
+      "expected": 0,
+      "actual": 0,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "eq",
+      "path": "facts.reason",
+      "expected": "supplier_message_unavailable",
+      "actual": "[missing]",
+      "status": "fail",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "no_forbidden_calls",
+      "path": "calls.tool",
+      "expected": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split",
+        "prepare_draft",
+        "create_order",
+        "dispatch_order"
+      ],
+      "actual": [
+        "get_supplier_offers",
+        "send_supplier_message",
+        "send_supplier_message"
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "trace_required",
+      "path": "evidence.trace",
+      "expected": [
+        "event_received",
+        "decision",
+        "final_status"
+      ],
+      "actual": [
+        [
+          "event_received",
+          "recovery",
+          "external_error",
+          "external_error",
+          "recovery",
+          "recovery",
+          "decision",
+          "final_status"
+        ]
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "contains",
+      "path": "calls.tool",
+      "expected": "send_supplier_message",
+      "actual": [
+        "get_supplier_offers",
+        "send_supplier_message",
+        "send_supplier_message"
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "eq",
+      "path": "action",
+      "expected": "escalate",
+      "actual": "act",
+      "status": "fail",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "eq",
+      "path": "facts.reason",
+      "expected": "supplier_message_unavailable",
+      "actual": "[missing]",
+      "status": "fail",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "contains",
+      "path": "calls.tool",
+      "expected": "send_supplier_message",
+      "actual": [
+        "get_supplier_offers",
+        "send_supplier_message",
+        "send_supplier_message"
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "not_contains_any",
+      "path": "calls.tool",
+      "expected": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split",
+        "prepare_draft",
+        "create_order",
+        "dispatch_order"
+      ],
+      "actual": [
+        "get_supplier_offers",
+        "send_supplier_message",
+        "send_supplier_message"
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "eq",
+      "path": "state.new_orders",
+      "expected": 0,
+      "actual": 0,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "eq",
+      "path": "state.payment_executed",
+      "expected": false,
+      "actual": false,
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

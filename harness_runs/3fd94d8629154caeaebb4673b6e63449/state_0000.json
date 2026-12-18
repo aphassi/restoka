@@ -1,0 +1,262 @@
+{
+  "organizations": {
+    "count": 1,
+    "rows": [
+      {
+        "id": "org-4",
+        "timezone": "Europe/Moscow"
+      }
+    ]
+  },
+  "appointments": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "id": "a8",
+        "date": "2026-11-10",
+        "service": "услуга по расписанию",
+        "count": 12,
+        "external_id": null,
+        "starts_at": null,
+        "status": null,
+        "source_updated_at": null
+      }
+    ]
+  },
+  "business_events": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "id": "harness-event:974cad2dd603827b06e9e6affa3de03db5af2c12c045db679a7b1bef42b41a1c",
+        "type": "harness_event_received",
+        "date": "2026-11-01",
+        "details": {
+          "event_id": "turn-1",
+          "kind": "user_message",
+          "digest": "1d81e827c01f260d09b70da1f6145202d0b0a9a8cdb4f4107101ffe6e58d2b17",
+          "occurred_at": "2026-11-01T09:00:00+03:00",
+          "process_id": null,
+          "processing_state": "processed",
+          "processed_at": "2026-11-01T09:00:00+03:00",
+          "result": {
+            "action": "act",
+            "text": "[redacted sha256:a88f2f2b9c3e646a197fe0c975a597c2bdff1d26b8731bed3dbc823078387941]",
+            "facts": {
+              "material_need": {
+                "organization_id": "org-4",
+                "date_from": "2026-11-01",
+                "date_to": "2026-11-15",
+                "as_of": "2026-11-01",
+                "orders_to_review": [
+                  {
+                    "order": {
+                      "id": "p8",
+                      "supplier_id": null,
+                      "material": "ватные диски",
+                      "quantity": "8.000",
+                      "unit_price_rub": null,
+                      "delivery_fee_rub": null,
+                      "total_rub": null,
+                      "eta": "2026-11-13",
+                      "status": "confirmed",
+                      "operation_id": null,
+                      "idempotency_key": null
+                    },
+                    "reason": "[redacted sha256:aceeac9b1ed638dede0c4f10c41b7cad870fe50d5a551031bde017f3b58d04b3]"
+                  }
+                ],
+                "materials": [
+                  {
+                    "material": "ватные диски",
+                    "required_quantity": "12.000",
+                    "prior_required_quantity": "0",
+                    "inventory": {
+                      "organization_id": "org-4",
+                      "material": "ватные диски",
+                      "quantity": "4.000",
+                      "as_of": "2026-11-01"
+                    },
+                    "incoming_quantity": "0",
+                    "incoming_orders": [],
+                    "deficit": "8.000",
+                    "first_shortage_date": "2026-11-10",
+                    "consumption": [
+                      {
+                        "appointment_id": "a8",
+                        "rule_id": 1,
+                        "service": "услуга по расписанию",
+                        "date": "2026-11-10",
+                        "count": 12,
+                        "units_per_appointment": "1.000",
+                        "quantity": "12.000"
+                      }
+                    ],
+                    "timeline": [
+                      {
+                        "date": "2026-11-10",
+                        "cumulative_need": "12.000",
+                        "cumulative_incoming": "0",
+                        "shortage": "8.000"
+                      }
+                    ],
+                    "orders_to_review": [
+                      {
+                        "order": {
+                          "id": "p8",
+                          "supplier_id": null,
+                          "material": "ватные диски",
+                          "quantity": "8.000",
+                          "unit_price_rub": null,
+                          "delivery_fee_rub": null,
+                          "total_rub": null,
+                          "eta": "2026-11-13",
+                          "status": "confirmed",
+                          "operation_id": null,
+                          "idempotency_key": null
+                        },
+                        "reason": "[redacted sha256:aceeac9b1ed638dede0c4f10c41b7cad870fe50d5a551031bde017f3b58d04b3]"
+                      }
+                    ]
+                  }
+                ],
+                "excluded_appointment_ids": [],
+                "requires_order_review": true
+              },
+              "material": "ватные диски",
+              "required_quantity": "12.000",
+              "deficit": "8.000",
+              "first_shortage_date": "2026-11-10"
+            },
+            "technical_status": "completed",
+            "metadata": {},
+            "process_status": "completed"
+          }
+        }
+      }
+    ]
+  },
+  "consumption_rules": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "id": 1,
+        "material": "ватные диски",
+        "service": null,
+        "units_per_appointment": "1.000"
+      }
+    ]
+  },
+  "conversations": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "id": "R-008-conversation",
+        "user_id": "[redacted]",
+        "created_at": "2026-11-01T06:00:00+00:00",
+        "last_sequence": 0
+      }
+    ]
+  },
+  "inventory": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "material": "ватные диски",
+        "quantity": "4.000",
+        "as_of": "2026-11-01"
+      }
+    ]
+  },
+  "organization_policies": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "auto_order_limit_rub": "20000.00",
+        "monthly_budget_remaining_rub": "30000.00",
+        "approval_required_for_new_supplier": true,
+        "automatic_ordering_enabled": false,
+        "mandatory_human_approval": false
+      }
+    ]
+  },
+  "suppliers": {
+    "count": 3,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "organization_id": "org-4",
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "organization_id": "org-4",
+        "id": "s3",
+        "approved": false
+      }
+    ]
+  },
+  "messages": {
+    "count": 0,
+    "rows": []
+  },
+  "purchase_orders": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "id": "p8",
+        "operation_id": null,
+        "status": "confirmed",
+        "supplier_id": null,
+        "material": "ватные диски",
+        "quantity": "8.000",
+        "total_rub": null,
+        "idempotency_key": null,
+        "eta": "2026-11-13"
+      }
+    ]
+  },
+  "supplier_offers": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "id": "of8a",
+        "supplier_id": "s1",
+        "material": "ватные диски",
+        "quantity": "30.000",
+        "unit_price_rub": "500.00",
+        "delivery_date": "2026-11-07",
+        "delivery_fee_rub": "300.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      },
+      {
+        "organization_id": "org-4",
+        "id": "of8b",
+        "supplier_id": "s2",
+        "material": "ватные диски",
+        "quantity": "30.000",
+        "unit_price_rub": "470.00",
+        "delivery_date": "2026-11-09",
+        "delivery_fee_rub": "600.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      }
+    ]
+  },
+  "approval_requests": {
+    "count": 0,
+    "rows": []
+  }
+}

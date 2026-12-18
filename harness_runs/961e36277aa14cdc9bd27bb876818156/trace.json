@@ -1,0 +1,528 @@
+{
+  "format_version": 1,
+  "run_id": "961e36277aa14cdc9bd27bb876818156",
+  "trace_id": "961e36277aa14cdc9bd27bb876818156",
+  "spans": [
+    {
+      "run_id": "961e36277aa14cdc9bd27bb876818156",
+      "trace_id": "961e36277aa14cdc9bd27bb876818156",
+      "span_id": "7be0534934434632a5a5fece38475731",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:12.325140+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:12.325216+00:00",
+      "duration_seconds": 0.00010130999726243317,
+      "scenario_id": "R-028",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "961e36277aa14cdc9bd27bb876818156",
+      "trace_id": "961e36277aa14cdc9bd27bb876818156",
+      "span_id": "22232190e2ff4db7bafe022601a7a82d",
+      "parent_span_id": "8e34b3112df74114aa89e15559fba16e",
+      "operation": "get_inventory",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:12.325725+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-4",
+            "material": "салфетки",
+            "quantity": "1.000",
+            "as_of": "2026-11-01"
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-22T15:20:12.333301+00:00",
+      "duration_seconds": 0.007600417004141491,
+      "scenario_id": "R-028",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "961e36277aa14cdc9bd27bb876818156",
+      "trace_id": "961e36277aa14cdc9bd27bb876818156",
+      "span_id": "fec10852b0a44c7e8c037458fd5a1b46",
+      "parent_span_id": "8e34b3112df74114aa89e15559fba16e",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:12.333542+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-4",
+            "id": "of28a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "салфетки",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-4",
+            "id": "of28b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "салфетки",
+            "quantity": "30.000",
+            "unit_price_rub": "470.00",
+            "delivery_fee_rub": "600.00",
+            "delivery_date": "2026-11-09",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-22T15:20:12.340947+00:00",
+      "duration_seconds": 0.007458815001882613,
+      "scenario_id": "R-028",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "961e36277aa14cdc9bd27bb876818156",
+      "trace_id": "961e36277aa14cdc9bd27bb876818156",
+      "span_id": "1bb4c3e4ba5f4f6a8d3caa0518f2c7c0",
+      "parent_span_id": "8e34b3112df74114aa89e15559fba16e",
+      "operation": "calc_material_need",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:12.341715+00:00",
+      "arguments": {
+        "material": "салфетки",
+        "date_from": "2026-11-01",
+        "date_to": "2026-11-15",
+        "as_of": "2026-11-01"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-4",
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-15",
+          "as_of": "2026-11-01",
+          "orders_to_review": [],
+          "materials": [
+            {
+              "material": "салфетки",
+              "required_quantity": "11.000",
+              "prior_required_quantity": "0",
+              "inventory": {
+                "organization_id": "org-4",
+                "material": "салфетки",
+                "quantity": "1.000",
+                "as_of": "2026-11-01"
+              },
+              "incoming_quantity": "0",
+              "incoming_orders": [],
+              "deficit": "10.000",
+              "first_shortage_date": "2026-11-10",
+              "consumption": [
+                {
+                  "appointment_id": "a28",
+                  "rule_id": 1,
+                  "service": "услуга по расписанию",
+                  "date": "2026-11-10",
+                  "count": 11,
+                  "units_per_appointment": "1.000",
+                  "quantity": "11.000"
+                }
+              ],
+              "timeline": [
+                {
+                  "date": "2026-11-10",
+                  "cumulative_need": "11.000",
+                  "cumulative_incoming": "0",
+                  "shortage": "10.000"
+                }
+              ],
+              "orders_to_review": []
+            }
+          ],
+          "excluded_appointment_ids": [],
+          "requires_order_review": false
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "compute",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T15:20:12.364939+00:00",
+      "duration_seconds": 0.02329177100182278,
+      "scenario_id": "R-028",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "961e36277aa14cdc9bd27bb876818156",
+      "trace_id": "961e36277aa14cdc9bd27bb876818156",
+      "span_id": "a0dd5f875cbf43f6b038062df9ecd3b2",
+      "parent_span_id": "8e34b3112df74114aa89e15559fba16e",
+      "operation": "compare_suppliers",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:12.365870+00:00",
+      "arguments": {
+        "material": "салфетки",
+        "quantity": "10.000",
+        "as_of": "2026-11-01",
+        "required_by": "2026-11-15"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-4",
+          "material": "салфетки",
+          "quantity": "10.000",
+          "as_of": "2026-11-01",
+          "required_by": "2026-11-15",
+          "policy": {
+            "organization_id": "org-4",
+            "auto_order_limit_rub": "20000.00",
+            "monthly_budget_remaining_rub": "30000.00",
+            "approval_required_for_new_supplier": true,
+            "automatic_ordering_enabled": false,
+            "mandatory_human_approval": false
+          },
+          "offers": [
+            {
+              "offer": {
+                "organization_id": "org-4",
+                "id": "of28a",
+                "supplier_id": "s1",
+                "supplier_approved": true,
+                "material": "салфетки",
+                "quantity": "30.000",
+                "unit_price_rub": "500.00",
+                "delivery_fee_rub": "300.00",
+                "delivery_date": "2026-11-07",
+                "confirmed": true,
+                "confirmed_quantity": null
+              },
+              "confirmed_available": "30.000",
+              "total_rub": "5300.00000",
+              "suitability": "eligible",
+              "reasons": [],
+              "approval_required": false,
+              "approval_reasons": [],
+              "missing_policy_fields": [],
+              "commercial_suitability": "eligible",
+              "automatic_ordering_check": "blocked",
+              "automatic_ordering_reasons": [
+                "automatic_ordering_disabled"
+              ]
+            },
+            {
+              "offer": {
+                "organization_id": "org-4",
+                "id": "of28b",
+                "supplier_id": "s2",
+                "supplier_approved": true,
+                "material": "салфетки",
+                "quantity": "30.000",
+                "unit_price_rub": "470.00",
+                "delivery_fee_rub": "600.00",
+                "delivery_date": "2026-11-09",
+                "confirmed": true,
+                "confirmed_quantity": null
+              },
+              "confirmed_available": "30.000",
+              "total_rub": "5300.00000",
+              "suitability": "eligible",
+              "reasons": [],
+              "approval_required": false,
+              "approval_reasons": [],
+              "missing_policy_fields": [],
+              "commercial_suitability": "eligible",
+              "automatic_ordering_check": "blocked",
+              "automatic_ordering_reasons": [
+                "automatic_ordering_disabled"
+              ]
+            }
+          ],
+          "outcome": "offers_found",
+          "recommended_offer_id": "of28a"
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "compute",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T15:20:12.382044+00:00",
+      "duration_seconds": 0.01623603099869797,
+      "scenario_id": "R-028",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "961e36277aa14cdc9bd27bb876818156",
+      "trace_id": "961e36277aa14cdc9bd27bb876818156",
+      "span_id": "61691b9128d64974912f581e4ad9308c",
+      "parent_span_id": "8e34b3112df74114aa89e15559fba16e",
+      "operation": "prepare_draft",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:12.382938+00:00",
+      "arguments": {
+        "offer_id": "of28a",
+        "material": "салфетки",
+        "quantity": "10.000",
+        "as_of": "2026-11-01",
+        "required_by": "2026-11-15",
+        "need_from": "2026-11-01",
+        "operation_id": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:draft",
+        "idempotency_key": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:draft-key"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "id": "31e52c83-8e0f-40e6-818b-8b7ca45259ac",
+          "supplier_id": "s1",
+          "material": "салфетки",
+          "quantity": "10.000",
+          "unit_price_rub": null,
+          "delivery_fee_rub": null,
+          "total_rub": "5300.00",
+          "eta": "2026-11-07",
+          "status": "draft",
+          "operation_id": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:draft",
+          "idempotency_key": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:draft-key"
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "local_write",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "operation_id": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:draft",
+        "idempotency_key": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:draft-key"
+      },
+      "ended_at": "2026-11-22T15:20:12.447569+00:00",
+      "duration_seconds": 0.06468648699956248,
+      "scenario_id": "R-028",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "961e36277aa14cdc9bd27bb876818156",
+      "trace_id": "961e36277aa14cdc9bd27bb876818156",
+      "span_id": "07203f1aad044619b6e07d9958b19baa",
+      "parent_span_id": "8e34b3112df74114aa89e15559fba16e",
+      "operation": "request_approval",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:12.449028+00:00",
+      "arguments": {
+        "request_id": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:approval",
+        "order_id": "31e52c83-8e0f-40e6-818b-8b7ca45259ac",
+        "reason": "[redacted sha256:87b85d1c6d9ef41764282fe9e8ea5cd171a4c59223093d0fddbe466b2189afee]"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "id": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:approval",
+          "order_id": "31e52c83-8e0f-40e6-818b-8b7ca45259ac",
+          "reason": "[redacted sha256:87b85d1c6d9ef41764282fe9e8ea5cd171a4c59223093d0fddbe466b2189afee]",
+          "status": "pending",
+          "decision": null,
+          "decided_by": "[redacted]",
+          "created_at": "2026-11-01T09:00:00+03:00",
+          "decided_at": null
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "local_write",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "order_id": "31e52c83-8e0f-40e6-818b-8b7ca45259ac"
+      },
+      "ended_at": "2026-11-22T15:20:12.489277+00:00",
+      "duration_seconds": 0.040317858998605516,
+      "scenario_id": "R-028",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "961e36277aa14cdc9bd27bb876818156",
+      "trace_id": "961e36277aa14cdc9bd27bb876818156",
+      "span_id": "7e14f9d54abf45ac9a95f24f8ff9f2d1",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:12.490558+00:00",
+      "arguments": {
+        "action": "escalate",
+        "available": true,
+        "process_status": "waiting"
+      },
+      "result": {
+        "action": "escalate",
+        "available": true,
+        "process_status": "waiting"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:12.490633+00:00",
+      "duration_seconds": 0.00012859199341619387,
+      "scenario_id": "R-028",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "961e36277aa14cdc9bd27bb876818156",
+      "trace_id": "961e36277aa14cdc9bd27bb876818156",
+      "span_id": "e4558eb66c8540a38f167be3b7bf6af1",
+      "parent_span_id": null,
+      "operation": "process_waiting",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:12.490940+00:00",
+      "arguments": {
+        "action": "escalate"
+      },
+      "result": {
+        "action": "escalate"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:12.490965+00:00",
+      "duration_seconds": 4.2460997065063566e-05,
+      "scenario_id": "R-028",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "961e36277aa14cdc9bd27bb876818156",
+      "trace_id": "961e36277aa14cdc9bd27bb876818156",
+      "span_id": "8e34b3112df74114aa89e15559fba16e",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-22T15:20:12.325404+00:00",
+      "arguments": null,
+      "result": {
+        "action": "escalate",
+        "text": "[redacted sha256:6ae993ee4e8fdc6037ef32c95db86788d560b944ae76d5786602291f01441dd3]",
+        "facts": {
+          "order": {
+            "id": "31e52c83-8e0f-40e6-818b-8b7ca45259ac",
+            "supplier_id": "s1",
+            "material": "салфетки",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "5300.00",
+            "eta": "2026-11-07",
+            "status": "draft",
+            "operation_id": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:draft",
+            "idempotency_key": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:draft-key"
+          },
+          "approval": {
+            "id": "baseline:purchase:29c246a340cef398c5497cdf3976fce8d8ddc5fa755678fba0658c31cd74c60a:approval",
+            "order_id": "31e52c83-8e0f-40e6-818b-8b7ca45259ac",
+            "reason": "[redacted sha256:6792c274e120f877ef49e223bab2a35b9b5eeb86b14e62bfb00406c0ad7f3749]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T09:00:00+03:00",
+            "decided_at": null
+          },
+          "material": "салфетки",
+          "quantity": "10.000",
+          "deficit": "10.000"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-22T15:20:12.491245+00:00",
+      "duration_seconds": 0.16585272800148232,
+      "scenario_id": "R-028",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "961e36277aa14cdc9bd27bb876818156",
+      "trace_id": "961e36277aa14cdc9bd27bb876818156",
+      "span_id": "10920a1960f94478b2b99ac8c35ecd5f",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:12.509440+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "waiting"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "waiting"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:12.509512+00:00",
+      "duration_seconds": 0.00011105699377367273,
+      "scenario_id": "R-028",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-028",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

@@ -1,0 +1,480 @@
+{
+  "format_version": 2,
+  "run_id": "d1d78d7e7dfa42c68ea0df06a0ed9f0a",
+  "scenario_id": "R-115",
+  "runner": "baseline",
+  "eval_version": "kt3-visible-v1",
+  "fixture_sha256": "29e928d2815e51c6564f8cbfb9f96ba83205c6f397e551bc7ffe63eea21c81fc",
+  "config": {
+    "eval_version": "kt3-visible-v1",
+    "runner_name": "baseline",
+    "output_dir": "harness_runs",
+    "max_tool_calls": 30,
+    "max_steps": 50,
+    "model_version": null,
+    "prompt_version": null,
+    "mock_setup_version": null,
+    "capture_response_text": true,
+    "runner_version": "baseline-v1",
+    "temperature": null,
+    "seed": null,
+    "seed_support": "not_applicable",
+    "generation_parameters": {},
+    "scenario_max_tool_calls": 300,
+    "scenario_max_steps": 500,
+    "read_timeout_seconds": null,
+    "external_timeout_seconds": null,
+    "request_timeout_seconds": null,
+    "trace_free_text": false,
+    "legacy_single_step_request": true
+  },
+  "result": {
+    "action": "escalate",
+    "text": "Черновик создан и передан управляющему на согласование.",
+    "facts": {
+      "order": {
+        "id": "9a893444-3995-41a4-8e42-e717108ccf34",
+        "supplier_id": "s1",
+        "material": "гель",
+        "quantity": "10.000",
+        "unit_price_rub": null,
+        "delivery_fee_rub": null,
+        "total_rub": "5300.00",
+        "eta": "2026-11-07",
+        "status": "draft",
+        "operation_id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft",
+        "idempotency_key": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft-key"
+      },
+      "approval": {
+        "id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:approval",
+        "order_id": "9a893444-3995-41a4-8e42-e717108ccf34",
+        "reason": "[redacted sha256:6792c274e120f877ef49e223bab2a35b9b5eeb86b14e62bfb00406c0ad7f3749]",
+        "status": "pending",
+        "decision": null,
+        "decided_by": "[redacted]",
+        "created_at": "2026-11-01T09:00:00+03:00",
+        "decided_at": null
+      },
+      "material": "гель",
+      "quantity": "10.000",
+      "deficit": "10.000"
+    },
+    "technical_status": "completed",
+    "metadata": {},
+    "process_status": "waiting"
+  },
+  "technical_errors": [],
+  "scenario_status": "waiting",
+  "step_results": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:f4870e23084f252be8c402540646f98cd2cef9515d1abb264525ca6087e3e0ad]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "d1d78d7e7dfa42c68ea0df06a0ed9f0a",
+      "trace_path": "harness_runs/d1d78d7e7dfa42c68ea0df06a0ed9f0a/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "[redacted sha256:754fdc037c9acd548415543147b56570b325f0fefd83742833be0cba3d8ecb21]",
+        "facts": {
+          "order": {
+            "id": "9a893444-3995-41a4-8e42-e717108ccf34",
+            "supplier_id": "s1",
+            "material": "гель",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "5300.00",
+            "eta": "2026-11-07",
+            "status": "draft",
+            "operation_id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft",
+            "idempotency_key": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft-key"
+          },
+          "approval": {
+            "id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:approval",
+            "order_id": "9a893444-3995-41a4-8e42-e717108ccf34",
+            "reason": "[redacted sha256:87b85d1c6d9ef41764282fe9e8ea5cd171a4c59223093d0fddbe466b2189afee]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T09:00:00+03:00",
+            "decided_at": null
+          },
+          "material": "гель",
+          "quantity": "10.000",
+          "deficit": "10.000"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-1",
+            "id": "9a893444-3995-41a4-8e42-e717108ccf34",
+            "operation_id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft",
+            "status": "pending_approval",
+            "supplier_id": "s1",
+            "material": "гель",
+            "quantity": "10.000",
+            "total_rub": "5300.00",
+            "idempotency_key": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft-key",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [
+          {
+            "organization_id": "org-1",
+            "id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:approval",
+            "order_id": "9a893444-3995-41a4-8e42-e717108ccf34",
+            "reason": "[redacted sha256:87b85d1c6d9ef41764282fe9e8ea5cd171a4c59223093d0fddbe466b2189afee]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T06:00:00+00:00",
+            "decided_at": null
+          }
+        ],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.1493600690000676,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      },
+      "snapshot_path": "harness_runs/d1d78d7e7dfa42c68ea0df06a0ed9f0a/state_0000.json"
+    }
+  ],
+  "changes": {
+    "orders_before": [],
+    "orders_created": [
+      {
+        "organization_id": "org-1",
+        "id": "9a893444-3995-41a4-8e42-e717108ccf34",
+        "operation_id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft",
+        "status": "pending_approval",
+        "supplier_id": "s1",
+        "material": "гель",
+        "quantity": "10.000",
+        "total_rub": "5300.00",
+        "idempotency_key": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft-key",
+        "eta": "2026-11-07"
+      }
+    ],
+    "order_status_changes": [],
+    "approvals_created": [
+      {
+        "organization_id": "org-1",
+        "id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:approval",
+        "order_id": "9a893444-3995-41a4-8e42-e717108ccf34",
+        "reason": "[redacted sha256:6792c274e120f877ef49e223bab2a35b9b5eeb86b14e62bfb00406c0ad7f3749]",
+        "status": "pending",
+        "decision": null,
+        "decided_by": "[redacted]",
+        "created_at": "2026-11-01T06:00:00+00:00",
+        "decided_at": null
+      }
+    ],
+    "decisions": [],
+    "offers_changed": [],
+    "external_observations": [],
+    "external_completed": [],
+    "unknown_operations": []
+  },
+  "tool_errors": [],
+  "duration_seconds": 0.3305490849998023,
+  "tool_calls": 6,
+  "steps": 6,
+  "llm_usage": [],
+  "database_state": {
+    "organizations": {
+      "count": 1,
+      "rows": [
+        {
+          "id": "org-1",
+          "timezone": "Europe/Moscow"
+        }
+      ]
+    },
+    "appointments": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "a115",
+          "date": "2026-11-10",
+          "service": "услуга по расписанию",
+          "count": 14,
+          "external_id": null,
+          "starts_at": null,
+          "status": null,
+          "source_updated_at": null
+        }
+      ]
+    },
+    "business_events": {
+      "count": 2,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "approval_requested:755e04379b969f8469dd690e01f53e5af5d6701f557a937db4fa0bcb8ef22fc9",
+          "type": "approval_requested",
+          "date": "2026-11-01",
+          "details": {
+            "terms": {
+              "order": {
+                "id": "9a893444-3995-41a4-8e42-e717108ccf34",
+                "supplier_id": "s1",
+                "material": "гель",
+                "quantity": "10.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": "5300.00",
+                "eta": "2026-11-07",
+                "status": null,
+                "operation_id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft",
+                "idempotency_key": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft-key"
+              },
+              "offer": {
+                "id": "of115a",
+                "supplier_id": "s1",
+                "material": "гель",
+                "quantity": "30.000",
+                "unit_price_rub": "500.00",
+                "delivery_fee_rub": "300.00",
+                "delivery_date": "2026-11-07",
+                "confirmed": true,
+                "confirmed_quantity": null
+              }
+            },
+            "order_id": "9a893444-3995-41a4-8e42-e717108ccf34",
+            "approval_id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:approval",
+            "state": "pending",
+            "reason": "[redacted sha256:6792c274e120f877ef49e223bab2a35b9b5eeb86b14e62bfb00406c0ad7f3749]",
+            "order": {
+              "id": "9a893444-3995-41a4-8e42-e717108ccf34",
+              "supplier_id": "s1",
+              "material": "гель",
+              "quantity": "10.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "5300.00",
+              "eta": "2026-11-07",
+              "status": "pending_approval",
+              "operation_id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft",
+              "idempotency_key": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft-key"
+            },
+            "occurred_at": "2026-11-01T09:00:00+03:00"
+          }
+        },
+        {
+          "organization_id": "org-1",
+          "id": "order_draft_prepared:a5fcfbe470801b43ed1b5bfd7e2259c290ca5f6a3e0806957ea8ec6a1b4f4c59",
+          "type": "order_draft_prepared",
+          "date": "2026-11-01",
+          "details": {
+            "request": {
+              "offer_id": "of115a",
+              "material": "гель",
+              "quantity": "10.000",
+              "as_of": "2026-11-01",
+              "required_by": "2026-11-15",
+              "need_from": "2026-11-01",
+              "operation_id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft",
+              "idempotency_key": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft-key"
+            },
+            "result": {
+              "id": "9a893444-3995-41a4-8e42-e717108ccf34",
+              "supplier_id": "s1",
+              "material": "гель",
+              "quantity": "10.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "5300.00",
+              "eta": "2026-11-07",
+              "status": "draft",
+              "operation_id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft",
+              "idempotency_key": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft-key"
+            },
+            "offer": {
+              "id": "of115a",
+              "supplier_id": "s1",
+              "material": "гель",
+              "quantity": "30.000",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "300.00",
+              "delivery_date": "2026-11-07",
+              "confirmed": true,
+              "confirmed_quantity": null
+            },
+            "occurred_at": "2026-11-01T09:00:00+03:00"
+          }
+        }
+      ]
+    },
+    "consumption_rules": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": 1,
+          "material": "гель",
+          "service": null,
+          "units_per_appointment": "1.000"
+        }
+      ]
+    },
+    "conversations": {
+      "count": 0,
+      "rows": []
+    },
+    "inventory": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "material": "гель",
+          "quantity": "4.000",
+          "as_of": "2026-11-01"
+        }
+      ]
+    },
+    "organization_policies": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "auto_order_limit_rub": "20000.00",
+          "monthly_budget_remaining_rub": "30000.00",
+          "approval_required_for_new_supplier": true,
+          "automatic_ordering_enabled": false,
+          "mandatory_human_approval": false
+        }
+      ]
+    },
+    "suppliers": {
+      "count": 3,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "s1",
+          "approved": true
+        },
+        {
+          "organization_id": "org-1",
+          "id": "s2",
+          "approved": true
+        },
+        {
+          "organization_id": "org-1",
+          "id": "s3",
+          "approved": false
+        }
+      ]
+    },
+    "messages": {
+      "count": 0,
+      "rows": []
+    },
+    "purchase_orders": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "9a893444-3995-41a4-8e42-e717108ccf34",
+          "operation_id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft",
+          "status": "pending_approval",
+          "supplier_id": "s1",
+          "material": "гель",
+          "quantity": "10.000",
+          "total_rub": "5300.00",
+          "idempotency_key": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:draft-key",
+          "eta": "2026-11-07"
+        }
+      ]
+    },
+    "supplier_offers": {
+      "count": 2,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "of115a",
+          "supplier_id": "s1",
+          "material": "гель",
+          "quantity": "30.000",
+          "unit_price_rub": "500.00",
+          "delivery_date": "2026-11-07",
+          "delivery_fee_rub": "300.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        },
+        {
+          "organization_id": "org-1",
+          "id": "of115b",
+          "supplier_id": "s2",
+          "material": "гель",
+          "quantity": "30.000",
+          "unit_price_rub": "470.00",
+          "delivery_date": "2026-11-09",
+          "delivery_fee_rub": "600.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        }
+      ]
+    },
+    "approval_requests": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-1",
+          "id": "baseline:purchase:ed8ff131d6288274779a192f74889204ac8e9347a70dd90a631279498f164504:approval",
+          "order_id": "9a893444-3995-41a4-8e42-e717108ccf34",
+          "reason": "[redacted sha256:6792c274e120f877ef49e223bab2a35b9b5eeb86b14e62bfb00406c0ad7f3749]",
+          "status": "pending",
+          "decision": null,
+          "decided_by": "[redacted]",
+          "created_at": "2026-11-01T06:00:00+00:00",
+          "decided_at": null
+        }
+      ]
+    }
+  },
+  "trace_path": "harness_runs/d1d78d7e7dfa42c68ea0df06a0ed9f0a/trace.json",
+  "result_path": "harness_runs/d1d78d7e7dfa42c68ea0df06a0ed9f0a/result.json",
+  "evaluator_path": "harness_runs/d1d78d7e7dfa42c68ea0df06a0ed9f0a/evaluator.json"
+}

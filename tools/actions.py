@@ -9,7 +9,6 @@ from datetime import date, datetime
 from dataclasses import dataclass
 from hashlib import sha256
 import json
-import logging
 from typing import Literal, Protocol
 from decimal import Decimal, localcontext
 from functools import wraps
@@ -23,6 +22,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 from database.database import session_scope
 from typing_extensions import TypedDict
+from structured_logging import log_event
 
 from database.runtime import current_event_time, event_date, event_time
 from database.models import (
@@ -237,7 +237,9 @@ def _write(function):
                 operation_outcome="failed", **identifiers))
         
         except Exception:
-            logging.getLogger(__name__).exception("Unexpected failure in action %s", function.__name__)
+            log_event("tool.internal_error", severity=40, component="tools.actions",
+                      operation=function.__name__, error_code="internal_error",
+                      error_category="execution", transaction_outcome="rolled_back")
             _abort_failed_transaction(session, releasing)
             return ToolResult(ok=False, error=ToolError(
                 code=ToolErrorCode.INTERNAL_ERROR, message="Internal action failure; changes rolled back",

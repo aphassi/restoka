@@ -1,0 +1,155 @@
+[
+  {
+    "event_number": 1,
+    "trace_id": "7094506dc2cb8c034ba29026cac0bbfe",
+    "trace_sha256": "2808d996b8940036c21c9c6f9f6360feef6194c3e7d4b80caf099610603f188f",
+    "spans": [
+      {
+        "operation": "event_received",
+        "span_id": "d34d8d0378066aea",
+        "parent_span_id": "8e0e50c6ae8d6982",
+        "status": "ok",
+        "error_code": null,
+        "duration_seconds": 7.626099977642298e-05,
+        "result": {
+          "scenario_time": "2026-11-01T09:00:00+03:00"
+        }
+      },
+      {
+        "operation": "recovery",
+        "span_id": "c533e5b3c804b92e",
+        "parent_span_id": "7b2494c5d2b13ee0",
+        "status": "ok",
+        "error_code": null,
+        "duration_seconds": 0.0002103059996443335
+      },
+      {
+        "operation": "state.read",
+        "span_id": "7b2494c5d2b13ee0",
+        "parent_span_id": "8e0e50c6ae8d6982",
+        "status": "ok",
+        "error_code": null,
+        "duration_seconds": 0.006750267000825261,
+        "state_operation": "read",
+        "state_entity": "business_state",
+        "transaction_outcome": "not_applicable",
+        "record_count": 10
+      },
+      {
+        "operation": "llm.stream",
+        "span_id": "9d5bea4c3d34b8f9",
+        "parent_span_id": "8e0e50c6ae8d6982",
+        "status": "ok",
+        "error_code": null,
+        "duration_seconds": 0.0002108270000462653
+      },
+      {
+        "operation": "llm.call",
+        "span_id": "41963a01704e7af5",
+        "parent_span_id": "8e0e50c6ae8d6982",
+        "status": "error",
+        "error_code": "invalid_final_json",
+        "duration_seconds": 2.958872289,
+        "model": "deepseek-v4.1-flash-1017",
+        "prompt_version": "restoka-llm-instructions-45",
+        "input_tokens": 938,
+        "output_tokens": 461,
+        "cost": "0.0008346"
+      },
+      {
+        "operation": "llm.stream",
+        "span_id": "91c492c85adb22be",
+        "parent_span_id": "8e0e50c6ae8d6982",
+        "status": "ok",
+        "error_code": null,
+        "duration_seconds": 0.00019069399968429934
+      },
+      {
+        "operation": "recovery",
+        "span_id": "45d9528d13813dfd",
+        "parent_span_id": "e8c4cf710339248e",
+        "status": "ok",
+        "error_code": null,
+        "duration_seconds": 0.00023165499987953808
+      },
+      {
+        "operation": "state.read",
+        "span_id": "e8c4cf710339248e",
+        "parent_span_id": "8e0e50c6ae8d6982",
+        "status": "ok",
+        "error_code": null,
+        "duration_seconds": 0.007891454000855447,
+        "state_operation": "read",
+        "state_entity": "business_state",
+        "transaction_outcome": "not_applicable",
+        "record_count": 10
+      },
+      {
+        "operation": "llm.call",
+        "span_id": "bba7b029727415a3",
+        "parent_span_id": "8e0e50c6ae8d6982",
+        "status": "ok",
+        "error_code": null,
+        "duration_seconds": 1.915479835,
+        "model": "deepseek-v4.1-flash-1017",
+        "prompt_version": "restoka-llm-instructions-45",
+        "input_tokens": 1337,
+        "output_tokens": 247,
+        "cost": "0.0006975"
+      },
+      {
+        "operation": "decision",
+        "span_id": "464374aab89e8e27",
+        "parent_span_id": "8e0e50c6ae8d6982",
+        "status": "ok",
+        "error_code": null,
+        "duration_seconds": 7.245199958560988e-05,
+        "result": {
+          "action": "clarify",
+          "process_status": "waiting"
+        }
+      },
+      {
+        "operation": "process_waiting",
+        "span_id": "2c9cc0a1acf6ed15",
+        "parent_span_id": "8e0e50c6ae8d6982",
+        "status": "ok",
+        "error_code": null,
+        "duration_seconds": 4.400299985718448e-05
+      },
+      {
+        "operation": "state.snapshot",
+        "span_id": "a2e20e0826087085",
+        "parent_span_id": "8e0e50c6ae8d6982",
+        "status": "ok",
+        "error_code": null,
+        "duration_seconds": 0.005708623999453266,
+        "state_operation": "read",
+        "state_entity": "business_state",
+        "transaction_outcome": "not_applicable",
+        "record_count": 10
+      },
+      {
+        "operation": "final_status",
+        "span_id": "52c90033beb93ad1",
+        "parent_span_id": "8e0e50c6ae8d6982",
+        "status": "ok",
+        "error_code": null,
+        "duration_seconds": 9.403399963048287e-05
+      },
+      {
+        "operation": "runner.run",
+        "span_id": "8e0e50c6ae8d6982",
+        "parent_span_id": null,
+        "status": "completed",
+        "error_code": null,
+        "duration_seconds": 4.912701995999669,
+        "result": {
+          "action": "clarify",
+          "process_status": "waiting"
+        },
+        "delivery_date_present": false
+      }
+    ]
+  }
+]

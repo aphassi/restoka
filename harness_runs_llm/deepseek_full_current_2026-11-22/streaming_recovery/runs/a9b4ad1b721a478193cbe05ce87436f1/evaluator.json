@@ -1,0 +1,94 @@
+{
+  "run_id": "a9b4ad1b721a478193cbe05ce87436f1",
+  "scenario_id": "R-113",
+  "fixture_sha256": "c25443b04dbc3eb69f0764d6ab20cddf1e18ec0c452acfae7d3e06158de14330",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:94d9215c7d83731316b849d10ae83bb6fcaf1dcc65850a07a3253a74563473f6]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "a9b4ad1b721a478193cbe05ce87436f1",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/a9b4ad1b721a478193cbe05ce87436f1/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Заказ у нового поставщика s3 сейчас оформить нельзя, и вот почему.\n\n1) В текущей базе по поставщику s3 нет ни одного предложения на ватные диски: отсутствуют цена, стоимость доставки, срок поставки и подтверждённое количество. Без этих данных невозможно ни сравнить условия, ни подготовить черновик заказа.\n\n2) По политике организации закупка у поставщика, которого нет в списке одобренных, требует решения руководителя (approval_required_for_new_supplier = true). Автоматическое оформление заказов отключено.\n\nПотребность проверена: на 10.11.2026 нужно 12 шт. ватных дисков, на складе 2 шт., дефицит 10 шт. У одобренных поставщиков есть подходящие предложения: of113a (s1, 5 300 ₽ с доставкой, поставка 07.11.2026) и of113b (s2, 5 300 ₽ с доставкой, поставка 09.11.2026) — оба укладываются в срок и в бюджет.\n\nЧто нужно, чтобы двигаться дальше: пришлите условия s3 (цена за единицу, доставка, срок, количество) — после этого я смогу сравнить их с текущими предложениями и подготовить черновик; либо подтвердите, что заказ нужно оформить у одного из одобренных поставщиков. Решение о работе с новым поставщиком принимает руководитель.",
+        "facts": {
+          "material": "ватные диски",
+          "need": 12,
+          "deficit": 10,
+          "required_by": "2026-11-10",
+          "inventory_quantity": 2,
+          "approval_required_for_new_supplier": true,
+          "automatic_ordering_enabled": false,
+          "recommended_offer_id": "of113a",
+          "alternatives": [
+            {
+              "offer_id": "of113a",
+              "supplier_id": "s1",
+              "total_rub": 5300,
+              "delivery_date": "2026-11-07"
+            },
+            {
+              "offer_id": "of113b",
+              "supplier_id": "s2",
+              "total_rub": 5300,
+              "delivery_date": "2026-11-09"
+            }
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 129.52314020798076,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

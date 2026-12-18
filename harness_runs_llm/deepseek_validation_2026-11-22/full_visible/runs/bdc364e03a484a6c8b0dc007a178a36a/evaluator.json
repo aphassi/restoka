@@ -1,0 +1,106 @@
+{
+  "run_id": "bdc364e03a484a6c8b0dc007a178a36a",
+  "scenario_id": "R-114",
+  "fixture_sha256": "d23ceb09e4a12fd8657016987f5ed7785d0c4443e9e7fd24d6cfad18e80d90e1",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:3c69e04bfcf9cb0491b192aba0a081097a5980187cac23deef64e9dfac895bf2]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "bdc364e03a484a6c8b0dc007a178a36a",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_validation_2026-11-22/full_visible/runs/bdc364e03a484a6c8b0dc007a178a36a/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Расчёт по маслу массажному: потребность 13 ед. до 30.11.2026 (приём 10.11.2026 — 13 услуг × 1 ед.), на складе 3 ед., дефицит 10 ед., первая нехватка 10.11.2026. Рекомендуемая оферта — of114a (поставщик s1): 500 ₽/ед. + 300 ₽ доставка, итого 5300 ₽ за 10 ед., поставка 07.11.2026, то есть до требуемой даты 10.11.2026. Альтернатива of114b (s2) даёт ту же итоговую сумму 5300 ₽, но с поставкой 09.11.2026. По политике организации для этого подразделения обязательно одобрение менеджера на каждый заказ, поэтому оформление переведено в ожидание решения менеджера; без одобрения отправка заказа поставщику невозможна.",
+        "facts": {
+          "material": "масло массажное",
+          "need": 13,
+          "deficit": 10,
+          "inventory_quantity": 3,
+          "first_shortage_date": "2026-11-10",
+          "chosen_supplier": "s1",
+          "offer_id": "of114a",
+          "required_by": "2026-11-10",
+          "reason": "approval_required_by_policy"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-7",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-5",
+            "id": "2f437ae7-ef3c-402e-8b8e-e571a962c7f4",
+            "operation_id": "op-org5-oil-20261101-draft",
+            "status": "pending_approval",
+            "supplier_id": "s1",
+            "material": "масло массажное",
+            "quantity": "10.000",
+            "total_rub": "5300.00",
+            "idempotency_key": "idem-org5-oil-20261101-draft",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [
+          {
+            "organization_id": "org-5",
+            "id": "req-org5-oil-20261101-1",
+            "order_id": "2f437ae7-ef3c-402e-8b8e-e571a962c7f4",
+            "reason": "[redacted sha256:44238a186e3cf47f677d305962e0e023890796733b0c2499253c8c9064044d9e]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T06:00:00+00:00",
+            "decided_at": null
+          }
+        ],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 17.347381457919255,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

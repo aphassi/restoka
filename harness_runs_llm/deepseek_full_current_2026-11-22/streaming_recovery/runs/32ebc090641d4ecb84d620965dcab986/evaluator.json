@@ -1,0 +1,99 @@
+{
+  "run_id": "32ebc090641d4ecb84d620965dcab986",
+  "scenario_id": "R-028",
+  "fixture_sha256": "6fb42904f4ef6154461a535b5c4891167c10cadb1584754a9a670816b1a8897e",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:73ddc85328688a81ae551d67096b49a7696869a5939ee15f2801260e23115efa]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "32ebc090641d4ecb84d620965dcab986",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/32ebc090641d4ecb84d620965dcab986/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Поясняю сравнение по салфеткам (запрос только на информацию — заказ не создавался и не отправлялся).\n\nПотребность: 11 шт. на 10.11.2026 (приём a28, 11 приёмов × 1 шт.), на складе 1 шт., дефицит — 10 шт., первая нехватка 10.11.2026.\n\nИсходные предложения (оба подтверждены, оба поставщика одобрены):\n• of28a — s1: 500,00 ₽/шт., доставка 300,00 ₽, поставка 07.11.2026, доступно 30 шт.\n• of28b — s2: 470,00 ₽/шт., доставка 600,00 ₽, поставка 09.11.2026, доступно 30 шт.\n\nРасчёт на 10 шт.: s1 = 10×500 + 300 = 5 300,00 ₽; s2 = 10×470 + 600 = 5 300,00 ₽. Полная стоимость одинаковая, поэтому решающим фактором стала дата поставки: s1 привозит 07.11.2026, то есть с запасом до даты нехватки 10.11.2026, а s2 — 09.11.2026, впритык. Отсюда рекомендация of28a (s1).\n\nВажно: s1 — это рекомендация по результатам сравнения, а не оформленный заказ; по данным проверки незавершённых заказов по салфеткам не найдено. Автоматическое оформление в политике отключено; для оформления потребуется отдельное решение.",
+        "facts": {
+          "material": "салфетки",
+          "need": 11,
+          "deficit": 10,
+          "first_shortage_date": "2026-11-10",
+          "inventory_quantity": "1.000",
+          "offers": [
+            {
+              "offer_id": "of28a",
+              "supplier_id": "s1",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "300.00",
+              "delivery_date": "2026-11-07",
+              "confirmed": true,
+              "total_rub": "5300.00"
+            },
+            {
+              "offer_id": "of28b",
+              "supplier_id": "s2",
+              "unit_price_rub": "470.00",
+              "delivery_fee_rub": "600.00",
+              "delivery_date": "2026-11-09",
+              "confirmed": true,
+              "total_rub": "5300.00"
+            }
+          ],
+          "recommended_offer_id": "of28a",
+          "chosen_supplier": "s1"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 22.501577041926794,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

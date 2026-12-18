@@ -1,25 +1,29 @@
 """Оркестратор Restoka: работа с моделью, инструментами и сохранённым состоянием."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from contextlib import nullcontext
+from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 from hashlib import sha256
 import json
-from time import perf_counter
+from time import perf_counter, time_ns
 from typing import Any, Literal, TypedDict
 from zoneinfo import ZoneInfo
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.runtime import Runtime
 from langgraph.types import Command
+from opentelemetry.context import get_current
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from database.history import ChatMessage, ToolCall
 from harness.contracts import RunResult, StepLimitExceeded, RunDeadlineExceeded
 from harness.trace import json_value
 from tools.contracts import ToolError, ToolErrorCode, ToolResult
-from .clients import ModelClient, ModelTimeoutError
+from tools.runtime import READ_UNAVAILABLE_CODES
+from .clients import ModelClient, ModelProviderError, ModelTimeoutError
+from .decision import FinalDecision
 from .context import (
     _request_payload,
     _rows,
@@ -31,8 +35,9 @@ from .context import (
     partial_order_coverage,
 )
 from .offer_table import compare_offer_table
-from .permissions import ToolPermissions, may_have_written, tool_permissions
+from .permissions import ToolPermissions, is_read_only, may_have_written, tool_permissions
 from .prompts import build_system_prompt
+from .tokens import ContextBudget, tokenizer_for_model
 from .tool_descriptions import model_tools
 from .verification import (
     _confirmed_submission_facts,
@@ -49,8 +54,10 @@ from .verification import (
     _unverified_fact_fields,
     _unverified_text_amount,
 )
+from replay.errors import ReplayAbort
+from replay.runtime import record_gateway_tool
 
-PROMPT_VERSION = "restoka-llm-instructions-45"
+PROMPT_VERSION = "restoka-llm-instructions-48"
 
 _PROPOSAL_RESTRICTION_TEXT = {
     "auto_limit_exceeded": "Указанная сумма превышает лимит автоматической закупки. Требуется согласование.",
@@ -70,14 +77,6 @@ _OFFER_TERM_LABELS = {
     "delivery_fee_rub": "стоимость доставки",
     "delivery_date": "дату доставки",
 }
-
-class FinalDecision(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True)
-    action: Literal["act", "clarify", "escalate", "refuse"]
-    text: str = Field(min_length=1)
-    facts: dict[str, Any] = Field(default_factory=dict)
-    process_status: Literal["active", "waiting", "completed", "error"] = "completed"
-
 
 class SupplierStatementFacts(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
@@ -171,9 +170,11 @@ def _tool_message_result(result: Any, *, coverage: dict[str, Any] | None = None)
     return json.dumps(payload, ensure_ascii=False, allow_nan=False)
 
 
-def _record_blocked_tool(trace: Any, name: str, stage: str, *, critical: bool = False) -> None:
+def _record_blocked_tool(trace: Any, name: str, stage: str, *, critical: bool = False,
+                         tool_call_id: str | None = None) -> None:
     if hasattr(trace, "event"):
-        trace.event("tool_call_blocked", tool=name, stage=stage, critical=critical)
+        trace.event("tool_call_blocked", tool=name, stage=stage, critical=critical,
+                    tool_call_id=tool_call_id)
 
 
 def _record_rejected_batch(trace: Any, calls: Any, stage: str) -> None:
@@ -183,7 +184,10 @@ def _record_rejected_batch(trace: Any, calls: Any, stage: str) -> None:
         function = call.get("function") if isinstance(call, dict) else None
         name = function.get("name") if isinstance(function, dict) else None
         name = name if isinstance(name, str) and name else "invalid_tool"
-        _record_blocked_tool(trace, name, stage, critical=stage == "final_verification" and may_have_written(name))
+        call_id = call.get("id") if isinstance(call, dict) else None
+        _record_blocked_tool(trace, name, stage,
+                             critical=stage == "final_verification" and may_have_written(name),
+                             tool_call_id=call_id if isinstance(call_id, str) else None)
 
 
 def _review_receipt_facts(successful_tools: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -191,6 +195,28 @@ def _review_receipt_facts(successful_tools: list[tuple[str, Any]]) -> dict[str, 
         if name == "send_review" and isinstance(data, dict) and data.get("status") in {"sent", "delivered"}:
             return {key: data[key] for key in ("report_date", "event_id", "status")}
     return {}
+
+
+def _failed_external_order(event: dict[str, Any], snapshot: dict[str, Any], submission_id: str | None) -> RunResult | None:
+    data = event["data"]
+    if (event["kind"] != "external_result" or not isinstance(data, dict)
+            or data.get("service") != "order" or not data.get("operation_id") or not submission_id):
+        return None
+    for row in _rows(snapshot, "business_events"):
+        if row.get("id") != submission_id or row.get("type") != "order_submission":
+            continue
+        details = row.get("details") or {}
+        state = details.get("state")
+        receipt = details.get("receipt") or {}
+        if (state in {"failed", "rejected"} and details.get("order_id")
+                and "reserved_rub" in details and details["reserved_rub"] is None
+                and (details.get("request") or {}).get("operation_id") == data["operation_id"]
+                and receipt.get("submission_id") == submission_id and receipt.get("outcome") == state):
+            return RunResult(action="act", text="Сверил результат. Эта попытка завершилась без отправки заказа.",
+                             facts={"submission_id": submission_id, "submission_state": state,
+                                    "order_id": details["order_id"]},
+                             metadata={"recovery": "verified_failed_submission"})
+    return None
 
 
 def _verified_effect_result(event: dict[str, Any], snapshot: dict[str, Any],
@@ -333,24 +359,22 @@ def _scheduled_review_arguments(arguments: Any, successful_tools: list[tuple[str
     return arguments
 
 
-_UNAVAILABLE_CODES = {ToolErrorCode.EXTERNAL_SERVICE_ERROR, ToolErrorCode.TIMEOUT}
 _REQUIRED_TOOL_FIELDS = {
     "get_inventory": "inventory.quantity",
     "get_consumption_rules": "consumption_rules.units_per_appointment",
 }
 
 
-def _blocking_tool_result(name: str, error: ToolError, inventory_failures: int) -> RunResult | None:
+def _blocking_tool_result(name: str, error: ToolError) -> RunResult | None:
     """Эскалирует сбой обязательного шага по коду инструмента."""
     reason_and_text = None
-    if name in ("get_inventory", "calc_material_need") and error.code in _UNAVAILABLE_CODES:
-        if inventory_failures >= 2:
-            reason_and_text = ("inventory_unavailable",
-                               "Не удалось получить актуальные остатки. Нужна проверка источника данных.")
+    if name in ("get_inventory", "calc_material_need") and error.code in READ_UNAVAILABLE_CODES:
+        reason_and_text = ("inventory_unavailable",
+                           "Не удалось получить актуальные остатки. Нужна проверка источника данных.")
     elif name == "create_order" and error.code == ToolErrorCode.TIMEOUT:
         reason_and_text = ("order_creation_timeout",
                            "Истекло время ожидания оформления заказа. Нужна сверка сохранённой операции.")
-    elif name == "send_supplier_message" and error.code in _UNAVAILABLE_CODES:
+    elif name == "send_supplier_message" and error.code in (ToolErrorCode.EXTERNAL_SERVICE_ERROR, ToolErrorCode.TIMEOUT):
         reason_and_text = ("supplier_message_unavailable",
                            "Сервис сообщений не подтвердил отправку. Нужна проверка перед повторной попыткой.")
     if reason_and_text is None:
@@ -367,37 +391,48 @@ class LLMRunner:
     temperature: float = 0.0
     prompt_version: str = PROMPT_VERSION
     max_rounds: int = 12
-    max_request_chars: int = 60000
+    context_budget: ContextBudget = ContextBudget()
+    prompt_overrides: dict[str, str] = field(default_factory=dict)
     max_verification_retries: int = 1
     input_price_per_million: Decimal | None = None
     output_price_per_million: Decimal | None = None
+    cached_input_price_per_million: Decimal | None = None
 
     def __post_init__(self):
-        if not self.model or not self.model_version or not self.prompt_version or self.max_rounds < 1 or self.max_request_chars < 1000:
+        if not self.model or not self.model_version or not self.prompt_version or self.max_rounds < 1:
             raise ValueError("Model, version, prompt version and positive max_rounds are required")
         if not 0 <= self.temperature <= 2:
             raise ValueError("temperature must be between 0 and 2")
         if type(self.max_verification_retries) is not int or self.max_verification_retries < 0:
             raise ValueError("max_verification_retries must be a nonnegative integer")
-        if any(rate is not None and (not isinstance(rate, Decimal) or rate < 0)
-               for rate in (self.input_price_per_million, self.output_price_per_million)):
+        if any(rate is not None and (not isinstance(rate, Decimal) or not rate.is_finite() or rate < 0)
+               for rate in (self.input_price_per_million, self.output_price_per_million,
+                            self.cached_input_price_per_million)):
             raise ValueError("Cost rates must be nonnegative Decimal values or None")
 
-    def _record_completion(self, context: Any, response: dict[str, Any], duration: float, error_code=None):
+    def _record_completion(self, context: Any, response: dict[str, Any], duration: float, error_code=None, *, observation=None):
         usage = response.get("usage") or {}
-        usage_reported = "prompt_tokens" in usage and "completion_tokens" in usage
-        prompt_tokens = usage.get("prompt_tokens", 0)
-        completion_tokens = usage.get("completion_tokens", 0)
-        if type(prompt_tokens) is not int or prompt_tokens < 0 or type(completion_tokens) is not int or completion_tokens < 0:
+        prompt_tokens = usage.get("prompt_tokens")
+        completion_tokens = usage.get("completion_tokens")
+        if any(n is not None and (type(n) is not int or n < 0) for n in (prompt_tokens, completion_tokens)):
             raise ValueError("Invalid model token usage")
+        details = usage.get("prompt_tokens_details")
+        details = details if isinstance(details, dict) else {}
+        cached_tokens = details.get("cached_tokens", usage.get("prompt_cache_hit_tokens"))
+        if type(cached_tokens) is not int or prompt_tokens is None or not 0 <= cached_tokens <= prompt_tokens:
+            cached_tokens = None
         cost = None
-        if usage_reported and self.input_price_per_million is not None and self.output_price_per_million is not None:
-            cost = (self.input_price_per_million * prompt_tokens +
-                    self.output_price_per_million * completion_tokens) / Decimal(1_000_000)
+        if (prompt_tokens is not None and completion_tokens is not None
+                and self.input_price_per_million is not None and self.output_price_per_million is not None):
+            input_cost = self.input_price_per_million * prompt_tokens
+            if cached_tokens is not None and self.cached_input_price_per_million is not None:
+                input_cost += (self.cached_input_price_per_million - self.input_price_per_million) * cached_tokens
+            cost = (input_cost + self.output_price_per_million * completion_tokens) / Decimal(1_000_000)
+        replayed = response.get("_restoka_replay") is True
         context.trace.record_llm(model=self.model, model_version=self.model_version,
             prompt_version=self.prompt_version, input_tokens=prompt_tokens,
-            output_tokens=completion_tokens, cost=cost, duration_seconds=duration,
-            error_code=error_code)
+            output_tokens=completion_tokens, cached_input_tokens=cached_tokens, cost=cost, duration_seconds=duration,
+            error_code=error_code, observation=observation, replayed=replayed)
 
     @staticmethod
     def _record_history(context: Any, msg: ChatMessage):
@@ -433,6 +468,8 @@ class LLMRunner:
         except RunDeadlineExceeded:
             return RunResult(technical_status="timeout", process_status="error",
                              text="Harness time limit reached")
+        except ReplayAbort:
+            raise
         except Exception:
             return RunResult(technical_status="error", process_status="error",
                              text="Runner persistence or orchestration error")
@@ -493,6 +530,7 @@ class _EventRun:
             supplier_statement=bool(self.supplier_statement),
             table_comparison=bool(self.table_comparison),
             order_delivery_discrepancy=bool(self.view["order_offer_discrepancies"]),
+            overrides=self.runner.prompt_overrides,
         )
         model_event_text = self.event_text
         if self.supplier_statement:
@@ -512,10 +550,17 @@ class _EventRun:
         self.delivery_review_comparison_start = 0
         self.tool_error_codes: set[str] = set()
         self.missing_tool_fields: set[str] = set()
-        self.inventory_failures = 0
         self.verification_retries = 0
+        self.read_only_repair = False
         self.model_requests = 0
         self.envelope_retry_used = False
+
+    def trace_phase(self, name):
+        span = getattr(self.context.trace, "span", None)
+        if span is None:
+            return nullcontext({})
+        return span(f"orchestrator.{name}", kind="orchestration",
+                    telemetry_input={"phase": name, "attempt": self.model_requests})
 
     def request_model(self) -> Literal["ask_model", "execute_tools", "finalize"]:
         context = self.context
@@ -524,29 +569,50 @@ class _EventRun:
                                          text="LLM round limit reached"))
         self.model_requests += 1
         review = self._delivery_review_candidate()
-        available_tools = [] if self.verification_retries or self.supplier_statement or self.table_comparison else [
-            spec for spec in self.specifications
-            if self.permissions.expose(spec["function"]["name"], self.staged_submission_ids)
-            or (review and spec["function"]["name"] == "request_approval")
-        ]
+        available_tools = []
+        if not (self.supplier_statement or self.table_comparison
+                or self.verification_retries and not self.read_only_repair):
+            for spec in self.specifications:
+                name = spec["function"]["name"]
+                if self.read_only_repair and not is_read_only(name):
+                    continue
+                if self.permissions.expose(name, self.staged_submission_ids) or (review and name == "request_approval"):
+                    available_tools.append(spec)
+        context_window = {}
         history_window = fit_model_context(
             self.messages, available_tools, view=self.view, history_end=self.history_end,
-            history_limited=self.history_limited, max_request_chars=self.runner.max_request_chars)
+            history_limited=self.history_limited, budget=self.runner.context_budget,
+            count_tokens=tokenizer_for_model(self.runner.model), metrics=context_window,
+            response_format=getattr(self.runner.client, "response_format", None))
         if history_window is None:
+            if hasattr(context.trace, "event"):
+                context.trace.event("context.limit", context_window=context_window)
             raise _RunComplete(RunResult(technical_status="limit_exceeded", process_status="error",
                              text="Model context exceeds configured size limit"))
         self.history_end, self.history_limited = history_window
         context.step()  # Общий предел шагов; это не требование NUM=1.
+        self.call_input = {"attempt": self.model_requests, "messages": len(self.messages),
+                           "history_limited": self.history_limited, "verification_retry": bool(self.verification_retries),
+                           "context_window": context_window,
+                           "prompt_sha256": sha256(self.messages[0]["content"].encode()).hexdigest(),
+                           "available_tools": [tool["function"]["name"] for tool in available_tools]}
+        request = {"model": self.runner.model, "messages": self.messages,
+                   "tools": available_tools, "temperature": self.runner.temperature}
+        self.synthetic_input = json_value(request) if getattr(context.trace, "free_text", False) else None
+        self.call_context = get_current()
+        self.call_started_ns = time_ns()
         started = perf_counter()
         try:
-            # После неподтверждённого финала разрешаем только исправить
-            # ответ. Дополнительные вызовы бизнес-инструментов запрещены.
-            response = self.runner.client.complete(model=self.runner.model, messages=self.messages,
-                tools=available_tools, temperature=self.runner.temperature)
+            response = self.runner.client.complete(**request)
+        except ReplayAbort:
+            raise
         except Exception as error:
             timed_out = isinstance(error, ModelTimeoutError)
-            self.runner._record_completion(context, {}, perf_counter() - started,
-                                           error_code="provider_timeout" if timed_out else "provider_error")
+            replay_marker = {"_restoka_replay": True} if getattr(error, "restoka_replay", False) else {}
+            provider_error = error if isinstance(error, ModelProviderError) else None
+            self._record_call(replay_marker, perf_counter() - started,
+                error_code=provider_error.code if provider_error else ("provider_timeout" if timed_out else "provider_error"),
+                provider_http_status=provider_error.http_status if provider_error else None)
             persisted_tools = {"dispatch_order", "request_approval", "send_review", "process_supplier_reply"}
             if not self.uncertain_effects and any(name in persisted_tools for name, _ in self.successful_tools):
                 snapshot = context.state.load()
@@ -573,7 +639,7 @@ class _EventRun:
                 _record_rejected_batch(context.trace, assistant.get("tool_calls"), "truncated_response")
                 raise ValueError("Truncated model response")
         except (KeyError, IndexError, TypeError, ValueError):
-            self.runner._record_completion(context, response, duration, error_code="invalid_response_envelope")
+            self._record_call(response, duration, error_code="invalid_response_envelope")
             if not self.envelope_retry_used and self.model_requests < self.runner.max_rounds:
                 self.envelope_retry_used = True
                 self.messages.append({"role": "user", "content":
@@ -583,9 +649,9 @@ class _EventRun:
             raise _RunComplete(RunResult(technical_status="error", process_status="error",
                              text="Invalid or truncated model response"))
         calls = assistant.get("tool_calls") or []
-        if calls and self.verification_retries:
+        if calls and self.verification_retries and not self.read_only_repair:
             _record_rejected_batch(context.trace, calls, "final_verification")
-            self.runner._record_completion(context, response, duration, error_code="unexpected_tool_call_during_verification")
+            self._record_call(response, duration, error_code="unexpected_tool_call_during_verification")
             raise _RunComplete(RunResult(technical_status="error", process_status="error",
                              text="Модель попыталась вызвать инструмент при исправлении ответа"))
         if calls:
@@ -595,10 +661,10 @@ class _EventRun:
                     raise ValueError("Duplicate tool call ID")
             except (ValidationError, ValueError):
                 _record_rejected_batch(context.trace, calls, "invalid_tool_call")
-                self.runner._record_completion(context, response, duration, error_code="invalid_tool_call")
+                self._record_call(response, duration, error_code="invalid_tool_call")
                 raise _RunComplete(RunResult(technical_status="error", process_status="error",
                                  text="Invalid model tool call envelope"))
-            self.runner._record_completion(context, response, duration)
+            self._record_call(response, duration)
             stored = ChatMessage(role="assistant", content=assistant.get("content"), tool_calls=parsed_calls)
             self.runner._record_history(context, stored)  # Сохраняем вызов до выполнения действий.
             self.messages.append(stored.to_api())
@@ -608,6 +674,53 @@ class _EventRun:
         self.last_duration = duration
         self.last_content = assistant.get("content")
         return "finalize"
+
+    def _record_call(self, response: dict[str, Any], duration: float, *,
+                     error_code=None, provider_http_status=None, verification_reason=None):
+        response = response if isinstance(response, dict) else {}
+        choices = response.get("choices") or []
+        choice = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
+        message = choice.get("message")
+        message = message if isinstance(message, dict) else {}
+        reason = choice.get("finish_reason")
+        if reason not in ("stop", "length", "max_tokens", "tool_calls", "content_filter", "function_call"):
+            reason = None
+        calls = message.get("tool_calls")
+        metrics = response.get("_restoka_metrics")
+        ttft = metrics.get("ttft_seconds") if isinstance(metrics, dict) else None
+        output = {"finish_reason": reason, "tool_calls": len(calls) if isinstance(calls, list) else 0,
+                  "has_text": isinstance(message.get("content"), str) and bool(message["content"])}
+        if provider_http_status is not None:
+            output["provider_http_status"] = provider_http_status
+        if verification_reason is not None:
+            output["verification_reason"] = verification_reason
+        if isinstance(choice.get("message"), dict) and not calls and reason not in ("tool_calls", "function_call"):
+            if response.get("_restoka_injected_final_fault") is True:
+                output["injected_final_fault"] = True
+            else:
+                content = message.get("content")
+                valid = False
+                if isinstance(content, str) and reason not in ("length", "max_tokens", "content_filter"):
+                    try:
+                        FinalDecision.model_validate_json(content)
+                        valid = True
+                    except ValidationError:
+                        pass
+                output["raw_final_schema_valid"] = valid
+        observation = {
+            "timestamps_ns": (self.call_started_ns, self.call_started_ns + int(duration * 1e9)),
+            "parent_context": self.call_context,
+            "input": self.call_input,
+            "output": output,
+            "ttft_seconds": ttft if isinstance(ttft, (int, float)) and 0 <= ttft <= duration else None,
+        }
+        if self.synthetic_input is not None:
+            observation["synthetic_io"] = {
+                "input": self.synthetic_input,
+                "output": {key: message[key] for key in ("role", "content", "tool_calls", "refusal")
+                           if key in message} if message else None,
+            }
+        self.runner._record_completion(self.context, response, duration, error_code=error_code, observation=observation)
 
     def _wakeup_order_allowed(self, name: str, args: Any) -> bool:
         today = self.context.now.astimezone(ZoneInfo(self.context.timezone)).date().isoformat()
@@ -641,6 +754,8 @@ class _EventRun:
         blocked_result = None
         review = self._delivery_review_candidate()
         for call in self.pending_calls:
+            called_gateway = False
+            blocked_stage = None
             try:
                 args = json.loads(call.function.arguments)
             except (TypeError, ValueError):
@@ -653,21 +768,28 @@ class _EventRun:
             operation_key = (name, str(args.get("submission_id") or args.get("operation_id") or "")
                              if isinstance(args, dict) else "")
             if blocked_result is not None:
-                _record_blocked_tool(context.trace, name, "failed_previous_tool")
+                blocked_stage = "failed_previous_tool"
+                _record_blocked_tool(context.trace, name, "failed_previous_tool",
+                                     tool_call_id=call.id)
                 tool_result = ToolResult(ok=False, error=ToolError(
                     code=ToolErrorCode.BUSINESS_RULE_VIOLATION,
                     message="Workflow stopped after a failed required operation",
                     operation_outcome="not_started"))
-            elif self.supplier_statement or self.table_comparison or not self.permissions.allows(
-                    name, args, self.staged_submission_ids) and not reviewing_delivery:
-                _record_blocked_tool(context.trace, name, "permission_denied", critical=may_have_written(name))
+            elif (self.supplier_statement or self.table_comparison
+                  or self.read_only_repair and not is_read_only(name)
+                  or not self.permissions.allows(name, args, self.staged_submission_ids) and not reviewing_delivery):
+                blocked_stage = "permission_denied"
+                _record_blocked_tool(context.trace, name, "permission_denied",
+                                     critical=may_have_written(name), tool_call_id=call.id)
                 tool_result = ToolResult(ok=False, error=ToolError(
                     code=ToolErrorCode.BUSINESS_RULE_VIOLATION,
                     message="This tool operation is not available in the current workflow state",
                     operation_outcome="not_started"))
             elif (self.scheduled_wakeup and name in {"prepare_draft", "create_order"}
                   and not self._wakeup_order_allowed(name, args)):
-                _record_blocked_tool(context.trace, name, "wakeup_scope_required", critical=True)
+                blocked_stage = "wakeup_scope_required"
+                _record_blocked_tool(context.trace, name, "wakeup_scope_required", critical=True,
+                                     tool_call_id=call.id)
                 tool_result = ToolResult(ok=False, error=ToolError(
                     code=ToolErrorCode.BUSINESS_RULE_VIOLATION,
                     message="Scheduled wakeup requires today's need_from and as_of on the draft, "
@@ -675,7 +797,9 @@ class _EventRun:
                     operation_outcome="not_started"))
             elif (name == "prepare_draft" and isinstance(args, dict)
                   and _needs_fresh_supplier_comparison(args, self.snapshot, self.successful_tools)):
-                _record_blocked_tool(context.trace, name, "supplier_comparison_required")
+                blocked_stage = "supplier_comparison_required"
+                _record_blocked_tool(context.trace, name, "supplier_comparison_required",
+                                     tool_call_id=call.id)
                 tool_result = ToolResult(ok=False, error=ToolError(
                     code=ToolErrorCode.MISSING_DATA,
                     message="Supplier terms changed. Run compare_suppliers for this material, "
@@ -684,7 +808,8 @@ class _EventRun:
             else:
                 if name == "send_review" and self.event["kind"] == "scheduled_review":
                     args = _scheduled_review_arguments(args, self.successful_tools)
-                tool_result = context.tools.call(name, args)
+                called_gateway = True
+                tool_result = context.tools.call(name, args, tool_call_id=call.id)
                 required_field = _REQUIRED_TOOL_FIELDS.get(name)
                 if tool_result.ok:
                     if required_field is not None:
@@ -711,8 +836,6 @@ class _EventRun:
                         submission_id = data.get("submission_id")
                         if isinstance(submission_id, str):
                             self.staged_submission_ids.add(submission_id)
-                    if name in ("get_inventory", "calc_material_need"):
-                        self.inventory_failures = 0
                 elif tool_result.error:
                     error = tool_result.error
                     self.tool_error_codes.add(error.code.value)
@@ -720,10 +843,11 @@ class _EventRun:
                         self.missing_tool_fields.add(required_field)
                     if error.operation_outcome == "unknown":
                         self.uncertain_effects.add(operation_key)
-                    if error.code in _UNAVAILABLE_CODES and (name == "get_inventory"
-                            or name == "calc_material_need" and self.inventory_failures):
-                        self.inventory_failures += 1
-                    blocked_result = _blocking_tool_result(name, error, self.inventory_failures)
+                    blocked_result = _blocking_tool_result(name, error)
+                    if (self.event["kind"] == "external_result" and name == "dispatch_order"
+                            and error.code == ToolErrorCode.EXTERNAL_SERVICE_ERROR
+                            and error.operation_outcome == "failed" and isinstance(args, dict)):
+                        blocked_result = _failed_external_order(self.event, context.state.load(), args.get("submission_id"))
                     if (name == "create_order" and error.code == ToolErrorCode.TIMEOUT
                             and self.uncertain_effects == {operation_key}):
                         recovered = _reconciled_local_submission(context.state.load(), args)
@@ -735,6 +859,10 @@ class _EventRun:
                                 text="Проверил запись в базе. Намерение оформить заказ сохранено. Отправка поставщику не выполнялась.",
                                 facts={**recovered, "reason": "order_creation_timeout"},
                                 metadata={"recovery": "reconciled_local_submission"})
+            if not called_gateway:
+                record_gateway_tool(name=name, tool_kind="blocked", arguments=args,
+                    tool_call_id=call.id, result=tool_result, executed=False,
+                    blocked_stage=blocked_stage, fault=None)
             content = _tool_message_result(tool_result, coverage=coverage)
             tool_msg = ChatMessage(role="tool", tool_call_id=call.id, content=content)
             self.runner._record_history(context, tool_msg)
@@ -748,7 +876,7 @@ class _EventRun:
         context = self.context
         response, duration = self.last_response, self.last_duration
         if self.uncertain_effects:
-            self.runner._record_completion(context, response, duration)
+            self._record_call(response, duration)
             text = ("Исход операции неизвестен. Требуется сверка по исходному "
                     "идентификатору; повторная отправка запрещена.")
             self.runner._record_history(context, ChatMessage(role="assistant", content=text))
@@ -758,7 +886,7 @@ class _EventRun:
 
         content = self.last_content
         if self.proposal_restriction:
-            self.runner._record_completion(context, response, duration)
+            self._record_call(response, duration)
             text = _PROPOSAL_RESTRICTION_TEXT[self.proposal_restriction]
             self.runner._record_history(context, ChatMessage(role="assistant", content=text))
             facts = {"reason": self.proposal_restriction}
@@ -776,7 +904,7 @@ class _EventRun:
             decision = None
         if decision is None:
             error_code = "missing_final_decision" if final_content is None else "invalid_final_json"
-            self.runner._record_completion(context, response, duration, error_code=error_code)
+            self._record_call(response, duration, error_code=error_code)
             if can_repair:
                 self.verification_retries += 1
                 _request_final_repair(self.messages, final_content, error_code, [])
@@ -798,7 +926,7 @@ class _EventRun:
                              text="Missing final decision")
         current_snapshot = context.state.load()
         if self.supplier_statement and not _unsafe_action_claim(decision.text, {}, [], current_snapshot):
-            self.runner._record_completion(context, response, duration)
+            self._record_call(response, duration)
             text = f"По сообщению поставщика: {decision.text}"
             self.runner._record_history(context, ChatMessage(role="assistant", content=text))
             return RunResult(action=decision.action, process_status=decision.process_status, text=text,
@@ -807,7 +935,7 @@ class _EventRun:
         facts = json_value(decision.facts)
         if self.table_comparison and decision.action == "act" and not _unsafe_action_claim(
                 decision.text, {}, [], current_snapshot):
-            self.runner._record_completion(context, response, duration)
+            self._record_call(response, duration)
             self.runner._record_history(context, ChatMessage(role="assistant", content=decision.text))
             return RunResult(action="act", process_status=decision.process_status, text=decision.text,
                              facts=self.table_comparison, metadata={"facts_source": "attached_offer_table"})
@@ -845,13 +973,23 @@ class _EventRun:
         unverified_amount = _unverified_text_amount(
             decision.text, facts, current_snapshot, self.successful_tools)
         if missing_action_evidence or unsupported_fields or unsafe_action or unverified_amount:
-            self.runner._record_completion(context, response, duration, error_code="ungrounded_final_claim")
             reason = ("no_successful_tool_calls" if missing_action_evidence else
                       "unverified_fact_fields" if unsupported_fields else
                       "unverified_action_claim" if unsafe_action else "unverified_text_amount")
+            self._record_call(response, duration, error_code="ungrounded_final_claim", verification_reason=reason)
             if can_repair:
                 self.verification_retries += 1
-                _request_final_repair(self.messages, final_content, reason, unsupported_fields)
+                self.read_only_repair = (missing_action_evidence and not self.tool_error_codes
+                                         and self.event["kind"] == "user_message"
+                                         and not (self.supplier_statement or self.table_comparison))
+                if self.read_only_repair:
+                    self.messages.append({"role": "user", "content": (
+                        "Предыдущий ответ не подтверждён инструментами. Проверь исходный запрос "
+                        "по доступным инструментам чтения и расчёта. Если они дают нужные данные, "
+                        "используй их для итогового JSON, иначе укажи, какие данные или действия "
+                        "требуются дальше. Изменения и отправки недоступны на этом шаге.")})
+                else:
+                    _request_final_repair(self.messages, final_content, reason, unsupported_fields)
                 return None
             update_result = _verified_effect_result(
                 self.event, current_snapshot, self.successful_tools, submission_facts, approval_reason)
@@ -879,7 +1017,7 @@ class _EventRun:
                              metadata={"verification_reason": reason, "proposed_action": decision.action,
                                        "unverified_fact_fields": unsupported_fields,
                                        "verification_retries": self.verification_retries})
-        self.runner._record_completion(context, response, duration)
+        self._record_call(response, duration)
         if self.event["kind"] in {"time_tick", "scheduled_review"}:
             receipt = _review_receipt_facts(self.successful_tools)
             if receipt:
@@ -905,19 +1043,37 @@ class _GraphState(TypedDict, total=False):
     result: RunResult
 
 
-def _ask_model(_state: _GraphState, runtime: Runtime[_EventRun]) -> Command[Literal["ask_model", "execute_tools", "finalize"]]:
-    return Command(goto=runtime.context.request_model())
+def _ask_model(_state: _GraphState, runtime: Runtime[_EventRun]) -> Command[Literal["ask_model", "execute_tools", "finalize", "__end__"]]:
+    event = runtime.context
+    with event.trace_phase("ask_model") as span:
+        try:
+            next_phase = event.request_model()
+        except _RunComplete as completed:
+            result = completed.result
+            span.update(status=result.technical_status, telemetry_output={
+                "action": result.action, "technical_status": result.technical_status})
+            return Command(update={"result": result}, goto=END)
+        span["telemetry_output"] = {"stage": next_phase}
+        return Command(goto=next_phase)
 
 
 def _execute_tools(_state: _GraphState, runtime: Runtime[_EventRun]) -> Command[Literal["ask_model", "__end__"]]:
-    result = runtime.context.execute_tools()
+    event = runtime.context
+    with event.trace_phase("execute_tools") as span:
+        span["telemetry_output"] = {"tool_calls": len(event.pending_calls)}
+        result = event.execute_tools()
     if result is not None:
         return Command(update={"result": result}, goto=END)
     return Command(goto="ask_model")
 
 
 def _finalize(_state: _GraphState, runtime: Runtime[_EventRun]) -> Command[Literal["ask_model", "__end__"]]:
-    result = runtime.context.finalize()
+    event = runtime.context
+    with event.trace_phase("finalize") as span:
+        result = event.finalize()
+        if result is not None:
+            span.update(status=result.technical_status, telemetry_output={
+                "action": result.action, "technical_status": result.technical_status})
     if result is not None:
         return Command(update={"result": result}, goto=END)
     return Command(goto="ask_model")

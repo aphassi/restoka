@@ -1,0 +1,321 @@
+{
+  "format_version": 1,
+  "run_id": "01bb5254594a4ac9928a2aab8dcfafb7",
+  "trace_id": "2091fe65447f42fe96376df949430253",
+  "spans": [
+    {
+      "run_id": "01bb5254594a4ac9928a2aab8dcfafb7",
+      "trace_id": "2091fe65447f42fe96376df949430253",
+      "span_id": "76f42cbff763434aa9e9409f1c4c8e6e",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T14:11:45.595458+00:00",
+      "arguments": {
+        "event_id": "msv007-e2",
+        "event_type": "supplier_reply",
+        "scenario_time": "2026-11-21T11:00:00+03:00",
+        "step_id": 1
+      },
+      "result": {
+        "event_id": "msv007-e2",
+        "event_type": "supplier_reply",
+        "scenario_time": "2026-11-21T11:00:00+03:00",
+        "step_id": 1
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T14:11:45.595555+00:00",
+      "duration_seconds": 0.00011447999986557988,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "01bb5254594a4ac9928a2aab8dcfafb7",
+      "trace_id": "2091fe65447f42fe96376df949430253",
+      "span_id": "e25c4ac0b7a34e87ab8d43d6e8f82041",
+      "parent_span_id": null,
+      "operation": "event_applied",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T14:11:45.604654+00:00",
+      "arguments": {
+        "duplicate": false,
+        "event_type": "supplier_reply"
+      },
+      "result": {
+        "duplicate": false,
+        "event_type": "supplier_reply"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T14:11:45.604700+00:00",
+      "duration_seconds": 7.127599928935524e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "01bb5254594a4ac9928a2aab8dcfafb7",
+      "trace_id": "2091fe65447f42fe96376df949430253",
+      "span_id": "888935cc6f3b456aa63fb2800e05e859",
+      "parent_span_id": "a084f52a29dd40d9b64959ac4677c6d2",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-21T14:11:45.604913+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-msv007",
+            "id": "of-msv007-a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "крем для рук",
+            "quantity": "30.000",
+            "unit_price_rub": "330.00",
+            "delivery_fee_rub": "200.00",
+            "delivery_date": "2026-11-30",
+            "confirmed": false,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-msv007",
+            "id": "of-msv007-b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "крем для рук",
+            "quantity": "30.000",
+            "unit_price_rub": "590.00",
+            "delivery_fee_rub": "200.00",
+            "delivery_date": "2026-11-29",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-21T14:11:45.609067+00:00",
+      "duration_seconds": 0.004169969000031415,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "01bb5254594a4ac9928a2aab8dcfafb7",
+      "trace_id": "2091fe65447f42fe96376df949430253",
+      "span_id": "5878dc2faae649eb859010a62fa202ed",
+      "parent_span_id": "a084f52a29dd40d9b64959ac4677c6d2",
+      "operation": "get_supplier_reply",
+      "kind": "tool",
+      "started_at": "2026-11-21T14:11:45.609273+00:00",
+      "arguments": {
+        "supplier_id": "s1",
+        "message_id": "msg-msv007-2"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-msv007",
+          "supplier_id": "s1",
+          "offer_id": "of-msv007-a",
+          "message_id": "msg-msv007-2",
+          "revision": 1,
+          "text": "[redacted sha256:f8907726224bc8cb429810cacd11d3ccd4c35d7752d45b2e245f3ab2c3c86e66]"
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "message_id": "msg-msv007-2"
+      },
+      "ended_at": "2026-11-21T14:11:45.612630+00:00",
+      "duration_seconds": 0.003386438000234193,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "01bb5254594a4ac9928a2aab8dcfafb7",
+      "trace_id": "2091fe65447f42fe96376df949430253",
+      "span_id": "dce8cdca6fdd4240891e8592ecadd7d5",
+      "parent_span_id": "a084f52a29dd40d9b64959ac4677c6d2",
+      "operation": "process_supplier_reply",
+      "kind": "tool",
+      "started_at": "2026-11-21T14:11:45.612978+00:00",
+      "arguments": {
+        "supplier_id": "s1",
+        "message_id": "msg-msv007-2",
+        "expected": {
+          "id": "of-msv007-a",
+          "supplier_id": "s1",
+          "material": "крем для рук",
+          "quantity": "30.000",
+          "unit_price_rub": "330.00",
+          "delivery_fee_rub": "200.00",
+          "delivery_date": "2026-11-30",
+          "confirmed": false,
+          "confirmed_quantity": null
+        },
+        "changes": {
+          "unit_price_rub": "360",
+          "delivery_fee_rub": "200",
+          "delivery_date": "2026-11-30",
+          "confirmed": true
+        }
+      },
+      "result": {
+        "ok": false,
+        "data": null,
+        "error": {
+          "code": "business_rule_violation",
+          "message": "[redacted sha256:ceca525a50e40f14a69f252db62e01e80e640943f15184b212c5e9eb4118262c]",
+          "operation_id": null,
+          "idempotency_key": null,
+          "operation_outcome": "not_started"
+        }
+      },
+      "error_code": "business_rule_violation",
+      "status": "error",
+      "tool_kind": "local_write",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "message_id": "msg-msv007-2"
+      },
+      "ended_at": "2026-11-21T14:11:45.634019+00:00",
+      "duration_seconds": 0.021068488000310026,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "01bb5254594a4ac9928a2aab8dcfafb7",
+      "trace_id": "2091fe65447f42fe96376df949430253",
+      "span_id": "74250e101ce543a9a146dacb2e6b1e35",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T14:11:45.634304+00:00",
+      "arguments": {
+        "action": "escalate",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "escalate",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T14:11:45.634323+00:00",
+      "duration_seconds": 3.6313999771664385e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "01bb5254594a4ac9928a2aab8dcfafb7",
+      "trace_id": "2091fe65447f42fe96376df949430253",
+      "span_id": "a084f52a29dd40d9b64959ac4677c6d2",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-21T14:11:45.595769+00:00",
+      "arguments": null,
+      "result": {
+        "action": "escalate",
+        "text": "[redacted sha256:776b6cf549c995b480e96d68b47ba0ec90716fb5ff48562ac3b7bff8fb678058]",
+        "facts": {
+          "error": {
+            "code": "business_rule_violation",
+            "message": "[redacted sha256:776b6cf549c995b480e96d68b47ba0ec90716fb5ff48562ac3b7bff8fb678058]",
+            "operation_id": null,
+            "idempotency_key": null,
+            "operation_outcome": "not_started"
+          }
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-21T14:11:45.634422+00:00",
+      "duration_seconds": 0.03866848400048184,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "01bb5254594a4ac9928a2aab8dcfafb7",
+      "trace_id": "2091fe65447f42fe96376df949430253",
+      "span_id": "3e4ef41638df4c888921db8c37d8b5d0",
+      "parent_span_id": null,
+      "operation": "event_processed",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T14:11:45.644626+00:00",
+      "arguments": {
+        "replayed": false
+      },
+      "result": {
+        "replayed": false
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T14:11:45.644652+00:00",
+      "duration_seconds": 4.7401999836438335e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    },
+    {
+      "run_id": "01bb5254594a4ac9928a2aab8dcfafb7",
+      "trace_id": "2091fe65447f42fe96376df949430253",
+      "span_id": "2bed891a06f64703b0e4555c9ccb6d5d",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-21T14:11:45.644784+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-21T14:11:45.644797+00:00",
+      "duration_seconds": 1.9824999981210567e-05,
+      "scenario_id": "MS-V-007",
+      "event_id": "msv007-e2",
+      "process_id": "proc-msv007",
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "MS-V-007",
+  "event_id": "msv007-e2",
+  "process_id": "proc-msv007",
+  "conversation_id": null
+}
