@@ -1,12 +1,12 @@
 # Restoka в Streamlit Community Cloud
 
-Демоверсия запускается из `web/app.py`. Достаточно зависимостей из [web/requirements.txt](requirements.txt). Cloud выбирает этот файл рядом с точкой входа, поэтому корневой `uv.lock` остаётся доступен для локальной разработки с бэкендом и dashboard КТ-4. [Правила выбора зависимостей](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies)
+Демоверсия запускается из `web/app.py`. Достаточно зависимостей из [web/requirements.txt](../../web/requirements.txt). Cloud выбирает этот файл рядом с точкой входа, поэтому корневой `uv.lock` остаётся доступен для локальной разработки с бэкендом и dashboard КТ-4. [Правила выбора зависимостей](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies)
 
 ## Развёртывание
 
 1. Проверьте, что в ветке `main` на GitHub есть весь каталог `web/`, включая `web/.streamlit/config.toml`, шрифт и SVG из `web/assets/`.
 2. Откройте [Streamlit Community Cloud](https://share.streamlit.io/) и выберите **Create app → Yup, I have an app**.
-3. Укажите **Repository** — `aphassi/restoka_draft`, **Branch** — `main`, **Main file path** — `web/app.py`.
+3. Укажите **Repository** — `aphassi/restoka`, **Branch** — `main`, **Main file path** — `web/app.py`.
 4. В **Advanced settings** выберите **Python 3.13** и оставьте **Secrets** пустым. Поле **App URL** можно оставить пустым: сервис назначит адрес после развёртывания. [Документация по развёртыванию](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
 5. После запуска откройте приложение, проверьте тему Burgundy Christmas, отправьте демонстрационное сообщение и переключитесь между четырьмя страницами. Если приложение должно быть доступно только команде, выберите **Only specific people can view this app** в настройках **Sharing** и пригласите участниц. Для приватного приложения одной ссылки недостаточно. [Настройка доступа](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app)
 
@@ -95,14 +95,14 @@ uv run --locked --extra dashboard --no-sync python -m tests.approval_sandbox
 
 #### Подключение DeepSeek
 
-1. Подготовьте закреплённый токенизатор и параметры провайдера по [инструкции модели](../llm/README.md#запуск-одного-сценария).
+1. Подготовьте закреплённый токенизатор и параметры провайдера по [инструкции модели](../../llm/README.md#запуск-одного-сценария).
 2. Передайте серверу `RESTOKA_LLM_API_KEY`, `RESTOKA_LLM_MODEL`, `RESTOKA_LLM_MODEL_VERSION` и при необходимости `RESTOKA_LLM_ENDPOINT`. Таймауты и лимит токенов настраиваются там же.
-3. Уберите `RESTOKA_WEB_SNAPSHOT_AT` и запустите локальный backend с `RESTOKA_WEB_MODEL_MODE=deepseek` и `RESTOKA_MAIL_MODE=simulated`. Клиент создаётся через `ChatCompletionsClient.from_env()`. Для режима SMTP подготовьте отдельную чистую базу. [Единая инструкция запуска](../LIVE_SETUP.md)
+3. Уберите `RESTOKA_WEB_SNAPSHOT_AT` и запустите локальный backend с `RESTOKA_WEB_MODEL_MODE=deepseek` и `RESTOKA_MAIL_MODE=simulated`. Клиент создаётся через `ChatCompletionsClient.from_env()`. Для режима SMTP подготовьте отдельную чистую базу. [Единая инструкция запуска](../live-setup.md)
 
 ## Синтетический backend в Community Cloud
 
 Для отдельного приватного стенда с локальной PostgreSQL, TLS и ngrok
-используйте [инструкцию подключения](CLOUD_POSTGRES.md).
+используйте [инструкцию подключения](cloud-postgres.md).
 
 ## Диагностика задержек
 
@@ -125,4 +125,4 @@ Streamlit Secrets и перезапустите приложение. Локал
 ## Синтетический backend на Neon Oregon
 
 Для Streamlit Community Cloud с управляемой PostgreSQL используйте
-[инструкцию для Neon](NEON.md).
+[инструкцию для Neon](neon.md).

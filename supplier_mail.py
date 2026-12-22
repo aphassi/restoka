@@ -1,4 +1,4 @@
-"""Explicit, single-organization supplier mail CLI. See MAIL.md."""
+"""Explicit, single-organization supplier mail CLI. See docs/mail.md."""
 import argparse
 import imaplib
 import json

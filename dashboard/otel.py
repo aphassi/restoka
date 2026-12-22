@@ -61,7 +61,7 @@ def render(cards, plot, fmt, usd):
         else:
             files = exports()
             if not files:
-                st.info("Загрузите otel.jsonl или запустите evaluation.run_kt4. Инструкции — в SETUP.md.")
+                st.info("Загрузите otel.jsonl или запустите evaluation.run_kt4. Инструкции — в docs/setup.md.")
                 return
             path = st.sidebar.selectbox("Экспорт", files, format_func=str)
             st.sidebar.button("Перечитать экспорт")

@@ -55,7 +55,7 @@ RESTOKA_WEB_DATABASE_URL="$(<"$HOME/.local/share/restoka-neon/neon_01/scheduler-
 ```
 
 Веб и scheduler используют одну БД и разные логины. Настройки прежних стендов
-остаются доступны по [инструкции для локальной PostgreSQL и ngrok](CLOUD_POSTGRES.md).
+остаются доступны по [инструкции для локальной PostgreSQL и ngrok](cloud-postgres.md).
 Чтобы вернуться к ним, уберите `RESTOKA_POSTGRES_PROVIDER=neon` и восстановите
 настройки нужного режима.
 

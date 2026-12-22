@@ -75,7 +75,7 @@ scripts/cloud-postgres.sh certificate NGROK_HOST
 ## 3. Streamlit
 
 Выберите Python 3.12 и entrypoint `web/app.py`. В приватном приложении
-заполните App settings → Secrets по [шаблону](secrets.example.toml). Вставьте
+заполните App settings → Secrets по [шаблону](../../web/secrets.example.toml). Вставьте
 реальные PEM целиком, включая строки BEGIN/END, и замените хост, порт и пароль
 в URL. Настройки первого запуска — `backend + stub + simulated`, Langfuse
 отключён. `RESTOKA_WEB_FETCH_TOKENIZER=1` разрешает скачать публичный словарь
@@ -88,7 +88,7 @@ LLM API. В Cloud не требуется устанавливать Docker, Exc
 не нужен после публикации текущих изменений кода. `deepseek + simulated`
 включается переменными модели и ключом. Для `smtp` требуется другой чистый
 стенд, отдельные реквизиты и предварительная проверка провайдера по
-[MAIL.md](../MAIL.md). Уже начатый симулированный стенд режим не меняет.
+[MAIL.md](../mail.md). Уже начатый симулированный стенд режим не меняет.
 Установите одинаковый режим внешнего канала в облаке и локальном процессе.
 Для отдельного стенда задайте `RESTOKA_CLOUD_PG_NAME=smtp_01`, новый
 `RESTOKA_CLOUD_PG_STATE` и свободный `RESTOKA_CLOUD_PG_PORT` перед `init`.
