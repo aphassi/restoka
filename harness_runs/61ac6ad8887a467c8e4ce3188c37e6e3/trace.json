@@ -1,0 +1,332 @@
+{
+  "format_version": 1,
+  "run_id": "61ac6ad8887a467c8e4ce3188c37e6e3",
+  "trace_id": "61ac6ad8887a467c8e4ce3188c37e6e3",
+  "spans": [
+    {
+      "run_id": "61ac6ad8887a467c8e4ce3188c37e6e3",
+      "trace_id": "61ac6ad8887a467c8e4ce3188c37e6e3",
+      "span_id": "71e8758e61a642ae840cd88a41218a50",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:17.607109+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:17.607188+00:00",
+      "duration_seconds": 0.00010695200035115704,
+      "scenario_id": "R-051",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "61ac6ad8887a467c8e4ce3188c37e6e3",
+      "trace_id": "61ac6ad8887a467c8e4ce3188c37e6e3",
+      "span_id": "69f6115c296a4113bb79538c21e3f68b",
+      "parent_span_id": "eaaba72cdb4643a182c4002d51ee8d1b",
+      "operation": "get_inventory",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:17.607788+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-2",
+            "material": "крем",
+            "quantity": "3.000",
+            "as_of": "2026-11-01"
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-22T15:20:17.613513+00:00",
+      "duration_seconds": 0.005746843002270907,
+      "scenario_id": "R-051",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "61ac6ad8887a467c8e4ce3188c37e6e3",
+      "trace_id": "61ac6ad8887a467c8e4ce3188c37e6e3",
+      "span_id": "bef86ba6a67f43e99608cfb0abfe9a5c",
+      "parent_span_id": "eaaba72cdb4643a182c4002d51ee8d1b",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:17.613775+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-2",
+            "id": "of51a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "крем",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-2",
+            "id": "of51b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "крем",
+            "quantity": "30.000",
+            "unit_price_rub": "470.00",
+            "delivery_fee_rub": "600.00",
+            "delivery_date": "2026-11-09",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-22T15:20:17.619722+00:00",
+      "duration_seconds": 0.00598202599940123,
+      "scenario_id": "R-051",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "61ac6ad8887a467c8e4ce3188c37e6e3",
+      "trace_id": "61ac6ad8887a467c8e4ce3188c37e6e3",
+      "span_id": "f49d792efe8c45d4aa5d64e91160f959",
+      "parent_span_id": "eaaba72cdb4643a182c4002d51ee8d1b",
+      "operation": "calc_material_need",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:17.620123+00:00",
+      "arguments": {
+        "material": "крем",
+        "date_from": "2026-11-01",
+        "date_to": "2026-11-10",
+        "as_of": "2026-11-01"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-2",
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-10",
+          "as_of": "2026-11-01",
+          "orders_to_review": [],
+          "materials": [
+            {
+              "material": "крем",
+              "required_quantity": "10.000",
+              "prior_required_quantity": "0",
+              "inventory": {
+                "organization_id": "org-2",
+                "material": "крем",
+                "quantity": "3.000",
+                "as_of": "2026-11-01"
+              },
+              "incoming_quantity": "0",
+              "incoming_orders": [],
+              "deficit": "7.000",
+              "first_shortage_date": "2026-11-10",
+              "consumption": [
+                {
+                  "appointment_id": "a51",
+                  "rule_id": 1,
+                  "service": "услуга по расписанию",
+                  "date": "2026-11-10",
+                  "count": 10,
+                  "units_per_appointment": "1.000",
+                  "quantity": "10.000"
+                }
+              ],
+              "timeline": [
+                {
+                  "date": "2026-11-10",
+                  "cumulative_need": "10.000",
+                  "cumulative_incoming": "0",
+                  "shortage": "7.000"
+                }
+              ],
+              "orders_to_review": []
+            }
+          ],
+          "excluded_appointment_ids": [],
+          "requires_order_review": false
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "compute",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T15:20:17.642310+00:00",
+      "duration_seconds": 0.022226424000109546,
+      "scenario_id": "R-051",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "61ac6ad8887a467c8e4ce3188c37e6e3",
+      "trace_id": "61ac6ad8887a467c8e4ce3188c37e6e3",
+      "span_id": "3ef79e95ac994ea19bbcea5f63e9d998",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:17.642867+00:00",
+      "arguments": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:17.642900+00:00",
+      "duration_seconds": 6.012400262989104e-05,
+      "scenario_id": "R-051",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "61ac6ad8887a467c8e4ce3188c37e6e3",
+      "trace_id": "61ac6ad8887a467c8e4ce3188c37e6e3",
+      "span_id": "eaaba72cdb4643a182c4002d51ee8d1b",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-22T15:20:17.607401+00:00",
+      "arguments": null,
+      "result": {
+        "action": "act",
+        "text": "[redacted sha256:a88f2f2b9c3e646a197fe0c975a597c2bdff1d26b8731bed3dbc823078387941]",
+        "facts": {
+          "material_need": {
+            "organization_id": "org-2",
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-10",
+            "as_of": "2026-11-01",
+            "orders_to_review": [],
+            "materials": [
+              {
+                "material": "крем",
+                "required_quantity": "10.000",
+                "prior_required_quantity": "0",
+                "inventory": {
+                  "organization_id": "org-2",
+                  "material": "крем",
+                  "quantity": "3.000",
+                  "as_of": "2026-11-01"
+                },
+                "incoming_quantity": "0",
+                "incoming_orders": [],
+                "deficit": "7.000",
+                "first_shortage_date": "2026-11-10",
+                "consumption": [
+                  {
+                    "appointment_id": "a51",
+                    "rule_id": 1,
+                    "service": "услуга по расписанию",
+                    "date": "2026-11-10",
+                    "count": 10,
+                    "units_per_appointment": "1.000",
+                    "quantity": "10.000"
+                  }
+                ],
+                "timeline": [
+                  {
+                    "date": "2026-11-10",
+                    "cumulative_need": "10.000",
+                    "cumulative_incoming": "0",
+                    "shortage": "7.000"
+                  }
+                ],
+                "orders_to_review": []
+              }
+            ],
+            "excluded_appointment_ids": [],
+            "requires_order_review": false
+          },
+          "material": "крем",
+          "required_quantity": "10.000",
+          "deficit": "7.000",
+          "first_shortage_date": "2026-11-10"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-22T15:20:17.643131+00:00",
+      "duration_seconds": 0.03574221500457497,
+      "scenario_id": "R-051",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "61ac6ad8887a467c8e4ce3188c37e6e3",
+      "trace_id": "61ac6ad8887a467c8e4ce3188c37e6e3",
+      "span_id": "9c0f9d40094b4eb58d36fa74ea9e4da8",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:17.659564+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:17.659620+00:00",
+      "duration_seconds": 8.418999641435221e-05,
+      "scenario_id": "R-051",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-051",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

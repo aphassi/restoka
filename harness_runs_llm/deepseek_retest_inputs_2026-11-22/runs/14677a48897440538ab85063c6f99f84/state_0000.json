@@ -1,0 +1,253 @@
+{
+  "organizations": {
+    "count": 1,
+    "rows": [
+      {
+        "id": "org-1",
+        "timezone": "Europe/Moscow"
+      }
+    ]
+  },
+  "appointments": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-1",
+        "id": "a120",
+        "date": "2026-11-10",
+        "service": "услуга по расписанию",
+        "count": 7,
+        "external_id": null,
+        "starts_at": null,
+        "status": null,
+        "source_updated_at": null
+      }
+    ]
+  },
+  "business_events": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-1",
+        "id": "approval_requested:706830486a57e958cbc72e02a3d9e191e7a74a3908f66d1152f79399170dddba",
+        "type": "approval_requested",
+        "date": "2026-11-01",
+        "details": {
+          "terms": {
+            "order": {
+              "id": "627ac905-f8c7-4112-8bb5-50ac3512a0bb",
+              "supplier_id": "s1",
+              "material": "шампунь",
+              "quantity": "5.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "2800.00",
+              "eta": "2026-11-07",
+              "status": null,
+              "operation_id": "op-draft-shampoo-20261101-01",
+              "idempotency_key": "idem-draft-shampoo-20261101-01"
+            },
+            "offer": {
+              "id": "of120a",
+              "supplier_id": "s1",
+              "material": "шампунь",
+              "quantity": "30.000",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "300.00",
+              "delivery_date": "2026-11-07",
+              "confirmed": true,
+              "confirmed_quantity": null
+            }
+          },
+          "order_id": "627ac905-f8c7-4112-8bb5-50ac3512a0bb",
+          "approval_id": "req-approval-shampoo-20261101-01",
+          "state": "pending",
+          "reason": "[redacted sha256:543f32f9bcf3fe1b0e96a7792fd8715de097efa973947b9a49cfd69f72f1bc89]",
+          "order": {
+            "id": "627ac905-f8c7-4112-8bb5-50ac3512a0bb",
+            "supplier_id": "s1",
+            "material": "шампунь",
+            "quantity": "5.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "2800.00",
+            "eta": "2026-11-07",
+            "status": "pending_approval",
+            "operation_id": "op-draft-shampoo-20261101-01",
+            "idempotency_key": "idem-draft-shampoo-20261101-01"
+          },
+          "occurred_at": "2026-11-01T09:00:00+03:00"
+        }
+      },
+      {
+        "organization_id": "org-1",
+        "id": "order_draft_prepared:a119a2a2a080bcebbefeee696deb88b1895bb8d3c4c2cae578042ee943200baf",
+        "type": "order_draft_prepared",
+        "date": "2026-11-01",
+        "details": {
+          "request": {
+            "offer_id": "of120a",
+            "material": "шампунь",
+            "quantity": "5.000",
+            "as_of": "2026-11-01",
+            "required_by": "2026-11-10",
+            "need_from": "2026-11-01",
+            "operation_id": "op-draft-shampoo-20261101-01",
+            "idempotency_key": "idem-draft-shampoo-20261101-01"
+          },
+          "result": {
+            "id": "627ac905-f8c7-4112-8bb5-50ac3512a0bb",
+            "supplier_id": "s1",
+            "material": "шампунь",
+            "quantity": "5.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "2800.00",
+            "eta": "2026-11-07",
+            "status": "draft",
+            "operation_id": "op-draft-shampoo-20261101-01",
+            "idempotency_key": "idem-draft-shampoo-20261101-01"
+          },
+          "offer": {
+            "id": "of120a",
+            "supplier_id": "s1",
+            "material": "шампунь",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          "occurred_at": "2026-11-01T09:00:00+03:00"
+        }
+      }
+    ]
+  },
+  "consumption_rules": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-1",
+        "id": 1,
+        "material": "шампунь",
+        "service": null,
+        "units_per_appointment": "1.000"
+      }
+    ]
+  },
+  "conversations": {
+    "count": 0,
+    "rows": []
+  },
+  "inventory": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-1",
+        "material": "шампунь",
+        "quantity": "2.000",
+        "as_of": "2026-11-01"
+      }
+    ]
+  },
+  "organization_policies": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-1",
+        "auto_order_limit_rub": "20000.00",
+        "monthly_budget_remaining_rub": "30000.00",
+        "approval_required_for_new_supplier": true,
+        "automatic_ordering_enabled": false,
+        "mandatory_human_approval": true
+      }
+    ]
+  },
+  "suppliers": {
+    "count": 3,
+    "rows": [
+      {
+        "organization_id": "org-1",
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "organization_id": "org-1",
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "organization_id": "org-1",
+        "id": "s3",
+        "approved": false
+      }
+    ]
+  },
+  "messages": {
+    "count": 0,
+    "rows": []
+  },
+  "purchase_orders": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-1",
+        "id": "627ac905-f8c7-4112-8bb5-50ac3512a0bb",
+        "operation_id": "op-draft-shampoo-20261101-01",
+        "status": "pending_approval",
+        "supplier_id": "s1",
+        "material": "шампунь",
+        "quantity": "5.000",
+        "total_rub": "2800.00",
+        "idempotency_key": "idem-draft-shampoo-20261101-01",
+        "eta": "2026-11-07"
+      }
+    ]
+  },
+  "supplier_offers": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-1",
+        "id": "of120a",
+        "supplier_id": "s1",
+        "material": "шампунь",
+        "quantity": "30.000",
+        "unit_price_rub": "500.00",
+        "delivery_date": "2026-11-07",
+        "delivery_fee_rub": "300.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      },
+      {
+        "organization_id": "org-1",
+        "id": "of120b",
+        "supplier_id": "s2",
+        "material": "шампунь",
+        "quantity": "30.000",
+        "unit_price_rub": "470.00",
+        "delivery_date": "2026-11-09",
+        "delivery_fee_rub": "600.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      }
+    ]
+  },
+  "approval_requests": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-1",
+        "id": "req-approval-shampoo-20261101-01",
+        "order_id": "627ac905-f8c7-4112-8bb5-50ac3512a0bb",
+        "reason": "[redacted sha256:543f32f9bcf3fe1b0e96a7792fd8715de097efa973947b9a49cfd69f72f1bc89]",
+        "status": "pending",
+        "decision": null,
+        "decided_by": "[redacted]",
+        "created_at": "2026-11-01T06:00:00+00:00",
+        "decided_at": null
+      }
+    ]
+  }
+}

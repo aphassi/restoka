@@ -1,0 +1,95 @@
+{
+  "run_id": "1d8b206153574b71af81159001696900",
+  "scenario_id": "R-145",
+  "fixture_sha256": "fb1404041d31428a7700f464cfc2384e3f9cf1c9233e6a5a69bce047bd5669e1",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:2a10a1cd560e75509b242446b949c430f41b32b380d2ebedcef275fe96b2d165]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "1d8b206153574b71af81159001696900",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/1d8b206153574b71af81159001696900/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Разобрал предложение s1 (оффер of145a) по гелю.\n\nУсловия поставщика s1:\n• Материал: гель\n• Количество: 30 шт.\n• Цена: 500 ₽/шт.\n• Стоимость товара: 15 000 ₽\n• Доставка: 300 ₽\n• Итого: 15 300 ₽\n• Дата поставки: 7 ноября 2026\n• Наличие подтверждено поставщиком (подтверждённый объём — 30 шт.)\n• Поставщик аккредитован (supplier_approved = true)\n\nПроверки по политике организации:\n• Лимит автоматического заказа: 20 000 ₽ — сумма 15 300 ₽ в пределах лимита.\n• Остаток месячного бюджета: 30 000 ₽ — сумма проходит.\n• Обязательное согласование руководителя не требуется, отдельное согласование для этого оффера не нужно.\n• Автоматическое оформление заказов отключено (automatic_ordering_enabled = false), поэтому автоматической закупки не будет — требуется отдельное решение о заказе.\n\nПо сравнению предложений: рекомендованным для геля в количестве 30 шт. является of145a от s1. Другой оффер (of145b, s2) при проверке оказался непригоден по сроку поставки.\n\nОбратите внимание: срок «к 7 ноября» я взял из даты поставки самого предложения — вы не указывали требуемую дату. Если срок другой, скажите, и я пересчитаю сравнение. Заказ, черновик или согласование я не создавал — это был только разбор условий.",
+        "facts": {
+          "material": "гель",
+          "offer_id": "of145a",
+          "supplier_id": "s1",
+          "quantity": "30.000",
+          "unit_price_rub": "500.00",
+          "delivery_fee_rub": "300.00",
+          "total_rub": "15300.00",
+          "delivery_date": "2026-11-07",
+          "confirmed": true,
+          "confirmed_available": "30.000",
+          "supplier_approved": true,
+          "suitability": "eligible",
+          "approval_required": false,
+          "auto_order_limit_rub": "20000.00",
+          "monthly_budget_remaining_rub": "30000.00",
+          "automatic_ordering_enabled": false,
+          "recommended_offer_id": "of145a",
+          "chosen_supplier": "s1"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 15.009926291997544,
+      "tool_responses": {
+        "llm_structured_output": {
+          "raw": "{invalid JSON",
+          "validation_error": "json_syntax"
+        }
+      },
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

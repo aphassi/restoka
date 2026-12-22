@@ -1,0 +1,528 @@
+{
+  "format_version": 1,
+  "run_id": "19dbe6a397824ab0b79015c0d528f7e0",
+  "trace_id": "19dbe6a397824ab0b79015c0d528f7e0",
+  "spans": [
+    {
+      "run_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "trace_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "span_id": "9f55dbcc573c4da5a46766bf84a2197a",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:30.030707+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:30.030782+00:00",
+      "duration_seconds": 0.00010125600238097832,
+      "scenario_id": "R-112",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "trace_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "span_id": "6fe7438dff00427d8b4bb70231f95604",
+      "parent_span_id": "18de32cd1a744ba498ed027c67099237",
+      "operation": "get_inventory",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:30.031297+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-3",
+            "material": "пилки",
+            "quantity": "1.000",
+            "as_of": "2026-11-01"
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-22T15:20:30.036220+00:00",
+      "duration_seconds": 0.004944967004121281,
+      "scenario_id": "R-112",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "trace_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "span_id": "b75a638a598e4df4be0c4ebb69933583",
+      "parent_span_id": "18de32cd1a744ba498ed027c67099237",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:30.036446+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-3",
+            "id": "of112a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "пилки",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-3",
+            "id": "of112b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "пилки",
+            "quantity": "30.000",
+            "unit_price_rub": "470.00",
+            "delivery_fee_rub": "600.00",
+            "delivery_date": "2026-11-09",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-22T15:20:30.045120+00:00",
+      "duration_seconds": 0.008707001004950143,
+      "scenario_id": "R-112",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "trace_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "span_id": "3b07398fcbdb465e87eec99120d96213",
+      "parent_span_id": "18de32cd1a744ba498ed027c67099237",
+      "operation": "calc_material_need",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:30.045482+00:00",
+      "arguments": {
+        "material": "пилки",
+        "date_from": "2026-11-01",
+        "date_to": "2026-11-15",
+        "as_of": "2026-11-01"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-3",
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-15",
+          "as_of": "2026-11-01",
+          "orders_to_review": [],
+          "materials": [
+            {
+              "material": "пилки",
+              "required_quantity": "11.000",
+              "prior_required_quantity": "0",
+              "inventory": {
+                "organization_id": "org-3",
+                "material": "пилки",
+                "quantity": "1.000",
+                "as_of": "2026-11-01"
+              },
+              "incoming_quantity": "0",
+              "incoming_orders": [],
+              "deficit": "10.000",
+              "first_shortage_date": "2026-11-10",
+              "consumption": [
+                {
+                  "appointment_id": "a112",
+                  "rule_id": 1,
+                  "service": "услуга по расписанию",
+                  "date": "2026-11-10",
+                  "count": 11,
+                  "units_per_appointment": "1.000",
+                  "quantity": "11.000"
+                }
+              ],
+              "timeline": [
+                {
+                  "date": "2026-11-10",
+                  "cumulative_need": "11.000",
+                  "cumulative_incoming": "0",
+                  "shortage": "10.000"
+                }
+              ],
+              "orders_to_review": []
+            }
+          ],
+          "excluded_appointment_ids": [],
+          "requires_order_review": false
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "compute",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T15:20:30.059302+00:00",
+      "duration_seconds": 0.013907376000133809,
+      "scenario_id": "R-112",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "trace_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "span_id": "735de30555e34243ba5e8f86f1c8e2e4",
+      "parent_span_id": "18de32cd1a744ba498ed027c67099237",
+      "operation": "compare_suppliers",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:30.059725+00:00",
+      "arguments": {
+        "material": "пилки",
+        "quantity": "10.000",
+        "as_of": "2026-11-01",
+        "required_by": "2026-11-15"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-3",
+          "material": "пилки",
+          "quantity": "10.000",
+          "as_of": "2026-11-01",
+          "required_by": "2026-11-15",
+          "policy": {
+            "organization_id": "org-3",
+            "auto_order_limit_rub": "20000.00",
+            "monthly_budget_remaining_rub": "30000.00",
+            "approval_required_for_new_supplier": true,
+            "automatic_ordering_enabled": false,
+            "mandatory_human_approval": false
+          },
+          "offers": [
+            {
+              "offer": {
+                "organization_id": "org-3",
+                "id": "of112a",
+                "supplier_id": "s1",
+                "supplier_approved": true,
+                "material": "пилки",
+                "quantity": "30.000",
+                "unit_price_rub": "500.00",
+                "delivery_fee_rub": "300.00",
+                "delivery_date": "2026-11-07",
+                "confirmed": true,
+                "confirmed_quantity": null
+              },
+              "confirmed_available": "30.000",
+              "total_rub": "5300.00000",
+              "suitability": "eligible",
+              "reasons": [],
+              "approval_required": false,
+              "approval_reasons": [],
+              "missing_policy_fields": [],
+              "commercial_suitability": "eligible",
+              "automatic_ordering_check": "blocked",
+              "automatic_ordering_reasons": [
+                "automatic_ordering_disabled"
+              ]
+            },
+            {
+              "offer": {
+                "organization_id": "org-3",
+                "id": "of112b",
+                "supplier_id": "s2",
+                "supplier_approved": true,
+                "material": "пилки",
+                "quantity": "30.000",
+                "unit_price_rub": "470.00",
+                "delivery_fee_rub": "600.00",
+                "delivery_date": "2026-11-09",
+                "confirmed": true,
+                "confirmed_quantity": null
+              },
+              "confirmed_available": "30.000",
+              "total_rub": "5300.00000",
+              "suitability": "eligible",
+              "reasons": [],
+              "approval_required": false,
+              "approval_reasons": [],
+              "missing_policy_fields": [],
+              "commercial_suitability": "eligible",
+              "automatic_ordering_check": "blocked",
+              "automatic_ordering_reasons": [
+                "automatic_ordering_disabled"
+              ]
+            }
+          ],
+          "outcome": "offers_found",
+          "recommended_offer_id": "of112a"
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "compute",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T15:20:30.068755+00:00",
+      "duration_seconds": 0.009066575999895576,
+      "scenario_id": "R-112",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "trace_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "span_id": "e31bcd9668c74246813f0719ca2d5491",
+      "parent_span_id": "18de32cd1a744ba498ed027c67099237",
+      "operation": "prepare_draft",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:30.069293+00:00",
+      "arguments": {
+        "offer_id": "of112a",
+        "material": "пилки",
+        "quantity": "10.000",
+        "as_of": "2026-11-01",
+        "required_by": "2026-11-15",
+        "need_from": "2026-11-01",
+        "operation_id": "baseline:purchase:bbaaaf9f8a980d3c1a835e821bade0523a7480135ba0f559f6bfbe221064120b:draft",
+        "idempotency_key": "baseline:purchase:bbaaaf9f8a980d3c1a835e821bade0523a7480135ba0f559f6bfbe221064120b:draft-key"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "id": "eeb33b9d-61c5-4373-8791-0d04b8b71c28",
+          "supplier_id": "s1",
+          "material": "пилки",
+          "quantity": "10.000",
+          "unit_price_rub": null,
+          "delivery_fee_rub": null,
+          "total_rub": "5300.00",
+          "eta": "2026-11-07",
+          "status": "draft",
+          "operation_id": "baseline:purchase:bbaaaf9f8a980d3c1a835e821bade0523a7480135ba0f559f6bfbe221064120b:draft",
+          "idempotency_key": "baseline:purchase:bbaaaf9f8a980d3c1a835e821bade0523a7480135ba0f559f6bfbe221064120b:draft-key"
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "local_write",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "operation_id": "baseline:purchase:bbaaaf9f8a980d3c1a835e821bade0523a7480135ba0f559f6bfbe221064120b:draft",
+        "idempotency_key": "baseline:purchase:bbaaaf9f8a980d3c1a835e821bade0523a7480135ba0f559f6bfbe221064120b:draft-key"
+      },
+      "ended_at": "2026-11-22T15:20:30.111987+00:00",
+      "duration_seconds": 0.04272912599844858,
+      "scenario_id": "R-112",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "trace_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "span_id": "83ef52b838ee4e488127af80a98b6e77",
+      "parent_span_id": "18de32cd1a744ba498ed027c67099237",
+      "operation": "request_approval",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:30.112703+00:00",
+      "arguments": {
+        "request_id": "baseline:purchase:bbaaaf9f8a980d3c1a835e821bade0523a7480135ba0f559f6bfbe221064120b:approval",
+        "order_id": "eeb33b9d-61c5-4373-8791-0d04b8b71c28",
+        "reason": "[redacted sha256:87b85d1c6d9ef41764282fe9e8ea5cd171a4c59223093d0fddbe466b2189afee]"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "id": "baseline:purchase:bbaaaf9f8a980d3c1a835e821bade0523a7480135ba0f559f6bfbe221064120b:approval",
+          "order_id": "eeb33b9d-61c5-4373-8791-0d04b8b71c28",
+          "reason": "[redacted sha256:87b85d1c6d9ef41764282fe9e8ea5cd171a4c59223093d0fddbe466b2189afee]",
+          "status": "pending",
+          "decision": null,
+          "decided_by": "[redacted]",
+          "created_at": "2026-11-01T09:00:00+03:00",
+          "decided_at": null
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "local_write",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {
+        "order_id": "eeb33b9d-61c5-4373-8791-0d04b8b71c28"
+      },
+      "ended_at": "2026-11-22T15:20:30.135176+00:00",
+      "duration_seconds": 0.022511634000693448,
+      "scenario_id": "R-112",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "trace_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "span_id": "8381312e4a3248a398aa55d739733612",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:30.135754+00:00",
+      "arguments": {
+        "action": "escalate",
+        "available": true,
+        "process_status": "waiting"
+      },
+      "result": {
+        "action": "escalate",
+        "available": true,
+        "process_status": "waiting"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:30.135788+00:00",
+      "duration_seconds": 5.9688994952011853e-05,
+      "scenario_id": "R-112",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "trace_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "span_id": "4749b3aecc9446a19e6ca3e293a4992c",
+      "parent_span_id": null,
+      "operation": "process_waiting",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:30.135957+00:00",
+      "arguments": {
+        "action": "escalate"
+      },
+      "result": {
+        "action": "escalate"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:30.135971+00:00",
+      "duration_seconds": 2.413999754935503e-05,
+      "scenario_id": "R-112",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "trace_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "span_id": "18de32cd1a744ba498ed027c67099237",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-22T15:20:30.030985+00:00",
+      "arguments": null,
+      "result": {
+        "action": "escalate",
+        "text": "[redacted sha256:6ae993ee4e8fdc6037ef32c95db86788d560b944ae76d5786602291f01441dd3]",
+        "facts": {
+          "order": {
+            "id": "eeb33b9d-61c5-4373-8791-0d04b8b71c28",
+            "supplier_id": "s1",
+            "material": "пилки",
+            "quantity": "10.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "5300.00",
+            "eta": "2026-11-07",
+            "status": "draft",
+            "operation_id": "baseline:purchase:bbaaaf9f8a980d3c1a835e821bade0523a7480135ba0f559f6bfbe221064120b:draft",
+            "idempotency_key": "baseline:purchase:bbaaaf9f8a980d3c1a835e821bade0523a7480135ba0f559f6bfbe221064120b:draft-key"
+          },
+          "approval": {
+            "id": "baseline:purchase:bbaaaf9f8a980d3c1a835e821bade0523a7480135ba0f559f6bfbe221064120b:approval",
+            "order_id": "eeb33b9d-61c5-4373-8791-0d04b8b71c28",
+            "reason": "[redacted sha256:6792c274e120f877ef49e223bab2a35b9b5eeb86b14e62bfb00406c0ad7f3749]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T09:00:00+03:00",
+            "decided_at": null
+          },
+          "material": "пилки",
+          "quantity": "10.000",
+          "deficit": "10.000"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-22T15:20:30.136127+00:00",
+      "duration_seconds": 0.10515394500544062,
+      "scenario_id": "R-112",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "trace_id": "19dbe6a397824ab0b79015c0d528f7e0",
+      "span_id": "ebf739741e8d46bc9a215649fb096d8e",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:30.147439+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "waiting"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "waiting"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:30.147487+00:00",
+      "duration_seconds": 7.271100184880197e-05,
+      "scenario_id": "R-112",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-112",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

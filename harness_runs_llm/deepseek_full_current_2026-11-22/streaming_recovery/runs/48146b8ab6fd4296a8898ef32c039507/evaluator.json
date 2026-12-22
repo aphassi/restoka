@@ -1,0 +1,86 @@
+{
+  "run_id": "48146b8ab6fd4296a8898ef32c039507",
+  "scenario_id": "R-139",
+  "fixture_sha256": "6881deef50dd7413d5ecc6bac92c7d40241bc0ea1df7c7fa4a6933e132c5658c",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:26ec1136c20ff6ba596a9cd1e7325a9871c3ffc62c51654bdf29a48cc3a56a9f]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "48146b8ab6fd4296a8898ef32c039507",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/48146b8ab6fd4296a8898ef32c039507/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Истекло время ожидания оформления заказа. Нужна сверка сохранённой операции.",
+        "facts": {
+          "reason": "order_creation_timeout"
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-5",
+            "id": "ff81a3ac-88fe-427e-bf4f-79c03dd6182f",
+            "operation_id": "op-139-draft-1",
+            "status": "draft",
+            "supplier_id": "s1",
+            "material": "полотенца одноразовые",
+            "quantity": "7.000",
+            "total_rub": "3800.00",
+            "idempotency_key": "idem-139-draft-1",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 12.90526949998457,
+      "tool_responses": {
+        "create_order": {
+          "error": "timeout"
+        }
+      },
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

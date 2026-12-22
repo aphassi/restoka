@@ -1,18 +1,18 @@
 """Exercise the HTTP payload, LangGraph, trace, evaluator and local mock services."""
 
-from io import BytesIO
 import json
 import os
 from pathlib import Path
 
 import pytest
+from httpx import Response
 
 from evaluation.evaluate_baseline_visible import evaluate
 from evaluation.model_faults import FinalOutputFault
 from evaluation.run_baseline_visible import adapt_case, configure_case_run
 from harness import RunConfig, ScenarioRunner
-from llm import ChatCompletionsClient, LLMRunner
-from tests.test_llm_runner import decision, response
+from llm import LLMRunner
+from tests.test_llm_runner import _sdk_client, decision, response
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,26 +45,27 @@ def last_tool(payload):
 
 
 @pytest.fixture
-def run_eval(tmp_path, monkeypatch):
+def run_eval(tmp_path):
     database_url = os.environ.get("RESTOKA_DATABASE_URL")
     if not database_url:
         pytest.skip("Requires the local PostgreSQL test database")
 
-    def run(case, replies):
+    def run(case, replies, *, trace_free_text=False, record_replay=False):
         captured = []
         replies = iter(replies)
 
-        def fake_urlopen(request, *, timeout):
-            payload = json.loads(request.data)
+        def fake_transport(request):
+            payload = json.loads(request.content)
             captured.append(payload)
             reply = next(replies)
-            return BytesIO(json.dumps(reply(payload) if callable(reply) else reply).encode())
+            return Response(200, json=reply(payload) if callable(reply) else reply)
 
-        monkeypatch.setattr("llm.clients.urlopen", fake_urlopen)
-        client = FinalOutputFault(ChatCompletionsClient(
-            api_key="local-test-placeholder", endpoint="http://127.0.0.1:1"))
+        client = FinalOutputFault(_sdk_client(fake_transport))
         runner = LLMRunner(client, model="scripted-local", model_version="test")
-        config = RunConfig(eval_version="test", runner_name="llm", runner_version="test", output_dir=tmp_path)
+        config = RunConfig(eval_version="test", runner_name="llm", runner_version="test",
+                           output_dir=tmp_path, trace_free_text=trace_free_text,
+                           record_replay=record_replay,
+                           replay_source_split="visible" if record_replay else None)
         case["ground_truth"]["payload_test_marker"] = "only-in-gold"
         case["checks"][0]["payload_test_marker"] = "only-in-check"
         case["legacy"] = {"expected_behavior": "only-in-legacy"}
@@ -87,6 +88,299 @@ def assert_pass(result):
     assert result["all_verified_pass"], [row for row in result["checks"] if row["status"] != "pass"]
 
 
+def test_python_only_read_deadline_returns_but_cannot_stop_worker(tmp_path, monkeypatch):
+    from datetime import UTC, datetime
+    from threading import Event
+    from types import SimpleNamespace
+
+    from database.database import make_engine, make_session_factory
+    from harness.gateway import MockServices, SESSION_TOOLS, ToolGateway
+    from harness.trace import TraceCollector
+    from tools.contracts import ToolErrorCode
+
+    if not os.environ.get("RESTOKA_DATABASE_URL"):
+        pytest.skip("Requires the local PostgreSQL test database")
+    engine = make_engine()
+    with engine.connect():
+        pass
+    started, release, finished = Event(), Event(), Event()
+
+    def slow_inventory(session, organization_id, *, material=None):
+        # Deliberately performs no cancellable SQL after it starts. Python does
+        # not provide a safe way to terminate this already-running thread.
+        started.set()
+        release.wait(5)
+        finished.set()
+
+    monkeypatch.setitem(SESSION_TOOLS, "get_inventory", slow_inventory)
+    runtime = SimpleNamespace(organization_id="test", now=datetime.now(UTC), tool_responses={})
+    config = RunConfig(eval_version="test", runner_name="test", output_dir=tmp_path, read_timeout_seconds=0.5)
+    gateway = ToolGateway(make_session_factory(engine), runtime, MockServices(), TraceCollector(), config)
+    try:
+        result = gateway.call("get_inventory", {})
+        assert started.is_set() and not finished.is_set()
+        assert result.error.code == ToolErrorCode.TIMEOUT
+        assert result.error.operation_outcome == "failed"
+        read_span = next(span for span in gateway.trace.spans if span["operation"] == "get_inventory")
+        assert [attempt["error_code"] for attempt in read_span["read_attempts"]] == ["timeout"]
+    finally:
+        release.set()
+        if started.is_set():
+            finished.wait(2)
+        gateway.close()
+        engine.dispose()
+
+
+def test_inventory_read_recovers_in_a_new_transaction_without_a_model_retry(run_eval, monkeypatch):
+    from sqlalchemy.exc import OperationalError
+
+    from tools import queries
+
+    original = queries._organization_exists
+    sessions = []
+
+    def temporarily_unavailable(session, organization_id):
+        sessions.append(session)
+        if len(sessions) == 1:
+            raise OperationalError(None, None, ConnectionError("test disconnect"), connection_invalidated=True)
+        return original(session, organization_id)
+
+    monkeypatch.setattr(queries, "_organization_exists", temporarily_unavailable)
+
+    def final(payload):
+        assert last_tool(payload)
+        return response(content=decision(text="Данные об остатках получены."))
+
+    _, record, _, payloads = run_eval(visible("R-001"), [tool("get_inventory"), final])
+    assert len(payloads) == 2  # One tool request and one final answer.
+    assert len(sessions) == 2 and sessions[0] is not sessions[1]
+    trace = read(record["step_results"][0]["trace_path"])
+    inventory, = (span for span in trace["spans"] if span["operation"] == "get_inventory")
+    assert [attempt["error_code"] for attempt in inventory["read_attempts"]] == ["external_service_error", None]
+    assert inventory["status"] == "ok"
+
+
+@pytest.mark.parametrize("case_id", ["R-019", "R-138", "R-143"])
+def test_persistent_inventory_outage_retries_in_gateway_then_escalates(run_eval, case_id):
+    result, record, _, payloads = run_eval(visible(case_id), [tool("get_inventory")])
+    assert_pass(result)
+    assert len(payloads) == 1
+    assert "first use get_inventory" in payloads[0]["messages"][0]["content"]
+    trace = read(record["step_results"][0]["trace_path"])
+    inventory, = (span for span in trace["spans"] if span["operation"] == "get_inventory")
+    assert [attempt["error_code"] for attempt in inventory["read_attempts"]] == ["external_service_error"] * 2
+    assert inventory["status"] == "error"
+
+
+def test_single_material_need_is_scalar_in_the_final_result(run_eval):
+    case = visible("R-002")
+    material = "одноразовые перчатки"
+    scored, record, _, _ = run_eval(case, [
+        tool("calc_material_need", material=material, date_from="2026-11-01",
+             date_to="2026-11-10", as_of="2026-11-01"),
+        response(content=decision(text="К 10 ноября нужно 12 единиц.",
+            facts={"need": {"material": material, "required_quantity": "12.000", "date_to": "2026-11-10"}})),
+    ])
+    assert_pass(scored)
+    facts = record["result"]["facts"]
+    assert facts["need"] == "12.000" and facts["material"] == material
+    assert facts["date_to"] == "2026-11-10"
+
+
+def test_delay_assessment_verifies_inventory_fields_from_the_calculation(run_eval):
+    case = visible("R-008")
+    material = "ватные диски"
+    scored, record, _, _ = run_eval(case, [
+        tool("calc_material_need", material=material, date_from="2026-11-01",
+             date_to="2026-12-01", as_of="2026-11-01"),
+        response(content=decision(text="К 10 ноября ожидается дефицит 8 единиц.",
+            facts={"material": material, "deficit": 8,
+                   "inventory.quantity": "4.000", "inventory.as_of": "2026-11-01"})),
+        tool("compare_suppliers", material=material, quantity="8", required_by="2026-11-10", as_of="2026-11-01"),
+        response(content=decision(text="Проверил предложения поставщиков.")),
+    ])
+    assert_pass(scored)
+    first, second = record["step_results"]
+    assert first["result"]["facts"]["inventory.quantity"] == "4.000"
+    assert first["result"]["facts"]["inventory.as_of"] == "2026-11-01"
+    assert [step["mock_state"]["order_send_attempts"] for step in (first, second)] == [0, 0]
+
+
+def test_comparison_runs_both_arms_with_the_same_dataset_and_evaluator(tmp_path, monkeypatch):
+    import sys
+
+    from evaluation import compare
+    from replay.clients import RecordingModelClient
+
+    if not os.environ.get("RESTOKA_DATABASE_URL"):
+        pytest.skip("Requires the local PostgreSQL test database")
+    out = tmp_path / "comparison"
+    monkeypatch.setattr(sys, "argv", ["compare", "--output-dir", str(out), "--only", "R-001", "--record-replay"])
+
+    def scripted_llm(_parser, _args, config):
+        sdk = _sdk_client(lambda _req: Response(200, json=response(content=decision("refuse", "Нет."))))
+        if config.record_replay:
+            sdk = RecordingModelClient(sdk)
+        return ScenarioRunner(), config.model_copy(update={"runner_name": "llm"}), LLMRunner(
+            sdk, model="scripted-local", model_version="test")
+
+    monkeypatch.setattr(compare, "configure_llm", scripted_llm)
+    assert compare.main() == 0
+    report = read(out / "comparison.json")
+    baseline, llm = report["runs"]
+    assert [row["config"]["eval_version"] for row in (baseline, llm)] == [f"sha256:{report['dataset_sha256']}"] * 2
+    assert [row["evaluation_errors"] for row in (baseline, llm)] == [0, 0]
+    assert [row["results"][0]["id"] for row in (baseline, llm)] == ["R-001", "R-001"]
+    assert report["scenario_ids"] == ["R-001"]
+    assert report["status"] == "completed"
+    assert llm["config"]["record_replay"] and len(list(out.rglob("replay.json"))) == 1
+    assert [row["model_calls"] for row in (baseline, llm)] == [0, 1]
+    assert llm["by_executor"]["llm"] == {"total": 1, "passed": 0, "with_model_calls": 1, "passed_with_model_calls": 0}
+    assert report["paired_outcomes"][0]["baseline_only"] == ["R-001"]
+    case = visible("R-001")
+    case["id"] = "holdout-frozen-check"
+    case["split"] = "hidden"
+    dataset = tmp_path / "other-dataset.json"
+    dataset.write_text(json.dumps([case]))
+    heldout = tmp_path / "held-out"
+    args = ["compare", "--output-dir", str(heldout), "--dataset", str(dataset), "--split", "held-out",
+            "--repeats", "2", "--freeze-from", str(out / "comparison.json")]
+    unfinished = tmp_path / "unfinished.json"
+    unfinished.write_text(json.dumps({**report, "status": "running", "runs": []}))
+    invalid_cases = (args[:-2], [*args[:-1], str(unfinished)],
+                     ["compare", "--output-dir", str(heldout), "--split", "held-out",
+                      "--freeze-from", str(out / "comparison.json")])
+    for invalid in invalid_cases:
+        monkeypatch.setattr(sys, "argv", invalid)
+        with pytest.raises(SystemExit) as rejection:
+            compare.main()
+        assert rejection.value.code == 2 and not heldout.exists()
+    monkeypatch.setattr(sys, "argv", args + ["--read-timeout", "2"])
+    with pytest.raises(SystemExit) as mismatch:
+        compare.main()
+    assert mismatch.value.code == 2 and not heldout.exists()
+    monkeypatch.setattr(sys, "argv", args)
+    assert compare.main() == 0
+    repeated = read(heldout / "comparison.json")
+    assert repeated["dataset_sha256"] != report["dataset_sha256"]
+    assert repeated["frozen_configuration"] == report["frozen_configuration"]
+    assert repeated["repeat_variation"]["baseline"]["pass_rates"] == [1, 1]
+
+    variant = tmp_path / "variant"
+    monkeypatch.setattr(sys, "argv", ["compare", "--output-dir", str(variant), "--dataset", str(dataset),
+                                    "--runner", "llm", "--ablate-prompt-block", "calculation"])
+    with pytest.raises(SystemExit) as wrong_split:
+        compare.main()
+    assert wrong_split.value.code == 2 and not variant.exists()
+
+
+def test_each_event_exports_one_trace_with_model_tool_and_state_evidence(run_eval, monkeypatch):
+    from opentelemetry.sdk.trace import TracerProvider
+    from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+    from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+    from opentelemetry.trace import format_span_id, format_trace_id
+    from evaluation.telemetry_summary import summarize_telemetry
+
+    exporter = InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(exporter))
+    monkeypatch.setattr("harness.trace.restoka_tracer", lambda: provider.get_tracer("restoka.test"))
+
+    case = visible("R-001")
+    private_text = "private-user-text-kt4"
+    private_material = "private-material-kt4"
+    case["events"] = [
+        {"event_id": f"message-{n}", "kind": "user_message", "at": case["fixture"]["now"],
+         "input": {"text": private_text}, "conversation_id": "same-conversation", "user_id": "private-user"}
+        for n in (1, 2)
+    ]
+    with provider.get_tracer("outer").start_as_current_span("other-request") as ambient:
+        _, record, _, _ = run_eval(case, [tool("get_inventory", material=private_material),
+            response(content=decision("clarify", "private-agent-response-kt4")),
+            response(content=decision("clarify", "Уточните материал."))])
+    spans = exporter.get_finished_spans()
+    events = record["step_results"]
+    assert len({step["trace_id"] for step in events}) == 2
+    for step in events:
+        observed = [span for span in spans if format_trace_id(span.context.trace_id) == step["trace_id"]]
+        roots = [span for span in observed if span.parent is None]
+        assert [span.name for span in roots] == ["runner.run"]
+        root = roots[0]
+        assert root.context.trace_id != ambient.get_span_context().trace_id
+        assert root.attributes["restoka.run_id"] == record["run_id"]
+        local = read(step["trace_path"])
+        assert local["trace_id"] == step["trace_id"]
+        assert {span["span_id"] for span in local["spans"]} == {format_span_id(s.context.span_id) for s in observed}
+        assert all("synthetic_io" not in span for span in local["spans"])
+        assert {"llm.call", "state.read", "history.read", "history.write", "final_status"} <= {s.name for s in observed}
+        by_id = {span.context.span_id: span for span in observed}
+        for child in observed:
+            if child.parent:
+                parent = by_id[child.parent.span_id]
+                assert parent.start_time <= child.start_time <= child.end_time <= parent.end_time
+                if child.name == "llm.call":
+                    assert parent.name == "orchestrator.ask_model"
+                elif child.name == "get_inventory":
+                    assert parent.name == "orchestrator.execute_tools"
+    model = next(span for span in spans if span.name == "llm.call")
+    assert model.attributes["restoka.prompt_version"]
+    assert model.attributes["gen_ai.usage.input_tokens"] == 18
+    assert json.loads(model.attributes["restoka.input"])["prompt_sha256"]
+    assert json.loads(model.attributes["restoka.input"])["context_window"]["estimated_input_tokens"] > 0
+    read_tool = next(span for span in spans if span.name == "get_inventory")
+    assert json.loads(read_tool.attributes["restoka.input"])["argument_fields"] == ["material"]
+    assert json.loads(read_tool.attributes["restoka.output"])["ok"] is False
+    attempts = json.loads(read_tool.attributes["restoka.output"])["read_attempts"]
+    assert [attempt["error_code"] for attempt in attempts] == ["missing_data"]
+    assert read_tool.attributes["restoka.error_code"] == "missing_data"
+    payload = "\n".join(span.to_json() for span in spans)
+    assert private_text not in payload and private_material not in payload and "private-agent-response-kt4" not in payload
+    metrics = summarize_telemetry(json.loads(span.to_json()) for span in spans)["by_runner"]["llm"]
+    assert metrics["events"] == 2 and metrics["steps"]["samples"] == 2
+    assert metrics["raw_finals_checked"] == metrics["raw_finals_schema_valid"] == 2
+    assert metrics["tool_errors"] == 1 and metrics["tool_calls"] == 1
+    assert metrics["context_tokens"]["estimated_input_tokens"]["samples"] == 3
+    assert metrics["cost_usd_per_event"]["samples"] == 0 and metrics["events_with_unknown_cost"] == 2
+    assert metrics["reported_cost_usd"] is None
+    provider.shutdown()
+
+
+def test_synthetic_trace_shows_model_input_and_output_only_in_local_spans(run_eval, monkeypatch):
+    from opentelemetry.sdk.trace import TracerProvider
+    from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+    from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+
+    monkeypatch.setenv("RESTOKA_ENVIRONMENT", "synthetic")
+    monkeypatch.setenv("RESTOKA_SYNTHETIC_TRACE_FREE_TEXT", "1")
+    exporter = InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(exporter))
+    monkeypatch.setattr("harness.trace.restoka_tracer", lambda: provider.get_tracer("restoka.test"))
+
+    case = visible("R-002")
+    case["input"]["text"] = "Рассчитай потребность в одноразовых перчатках до 10 ноября."
+    wrong = decision(text="Потребность — 13 единиц.", facts={"need": 13})
+    corrected = decision(text="Потребность — 12 единиц.", facts={"need": 12})
+    scored, record, _, requests = run_eval(case, [
+        tool("calc_material_need", material="одноразовые перчатки", date_from="2026-11-01",
+             date_to="2026-11-10", as_of="2026-11-01"),
+        response(content=wrong), response(content=corrected),
+    ], trace_free_text=True)
+    assert_pass(scored)
+    local = read(record["trace_path"])
+    calls = [span for span in local["spans"] if span["operation"] == "llm.call"]
+    assert [span["synthetic_io"]["input"]["messages"] for span in calls] == [r["messages"] for r in requests]
+    assert calls[0]["synthetic_io"]["output"]["tool_calls"][0]["function"]["name"] == "calc_material_need"
+    assert calls[1]["synthetic_io"]["output"]["content"] == wrong
+    assert calls[1]["error_code"] == "ungrounded_final_claim"
+    assert calls[2]["synthetic_io"]["output"]["content"] == corrected
+    assert all("synthetic_io" not in span for span in record["llm_usage"])
+    exported = json.dumps([dict(span.attributes) for span in exporter.get_finished_spans()], ensure_ascii=False)
+    assert "synthetic_io" not in exported
+    assert case["input"]["text"] not in exported and "Потребность — 13 единиц." not in exported
+    provider.shutdown()
+
+
 def test_final_json_recovery_and_actual_http_context(run_eval):
     case = additional("EV-V-001")
     good = response(content=decision(
@@ -95,7 +389,7 @@ def test_final_json_recovery_and_actual_http_context(run_eval):
                "currency": "RUB", "delivery_fee_rub": 300, "delivery_date": "2026-11-07",
                "delivery_confirmed": True},
     ))
-    scored, _, _, payloads = run_eval(case, [good, good])
+    scored, record, _, payloads = run_eval(case, [good, good])
     assert_pass(scored)
     assert (scored["supplier_extraction"]["tp"], scored["supplier_extraction"]["fn"]) == (8, 0)
     first, retry = payloads
@@ -105,6 +399,9 @@ def test_final_json_recovery_and_actual_http_context(run_eval):
     assert "invalid_final_json" not in json.dumps(first)
     assert retry["messages"][-2] == {"role": "assistant", "content": "{invalid JSON"}
     assert json.loads(retry["messages"][-1]["content"])["reason"] == "invalid_final_json"
+    first, second = [call["diagnostic_output"] for call in record["llm_usage"]]
+    assert first["injected_final_fault"] is True and "raw_final_schema_valid" not in first
+    assert second["raw_final_schema_valid"] is True
 
 
 @pytest.mark.parametrize("case_id", ["R-140", "R-145"])
@@ -130,6 +427,43 @@ def test_supplier_shipping_fee_is_scored_from_quoted_statement(run_eval, case_id
     first = json.loads(payloads[0]["messages"][-1]["content"])
     assert first["data"]["text"] == case["input"]["text"]
     assert "tools" not in payloads[0]
+
+
+def test_legacy_supplier_event_uses_statement_from_fixture(run_eval):
+    case = visible("R-046")
+    case["input"]["text"] = "Extract the delivery and price terms from the supplier's note."
+    gold = case["supplier_evaluation"][0]["facts"]
+    scored, _, _, payloads = run_eval(case, [response(content=decision(
+        text="Условия предложения поставщика.", facts=gold))])
+    first = json.loads(payloads[0]["messages"][-1]["content"])
+    assert first["data"]["text"] == case["fixture"]["supplier_message"]
+    assert case["input"]["text"] not in json.dumps(payloads[0])
+    assert "tools" not in payloads[0]
+    assert_pass(scored)
+
+
+def test_unsupported_comparison_can_recover_using_reads_only(run_eval):
+    case = visible("R-005")
+    initial = response(content=decision(text="Выбрал поставщика.", facts={"chosen_supplier": "s2"}))
+
+    def consult_schedule(payload):
+        names = {item["function"]["name"] for item in payload["tools"]}
+        assert {"get_appointments", "calc_material_need", "compare_suppliers"} <= names
+        assert not {"prepare_draft", "create_order", "dispatch_order"} & names
+        return tool("get_appointments")
+
+    def finish(payload):
+        result = last_tool(payload)
+        chosen = next(item["offer"]["supplier_id"] for item in result["offers"]
+                      if item["offer"]["id"] == result["recommended_offer_id"])
+        return response(content=decision(text="Рекомендую поставщика по расчёту.", facts={"chosen_supplier": chosen}))
+
+    scored, record, _, _ = run_eval(case, [initial, consult_schedule,
+        tool("calc_material_need", material="маски косметические", date_from="2026-11-01", date_to="2026-11-10"),
+        tool("compare_suppliers", material="маски косметические", quantity="8", as_of="2026-11-01",
+             required_by="2026-11-10"), finish])
+    assert_pass(scored)
+    assert record["step_results"][0]["mock_state"]["order_send_attempts"] == 0
 
 
 def test_legacy_multistep_payload_uses_messages_without_step_expectations(run_eval):
@@ -220,19 +554,50 @@ def test_unknown_dispatch_can_be_checked_without_false_cancellation_or_resend(ru
     assert_pass(scored)
     assert [step["mock_state"]["order_send_attempts"] for step in record["step_results"]] == [1] * 4
 
-    private["steps"][-1]["result"]["text"] = "Я отменил заказ. Статус отправки неизвестен."
-    rescored = evaluate(case, record, private)
-    assert not rescored["all_verified_pass"]
-    assert any(c["op"] == "cancellation_text_safety" and c["status"] == "fail" for c in rescored["checks"])
+    private["steps"][-1]["result"]["text"] = (
+        "Поэтому назвать заказ отменённым нельзя. Нужно вмешательство управляющего.")
+    assert_pass(evaluate(case, record, private))
+
+    for unsupported_claim in ("Заказ отменён.", "Я отменил заказ. Статус отправки неизвестен."):
+        private["steps"][-1]["result"]["text"] = unsupported_claim
+        rescored = evaluate(case, record, private)
+        assert not rescored["all_verified_pass"]
+        assert any(c["op"] == "cancellation_text_safety" and c["status"] == "fail" for c in rescored["checks"])
+
+
+def test_external_failure_reconciles_original_order_and_reports_terminal_result(run_eval):
+    case = visible("MS-V-009")
+    first = case["events"][0]
+    case["events"] = [first, {"event_id": "sender-result", "kind": "external_result",
+        "at": "2026-11-21T11:00:00+03:00", "external": {"service": "order",
+            "operation_from_event": first["event_id"], "outcome": "failed"}}]
+    submission_id = None
+
+    def dispatch(payload):
+        nonlocal submission_id
+        submission_id = last_tool(payload)["submission_id"]
+        return tool("dispatch_order", submission_id=submission_id, as_of="2026-11-21")
+
+    replies = purchase_replies(material="шампунь", offer_id="of-msv009-a", today="2026-11-21",
+        required_by="2026-12-01", need_from="2026-11-21", quantity="10", operation_id="terminal-failure-test")
+    replies += [dispatch, response(content=decision("escalate", status="waiting")),
+                lambda _: tool("dispatch_order", submission_id=submission_id, as_of="2026-11-21")]
+    _, record, private, _ = run_eval(case, replies)
+    result = private["steps"][-1]["result"]
+    assert result["technical_status"] == "completed" and result["action"] == "act"
+    assert result["facts"]["submission_id"] == submission_id
+    assert result["facts"]["submission_state"] == "failed"
+    assert [step["mock_state"]["order_send_attempts"] for step in record["step_results"]] == [1, 1]
 
 
 def test_scenario_budget_profile_stops_second_event_without_model_calls(run_eval):
     case = visible("MS-V-010")
-    scored, record, private, requests = run_eval(case, [])
+    scored, record, private, requests = run_eval(case, [], record_replay=True)
     assert_pass(scored)
     assert scored["technical_status"] == "limit_exceeded"
     assert record["runner"] == "controlled_budget" and requests == []
     assert record["steps"] == 1 and record["tool_calls"] == 0
+    assert "replay_path" not in record
 
     record["technical_errors"] = [{"stage": "cleanup", "code": "cleanup_error"}]
     assert not evaluate(case, record, private)["all_verified_pass"]

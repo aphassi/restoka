@@ -8,6 +8,10 @@ class FinalOutputFault:
         self.raw = None
         self.remaining = None
 
+    @property
+    def response_format(self):
+        return getattr(self.client, "response_format", None)
+
     def configure(self, _mocks, settings: Mapping[str, Any]) -> None:
         fault = settings.get("llm_structured_output")
         raw = fault.get("raw") if isinstance(fault, dict) else None
@@ -29,4 +33,5 @@ class FinalOutputFault:
             return response
         if self.remaining is not None:
             self.remaining -= 1
-        return {**response, "choices": [{**choice, "message": {**message, "content": self.raw}}, *choices[1:]]}
+        return {**response, "_restoka_injected_final_fault": True,
+                "choices": [{**choice, "message": {**message, "content": self.raw}}, *choices[1:]]}

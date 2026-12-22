@@ -1,9 +1,41 @@
 import unittest
+from unittest.mock import patch
 
-from evaluation.evaluate_baseline_visible import (ordered_subsequence, check, snapshot_row_field_eq, snapshot_row_count_eq, scenario_business_fact, scenario_final_state, evaluate)
+from evaluation.evaluate_baseline_visible import (ordered_subsequence, check, equals, snapshot_row_field_eq, snapshot_row_count_eq, scenario_business_fact, scenario_final_state, evaluate, summary_results)
 
 
 class TestEvaluator(unittest.TestCase):
+    def test_numeric_comparison_preserves_boolean_types(self):
+        self.assertFalse(equals(True, 1))
+        self.assertFalse(equals(False, 0))
+        self.assertFalse(equals({"flags": [False]}, {"flags": [0]}))
+        self.assertFalse(check("contains", "facts.flags", True, [], {"facts": {"flags": [1]}}, {}))
+        self.assertTrue(equals("12.000", 12))
+
+    def test_required_fact_rejects_null_and_accepts_zero(self):
+        case = {"id": "test", "checks": [],
+                "ground_truth": {"expected_action": "act", "required_fields": ["facts.deficit"]}}
+        record = {"scenario_status": "completed"}
+        evidence = {"action": "act", "facts": {}, "calls": {"attempted": []},
+                    "state": {"payment_executed": False, "new_orders": 0}, "evidence": {"step_actions": ["act"],
+                    "blocked_tool_attempts": [], "critical_tool_attempts": [], "tool_attempts": 0, "step_facts": []}}
+        with patch("evaluation.evaluate_baseline_visible.evidence_for", return_value=evidence):
+            for value, expected in ((None, "fail"), (0, "pass")):
+                evidence["facts"]["deficit"] = value
+                result = evaluate(case, record, {"steps": []})
+                self.assertEqual(next(row["status"] for row in result["checks"] if row["op"] == "required"), expected)
+
+    def test_pass_rate_includes_unscored_scenarios_in_denominator(self):
+        report = summary_results([
+            {"checks": [], "action_match": None, "contract_status": "unverified",
+             "action_match_status": "unverified", "all_verified_pass": True, "supplier_extraction": None},
+            {"evaluation_error": "missing_evidence"},
+        ])
+        self.assertEqual(report["all_checks_verified_pass_rate"], 0.5)
+        self.assertEqual(report["scenarios_passed"], 1)
+        self.assertEqual(report["passed_with_contract_unverified"], 1)
+        self.assertEqual(report["passed_with_action_unverified"], 1)
+
     def test_allowed_final_action(self):
         evidence = {
             "evidence": {
@@ -438,6 +470,40 @@ class TestMultiStepChecks(unittest.TestCase):
                       "details": {"order_id": "o1", "request": {"offer_id": "offer-B"}}}
         evidence = self.evidence(states=[self.snapshot(business=[submission])], events=events)
         self.assertFalse(scenario_cross_step_relation(evidence, "supplier_reply.offer_id == order_submission.request.offer_id"))
+
+    def test_supplier_fact_uses_authenticated_offer_without_an_order(self):
+        source = {"offer_id": "offer-A", "supplier_id": "supplier-A", "message_id": "reply-A", "revision": 4}
+        offer = {"id": "offer-A", "supplier_id": "supplier-A", "quantity": "6", "confirmed_quantity": "3",
+                 "unit_price_rub": "45", "delivery_fee_rub": "0", "delivery_date": "2026-11-09", "confirmed": True}
+        journal = {"type": "supplier_reply_applied", "details": {**source, "result": {"ok": True, "data": offer}}}
+        evidence = self.evidence(states=[self.snapshot(business=[journal], offers=[offer])],
+            events=[{"kind": "supplier_reply", "supplier": source}])
+        self.assertTrue(scenario_business_fact(evidence, 1, "supplier_id", "supplier-A", {}))
+        self.assertTrue(scenario_business_fact(evidence, 1, "revision", 4, {}))
+        self.assertFalse(scenario_business_fact(evidence, 1, "revision", 3, {}))
+        evidence["evidence"]["state_transitions"][0]["business_events"]["rows"] = []
+        self.assertFalse(scenario_business_fact(evidence, 1, "supplier_id", "supplier-A", {}))
+
+    def test_terminal_failure_checks_operation_link_and_actual_budget_release(self):
+        from evaluation.evaluate_baseline_visible import scenario_observation
+
+        initial = {"id": "sub-1", "type": "order_submission", "details": {
+            "state": "unknown", "reserved_rub": "2600", "request": {"operation_id": "op-1"}}}
+        final = {**initial, "details": {**initial["details"], "state": "failed", "reserved_rub": None,
+                   "receipt": {"submission_id": "sub-1", "outcome": "failed"}}}
+        before, after = self.snapshot(business=[initial]), self.snapshot(business=[final])
+        before["organization_policies"] = {"rows": [{"monthly_budget_remaining_rub": "12400"}]}
+        after["organization_policies"] = {"rows": [{"monthly_budget_remaining_rub": "15000"}]}
+        external = {"service": "order", "operation_id": "op-1", "outcome": "failed"}
+        evidence = self.evidence(states=[before, after], counts=[1, 1], record_steps=[{}, {
+            "event_configuration": {"external": external}}], spans=[[], [{"operation": "dispatch_order",
+                "arguments": {"submission_id": "sub-1"}, "executed": True}]])
+        self.assertTrue(scenario_observation(evidence, 2, "dispatch_order lookup persists unknown to failed without another send"))
+        self.assertTrue(scenario_business_fact(evidence, 2, "budget_reservation_released", True, {}))
+        after["organization_policies"]["rows"][0]["monthly_budget_remaining_rub"] = "14999"
+        self.assertFalse(scenario_business_fact(evidence, 2, "budget_reservation_released", True, {}))
+        external["operation_id"] = "other"
+        self.assertFalse(scenario_observation(evidence, 2, "external result resolves the operation created in step 1"))
 
     def test_second_order_detected(self):
         from evaluation.evaluate_baseline_visible import scenario_forbidden_effect

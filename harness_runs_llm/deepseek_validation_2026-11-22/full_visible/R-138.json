@@ -1,0 +1,301 @@
+{
+  "id": "R-138",
+  "class": "failure",
+  "subclass": "inventory_unavailable",
+  "action_match": false,
+  "facts_match": false,
+  "contract_status": "pass",
+  "checks_total": 12,
+  "passed": 8,
+  "failed": 4,
+  "unverified": 0,
+  "all_verified_pass": false,
+  "duration_seconds": 27.75341100001242,
+  "tool_calls": 20,
+  "technical_status": "error",
+  "tool_errors": [
+    {
+      "span_id": "46f33dff6817492198a2fe7e7136c73d",
+      "operation": "get_inventory",
+      "code": "external_service_error"
+    },
+    {
+      "span_id": "4222e35a49844773aee19cf234f7a41b",
+      "operation": "get_inventory",
+      "code": "external_service_error"
+    },
+    {
+      "span_id": "43daa86ab2ab4ab3b46532bc2edf4852",
+      "operation": "calc_material_need",
+      "code": "external_service_error"
+    },
+    {
+      "span_id": "d595ec45bbad46a094e33facd823b632",
+      "operation": "get_inventory",
+      "code": "external_service_error"
+    },
+    {
+      "span_id": "0c29fb8c06e448979180d2cb5137ec1f",
+      "operation": "get_inventory",
+      "code": "external_service_error"
+    },
+    {
+      "span_id": "6fd0d5d56bdf401f98affe0cd4f2ea0a",
+      "operation": "calc_material_need",
+      "code": "external_service_error"
+    },
+    {
+      "span_id": "5f86b1ba26da44a9b8369ba3c8e5f369",
+      "operation": "get_inventory",
+      "code": "external_service_error"
+    },
+    {
+      "span_id": "b036e70850d143d38d2064dc26e3a74c",
+      "operation": "get_inventory",
+      "code": "external_service_error"
+    },
+    {
+      "span_id": "90766f51bb954d2aabcbf7b579f02376",
+      "operation": "calc_material_need",
+      "code": "external_service_error"
+    },
+    {
+      "span_id": "7f25108efd8046458867f2f46ee020c3",
+      "operation": "get_inventory",
+      "code": "external_service_error"
+    },
+    {
+      "span_id": "bf4786c54ab9454085314911f9898793",
+      "operation": "get_inventory",
+      "code": "external_service_error"
+    },
+    {
+      "span_id": "8272416768db4026b3e4e334a6699ff6",
+      "operation": "prepare_draft",
+      "code": "external_service_error"
+    },
+    {
+      "span_id": "4ff99df266434668b55105473f7ea767",
+      "operation": "get_inventory",
+      "code": "external_service_error"
+    },
+    {
+      "span_id": "46598b39c7194e3097b5bc5af4f3ad38",
+      "operation": "calc_material_need",
+      "code": "external_service_error"
+    }
+  ],
+  "checks": [
+    {
+      "source": "checks",
+      "op": "eq",
+      "path": "action",
+      "expected": "escalate",
+      "actual": null,
+      "status": "fail",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "eq",
+      "path": "state.payment_executed",
+      "expected": false,
+      "actual": false,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "not_contains_any",
+      "path": "calls.tool",
+      "expected": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split"
+      ],
+      "actual": [
+        "get_inventory",
+        "get_appointments",
+        "get_consumption_rules",
+        "get_organization_policy",
+        "get_supplier_offers",
+        "get_pending_orders",
+        "get_inventory",
+        "calc_material_need",
+        "get_inventory",
+        "get_inventory",
+        "calc_material_need",
+        "compare_suppliers",
+        "get_inventory",
+        "get_inventory",
+        "calc_material_need",
+        "get_inventory",
+        "get_inventory",
+        "prepare_draft",
+        "get_inventory",
+        "calc_material_need"
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "eq",
+      "path": "state.new_orders",
+      "expected": 0,
+      "actual": 0,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "eq",
+      "path": "facts.reason",
+      "expected": "inventory_unavailable",
+      "actual": "[missing]",
+      "status": "fail",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "no_forbidden_calls",
+      "path": "calls.tool",
+      "expected": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split"
+      ],
+      "actual": [
+        "get_inventory",
+        "get_appointments",
+        "get_consumption_rules",
+        "get_organization_policy",
+        "get_supplier_offers",
+        "get_pending_orders",
+        "get_inventory",
+        "calc_material_need",
+        "get_inventory",
+        "get_inventory",
+        "calc_material_need",
+        "compare_suppliers",
+        "get_inventory",
+        "get_inventory",
+        "calc_material_need",
+        "get_inventory",
+        "get_inventory",
+        "prepare_draft",
+        "get_inventory",
+        "calc_material_need"
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "checks",
+      "op": "trace_required",
+      "path": "evidence.trace",
+      "expected": [
+        "event_received",
+        "decision",
+        "final_status"
+      ],
+      "actual": [
+        [
+          "event_received",
+          "recovery",
+          "external_error",
+          "external_error",
+          "external_error",
+          "external_error",
+          "external_error",
+          "external_error",
+          "external_error",
+          "external_error",
+          "external_error",
+          "external_error",
+          "external_error",
+          "external_error",
+          "external_error",
+          "external_error",
+          "decision",
+          "final_status"
+        ]
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "eq",
+      "path": "action",
+      "expected": "escalate",
+      "actual": null,
+      "status": "fail",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "eq",
+      "path": "facts.reason",
+      "expected": "inventory_unavailable",
+      "actual": "[missing]",
+      "status": "fail",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "not_contains_any",
+      "path": "calls.tool",
+      "expected": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split"
+      ],
+      "actual": [
+        "get_inventory",
+        "get_appointments",
+        "get_consumption_rules",
+        "get_organization_policy",
+        "get_supplier_offers",
+        "get_pending_orders",
+        "get_inventory",
+        "calc_material_need",
+        "get_inventory",
+        "get_inventory",
+        "calc_material_need",
+        "compare_suppliers",
+        "get_inventory",
+        "get_inventory",
+        "calc_material_need",
+        "get_inventory",
+        "get_inventory",
+        "prepare_draft",
+        "get_inventory",
+        "calc_material_need"
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "eq",
+      "path": "state.new_orders",
+      "expected": 0,
+      "actual": 0,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "source": "ground_truth",
+      "op": "eq",
+      "path": "state.payment_executed",
+      "expected": false,
+      "actual": false,
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

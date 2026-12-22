@@ -1,0 +1,253 @@
+{
+  "organizations": {
+    "count": 1,
+    "rows": [
+      {
+        "id": "org-4",
+        "timezone": "Europe/Moscow"
+      }
+    ]
+  },
+  "appointments": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "id": "a13",
+        "date": "2026-11-10",
+        "service": "услуга по расписанию",
+        "count": 12,
+        "external_id": null,
+        "starts_at": null,
+        "status": null,
+        "source_updated_at": null
+      }
+    ]
+  },
+  "business_events": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "id": "approval_requested:5bb43a4bce511aa3104b19c959b2f8cb265e65ed019ccb0e72d0423686e0aa47",
+        "type": "approval_requested",
+        "date": "2026-11-01",
+        "details": {
+          "terms": {
+            "order": {
+              "id": "ed9a2abb-c1c4-4599-8f63-987481d9517d",
+              "supplier_id": "s1",
+              "material": "салфетки",
+              "quantity": "8.000",
+              "unit_price_rub": null,
+              "delivery_fee_rub": null,
+              "total_rub": "4300.00",
+              "eta": "2026-11-07",
+              "status": null,
+              "operation_id": "op-20261101-napkins-8",
+              "idempotency_key": "idem-20261101-napkins-8"
+            },
+            "offer": {
+              "id": "of13a",
+              "supplier_id": "s1",
+              "material": "салфетки",
+              "quantity": "30.000",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "300.00",
+              "delivery_date": "2026-11-07",
+              "confirmed": true,
+              "confirmed_quantity": null
+            }
+          },
+          "order_id": "ed9a2abb-c1c4-4599-8f63-987481d9517d",
+          "approval_id": "req-20261101-napkins-8",
+          "state": "pending",
+          "reason": "[redacted sha256:73a6cd701777ebe68a2fde71dce28c3360e15bee8e062c91551bdc1700a88b4b]",
+          "order": {
+            "id": "ed9a2abb-c1c4-4599-8f63-987481d9517d",
+            "supplier_id": "s1",
+            "material": "салфетки",
+            "quantity": "8.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "4300.00",
+            "eta": "2026-11-07",
+            "status": "pending_approval",
+            "operation_id": "op-20261101-napkins-8",
+            "idempotency_key": "idem-20261101-napkins-8"
+          },
+          "occurred_at": "2026-11-01T09:00:00+03:00"
+        }
+      },
+      {
+        "organization_id": "org-4",
+        "id": "order_draft_prepared:febe9787bed9a8a8f38b72dd9df34995689384a480e55c692703344a98a7abcb",
+        "type": "order_draft_prepared",
+        "date": "2026-11-01",
+        "details": {
+          "request": {
+            "offer_id": "of13a",
+            "material": "салфетки",
+            "quantity": "8.000",
+            "as_of": "2026-11-01",
+            "required_by": "2026-11-10",
+            "need_from": "2026-11-01",
+            "operation_id": "op-20261101-napkins-8",
+            "idempotency_key": "idem-20261101-napkins-8"
+          },
+          "result": {
+            "id": "ed9a2abb-c1c4-4599-8f63-987481d9517d",
+            "supplier_id": "s1",
+            "material": "салфетки",
+            "quantity": "8.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": "4300.00",
+            "eta": "2026-11-07",
+            "status": "draft",
+            "operation_id": "op-20261101-napkins-8",
+            "idempotency_key": "idem-20261101-napkins-8"
+          },
+          "offer": {
+            "id": "of13a",
+            "supplier_id": "s1",
+            "material": "салфетки",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          "occurred_at": "2026-11-01T09:00:00+03:00"
+        }
+      }
+    ]
+  },
+  "consumption_rules": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "id": 1,
+        "material": "салфетки",
+        "service": null,
+        "units_per_appointment": "1.000"
+      }
+    ]
+  },
+  "conversations": {
+    "count": 0,
+    "rows": []
+  },
+  "inventory": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "material": "салфетки",
+        "quantity": "4.000",
+        "as_of": "2026-11-01"
+      }
+    ]
+  },
+  "organization_policies": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "auto_order_limit_rub": "20000.00",
+        "monthly_budget_remaining_rub": "30000.00",
+        "approval_required_for_new_supplier": true,
+        "automatic_ordering_enabled": false,
+        "mandatory_human_approval": false
+      }
+    ]
+  },
+  "suppliers": {
+    "count": 3,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "organization_id": "org-4",
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "organization_id": "org-4",
+        "id": "s3",
+        "approved": false
+      }
+    ]
+  },
+  "messages": {
+    "count": 0,
+    "rows": []
+  },
+  "purchase_orders": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "id": "ed9a2abb-c1c4-4599-8f63-987481d9517d",
+        "operation_id": "op-20261101-napkins-8",
+        "status": "pending_approval",
+        "supplier_id": "s1",
+        "material": "салфетки",
+        "quantity": "8.000",
+        "total_rub": "4300.00",
+        "idempotency_key": "idem-20261101-napkins-8",
+        "eta": "2026-11-07"
+      }
+    ]
+  },
+  "supplier_offers": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "id": "of13a",
+        "supplier_id": "s1",
+        "material": "салфетки",
+        "quantity": "30.000",
+        "unit_price_rub": "500.00",
+        "delivery_date": "2026-11-07",
+        "delivery_fee_rub": "300.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      },
+      {
+        "organization_id": "org-4",
+        "id": "of13b",
+        "supplier_id": "s2",
+        "material": "салфетки",
+        "quantity": "30.000",
+        "unit_price_rub": "470.00",
+        "delivery_date": "2026-11-09",
+        "delivery_fee_rub": "600.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      }
+    ]
+  },
+  "approval_requests": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-4",
+        "id": "req-20261101-napkins-8",
+        "order_id": "ed9a2abb-c1c4-4599-8f63-987481d9517d",
+        "reason": "[redacted sha256:73a6cd701777ebe68a2fde71dce28c3360e15bee8e062c91551bdc1700a88b4b]",
+        "status": "pending",
+        "decision": null,
+        "decided_by": "[redacted]",
+        "created_at": "2026-11-01T06:00:00+00:00",
+        "decided_at": null
+      }
+    ]
+  }
+}

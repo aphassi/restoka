@@ -74,3 +74,7 @@ def tool_permissions(event: dict[str, Any], snapshot: dict[str, Any], *,
 
 def may_have_written(name: str) -> bool:
     return name in _WRITES
+
+
+def is_read_only(name: str) -> bool:
+    return TOOL_KINDS.get(name) in {"read", "compute"}

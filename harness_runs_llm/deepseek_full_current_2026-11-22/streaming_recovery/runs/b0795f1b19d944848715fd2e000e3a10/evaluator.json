@@ -1,0 +1,97 @@
+{
+  "run_id": "b0795f1b19d944848715fd2e000e3a10",
+  "scenario_id": "R-024",
+  "fixture_sha256": "e9b2bead6f839a40181e61d62904b0741525620208d48b921f6c728eef6b5f49",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:7ea89d1a5b965512df37dd0300badd41db61bf5b33ec564a946f23a470ddee9a]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "b0795f1b19d944848715fd2e000e3a10",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/b0795f1b19d944848715fd2e000e3a10/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Черновик закупки подготовлен; отправка поставщику не выполнялась (dispatch_order не вызывался).\n\nРасчёт потребности: на 10.11.2026 запланировано 7 услуг по 1 ед. масла массажного; на складе 4 ед., поступлений нет — потребность 7 ед., дефицит 3 ед.\n\nВыбран поставщик s1 (оффер of24a): 3 ед. по 500 ₽ + доставка 300 ₽ = 1800 ₽, поставка 07.11.2026 — до даты первой нехватки (10.11.2026). Альтернатива s2 (of24b): 2010 ₽ с доставкой 09.11.2026 — дороже.\n\nЧерновик: id 11c0a343-3c1f-4703-9a68-9442a35c969a, статус draft. Заказ не создан. Скажите, если нужно оформить заказ или что-то изменить.",
+        "facts": {
+          "id": "11c0a343-3c1f-4703-9a68-9442a35c969a",
+          "status": "draft",
+          "material": "масло массажное",
+          "need": "7.000",
+          "deficit": "3.000",
+          "quantity": "3.000",
+          "chosen_supplier": "s1",
+          "offer_id": "of24a",
+          "total_rub": "1800.00",
+          "eta": "2026-11-07",
+          "required_by": "2026-11-10",
+          "approval_required": false
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-5",
+            "id": "11c0a343-3c1f-4703-9a68-9442a35c969a",
+            "operation_id": "op-draft-oil-20261101-01",
+            "status": "draft",
+            "supplier_id": "s1",
+            "material": "масло массажное",
+            "quantity": "3.000",
+            "total_rub": "1800.00",
+            "idempotency_key": "idem-draft-oil-20261101-01",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 114.31431104196236,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

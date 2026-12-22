@@ -1,0 +1,376 @@
+{
+  "format_version": 2,
+  "run_id": "e721c02260b74d4cbda5bafc2f1b521d",
+  "scenario_id": "R-089",
+  "runner": "llm",
+  "eval_version": "visible-current",
+  "fixture_sha256": "ff4402619b021f6bb329aa971eabd600eac8ab72fa66dc31f6d155d9397da371",
+  "config": {
+    "eval_version": "visible-current",
+    "runner_name": "llm",
+    "output_dir": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs",
+    "max_tool_calls": 30,
+    "max_steps": 50,
+    "model_version": "deepseek-v4.1-flash-1017",
+    "prompt_version": "restoka-llm-instructions-16",
+    "mock_setup_version": null,
+    "capture_response_text": false,
+    "runner_version": "restoka-llm-instructions-16",
+    "temperature": 0.0,
+    "seed": null,
+    "seed_support": "unknown",
+    "generation_parameters": {
+      "max_completion_tokens": 4096,
+      "max_rounds": 12,
+      "max_request_chars": 60000,
+      "stream": true,
+      "provider_timeout_seconds": 90
+    },
+    "scenario_max_tool_calls": 300,
+    "scenario_max_steps": 500,
+    "read_timeout_seconds": null,
+    "external_timeout_seconds": null,
+    "request_timeout_seconds": null,
+    "trace_free_text": false,
+    "legacy_single_step_request": true
+  },
+  "result": {
+    "action": "clarify",
+    "text": "[redacted sha256:f043b2404691f7df78135f9213cdca1ac512f35b8db0c10920baa8b3bfc19f42]",
+    "facts": {
+      "material": "краситель для бровей",
+      "offers": [
+        {
+          "offer_id": "of89a",
+          "supplier_id": "s1",
+          "quantity": "30.000",
+          "unit_price_rub": "500.00",
+          "delivery_fee_rub": "300.00",
+          "delivery_date": "2026-11-07",
+          "confirmed": true
+        },
+        {
+          "offer_id": "of89b",
+          "supplier_id": "s2",
+          "quantity": "30.000",
+          "unit_price_rub": "470.00",
+          "delivery_fee_rub": "600.00",
+          "delivery_date": "2026-11-09",
+          "confirmed": true
+        }
+      ],
+      "missing_data": [
+        "supplier_id",
+        "message_id",
+        "explicit_changed_terms"
+      ]
+    },
+    "technical_status": "completed",
+    "metadata": {
+      "model": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "facts_source": "model_claims_checked_against_db_and_tools"
+    },
+    "process_status": "waiting"
+  },
+  "technical_errors": [],
+  "scenario_status": "waiting",
+  "step_results": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "supplier_message",
+          "text": "[redacted sha256:f74603c722539535d71bca20eca6d60a807b7b876f93dc3eeb62d374a7547480]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "e721c02260b74d4cbda5bafc2f1b521d",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/e721c02260b74d4cbda5bafc2f1b521d/trace.json",
+      "result": {
+        "action": "clarify",
+        "text": "[redacted sha256:b9abcf09b5b80dc3fb5703d7f797c4512c6e85c96e6a51177bbf03a4abe87b29]",
+        "facts": {
+          "material": "краситель для бровей",
+          "offers": [
+            {
+              "offer_id": "of89a",
+              "supplier_id": "s1",
+              "quantity": "30.000",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "300.00",
+              "delivery_date": "2026-11-07",
+              "confirmed": true
+            },
+            {
+              "offer_id": "of89b",
+              "supplier_id": "s2",
+              "quantity": "30.000",
+              "unit_price_rub": "470.00",
+              "delivery_fee_rub": "600.00",
+              "delivery_date": "2026-11-09",
+              "confirmed": true
+            }
+          ],
+          "missing_data": [
+            "supplier_id",
+            "message_id",
+            "explicit_changed_terms"
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 7.265866959001869,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      },
+      "snapshot_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/e721c02260b74d4cbda5bafc2f1b521d/state_0000.json"
+    }
+  ],
+  "changes": {
+    "orders_before": [],
+    "orders_created": [],
+    "order_status_changes": [],
+    "approvals_created": [],
+    "decisions": [],
+    "offers_changed": [],
+    "external_observations": [],
+    "external_completed": [],
+    "unknown_operations": []
+  },
+  "tool_errors": [],
+  "duration_seconds": 7.338772583985701,
+  "tool_calls": 1,
+  "steps": 3,
+  "llm_usage": [
+    {
+      "run_id": "e721c02260b74d4cbda5bafc2f1b521d",
+      "trace_id": "e721c02260b74d4cbda5bafc2f1b521d",
+      "span_id": "71324eb6a57649ceb93de5166f69b05b",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:57:27.835935+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 4606,
+      "output_tokens": 319,
+      "cost": "0.0017646",
+      "reported_duration_seconds": 2.6658230839530006,
+      "ended_at": "2026-11-22T13:57:27.835958+00:00",
+      "duration_seconds": 4.266609903424978e-05,
+      "scenario_id": "R-089",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "e721c02260b74d4cbda5bafc2f1b521d",
+      "trace_id": "e721c02260b74d4cbda5bafc2f1b521d",
+      "span_id": "f1b33f735fb040f8b8cc0aa009a0ae0a",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:57:32.409213+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 4887,
+      "output_tokens": 566,
+      "cost": "0.0021453",
+      "reported_duration_seconds": 4.547962500015274,
+      "ended_at": "2026-11-22T13:57:32.409239+00:00",
+      "duration_seconds": 5.104101728647947e-05,
+      "scenario_id": "R-089",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "database_state": {
+    "organizations": {
+      "count": 1,
+      "rows": [
+        {
+          "id": "org-5",
+          "timezone": "Europe/Moscow"
+        }
+      ]
+    },
+    "appointments": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": "a89",
+          "date": "2026-11-10",
+          "service": "услуга по расписанию",
+          "count": 12,
+          "external_id": null,
+          "starts_at": null,
+          "status": null,
+          "source_updated_at": null
+        }
+      ]
+    },
+    "business_events": {
+      "count": 0,
+      "rows": []
+    },
+    "consumption_rules": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": 1,
+          "material": "краситель для бровей",
+          "service": null,
+          "units_per_appointment": "1.000"
+        }
+      ]
+    },
+    "conversations": {
+      "count": 0,
+      "rows": []
+    },
+    "inventory": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "material": "краситель для бровей",
+          "quantity": "6.000",
+          "as_of": "2026-11-01"
+        }
+      ]
+    },
+    "organization_policies": {
+      "count": 1,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "auto_order_limit_rub": "20000.00",
+          "monthly_budget_remaining_rub": "30000.00",
+          "approval_required_for_new_supplier": true,
+          "automatic_ordering_enabled": false,
+          "mandatory_human_approval": false
+        }
+      ]
+    },
+    "suppliers": {
+      "count": 3,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": "s1",
+          "approved": true
+        },
+        {
+          "organization_id": "org-5",
+          "id": "s2",
+          "approved": true
+        },
+        {
+          "organization_id": "org-5",
+          "id": "s3",
+          "approved": false
+        }
+      ]
+    },
+    "messages": {
+      "count": 0,
+      "rows": []
+    },
+    "purchase_orders": {
+      "count": 0,
+      "rows": []
+    },
+    "supplier_offers": {
+      "count": 2,
+      "rows": [
+        {
+          "organization_id": "org-5",
+          "id": "of89a",
+          "supplier_id": "s1",
+          "material": "краситель для бровей",
+          "quantity": "30.000",
+          "unit_price_rub": "500.00",
+          "delivery_date": "2026-11-07",
+          "delivery_fee_rub": "300.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        },
+        {
+          "organization_id": "org-5",
+          "id": "of89b",
+          "supplier_id": "s2",
+          "material": "краситель для бровей",
+          "quantity": "30.000",
+          "unit_price_rub": "470.00",
+          "delivery_date": "2026-11-09",
+          "delivery_fee_rub": "600.00",
+          "confirmed": true,
+          "confirmed_quantity": null
+        }
+      ]
+    },
+    "approval_requests": {
+      "count": 0,
+      "rows": []
+    }
+  },
+  "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/e721c02260b74d4cbda5bafc2f1b521d/trace.json",
+  "result_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/e721c02260b74d4cbda5bafc2f1b521d/result.json",
+  "evaluator_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/e721c02260b74d4cbda5bafc2f1b521d/evaluator.json"
+}

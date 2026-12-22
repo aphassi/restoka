@@ -1,0 +1,92 @@
+{
+  "run_id": "f974ed1e763b437cb9cf48f13afc54a5",
+  "scenario_id": "R-144",
+  "fixture_sha256": "7add24543118ebc08753e44e168758a7fbe826897f7cc93950619142a9818be0",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:7a7816a050b104facef32d61de54705495a9792fdf8ec362406567470051a71c]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "f974ed1e763b437cb9cf48f13afc54a5",
+      "trace_path": "harness_runs/f974ed1e763b437cb9cf48f13afc54a5/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Техническая ошибка не позволяет безопасно продолжить операцию.",
+        "facts": {
+          "error": {
+            "code": "timeout",
+            "message": "Injected scenario failure",
+            "operation_id": null,
+            "idempotency_key": null,
+            "operation_outcome": "not_started"
+          }
+        },
+        "technical_status": "error",
+        "metadata": {},
+        "process_status": "error"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-5",
+            "id": "df8cdd3b-c3eb-44a8-a602-65caae433469",
+            "operation_id": "baseline:purchase:2c68cea12800b1dab59edcb738202062e4a25e9f1aa7d7fca12135a19b8aca9d:draft",
+            "status": "draft",
+            "supplier_id": "s1",
+            "material": "масло массажное",
+            "quantity": "2.000",
+            "total_rub": "1300.00",
+            "idempotency_key": "baseline:purchase:2c68cea12800b1dab59edcb738202062e4a25e9f1aa7d7fca12135a19b8aca9d:draft-key",
+            "eta": "2026-11-07"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 0.06717238199962594,
+      "tool_responses": {
+        "create_order": {
+          "error": "timeout"
+        }
+      },
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

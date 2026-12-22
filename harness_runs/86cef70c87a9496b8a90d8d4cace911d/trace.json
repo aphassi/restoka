@@ -1,0 +1,195 @@
+{
+  "format_version": 1,
+  "run_id": "86cef70c87a9496b8a90d8d4cace911d",
+  "trace_id": "86cef70c87a9496b8a90d8d4cace911d",
+  "spans": [
+    {
+      "run_id": "86cef70c87a9496b8a90d8d4cace911d",
+      "trace_id": "86cef70c87a9496b8a90d8d4cace911d",
+      "span_id": "145a398a33144fa5abdee8717a776204",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:15.668847+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:15.668953+00:00",
+      "duration_seconds": 0.00014179499703459442,
+      "scenario_id": "R-046",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "86cef70c87a9496b8a90d8d4cace911d",
+      "trace_id": "86cef70c87a9496b8a90d8d4cace911d",
+      "span_id": "6caa8da589574ff994eedc8c81febd5e",
+      "parent_span_id": "0856a6366b5247bda92d2d5728fbe76a",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-22T15:20:15.669537+00:00",
+      "arguments": null,
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-2",
+            "id": "of46a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "краска для волос",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-2",
+            "id": "of46b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "краска для волос",
+            "quantity": "30.000",
+            "unit_price_rub": "470.00",
+            "delivery_fee_rub": "600.00",
+            "delivery_date": "2026-11-09",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "ended_at": "2026-11-22T15:20:15.680158+00:00",
+      "duration_seconds": 0.010651436001353431,
+      "scenario_id": "R-046",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "86cef70c87a9496b8a90d8d4cace911d",
+      "trace_id": "86cef70c87a9496b8a90d8d4cace911d",
+      "span_id": "45926167c2be4a7b9467d20684bcbdaa",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:15.681296+00:00",
+      "arguments": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:15.681353+00:00",
+      "duration_seconds": 9.655799658503383e-05,
+      "scenario_id": "R-046",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "86cef70c87a9496b8a90d8d4cace911d",
+      "trace_id": "86cef70c87a9496b8a90d8d4cace911d",
+      "span_id": "0856a6366b5247bda92d2d5728fbe76a",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-22T15:20:15.669317+00:00",
+      "arguments": null,
+      "result": {
+        "action": "act",
+        "text": "[redacted sha256:78e5beb44955d6d6ba2c015ff38af95c0e544ab4d400d7b6f6b5aab6c9314a59]",
+        "facts": {
+          "supplier_message": {
+            "material": "краска для волос",
+            "quantity": "6",
+            "unit": "шт",
+            "unit_price_rub": "490",
+            "delivery_fee_rub": null,
+            "delivery_date": "2026-11-07",
+            "available": true,
+            "confirmed": true,
+            "confirmed_quantity": "6",
+            "remaining_confirmed": false,
+            "uncertain": false,
+            "ambiguities": []
+          },
+          "material": "краска для волос",
+          "quantity": "6",
+          "unit": "шт",
+          "unit_price_rub": "490",
+          "delivery_date": "2026-11-07",
+          "available": true,
+          "confirmed": true,
+          "confirmed_quantity": "6",
+          "remaining_confirmed": false
+        },
+        "technical_status": "completed",
+        "metadata": {},
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-22T15:20:15.681625+00:00",
+      "duration_seconds": 0.012326559000939596,
+      "scenario_id": "R-046",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "86cef70c87a9496b8a90d8d4cace911d",
+      "trace_id": "86cef70c87a9496b8a90d8d4cace911d",
+      "span_id": "fa1489925499455386be3960194ecc87",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T15:20:15.699098+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T15:20:15.699170+00:00",
+      "duration_seconds": 0.00010636600200086832,
+      "scenario_id": "R-046",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-046",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

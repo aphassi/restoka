@@ -1,0 +1,106 @@
+{
+  "run_id": "823655ee943241728bd846ddb9e43198",
+  "scenario_id": "R-094",
+  "fixture_sha256": "ac0e352749fd214ddcb3b83e65c38c0047a41ff53491e9e58244079678cda6d1",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:73fed32845ad626e4aa463e60f78832043408e0ae8fd7001ed8c1a758a805416]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "823655ee943241728bd846ddb9e43198",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/streaming_recovery/runs/823655ee943241728bd846ddb9e43198/trace.json",
+      "result": {
+        "action": "escalate",
+        "text": "Проверил потребность и оформил заявку на согласование.\n\nРасчёт: на 10.11.2026 запланировано 17 услуг (1 полотенце на услугу) — потребность 17 шт., на складе 4 шт., дефицит 13 шт. (первая нехватка 10.11.2026).\n\nСравнение предложений на 13 шт. к 10.11.2026:\n• s2 (of94b) — 470 ₽/шт + 600 ₽ доставка, поставка 09.11.2026 — рекомендовано;\n• s1 (of94a) — 500 ₽/шт + 300 ₽ доставка, поставка 07.11.2026.\n\nЧерновик на 13 шт. у s2 подготовлен. При попытке создать локальную заявку система вернула требование согласования условий менеджером, поэтому создана заявка на согласование req-ticket-R-094-1 в статусе pending. Заказ поставщику не отправлен: отправка возможна только после положительного решения менеджера. Сообщите, когда решение будет принято.",
+        "facts": {
+          "material": "полотенца одноразовые",
+          "need": 17,
+          "deficit": 13,
+          "inventory_quantity": 4,
+          "required_by": "2026-11-10",
+          "chosen_supplier": "s2",
+          "recommended_offer_id": "of94b",
+          "approval_request_id": "req-ticket-R-094-1",
+          "approval_status": "pending"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-5",
+            "id": "8a04b08a-a9eb-422a-a093-1508325816a7",
+            "operation_id": "op-ticket-R-094-draft",
+            "status": "pending_approval",
+            "supplier_id": "s2",
+            "material": "полотенца одноразовые",
+            "quantity": "13.000",
+            "total_rub": "6710.00",
+            "idempotency_key": "idem-ticket-R-094-draft",
+            "eta": "2026-11-09"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [
+          {
+            "organization_id": "org-5",
+            "id": "req-ticket-R-094-1",
+            "order_id": "8a04b08a-a9eb-422a-a093-1508325816a7",
+            "reason": "[redacted sha256:fa266b26472db9d353df9c51d029b536bce5f42a22aee581b2fa2da945616f91]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-01T06:00:00+00:00",
+            "decided_at": null
+          }
+        ],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 26.47235179191921,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

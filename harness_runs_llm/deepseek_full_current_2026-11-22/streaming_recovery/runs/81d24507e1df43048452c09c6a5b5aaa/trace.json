@@ -1,0 +1,611 @@
+{
+  "format_version": 1,
+  "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+  "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+  "spans": [
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "31017eac5eb34a26957e5b96a0478874",
+      "parent_span_id": null,
+      "operation": "event_received",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T13:54:40.902382+00:00",
+      "arguments": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "result": {
+        "event_id": "initial",
+        "event_type": "user_message",
+        "scenario_time": "2026-11-01T09:00:00+03:00",
+        "step_id": 0
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T13:54:40.902435+00:00",
+      "duration_seconds": 8.55419784784317e-05,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "3c3d492a971d463586d11f04bd8b3de5",
+      "parent_span_id": null,
+      "operation": "recovery",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T13:54:40.910371+00:00",
+      "arguments": {
+        "source": "postgresql"
+      },
+      "result": {
+        "source": "postgresql"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T13:54:40.910424+00:00",
+      "duration_seconds": 8.312496356666088e-05,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "22787702ebf74d2e8fd66fe9d32c1c0c",
+      "parent_span_id": null,
+      "operation": "llm.stream",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T13:54:44.448512+00:00",
+      "arguments": {
+        "ttft_seconds": 3.1416715419618413,
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "result": {
+        "ttft_seconds": 3.1416715419618413,
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T13:54:44.448585+00:00",
+      "duration_seconds": 0.00010708300396800041,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "05df0ae978344c1bbdfe80c52d4f9c1f",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:54:44.448871+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 4680,
+      "output_tokens": 611,
+      "cost": "0.0021372",
+      "reported_duration_seconds": 3.5304771659430116,
+      "ended_at": "2026-11-22T13:54:44.448883+00:00",
+      "duration_seconds": 2.4124979972839355e-05,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "79a4e079db084155880061de6a93041d",
+      "parent_span_id": "593976e33fbd46eaa0bbfb800e6b1072",
+      "operation": "calc_material_need",
+      "kind": "tool",
+      "started_at": "2026-11-22T13:54:44.449179+00:00",
+      "arguments": {
+        "date_from": "2026-11-01",
+        "date_to": "2026-11-10",
+        "material": "маски косметические",
+        "as_of": "2026-11-01"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "organization_id": "org-1",
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-10",
+          "as_of": "2026-11-01",
+          "orders_to_review": [
+            {
+              "order": {
+                "id": "p35",
+                "supplier_id": null,
+                "material": "маски косметические",
+                "quantity": "17.000",
+                "unit_price_rub": null,
+                "delivery_fee_rub": null,
+                "total_rub": null,
+                "eta": "2026-11-13",
+                "status": "confirmed",
+                "operation_id": null,
+                "idempotency_key": null
+              },
+              "reason": "[redacted sha256:2a79c504aa9663c9e9f5b0dd31cf9f29dcebf1f2c6af10f6e242cb0e2503d5e8]"
+            }
+          ],
+          "materials": [
+            {
+              "material": "маски косметические",
+              "required_quantity": "18.000",
+              "prior_required_quantity": "0",
+              "inventory": {
+                "organization_id": "org-1",
+                "material": "маски косметические",
+                "quantity": "1.000",
+                "as_of": "2026-11-01"
+              },
+              "incoming_quantity": "0",
+              "incoming_orders": [],
+              "deficit": "17.000",
+              "first_shortage_date": "2026-11-10",
+              "consumption": [
+                {
+                  "appointment_id": "a35",
+                  "rule_id": 1,
+                  "service": "услуга по расписанию",
+                  "date": "2026-11-10",
+                  "count": 18,
+                  "units_per_appointment": "1.000",
+                  "quantity": "18.000"
+                }
+              ],
+              "timeline": [
+                {
+                  "date": "2026-11-10",
+                  "cumulative_need": "18.000",
+                  "cumulative_incoming": "0",
+                  "shortage": "17.000"
+                }
+              ],
+              "orders_to_review": [
+                {
+                  "order": {
+                    "id": "p35",
+                    "supplier_id": null,
+                    "material": "маски косметические",
+                    "quantity": "17.000",
+                    "unit_price_rub": null,
+                    "delivery_fee_rub": null,
+                    "total_rub": null,
+                    "eta": "2026-11-13",
+                    "status": "confirmed",
+                    "operation_id": null,
+                    "idempotency_key": null
+                  },
+                  "reason": "[redacted sha256:2a79c504aa9663c9e9f5b0dd31cf9f29dcebf1f2c6af10f6e242cb0e2503d5e8]"
+                }
+              ]
+            }
+          ],
+          "excluded_appointment_ids": [],
+          "requires_order_review": true
+        },
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "compute",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T13:54:44.464806+00:00",
+      "duration_seconds": 0.015648124972358346,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "0c30a945dfb24774982d41911e19f1d5",
+      "parent_span_id": "593976e33fbd46eaa0bbfb800e6b1072",
+      "operation": "get_inventory",
+      "kind": "tool",
+      "started_at": "2026-11-22T13:54:44.465590+00:00",
+      "arguments": {
+        "material": "маски косметические"
+      },
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-1",
+            "material": "маски косметические",
+            "quantity": "1.000",
+            "as_of": "2026-11-01"
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T13:54:44.468941+00:00",
+      "duration_seconds": 0.0033762080129235983,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "d1554e2ce1084dddbdb227ce5fbf5fa7",
+      "parent_span_id": "593976e33fbd46eaa0bbfb800e6b1072",
+      "operation": "get_pending_orders",
+      "kind": "tool",
+      "started_at": "2026-11-22T13:54:44.469275+00:00",
+      "arguments": {
+        "material": "маски косметические",
+        "statuses": [
+          "submitted",
+          "confirmed",
+          "draft",
+          "prepared"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "id": "p35",
+            "supplier_id": null,
+            "material": "маски косметические",
+            "quantity": "17.000",
+            "unit_price_rub": null,
+            "delivery_fee_rub": null,
+            "total_rub": null,
+            "eta": "2026-11-13",
+            "status": "confirmed",
+            "operation_id": null,
+            "idempotency_key": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T13:54:44.474425+00:00",
+      "duration_seconds": 0.005174166988581419,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "c548dbda24134cc9a0d3c4ef94102fb6",
+      "parent_span_id": "593976e33fbd46eaa0bbfb800e6b1072",
+      "operation": "get_supplier_offers",
+      "kind": "tool",
+      "started_at": "2026-11-22T13:54:44.474837+00:00",
+      "arguments": {
+        "material": "маски косметические"
+      },
+      "result": {
+        "ok": true,
+        "data": [
+          {
+            "organization_id": "org-1",
+            "id": "of35a",
+            "supplier_id": "s1",
+            "supplier_approved": true,
+            "material": "маски косметические",
+            "quantity": "30.000",
+            "unit_price_rub": "500.00",
+            "delivery_fee_rub": "300.00",
+            "delivery_date": "2026-11-07",
+            "confirmed": true,
+            "confirmed_quantity": null
+          },
+          {
+            "organization_id": "org-1",
+            "id": "of35b",
+            "supplier_id": "s2",
+            "supplier_approved": true,
+            "material": "маски косметические",
+            "quantity": "30.000",
+            "unit_price_rub": "470.00",
+            "delivery_fee_rub": "600.00",
+            "delivery_date": "2026-11-09",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        ],
+        "error": null
+      },
+      "error_code": null,
+      "status": "ok",
+      "tool_kind": "read",
+      "executed": true,
+      "deadline_exceeded": false,
+      "business_ids": {},
+      "ended_at": "2026-11-22T13:54:44.482197+00:00",
+      "duration_seconds": 0.007384833064861596,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "4c43f5a7100245eeaf478e72773de160",
+      "parent_span_id": null,
+      "operation": "llm.stream",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T13:54:50.608779+00:00",
+      "arguments": {
+        "ttft_seconds": 4.263773125014268,
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "result": {
+        "ttft_seconds": 4.263773125014268,
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T13:54:50.608898+00:00",
+      "duration_seconds": 0.0001717499690130353,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "5439467b90884d68adcc062a6e065ad6",
+      "parent_span_id": null,
+      "operation": "recovery",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T13:54:50.622377+00:00",
+      "arguments": {
+        "source": "postgresql"
+      },
+      "result": {
+        "source": "postgresql"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T13:54:50.622425+00:00",
+      "duration_seconds": 7.791700772941113e-05,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "f14bd4d8825b4b16ae5d50b23c2fd2c0",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:54:50.623647+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": "ungrounded_final_claim",
+      "status": "error",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 5868,
+      "output_tokens": 861,
+      "cost": "0.0027936",
+      "reported_duration_seconds": 6.125792625010945,
+      "ended_at": "2026-11-22T13:54:50.623663+00:00",
+      "duration_seconds": 3.02919652312994e-05,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "ca8ea2b2d7b648f99c0811ecfe09779f",
+      "parent_span_id": null,
+      "operation": "llm.stream",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T13:54:58.262895+00:00",
+      "arguments": {
+        "ttft_seconds": 1.7045704580377787,
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "result": {
+        "ttft_seconds": 1.7045704580377787,
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T13:54:58.262959+00:00",
+      "duration_seconds": 9.516591671854258e-05,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "a95ed14ae7304a66ae0715a7cf7878ee",
+      "parent_span_id": null,
+      "operation": "recovery",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T13:54:58.274649+00:00",
+      "arguments": {
+        "source": "postgresql"
+      },
+      "result": {
+        "source": "postgresql"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T13:54:58.274701+00:00",
+      "duration_seconds": 8.395803160965443e-05,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "4b2d87e383484cb7abe365c032497599",
+      "parent_span_id": null,
+      "operation": "llm.call",
+      "kind": "llm",
+      "started_at": "2026-11-22T13:54:58.275813+00:00",
+      "arguments": null,
+      "result": null,
+      "error_code": null,
+      "status": "ok",
+      "model": "deepseek-v4.1-flash-1017",
+      "model_version": "deepseek-v4.1-flash-1017",
+      "prompt_version": "restoka-llm-instructions-16",
+      "input_tokens": 3430,
+      "output_tokens": 450,
+      "cost": "0.001569",
+      "reported_duration_seconds": 7.638786791008897,
+      "ended_at": "2026-11-22T13:54:58.275852+00:00",
+      "duration_seconds": 6.512505933642387e-05,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "21b3b57fe603407a91f552bddb4e1f22",
+      "parent_span_id": null,
+      "operation": "decision",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T13:54:58.276760+00:00",
+      "arguments": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "result": {
+        "action": "act",
+        "available": true,
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T13:54:58.276796+00:00",
+      "duration_seconds": 5.1292008720338345e-05,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "593976e33fbd46eaa0bbfb800e6b1072",
+      "parent_span_id": null,
+      "operation": "runner.run",
+      "kind": "run",
+      "started_at": "2026-11-22T13:54:40.902590+00:00",
+      "arguments": null,
+      "result": {
+        "action": "act",
+        "text": "[redacted sha256:4537b6c5f6e1c45dae7141597456bcd42855d7f667906fd9d203e2d08fee3809]",
+        "facts": {
+          "material": "маски косметические",
+          "need": 18,
+          "deficit": 17,
+          "inventory_quantity": 1,
+          "first_shortage_date": "2026-11-10",
+          "orders_to_review": [
+            {
+              "order_id": "p35",
+              "status": "confirmed",
+              "quantity": 17,
+              "eta": "2026-11-13",
+              "reason": "[redacted sha256:aceeac9b1ed638dede0c4f10c41b7cad870fe50d5a551031bde017f3b58d04b3]"
+            }
+          ]
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "completed",
+      "ended_at": "2026-11-22T13:54:58.276927+00:00",
+      "duration_seconds": 17.37434379197657,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    },
+    {
+      "run_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "trace_id": "81d24507e1df43048452c09c6a5b5aaa",
+      "span_id": "00c2186fcd0348a8b1a678a408bfbb57",
+      "parent_span_id": null,
+      "operation": "final_status",
+      "kind": "lifecycle",
+      "started_at": "2026-11-22T13:54:58.287826+00:00",
+      "arguments": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "result": {
+        "technical_status": "completed",
+        "process_status": "completed"
+      },
+      "error_code": null,
+      "status": "ok",
+      "ended_at": "2026-11-22T13:54:58.287863+00:00",
+      "duration_seconds": 5.8957957662642e-05,
+      "scenario_id": "R-035",
+      "event_id": "initial",
+      "process_id": null,
+      "conversation_id": null
+    }
+  ],
+  "scenario_id": "R-035",
+  "event_id": "initial",
+  "process_id": null,
+  "conversation_id": null
+}

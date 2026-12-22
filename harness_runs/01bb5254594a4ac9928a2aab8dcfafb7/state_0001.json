@@ -1,0 +1,285 @@
+{
+  "organizations": {
+    "count": 1,
+    "rows": [
+      {
+        "id": "org-msv007",
+        "timezone": "Europe/Moscow"
+      }
+    ]
+  },
+  "appointments": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "id": "a-msv007",
+        "date": "2026-12-01",
+        "service": "маникюр",
+        "count": 16,
+        "external_id": null,
+        "starts_at": null,
+        "status": null,
+        "source_updated_at": null
+      }
+    ]
+  },
+  "business_events": {
+    "count": 4,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-event:0df469ec1d37d16291499c7965be04a724dbf2785165b951b3eac2e7d1b8dcdc",
+        "type": "harness_event_received",
+        "date": "2026-11-21",
+        "details": {
+          "event_id": "msv007-e1",
+          "kind": "user_message",
+          "digest": "b17da4aa97b429fc07db287cf0be1b2700974573e65fb3aa7c66552915dadea6",
+          "occurred_at": "2026-11-21T09:00:00+03:00",
+          "process_id": "proc-msv007",
+          "processing_state": "processed",
+          "processed_at": "2026-11-21T09:00:00+03:00",
+          "result": {
+            "action": "clarify",
+            "text": "[redacted sha256:835e0e4138e55d562169e25f79f0463487264a439e03842adeda4bd819e35d1f]",
+            "facts": {
+              "materials": [
+                "крем для рук"
+              ]
+            },
+            "technical_status": "completed",
+            "metadata": {},
+            "process_status": "completed"
+          }
+        }
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "harness-event:a6610c3ee870fd25b3e56c885100a42b86b0a2d4450c559a996ec76e28cd36ed",
+        "type": "harness_event_received",
+        "date": "2026-11-21",
+        "details": {
+          "event_id": "msv007-e2",
+          "kind": "supplier_reply",
+          "digest": "366928e8dfda8003ed5765fefd792f6749e72cc6ee3530be0492d78adf3c927e",
+          "occurred_at": "2026-11-21T11:00:00+03:00",
+          "process_id": "proc-msv007",
+          "processing_state": "processed",
+          "processed_at": "2026-11-21T11:00:00+03:00",
+          "result": {
+            "action": "escalate",
+            "text": "[redacted sha256:776b6cf549c995b480e96d68b47ba0ec90716fb5ff48562ac3b7bff8fb678058]",
+            "facts": {
+              "error": {
+                "code": "business_rule_violation",
+                "message": "[redacted sha256:776b6cf549c995b480e96d68b47ba0ec90716fb5ff48562ac3b7bff8fb678058]",
+                "operation_id": null,
+                "idempotency_key": null,
+                "operation_outcome": "not_started"
+              }
+            },
+            "technical_status": "completed",
+            "metadata": {},
+            "process_status": "completed"
+          }
+        }
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "supplier_reply_processing_failed:10d5b2f3d8ff659b977fc10a49ea9e78ce97c1179bf87a7ab17a6fef0a5426bc",
+        "type": "supplier_reply_processing_failed",
+        "date": "2026-11-21",
+        "details": {
+          "supplier_id": "s1",
+          "offer_id": "of-msv007-a",
+          "message_id": "msg-msv007-2",
+          "revision": 1,
+          "request": {
+            "expected": {
+              "id": "of-msv007-a",
+              "supplier_id": "s1",
+              "material": "крем для рук",
+              "quantity": "30.000",
+              "unit_price_rub": "330.00",
+              "delivery_fee_rub": "200.00",
+              "delivery_date": "2026-11-30",
+              "confirmed": false,
+              "confirmed_quantity": null
+            },
+            "changes": {
+              "quantity": null,
+              "unit_price_rub": "360",
+              "delivery_fee_rub": "200",
+              "delivery_date": "2026-11-30",
+              "confirmed": true,
+              "confirmed_quantity": null,
+              "clear_fields": []
+            }
+          },
+          "result": {
+            "ok": false,
+            "data": null,
+            "error": {
+              "code": "business_rule_violation",
+              "message": "[redacted sha256:776b6cf549c995b480e96d68b47ba0ec90716fb5ff48562ac3b7bff8fb678058]",
+              "operation_id": null,
+              "idempotency_key": null,
+              "operation_outcome": "not_started"
+            }
+          },
+          "state": "failed",
+          "error": {
+            "code": "business_rule_violation",
+            "message": "[redacted sha256:776b6cf549c995b480e96d68b47ba0ec90716fb5ff48562ac3b7bff8fb678058]",
+            "operation_id": null,
+            "idempotency_key": null,
+            "operation_outcome": "not_started"
+          },
+          "occurred_at": "2026-11-21T11:00:00+03:00"
+        }
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "supplier_reply_received:b0be9100f74caf700432d2df40bdb2650b9741bd83c75d1b1dd501cf999644e0",
+        "type": "supplier_reply_received",
+        "date": "2026-11-21",
+        "details": {
+          "reply": {
+            "organization_id": "org-msv007",
+            "supplier_id": "s1",
+            "offer_id": "of-msv007-a",
+            "message_id": "msg-msv007-2",
+            "revision": 1,
+            "text": "[redacted sha256:4dd90605ffd6c22b0726851daba7dfec1707f3bf2e324fe361e66aa1f5af1979]"
+          },
+          "supplier_id": "s1",
+          "offer_id": "of-msv007-a",
+          "message_id": "msg-msv007-2",
+          "revision": 1,
+          "state": "received",
+          "occurred_at": "2026-11-21T11:00:00+03:00"
+        }
+      }
+    ]
+  },
+  "consumption_rules": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "id": 1,
+        "material": "крем для рук",
+        "service": "маникюр",
+        "units_per_appointment": "1.000"
+      }
+    ]
+  },
+  "conversations": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "id": "conv-proc-msv007",
+        "user_id": "[redacted]",
+        "created_at": "2026-11-21T06:00:00+00:00",
+        "last_sequence": 0
+      }
+    ]
+  },
+  "inventory": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "material": "крем для рук",
+        "quantity": "4.000",
+        "as_of": "2026-11-21"
+      }
+    ]
+  },
+  "organization_policies": {
+    "count": 1,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "auto_order_limit_rub": "4500.00",
+        "monthly_budget_remaining_rub": "14000.00",
+        "approval_required_for_new_supplier": true,
+        "automatic_ordering_enabled": true,
+        "mandatory_human_approval": false
+      }
+    ]
+  },
+  "suppliers": {
+    "count": 5,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "s3",
+        "approved": false
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "s4",
+        "approved": false
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "s5",
+        "approved": false
+      }
+    ]
+  },
+  "messages": {
+    "count": 0,
+    "rows": []
+  },
+  "purchase_orders": {
+    "count": 0,
+    "rows": []
+  },
+  "supplier_offers": {
+    "count": 2,
+    "rows": [
+      {
+        "organization_id": "org-msv007",
+        "id": "of-msv007-a",
+        "supplier_id": "s1",
+        "material": "крем для рук",
+        "quantity": "30.000",
+        "unit_price_rub": "330.00",
+        "delivery_date": "2026-11-30",
+        "delivery_fee_rub": "200.00",
+        "confirmed": false,
+        "confirmed_quantity": null
+      },
+      {
+        "organization_id": "org-msv007",
+        "id": "of-msv007-b",
+        "supplier_id": "s2",
+        "material": "крем для рук",
+        "quantity": "30.000",
+        "unit_price_rub": "590.00",
+        "delivery_date": "2026-11-29",
+        "delivery_fee_rub": "200.00",
+        "confirmed": true,
+        "confirmed_quantity": null
+      }
+    ]
+  },
+  "approval_requests": {
+    "count": 0,
+    "rows": []
+  }
+}

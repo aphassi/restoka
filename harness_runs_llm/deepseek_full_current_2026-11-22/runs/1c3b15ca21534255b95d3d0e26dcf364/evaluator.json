@@ -1,0 +1,100 @@
+{
+  "run_id": "1c3b15ca21534255b95d3d0e26dcf364",
+  "scenario_id": "R-005",
+  "fixture_sha256": "d388589a2769f69a079ed658550396171b36a4e76981e994df1d39a2c3bf8f1a",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "initial",
+      "event_type": "user_message",
+      "at": "2026-11-01T09:00:00+03:00",
+      "process_id": null,
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "initial",
+        "at": "2026-11-01T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "kind": "user_message",
+          "text": "[redacted sha256:ce69cb0cf660cc81ccf730e0faf5c9db99ec64b70294eae913176a70955e9e9b]"
+        },
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": null,
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "1c3b15ca21534255b95d3d0e26dcf364",
+      "trace_path": "harness_runs_llm/deepseek_full_current_2026-11-22/runs/1c3b15ca21534255b95d3d0e26dcf364/trace.json",
+      "result": {
+        "action": "act",
+        "text": "Сравнение по потребности: на 10.11.2026 требуется 12 шт. масок косметических, на складе 4 шт., дефицит — 8 шт. (срок — до 10.11.2026).\n\nОба предложения подходят по количеству и сроку:\n• s1 (of5a): 500 ₽/шт. + 300 ₽ доставка = 4 300 ₽ за 8 шт., доставка 07.11.2026 — дешевле и раньше.\n• s2 (of5b): 470 ₽/шт. + 600 ₽ доставка = 4 360 ₽ за 8 шт., доставка 09.11.2026.\n\nРекомендуемый поставщик — s1 (предложение of5a): минимальная полная стоимость и более ранняя доставка. Оба поставщика одобрены, дополнительное согласование по политике не требуется. Заказ не создавался и не отправлялся — это только сравнение.",
+        "facts": {
+          "material": "маски косметические",
+          "required_quantity": "12.000",
+          "inventory_quantity": "4.000",
+          "deficit": "8.000",
+          "required_by": "2026-11-10",
+          "chosen_supplier": "s1",
+          "recommended_offer_id": "of5a",
+          "offers": [
+            {
+              "offer_id": "of5a",
+              "supplier_id": "s1",
+              "unit_price_rub": "500.00",
+              "delivery_fee_rub": "300.00",
+              "total_rub": "4300.00",
+              "delivery_date": "2026-11-07",
+              "suitability": "eligible"
+            },
+            {
+              "offer_id": "of5b",
+              "supplier_id": "s2",
+              "unit_price_rub": "470.00",
+              "delivery_fee_rub": "600.00",
+              "total_rub": "4360.00",
+              "delivery_date": "2026-11-09",
+              "suitability": "eligible"
+            }
+          ],
+          "need": "12.000"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-16",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "completed"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 17.140833291923627,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    }
+  ]
+}

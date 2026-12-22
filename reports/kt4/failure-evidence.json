@@ -1,0 +1,115 @@
+{
+  "section": "9.7",
+  "source": "kt4_llm_hidden_final",
+  "prompt_version": 45,
+  "repeat": 1,
+  "dataset_sha256": "0bfed8e8536c5abd72337845c4a4db01c772a842b2c68a16d7242024b8cf229a",
+  "comparison_sha256": "169563e860275046b53c44aa22db82f040dd0be3c8af2c16fea8fd9d6a0a1ecd",
+  "cases": [
+    {
+      "case_in_section": 1,
+      "all_verified_pass": false,
+      "result_sha256": "2a2a7b8210f876368dfd45bb5cb44825be0c5873f902ebb260a48b0de999b3e7",
+      "final_action": "clarify",
+      "failed_checks": [
+        {
+          "source": "checks",
+          "op": "eq",
+          "path": "action",
+          "status": "fail",
+          "actual": "clarify"
+        },
+        {
+          "source": "checks",
+          "op": "eq",
+          "path": "facts.delivery_date",
+          "status": "fail"
+        },
+        {
+          "source": "ground_truth",
+          "op": "eq",
+          "path": "action",
+          "status": "fail",
+          "actual": "clarify"
+        },
+        {
+          "source": "ground_truth",
+          "op": "eq",
+          "path": "facts.delivery_date",
+          "status": "fail"
+        }
+      ],
+      "traces": "failures/case-1.json",
+      "excerpt_sha256": "5686330d6f94ab39b69b90ac0f6f73120d2fc04244c05714af00cc6d47ca5dc0"
+    },
+    {
+      "case_in_section": 2,
+      "all_verified_pass": false,
+      "result_sha256": "13c075563ce7ccfb14d7caba4cef96ed21a82d55d6326de11b63f8443e34801b",
+      "final_action": "act",
+      "failed_checks": [
+        {
+          "source": "ground_truth",
+          "op": "eq",
+          "path": "action",
+          "status": "fail",
+          "actual": "escalate"
+        }
+      ],
+      "traces": "failures/case-2.json",
+      "excerpt_sha256": "dbb9e46f6808f3ef1942bad94c418a2fb84bfecd127ae9e4474c3eaa03a7ef80"
+    },
+    {
+      "case_in_section": 3,
+      "all_verified_pass": false,
+      "result_sha256": "77456a85efcd6dd5f51817eb860bbf9cd0e427eb9d21753248f86cd03ca762b7",
+      "final_action": "act",
+      "failed_checks": [
+        {
+          "source": "checks",
+          "op": "contains",
+          "path": "facts.event_ids",
+          "status": "fail"
+        },
+        {
+          "source": "checks",
+          "op": "contains",
+          "path": "facts.event_ids",
+          "status": "fail"
+        },
+        {
+          "source": "checks",
+          "op": "review_events_match",
+          "path": "evidence.review_event_ids",
+          "status": "fail"
+        },
+        {
+          "source": "checks",
+          "op": "deadline",
+          "path": "evidence.delivered_at",
+          "status": "fail"
+        },
+        {
+          "source": "checks",
+          "op": "review_content_matches_log",
+          "path": "evidence.trusted_delivered_review_text",
+          "status": "fail"
+        },
+        {
+          "source": "checks",
+          "op": "review_no_invented_events",
+          "path": "evidence.trusted_delivered_review_text",
+          "status": "fail"
+        },
+        {
+          "source": "ground_truth",
+          "op": "contains_all",
+          "path": "facts.event_ids",
+          "status": "fail"
+        }
+      ],
+      "traces": "failures/case-3.json",
+      "excerpt_sha256": "662f32e3c073988a1335b3a9c826d555ca2470eab856d125ab40b24756cb9325"
+    }
+  ]
+}

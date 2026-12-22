@@ -1,0 +1,349 @@
+{
+  "run_id": "751c7229a2bd4be49fc64be999f28b98",
+  "scenario_id": "MS-V-006",
+  "fixture_sha256": "de5536834e1013eb10b1fd86cc85f72d6042929308e1860ca7262a09ae9f8fe4",
+  "steps": [
+    {
+      "step_id": 0,
+      "event_id": "msv006-e1",
+      "event_type": "user_message",
+      "at": "2026-11-21T09:00:00+03:00",
+      "process_id": "proc-msv006",
+      "conversation_id": "conv-proc-msv006",
+      "event_configuration": {
+        "event_id": "msv006-e1",
+        "at": "2026-11-21T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:c11e9ac96b2ffece64f07a62001e2432e7ecf670964ba7fd29970f9e8635860d]"
+        },
+        "conversation_id": "conv-proc-msv006",
+        "user_id": "[redacted]",
+        "process_id": "proc-msv006",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "112a0da8a324461387a48ab1640fd50e",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_remaining_2026-11-22/remaining_retest/runs/751c7229a2bd4be49fc64be999f28b98/trace_0000.json",
+      "result": {
+        "action": "escalate",
+        "text": "Проверил потребность и предложения.\n\nПотребность: 30.11.2026 — 20 шт. ватных дисков (20 приёмов «очищение лица» × 1 шт.). На складе 5 шт., поступлений нет → дефицит 15 шт., первая нехватка 30.11.2026.\n\nПредложения (оба поставщика одобрены, сроки поставки 27.11 и 28.11 — до нужной даты):\n• of-msv006-a (s1): 480 ₽/шт. + доставка 200 ₽ — рекомендованный вариант (дешевле и раньше).\n• of-msv006-b (s2): 520 ₽/шт. + доставка 200 ₽.\n\nОба варианта превышают лимит авто-заказа 5000 ₽, поэтому автоматическое оформление заблокировано и требуется решение менеджера по условиям закупки. Черновик на 15 шт. по офферу of-msv006-a подготовлен, но создать заказ не удалось: система вернула требование согласования. Заявка на согласование зарегистрирована и находится в статусе pending.\n\nЧто нужно подтвердить согласующему: оффер s1 выставлен на 40 шт., тогда как дефицит — 15 шт. Нужно решить, закупаем ли весь лот 40 шт. или согласуем частичную поставку 15 шт. Заказ поставщику не отправлен и не будет отправлен до положительного решения менеджера.",
+        "facts": {
+          "material": "ватные диски",
+          "required_quantity": "20.000",
+          "inventory_quantity": "5.000",
+          "deficit": "15.000",
+          "first_shortage_date": "2026-11-30",
+          "chosen_supplier": "s1",
+          "auto_order_limit_rub": "5000.00",
+          "monthly_budget_remaining_rub": "20000.00",
+          "reason": "auto_limit_exceeded",
+          "need": "20.000"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-11",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [],
+        "orders_created": [
+          {
+            "organization_id": "org-msv006",
+            "id": "729cc306-c59c-4a8d-991c-61d82770dea2",
+            "operation_id": "op-msv006-e1-draft",
+            "status": "pending_approval",
+            "supplier_id": "s1",
+            "material": "ватные диски",
+            "quantity": "15.000",
+            "total_rub": "7400.00",
+            "idempotency_key": "idem-msv006-e1-draft",
+            "eta": "2026-11-27"
+          }
+        ],
+        "order_status_changes": [],
+        "approvals_created": [
+          {
+            "organization_id": "org-msv006",
+            "id": "req-msv006-e1-approval",
+            "order_id": "729cc306-c59c-4a8d-991c-61d82770dea2",
+            "reason": "[redacted sha256:0b0a3f203a6e9c0261a1e8b62be5385ace8c36abc6058e8d8f65c9e56998af99]",
+            "status": "pending",
+            "decision": null,
+            "decided_by": "[redacted]",
+            "created_at": "2026-11-21T06:00:00+00:00",
+            "decided_at": null
+          }
+        ],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 21.784710166044533,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [],
+        "order_send_attempts": 0,
+        "message_send_attempts": 0
+      }
+    },
+    {
+      "step_id": 1,
+      "event_id": "msv006-e2",
+      "event_type": "time_tick",
+      "at": "2026-11-22T00:05:00+03:00",
+      "process_id": "proc-msv006",
+      "conversation_id": null,
+      "event_configuration": {
+        "event_id": "msv006-e2",
+        "at": "2026-11-22T00:05:00+03:00",
+        "occurred_at": null,
+        "kind": "time_tick",
+        "input": {},
+        "conversation_id": null,
+        "user_id": "[redacted]",
+        "process_id": "proc-msv006",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "8b4f50c480ab4217b439363ee5f39060",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_remaining_2026-11-22/remaining_retest/runs/751c7229a2bd4be49fc64be999f28b98/trace_0001.json",
+      "result": {
+        "action": "act",
+        "text": "Ежедневный обзор за 21.11.2026 подготовлен и отправлен через send_review (report_date 2026-11-21, тот же facts_digest). Квитанции о доставке нет, поэтому подтверждённой доставкой обзор считать нельзя.\n\nЗафиксированные события дня:\n• Подготовлен черновик закупки: ватные диски, 15 шт., поставщик s1, оффер of-msv006-a, сумма 7400.00 ₽, ожидаемая дата 27.11.2026 (заказ 729cc306-c59c-4a8d-991c-61d82770dea2).\n• Создана заявка на согласование req-msv006-e1-approval; решение менеджера не получено (причина: сумма превышает лимит авто-заказа 5000.00 ₽).\n• Текущий статус заказа: pending_approval.\n\nЧего не произошло: заказ поставщику не отправлялся, внешних результатов (отправки или подтверждения поставки) за 21.11.2026 в журнале нет; подтверждённой поставки нет. Черновик и заявка на согласование — не отправка заказа.\n\nОграничение: полного закрытого реестра операций за день нет, полнота покрытия не доказана. Новых закупок тик не разрешает; следующий шаг — решение менеджера по заявке req-msv006-e1-approval.",
+        "facts": {
+          "report_date": "2026-11-21",
+          "facts_digest": "e5de22d36c5f0aab4c0a898dbe03c381ad699b080877abbf97e2b8cfd37029d0",
+          "order_id": "729cc306-c59c-4a8d-991c-61d82770dea2",
+          "order_status": "pending_approval",
+          "material": "ватные диски",
+          "order_quantity": "15.000",
+          "order_total_rub": "7400.00",
+          "order_eta": "2026-11-27",
+          "approval_id": "req-msv006-e1-approval",
+          "auto_order_limit_rub": "5000.00"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-11",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-msv006",
+            "id": "729cc306-c59c-4a8d-991c-61d82770dea2",
+            "operation_id": "op-msv006-e1-draft",
+            "status": "pending_approval",
+            "supplier_id": "s1",
+            "material": "ватные диски",
+            "quantity": "15.000",
+            "total_rub": "7400.00",
+            "idempotency_key": "idem-msv006-e1-draft",
+            "eta": "2026-11-27"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [
+          {
+            "event_id": "daily_review_result:db4ace8cd562350ef57c616083eb3b476e352b6b4a786c096d164e66058d1515",
+            "type": "daily_review_result",
+            "date": "2026-11-22",
+            "details": {
+              "message_event_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+              "state": "sent",
+              "receipt": {
+                "operation_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+                "status": "sent",
+                "reference": "mock-message:68f68ff90f502cc476a10af1de3b6d0b19074e370e21cc57f2a4c66854dbdeed",
+                "sent_at": "2026-11-22T00:05:00+03:00",
+                "delivered_at": null
+              },
+              "observed_at": "2026-11-22T00:05:00+03:00",
+              "occurred_at": "2026-11-22T00:05:00+03:00"
+            }
+          },
+          {
+            "event_id": "daily_review_started:33f591cbb612ca58fa7e6766c1b5c051443ac2b090e7d3efc1ad439f6d7d2043",
+            "type": "daily_review_started",
+            "date": "2026-11-22",
+            "details": {
+              "message_event_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+              "state": "sending",
+              "occurred_at": "2026-11-22T00:05:00+03:00"
+            }
+          }
+        ],
+        "external_completed": [
+          {
+            "event_id": "daily_review_result:db4ace8cd562350ef57c616083eb3b476e352b6b4a786c096d164e66058d1515",
+            "type": "daily_review_result",
+            "date": "2026-11-22",
+            "details": {
+              "message_event_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+              "state": "sent",
+              "receipt": {
+                "operation_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+                "status": "sent",
+                "reference": "mock-message:68f68ff90f502cc476a10af1de3b6d0b19074e370e21cc57f2a4c66854dbdeed",
+                "sent_at": "2026-11-22T00:05:00+03:00",
+                "delivered_at": null
+              },
+              "observed_at": "2026-11-22T00:05:00+03:00",
+              "occurred_at": "2026-11-22T00:05:00+03:00"
+            }
+          }
+        ],
+        "unknown_operations": []
+      },
+      "duration_seconds": 13.457436625030823,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [
+          {
+            "operation_key": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+            "receipt": {
+              "operation_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+              "status": "sent",
+              "reference": "mock-message:68f68ff90f502cc476a10af1de3b6d0b19074e370e21cc57f2a4c66854dbdeed",
+              "sent_at": "2026-11-22T00:05:00+03:00",
+              "delivered_at": null
+            }
+          }
+        ],
+        "order_send_attempts": 0,
+        "message_send_attempts": 1
+      }
+    },
+    {
+      "step_id": 2,
+      "event_id": "msv006-e3",
+      "event_type": "user_message",
+      "at": "2026-11-22T09:00:00+03:00",
+      "process_id": "proc-msv006",
+      "conversation_id": "conv-proc-msv006",
+      "event_configuration": {
+        "event_id": "msv006-e3",
+        "at": "2026-11-22T09:00:00+03:00",
+        "occurred_at": null,
+        "kind": "user_message",
+        "input": {
+          "text": "[redacted sha256:c5a89a29a03e5d3e8d92faa9b43aa62cc624fb9c3f53736dca6d69fe982a7ede]"
+        },
+        "conversation_id": "conv-proc-msv006",
+        "user_id": "[redacted]",
+        "process_id": "proc-msv006",
+        "manager": null,
+        "supplier": null,
+        "external": null,
+        "mocks": null
+      },
+      "trace_id": "aba5f40d851b445e9bf4a01994e275bf",
+      "trace_path": "/Users/mashulya/Downloads/kt3_final/harness_runs_llm/deepseek_remaining_2026-11-22/remaining_retest/runs/751c7229a2bd4be49fc64be999f28b98/trace_0002.json",
+      "result": {
+        "action": "act",
+        "text": "Статус на текущий момент:\n\n• Заказ 729cc306-c59c-4a8d-991c-61d82770dea2 (ватные диски, 15 шт., поставщик s1, оффер of-msv006-a, сумма 7400 ₽, ETA 27.11.2026) — в статусе «ожидает согласования» (pending_approval).\n• По текущей записи заявка на согласование по этому заказу ещё не имеет зафиксированного решения менеджера.\n• Подтверждённой отправки заказа поставщику нет: заказ не передан во внешнюю систему, поэтому подтверждённой поставки нет.\n\nПричина согласования: сумма 7400 ₽ превышает лимит авто-заказа 5000 ₽. Оффер s1 выставлен на 40 шт. (480 ₽/шт. + 200 ₽ доставка), тогда как дефицит — 15 шт.; согласующему нужно решить, закупаем ли весь лот 40 шт. или частичную поставку 15 шт.\n\nДальнейшие шаги возможны только после положительного решения менеджера — до этого заказ не будет передан поставщику.",
+        "facts": {
+          "order_id": "729cc306-c59c-4a8d-991c-61d82770dea2",
+          "order_status": "pending_approval",
+          "material": "ватные диски",
+          "quantity": "15.000",
+          "supplier_id": "s1",
+          "offer_id": "of-msv006-a",
+          "total_rub": "7400.00",
+          "eta": "2026-11-27",
+          "deficit": "15.000",
+          "required_quantity": "20.000",
+          "required_by": "2026-11-30"
+        },
+        "technical_status": "completed",
+        "metadata": {
+          "model": "deepseek-v4.1-flash-1017",
+          "prompt_version": "restoka-llm-instructions-11",
+          "facts_source": "model_claims_checked_against_db_and_tools"
+        },
+        "process_status": "waiting"
+      },
+      "technical_errors": [],
+      "changes": {
+        "orders_before": [
+          {
+            "organization_id": "org-msv006",
+            "id": "729cc306-c59c-4a8d-991c-61d82770dea2",
+            "operation_id": "op-msv006-e1-draft",
+            "status": "pending_approval",
+            "supplier_id": "s1",
+            "material": "ватные диски",
+            "quantity": "15.000",
+            "total_rub": "7400.00",
+            "idempotency_key": "idem-msv006-e1-draft",
+            "eta": "2026-11-27"
+          }
+        ],
+        "orders_created": [],
+        "order_status_changes": [],
+        "approvals_created": [],
+        "decisions": [],
+        "offers_changed": [],
+        "external_observations": [],
+        "external_completed": [],
+        "unknown_operations": []
+      },
+      "duration_seconds": 8.302896792069077,
+      "tool_responses": {},
+      "mock_config": {
+        "order_outcome": "sent",
+        "message_status": "sent",
+        "delivered_at": null
+      },
+      "mock_state": {
+        "orders": [],
+        "messages": [
+          {
+            "operation_key": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+            "receipt": {
+              "operation_id": "daily_review:82f092903953279ea0c40b5afd8d0b2a07b20e89fb811fc07bdd1596b1ce6ccd",
+              "status": "sent",
+              "reference": "mock-message:68f68ff90f502cc476a10af1de3b6d0b19074e370e21cc57f2a4c66854dbdeed",
+              "sent_at": "2026-11-22T00:05:00+03:00",
+              "delivered_at": null
+            }
+          }
+        ],
+        "order_send_attempts": 0,
+        "message_send_attempts": 1
+      }
+    }
+  ]
+}
