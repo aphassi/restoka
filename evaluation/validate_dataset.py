@@ -9,6 +9,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from evaluation.dataset_paths import DOUBLE_ANNOTATION, HIDDEN_DATASET, VISIBLE_DATASET
 from evaluation.supplier_metrics import FIELDS as SUPPLIER_FIELDS, normalize
 
 ACTIONS = {"act", "clarify", "escalate", "refuse"}
@@ -306,10 +307,10 @@ def validate_split_isolation(visible, hidden, errors):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--visible", default="eval_visible.json")
-    parser.add_argument("--hidden", default="eval_hidden.json")
+    parser.add_argument("--visible", type=Path, default=VISIBLE_DATASET)
+    parser.add_argument("--hidden", type=Path, default=HIDDEN_DATASET)
     parser.add_argument(
-        "--annotations", default="double_annotation_50.csv"
+        "--annotations", type=Path, default=DOUBLE_ANNOTATION,
     )
     parser.add_argument(
         "--include-hidden",

@@ -2,7 +2,7 @@
 
 from os import environ
 
-from performance_profile import measure
+from common.performance_profile import measure
 
 from llm.clients import ChatCompletionsClient
 from llm.runner import LLMRunner

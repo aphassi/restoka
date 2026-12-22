@@ -14,7 +14,7 @@ from database.models import (
     Appointment, ConsumptionRule, Inventory, Organization, OrganizationPolicy,
     PurchaseOrder as StoredOrder, Supplier, SupplierOffer,
 )
-from schemas import PurchaseOrder
+from common.schemas import PurchaseOrder
 from .contracts import ToolError, ToolErrorCode, ToolResult
 from .runtime import injected_failure, read_database_failure
 

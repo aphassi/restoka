@@ -85,8 +85,8 @@ def test_clean_stand_model_and_transport_matrix(clean_database, monkeypatch, tmp
         pytest.fail("Configuring the stand must not contact external services")
 
     monkeypatch.setattr(ChatCompletionsClient, "complete", no_external)
-    monkeypatch.setattr("supplier_mail.smtplib.SMTP_SSL", no_external)
-    monkeypatch.setattr("supplier_mail.imaplib.IMAP4_SSL", no_external)
+    monkeypatch.setattr("runtime.supplier_mail.smtplib.SMTP_SSL", no_external)
+    monkeypatch.setattr("runtime.supplier_mail.imaplib.IMAP4_SSL", no_external)
     service = create_backend(clean_database.url.render_as_string(hide_password=False), model_mode=model_mode)
     try:
         runner = service._runtime._runner

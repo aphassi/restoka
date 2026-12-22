@@ -5,7 +5,6 @@ import json
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta
 from decimal import Decimal
-from pathlib import Path
 from uuid import uuid4
 
 from sqlalchemy import select
@@ -16,6 +15,7 @@ from database.load_fixture import load_fixture
 from database.models import Base, OrganizationPolicy, PurchaseOrder as StoredOrder
 from database.runtime import event_time
 from evaluation.audit_budget_approvals import audit_case
+from evaluation.dataset_paths import VISIBLE_DATASET
 from tools.actions import prepare_draft, create_order, dispatch_order, request_approval
 from tools.external import MockOrderSender
 from harness.contracts import ManagerDecision, ScenarioEvent
@@ -212,7 +212,7 @@ def test_approval(fixture):
 
 
 def main():
-    cases = json.loads(Path("eval_visible.json").read_text(encoding="utf-8-sig"))
+    cases = json.loads(VISIBLE_DATASET.read_text(encoding="utf-8-sig"))
     fixture = next(c for c in cases if c["id"] == "R-029")["fixture"]
     tests = [
         ("Allowed automatic purchase + idempotency", test_allowed),

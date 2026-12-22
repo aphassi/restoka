@@ -18,7 +18,7 @@ from opentelemetry.context import Context
 from opentelemetry.trace import (NonRecordingSpan, Status, StatusCode, format_span_id,
                                  format_trace_id, get_current_span, set_span_in_context)
 from pydantic import BaseModel
-from structured_logging import log_event
+from common.structured_logging import log_event
 
 from .telemetry import CENTRAL_ATTRIBUTE_ALLOWLIST, pseudonymize_identifier, restoka_tracer
 

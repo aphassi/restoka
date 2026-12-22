@@ -24,7 +24,7 @@ from baseline.parsing import NormalizedRequest, ParsedCommand, parse_supplier_me
 from baseline.workflows import BaselineWorkflows
 from database.database import make_engine, make_session_factory, session_scope
 from database.models import BusinessEvent, Inventory, Organization, OrganizationPolicy, Supplier, SupplierOffer
-from schemas import Quantity, SupplierOffer as Offer
+from common.schemas import Quantity, SupplierOffer as Offer
 from runtime.mail_extraction import explicitly_divisible, queue_extraction, requires_extraction, save_options, simple_terms
 from tools import planning, queries
 from tools.actions import _event_id

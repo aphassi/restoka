@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from sqlalchemy import create_engine, select
 
-import supplier_mail as mail
+from runtime import supplier_mail as mail
 from database.models import Base
 from llm.review_views import compose_review
 
@@ -22,7 +22,7 @@ def test_mail_roundtrip(monkeypatch):
     monkeypatch.setenv("SMTP_HOST", "smtp.test")
     monkeypatch.setenv("IMAP_HOST", "imap.test")
     channel = mail.SMTPChannel("me@test.org", "secret", {"sup": "sup@test.org"})
-    with patch("supplier_mail.smtplib.SMTP_SSL") as smtp:
+    with patch("runtime.supplier_mail.smtplib.SMTP_SSL") as smtp:
         send = smtp.return_value.__enter__.return_value.send_message
         for _ in range(2):
             result = mail.send_supplier_message(factory, "org", supplier_id="sup", text="Цена?",
@@ -38,7 +38,7 @@ def test_mail_roundtrip(monkeypatch):
     reply.set_content("масло 10 шт по 250 руб\n> 50 шт")
     with mail.session_scope(factory) as s:
         assert not mail.ingest(s, "org", {"sup@test.org": "other"}, reply.as_bytes(), now)
-    with patch("supplier_mail.imaplib.IMAP4_SSL") as imap:
+    with patch("runtime.supplier_mail.imaplib.IMAP4_SSL") as imap:
         box = imap.return_value.__enter__.return_value
         box.select.return_value = ("OK", [])
         box.uid.side_effect = [("OK", [b"1"]), ("OK", [(b"", reply.as_bytes())]),
@@ -63,7 +63,7 @@ def test_daily_review_email_keeps_manager_summary_and_omits_audit_appendix(monke
                 "inventory_plan": {"status": "no_stock", "stocks": [], "shortages": []}}
     body = compose_review(activity, "Модель прислала технический текст.", structured=False)
     request = {"purpose": "daily_review", "destination": "manager", "body": body, "report_date": "2026-12-19"}
-    with patch("supplier_mail.smtplib.SMTP_SSL") as smtp:
+    with patch("runtime.supplier_mail.smtplib.SMTP_SSL") as smtp:
         receipt = channel.send("org", "review", request, mail.datetime(2026, 12, 20, tzinfo=mail.timezone.utc))
         message = smtp.return_value.__enter__.return_value.send_message.call_args.args[0]
     assert receipt.reference == channel.reference("org", "review", request)
@@ -105,8 +105,8 @@ def test_mail_cli(monkeypatch, capsys):
         cli("init-demo")
         deadline = (date.today() + timedelta(days=14)).isoformat()
         cmd = ("request", "sup", "req-1", "масло", "10", deadline)
-        with patch("supplier_mail.smtplib.SMTP_SSL") as smtp:
-            with patch("supplier_mail.imaplib.IMAP4_SSL") as imap:
+        with patch("runtime.supplier_mail.smtplib.SMTP_SSL") as smtp:
+            with patch("runtime.supplier_mail.imaplib.IMAP4_SSL") as imap:
                 box = imap.return_value.__enter__.return_value
                 box.select.return_value = ("OK", [])
                 assert "SMTP, IMAP OK" in cli("check")
@@ -131,7 +131,7 @@ def test_mail_cli(monkeypatch, capsys):
         reply["Message-ID"] = "<one@test.org>"
         reply["In-Reply-To"] = msg["Message-ID"]
         reply.set_content("масло 10 шт по 250 руб")
-        with patch("supplier_mail.imaplib.IMAP4_SSL") as imap:
+        with patch("runtime.supplier_mail.imaplib.IMAP4_SSL") as imap:
             box = imap.return_value.__enter__.return_value
             box.select.return_value = ("OK", [])
             box.uid.return_value = ("OK", [b""])
@@ -214,7 +214,7 @@ def test_mailru_inbox_searches_size_and_skips_bodies_without_reply(monkeypatch):
         assert fields == "(BODY.PEEK[]<0.2097153>)"
         return "OK", [(b"IMAP literal", {b"3": oversize, b"4": good}[uid])]
 
-    with patch("supplier_mail.imaplib.IMAP4_SSL") as imap, patch("supplier_mail.ingest") as ingest:
+    with patch("runtime.supplier_mail.imaplib.IMAP4_SSL") as imap, patch("runtime.supplier_mail.ingest") as ingest:
         box = imap.return_value.__enter__.return_value
         box.select.return_value = ("OK", [])
         box.uid.side_effect = imap_command
@@ -254,7 +254,7 @@ def test_sent_uses_all_and_exact_headers_and_keeps_duplicates_unknown(monkeypatc
                 "Date: Sat, 19 Dec 2026 10:00:00 +0000\r\n\r\n").encode()
 
     def lookup(first, second):
-        with patch("supplier_mail.imaplib.IMAP4_SSL") as imap:
+        with patch("runtime.supplier_mail.imaplib.IMAP4_SSL") as imap:
             box = imap.return_value.__enter__.return_value
             box.select.return_value = ("OK", [])
 

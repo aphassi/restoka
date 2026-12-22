@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from database.models import APPLICATION_EVENT_TYPE, ApprovalRequest, BusinessEvent, Organization, PurchaseOrder as StoredOrder
 from database.runtime import current_event_time, event_time
 from database.stock import purchase_stock
-from schemas import PurchaseOrder
+from common.schemas import PurchaseOrder
 from .contracts import ToolError, ToolErrorCode, ToolResult
 from .external import MessageChannel, MessageDelivery, _send_message
 from .planning import calc_material_need

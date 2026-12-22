@@ -9,13 +9,15 @@ import subprocess
 import sys
 
 from .compare import RUNNER_ARMS
+from .dataset_paths import HIDDEN_DATASET, VISIBLE_DATASET
 
 SPLITS = {"visible": "visible", "hidden": "held-out"}
+DATASETS = {"visible": VISIBLE_DATASET, "hidden": HIDDEN_DATASET}
 
 
 def summarize(path, split, runner, repeats):
     report = json.loads(path.read_text(encoding="utf-8"))
-    data = Path(f"eval_{split}.json").read_bytes()
+    data = DATASETS[split].read_bytes()
     ids = Counter(case["id"] for case in json.loads(data.decode("utf-8-sig")))
     arms = RUNNER_ARMS[runner]
     expected = {(i, arm) for i in range(1, repeats + 1) for arm in arms}
@@ -83,12 +85,12 @@ def main():
         if root.exists():
             parser.error("Укажите новую папку или используйте --summary-only")
         for split in splits:
-            if not Path(f"eval_{split}.json").is_file():
-                parser.error(f"Нет eval_{split}.json")
+            if not DATASETS[split].is_file():
+                parser.error(f"Нет файла набора {DATASETS[split]}")
         root.mkdir(parents=True, mode=0o700)
         for split in splits:
             cmd = [sys.executable, "-m", "evaluation.compare", "--runner", args.runner,
-                   "--dataset", f"eval_{split}.json", "--split", SPLITS[split],
+                   "--dataset", str(DATASETS[split]), "--split", SPLITS[split],
                    "--repeats", str(args.repeats), "--output-dir", str(root / split)]
             if split == "hidden" and args.runner != "baseline":
                 visible = args.freeze_from or root / "visible" / "comparison.json"

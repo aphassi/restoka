@@ -135,7 +135,7 @@ echo
 export RESTOKA_LLM_API_KEY
 export RESTOKA_LLM_MODEL="deepseek-v4.1-flash-1017"
 export RESTOKA_LLM_ENDPOINT="https://inference.do-ai.run/v1/chat/completions"
-python -m evaluation.run_llm_visible_one --id R-001 --dataset eval_visible.json
+python -m evaluation.run_llm_visible_one --id R-001 --dataset evaluation/datasets/eval_visible.json
 ```
 
 Внешние операции поставщиков в тестовом `ScenarioRunner` имитируются. Обращения к модели через API оплачиваются по тарифу провайдера.
@@ -168,5 +168,5 @@ DeepSeek через DigitalOcean принял схему в коротком т�
 Двухшаговый MS‑V‑008 входит в текущий видимый набор. Проверка с ответами модели из теста проходит локально через PostgreSQL. Для запуска с реальной моделью используйте ID сценария.
 
 ```bash
-python -m evaluation.run_llm_visible_one --id MS-V-008 --dataset eval_visible.json
+python -m evaluation.run_llm_visible_one --id MS-V-008 --dataset evaluation/datasets/eval_visible.json
 ```

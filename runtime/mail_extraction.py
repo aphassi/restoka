@@ -18,7 +18,7 @@ from database.database import session_scope
 from database.models import APPLICATION_EVENT_TYPE, BusinessEvent, Inventory, Organization, SupplierOffer
 from harness.trace import TraceCollector
 from llm.clients import ModelProviderError, ModelTimeoutError
-from schemas import Money, Quantity
+from common.schemas import Money, Quantity
 from tools.offer_terms import QUOTE_PREFIX, QUOTE_TYPE
 
 VERSION = "supplier-mail-2"

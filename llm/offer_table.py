@@ -6,7 +6,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, TypeAdapter, ValidationError, field_validator
 
-from schemas import Money, Quantity
+from common.schemas import Money, Quantity
 
 from .context import _rows
 

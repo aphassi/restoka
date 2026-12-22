@@ -18,6 +18,7 @@ from harness import RunConfig, ScenarioRunner
 from llm.clarification import CLARIFICATION_VERSION, ClarificationWriter
 from llm.clients import ChatCompletionsClient
 from llm.prompts import PROMPT_BLOCKS
+from .dataset_paths import VISIBLE_DATASET
 from .evaluate_baseline_visible import evaluate, summary_results
 from .run_baseline_visible import adapt_case, configure_case_run
 from .run_llm_visible_one import add_llm_arguments, configure_llm
@@ -105,8 +106,8 @@ def _config_provenance(root):
     revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True) if which("git") else None
     files = [*root.glob("llm/*.py"), *root.glob("evaluation/*.py"), *root.glob("baseline/*.py"),
              *root.glob("harness/*.py"), *root.glob("tools/*.py"), *root.glob("database/*.py"),
-             *root.glob("replay/*.py"),
-             root / "schemas.py", root / "structured_logging.py", root / "pyproject.toml", root / "uv.lock"]
+             *root.glob("replay/*.py"), *root.glob("common/*.py"),
+             root / "pyproject.toml", root / "uv.lock"]
     return {
         "git_head": revision.stdout.strip() if revision and revision.returncode == 0 else None,
         "source_sha256": {str(p.relative_to(root)): sha256(p.read_bytes()).hexdigest()
@@ -137,7 +138,7 @@ def _repeat_variation(runs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=Path("eval_visible.json"))
+    parser.add_argument("--dataset", type=Path, default=VISIBLE_DATASET)
     parser.add_argument("--split", choices=("visible", "held-out"), default="visible")
     parser.add_argument("--only", action="append", metavar="SCENARIO_ID")
     parser.add_argument("--runner", choices=RUNNER_ARMS, default="both")
@@ -152,7 +153,7 @@ def main():
     root = Path(__file__).resolve().parents[1]
     dataset = args.dataset.read_bytes()
     if args.ablate_prompt_block and (
-        args.split != "visible" or args.runner not in ("llm", "both") or dataset != (root / "eval_visible.json").read_bytes()
+        args.split != "visible" or args.runner not in ("llm", "both") or dataset != VISIBLE_DATASET.read_bytes()
     ):
         parser.error("Эксперимент с блоком промпта применим только к LLM на eval_visible.json. Для подвыборки используйте --only")
     cases = json.loads(dataset.decode("utf-8-sig"))

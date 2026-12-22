@@ -4,13 +4,13 @@ import copy
 import json
 from datetime import timedelta
 from decimal import Decimal
-from pathlib import Path
 
 from sqlalchemy import select
 
 from database.database import session_scope
 from database.models import ApprovalRequest, BusinessEvent, PurchaseOrder as StoredOrder
 from database.runtime import event_time
+from evaluation.dataset_paths import VISIBLE_DATASET
 from harness.contracts import ManagerDecision, ScenarioEvent
 from harness.events import apply_event
 from harness.gateway import MockServices
@@ -169,7 +169,7 @@ def test_manager_event_replay(fixture):
 
 
 def main():
-    cases = json.loads(Path("eval_visible.json").read_text(encoding="utf-8-sig"))
+    cases = json.loads(VISIBLE_DATASET.read_text(encoding="utf-8-sig"))
     fixture = next(case["fixture"] for case in cases if case["id"] == "R-029")
     tests = [
         ("Replayed submission intent and conflicting retry", test_replayed_submission_intent),

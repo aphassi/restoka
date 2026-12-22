@@ -22,6 +22,7 @@ from llm.prompt_registry import load_prompt_manifest, prompt_block_hashes
 from llm.runner import PROMPT_VERSION
 from llm.tokens import ContextBudget, default_input_token_reserve, tokenizer_for_model, tokenizer_identity
 from llm.prompts import PROMPT_BLOCKS
+from evaluation.dataset_paths import VISIBLE_DATASET
 from evaluation.model_faults import FinalOutputFault
 from evaluation.run_baseline_visible import adapt_case, configure_case_run
 from llm.clients import DIGITALOCEAN_ENDPOINT
@@ -160,7 +161,7 @@ def main() -> None:
     selection.add_argument("--id", default="R-001")
     selection.add_argument("--all", action="store_true")
     selection.add_argument("--scenario-file", type=Path)
-    parser.add_argument("--dataset", type=Path, default=Path("eval_visible.json"))
+    parser.add_argument("--dataset", type=Path, default=VISIBLE_DATASET)
     parser.add_argument("--max-steps", type=int, default=50)
     parser.add_argument("--max-tool-calls", type=int, default=30)
     parser.add_argument("--output-dir", type=Path, default=Path("harness_runs_llm"))

@@ -7,6 +7,7 @@ from pathlib import Path
 from statistics import mean
 
 from baseline.runner import BaselineRunner
+from evaluation.dataset_paths import VISIBLE_DATASET
 from harness.scenario import ScenarioRunner
 from harness.contracts import MultiStepScenario, RunConfig, RunResult
 
@@ -91,7 +92,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--eval",
-        default="eval_visible.json",
+        default=VISIBLE_DATASET,
     )
     parser.add_argument("--only", default=None)
     args = parser.parse_args()

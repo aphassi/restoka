@@ -8,11 +8,18 @@ import pytest
 from evaluation.run_kt4 import main, summarize
 
 
-def test_full_baseline_commands(tmp_path, monkeypatch):
+@pytest.fixture
+def datasets(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
+    paths = {split: tmp_path / f"eval_{split}.json" for split in ("visible", "hidden")}
+    for path in paths.values():
+        path.write_text("[]")
+    monkeypatch.setattr("evaluation.run_kt4.DATASETS", paths)
+    return paths
+
+
+def test_full_baseline_commands(datasets, monkeypatch):
     monkeypatch.delenv("RESTOKA_OTEL_OUTPUT", raising=False)
-    for split in ("visible", "hidden"):
-        Path(f"eval_{split}.json").write_text("[]")
     monkeypatch.setattr("sys.argv", ["run_kt4", "--output-dir", "runs"])
     with patch("evaluation.run_kt4.subprocess.run") as run, patch(
         "evaluation.run_kt4.summarize", return_value={}
@@ -24,7 +31,7 @@ def test_full_baseline_commands(tmp_path, monkeypatch):
         ]):
             cmd = call.args[0]
             assert cmd[1:3] == ["-m", "evaluation.compare"]
-            assert cmd[cmd.index("--dataset") + 1] == f"eval_{split}.json"
+            assert Path(cmd[cmd.index("--dataset") + 1]) == datasets[split]
             assert cmd[cmd.index("--split") + 1] == label
             assert cmd[cmd.index("--runner") + 1] == "baseline"
             assert cmd[cmd.index("--repeats") + 1] == "3"
@@ -35,10 +42,9 @@ def test_full_baseline_commands(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("defect", ["missing_repeat", "duplicate_case", "evaluation_error"])
-def test_summary_rejects_incomplete_runs(tmp_path, monkeypatch, defect):
-    monkeypatch.chdir(tmp_path)
+def test_summary_rejects_incomplete_runs(datasets, defect):
     data = b'[{"id":"a"},{"id":"b"}]'
-    Path("eval_visible.json").write_bytes(data)
+    datasets["visible"].write_bytes(data)
     run = dict(repeat=1, runner="baseline", scenarios_evaluated=2,
                evaluation_errors=int(defect == "evaluation_error"),
                results=json.loads(data))
@@ -53,10 +59,7 @@ def test_summary_rejects_incomplete_runs(tmp_path, monkeypatch, defect):
 
 
 @pytest.mark.parametrize("runner", ["llm", "both"])
-def test_hidden_uses_visible_configuration(tmp_path, monkeypatch, runner):
-    monkeypatch.chdir(tmp_path)
-    for split in ("visible", "hidden"):
-        Path(f"eval_{split}.json").write_text("[]")
+def test_hidden_uses_visible_configuration(datasets, monkeypatch, runner):
     args = ["run_kt4", "--runner", runner, "--output-dir", "runs"]
     monkeypatch.setattr("sys.argv", args)
     with patch("evaluation.run_kt4.subprocess.run") as run, patch(

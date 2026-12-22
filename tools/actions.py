@@ -22,7 +22,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 from database.database import session_scope
 from typing_extensions import TypedDict
-from structured_logging import log_event
+from common.structured_logging import log_event
 
 from database.stock import purchase_stock
 from database.runtime import current_event_time, event_date, event_time
@@ -30,7 +30,7 @@ from database.models import (
     ApprovalRequest, BusinessEvent, Organization, OrganizationPolicy, PurchaseOrder as StoredOrder,
     Supplier, SupplierOffer as StoredOffer,
 )
-from schemas import Money, Quantity, PurchaseOrder, SupplierOffer
+from common.schemas import Money, Quantity, PurchaseOrder, SupplierOffer
 from .contracts import ToolError, ToolErrorCode, ToolResult
 from .offer_terms import QUOTE_PREFIX, quote_option
 from .planning import SUPPLIER_TERMS_UNVERIFIED, calc_material_need, compare_suppliers

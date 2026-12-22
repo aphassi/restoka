@@ -13,6 +13,11 @@ from zoneinfo import ZoneInfo
 
 from llm.review_views import review_statuses
 
+if __package__:
+    from .dataset_paths import VISIBLE_DATASET
+else:
+    from dataset_paths import VISIBLE_DATASET
+
 
 def read(path):
     return json.loads(Path(path).read_text(encoding='utf-8-sig'))
@@ -347,7 +352,7 @@ def test_integration(eval_path):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--eval',default='eval_visible.json')
+    parser.add_argument('--eval', type=Path, default=VISIBLE_DATASET)
     parser.add_argument('--runs',default='harness_runs/baseline_visible_summary.json')
     parser.add_argument('--output',default='harness_runs/daily_review_audit.json')
     parser.add_argument('--only')

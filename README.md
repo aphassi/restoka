@@ -24,8 +24,9 @@ RESTOKA_WEB_DATA_MODE=demo uv run --locked --extra dashboard --no-sync \
 | [presentation/](presentation/) | Презентация для защиты |
 | [web/](web/) · [runtime/](runtime/) | Интерфейс, обработка событий, почта и планировщик |
 | [llm/](llm/) · [harness/](harness/) · [tools/](tools/) | Оркестратор LangGraph, шлюз и закупочные инструменты |
+| [common/](common/) | Общие схемы, журналирование и замеры производительности |
 | [database/](database/) · [data/](data/) | PostgreSQL, импорт и синтетические данные стенда |
-| [evaluation/](evaluation/) · [baseline/](baseline/) · [replay/](replay/) | Оценивание, контрольный режим и воспроизведение запусков |
+| [evaluation/](evaluation/) · [baseline/](baseline/) · [replay/](replay/) | Наборы сценариев, оценивание, контрольный режим и воспроизведение запусков |
 | [dashboard/](dashboard/) · [reports/](reports/) | Дашборд, результаты прогонов и материалы для проверки |
 
 Для проверок и воспроизведения результатов используйте [инструкцию оценки](docs/setup.md). Для настройки внешних каналов откройте [почтовый режим](docs/mail.md) и [развёртывание](docs/deployment/streamlit.md).

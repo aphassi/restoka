@@ -24,7 +24,7 @@ from database.load_fixture import decimal_value, load_fixture
 from database.models import APPLICATION_EVENT_TYPE, Base, BusinessEvent, Organization
 from database.stand import STAND_ID, is_clean_database, is_local_database
 from database.stock import seed_stock_state
-from schemas import Money, Quantity, SupplierOffer
+from common.schemas import Money, Quantity, SupplierOffer
 
 
 ORGANIZATION = "beauty-studio-test"

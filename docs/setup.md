@@ -137,10 +137,10 @@ python -m database.create_tables
 
 В `eval_visible.json` 130 видимых сценариев версии `restoka-eval-v1.4`. MS‑V‑009 и MS‑V‑010 добавили после полного прогона DeepSeek. `eval_hidden.json` содержит 38 сценариев для независимой оценки. Вместе с результатом сохраняйте версию набора, его контрольную сумму и версию исходников.
 
-Для сравнения на текущем наборе используйте корневой `eval_visible.json` в обоих запусках. Сохранённые результаты и входные данные доступны в [отчёте baseline на 130 сценариях](../reports/kt3/baseline_130_final/kt3_final_metrics.json) и в [архиве полного прогона DeepSeek на 128 сценариях](../reports/kt3/llm_visible_128/eval_visible.json).
+Для сравнения на текущем наборе используйте `evaluation/datasets/eval_visible.json` в обоих запусках. Сохранённые результаты и входные данные доступны в [отчёте baseline на 130 сценариях](../reports/kt3/baseline_130_final/kt3_final_metrics.json) и в [архиве полного прогона DeepSeek на 128 сценариях](../reports/kt3/llm_visible_128/eval_visible.json).
 
 ```bash
-sha256sum eval_visible.json
+sha256sum evaluation/datasets/eval_visible.json
 git rev-parse HEAD
 ```
 
@@ -163,13 +163,13 @@ python -m tests.test_order_lifecycle
 Пробный запуск одного многошагового сценария:
 
 ```bash
-python -m evaluation.run_baseline_visible --eval eval_visible.json --only MS-V-001
+python -m evaluation.run_baseline_visible --eval evaluation/datasets/eval_visible.json --only MS-V-001
 ```
 
 Прогон всего visible-набора:
 
 ```bash
-python -m evaluation.run_baseline_visible --eval eval_visible.json
+python -m evaluation.run_baseline_visible --eval evaluation/datasets/eval_visible.json
 ```
 
 Оба запуска используют общий `ScenarioRunner`, который загружает fixture в отдельную схему БД и сохраняет состояние между событиями. Пробный запуск перезаписывает общую сводку, поэтому после него нужно выполнить полный прогон. Основной результат — `harness_runs/baseline_visible_summary.json`; подробные трассировки, ошибки и снимки состояния хранятся в подпапках `harness_runs/`.
@@ -179,9 +179,9 @@ python -m evaluation.run_baseline_visible --eval eval_visible.json
 После **полного** прогона выполняются evaluator и дополнительные аудиты:
 
 ```bash
-python -m evaluation.evaluate_baseline_visible --eval eval_visible.json
-python -m evaluation.audit_budget_approvals --eval eval_visible.json
-python -m evaluation.audit_daily_reviews --eval eval_visible.json
+python -m evaluation.evaluate_baseline_visible --eval evaluation/datasets/eval_visible.json
+python -m evaluation.audit_budget_approvals --eval evaluation/datasets/eval_visible.json
+python -m evaluation.audit_daily_reviews --eval evaluation/datasets/eval_visible.json
 python -m evaluation.build_metrics_report
 ```
 
@@ -208,11 +208,11 @@ Baseline не обращается к LLM API, поэтому стоимость
 ```bash
 RESTOKA_LLM_STREAM=1 RESTOKA_MAX_COMPLETION_TOKENS=4096 RESTOKA_LLM_TIMEOUT_SECONDS=80 \
   RESTOKA_LLM_MAX_RETRIES=0 python -m evaluation.compare --runner both \
-    --dataset eval_visible.json --split visible --output-dir harness_runs/comparison-visible \
+    --dataset evaluation/datasets/eval_visible.json --split visible --output-dir harness_runs/comparison-visible \
     --model deepseek-v4.1-flash-1017 --temperature 0 --input-price-per-million 0.30 --output-price-per-million 1.20
 ```
 
-Режим `both` обращается к платному API. Для проверки команд и БД без модели задайте `--runner baseline`, для небольшой выборки добавьте один или несколько `--only ID`. Для независимой оценки на КТ4 используйте `--dataset eval_hidden.json --split held-out` и отдельную папку отчёта. Число повторов задаёт `--repeats`.
+Режим `both` обращается к платному API. Для проверки команд и БД без модели задайте `--runner baseline`, для небольшой выборки добавьте один или несколько `--only ID`. Для независимой оценки на КТ4 используйте `--dataset evaluation/datasets/eval_hidden.json --split held-out` и отдельную папку отчёта. Число повторов задаёт `--repeats`.
 
 Отчёт показывает число зачтённых сценариев из всей выборки, ошибки оценивания и зачтённые сценарии с неподтверждённым статусом контракта или действий по шагам. Строка `by_executor` выделяет сценарии с вызовами модели и отдельно показывает проверку бюджета MS‑V‑010. Отчёт также показывает разброс по полным повторам и число вызовов с неизвестной стоимостью. При заданном `--cached-input-price-per-million` кэшированные токены считаются по отдельному тарифу, если провайдер вернул их число. Без этих данных вход оценивается по обычной цене. [История экспериментов](../reports/kt3/prompt_experiments.md).
 
@@ -331,7 +331,7 @@ Replay повторно запускает текущий `LLMRunner`, `Scenario
 
 ```bash
 uv run --locked python -m evaluation.run_llm_visible_one \
-  --id R-001 --dataset eval_visible.json --record-replay
+  --id R-001 --dataset evaluation/datasets/eval_visible.json --record-replay
 ```
 
 Для сравнительного прогона добавьте `--record-replay` к команде
@@ -402,7 +402,7 @@ Langfuse и его ключей не требуется.
 Перед независимой оценкой зафиксируйте конфигурацию агента.
 
 ```bash
-python validate_dataset.py --include-hidden
+python -m evaluation.validate_dataset --include-hidden
 python -m evaluation.run_kt4 --runner baseline --repeats 3 --output-dir harness_runs/kt4_baseline
 ```
 

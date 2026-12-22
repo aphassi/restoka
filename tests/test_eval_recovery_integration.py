@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 from httpx import Response
 
+from evaluation.dataset_paths import VISIBLE_DATASET
 from evaluation.evaluate_baseline_visible import evaluate
 from evaluation.model_faults import FinalOutputFault
 from evaluation.run_baseline_visible import adapt_case, configure_case_run
@@ -15,15 +16,12 @@ from llm import LLMRunner
 from tests.test_llm_runner import _sdk_client, decision, response
 
 
-ROOT = Path(__file__).resolve().parents[1]
-
-
 def read(path):
     return json.loads(Path(path).read_text())
 
 
 def visible(case_id):
-    return next(case for case in read(ROOT / "eval_visible.json") if case["id"] == case_id)
+    return next(case for case in read(VISIBLE_DATASET) if case["id"] == case_id)
 
 
 def additional(case_id):

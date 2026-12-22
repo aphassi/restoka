@@ -6,7 +6,7 @@ from hashlib import sha256
 import json
 from threading import RLock
 from typing import Literal, Protocol
-from structured_logging import log_event
+from common.structured_logging import log_event
 from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from database.database import session_scope
 from database.models import BusinessEvent, Organization, Supplier, SupplierOffer as StoredOffer
-from schemas import PurchaseOrder, SupplierOffer
+from common.schemas import PurchaseOrder, SupplierOffer
 from .actions import (
     SubmissionReceipt, SupplierMessageSource, SupplierOfferPatch,
     _Rejected, _event_id, _locked, _reject, _text, _write, _record, _event, update_supplier_offer,

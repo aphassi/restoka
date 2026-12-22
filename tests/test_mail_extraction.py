@@ -15,7 +15,7 @@ from runtime.agent import UserMessage
 from runtime.mail import configured_mail
 from runtime.mail_extraction import JOB_KIND, configured_extraction_client, extract, process_one, requires_extraction, simple_terms
 from scripts.diagnose_mail_extraction import MATERIAL as DYE, SAMPLE as BODY, main as diagnose
-from supplier_mail import ingest
+from runtime.supplier_mail import ingest
 from tests.test_agent_runtime import ORG, runtime_db
 from tests.test_background_runtime import Model, call, final
 from tests.test_runtime_mail import inbox, mail_env, reply, run
@@ -88,7 +88,7 @@ def test_incomplete_supplier_quote_gets_one_threaded_clarification(runtime_db, m
     sent_at = now - (timedelta(days=2) if outcome == "expired" else timedelta(minutes=2))
     quote = Model(call("send_supplier_message", supplier_id="local-supplier", operation_id="ask-stock",
                        text="Уточните поставку пилок."), final)
-    with patch("supplier_mail.smtplib.SMTP_SSL") as smtp, patch("supplier_mail.imaplib.IMAP4_SSL") as imap:
+    with patch("runtime.supplier_mail.smtplib.SMTP_SSL") as smtp, patch("runtime.supplier_mail.imaplib.IMAP4_SSL") as imap:
         send = smtp.return_value.__enter__.return_value.send_message
         box = imap.return_value.__enter__.return_value
         with run(runtime_db, quote, mail.services()) as agent:
@@ -138,7 +138,7 @@ def test_incomplete_supplier_quote_gets_one_threaded_clarification(runtime_db, m
             restarted = configured_mail(factory, ORG)
             restarted.extraction_client = model
             if outcome == "smtp_timeout":
-                with patch("supplier_mail.sent_candidates", return_value=[]) as lookup:
+                with patch("runtime.supplier_mail.sent_candidates", return_value=[]) as lookup:
                     restarted.poll_once(factory, agent)
                 lookup.assert_called_once()
                 assert "Проверьте отправку" in next(
@@ -330,7 +330,7 @@ def test_reprocess_original_receipt_once_and_require_explicit_lot_approval(runti
             Appointment(organization_id=ORG, id="second", date=second, service="Окрашивание", count=7, status="confirmed"),
             ConsumptionRule(organization_id=ORG, material=DYE, service="Окрашивание", units_per_appointment=100),
         ])
-    with patch("supplier_mail.smtplib.SMTP_SSL") as smtp:
+    with patch("runtime.supplier_mail.smtplib.SMTP_SSL") as smtp:
         send = smtp.return_value.__enter__.return_value.send_message
         quote = Model(call("send_supplier_message", supplier_id="local-supplier", operation_id="ask-lots",
                            text="Уточните цену и поставку красителя 7.0."), final)

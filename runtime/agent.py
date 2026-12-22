@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.engine import Engine
 
-from performance_profile import measure, timed
+from common.performance_profile import measure, timed
 from database.database import make_engine, make_session_factory, session_scope
 from database.history import create_conversation, get_conversation
 from database.models import APPLICATION_EVENT_TYPE, BusinessEvent, Message, Organization

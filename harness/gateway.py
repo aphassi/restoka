@@ -20,11 +20,11 @@ from typing import get_type_hints
 
 from pydantic import BaseModel, ConfigDict, create_model
 
-from performance_profile import timed
+from common.performance_profile import timed
 from database.database import session_scope
 from database.runtime import event_time
 from replay.runtime import record_gateway_tool
-from structured_logging import log_event
+from common.structured_logging import log_event
 from tools import queries, planning, actions, external, review
 from tools.contracts import ToolResult, ToolError, ToolErrorCode as E
 from tools.runtime import READ_UNAVAILABLE_CODES, injected_failure, read_database_failure, trusted_tool_responses

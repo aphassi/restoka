@@ -26,7 +26,7 @@ from .events import (apply_event, processed_event_result, record_event_processed
 from .evidence import snapshot, business_changes, state_metrics, StateAccess
 from .trace import TraceCollector, json_value, safe_value
 from tools.external import MockOrderSender, MockMessageChannel, MockSupplierInbox
-from structured_logging import log_event
+from common.structured_logging import log_event
 from replay.contracts import ScenarioPayload
 from replay.errors import ReplayAbort
 from replay.runtime import RecordingSession, bind_session

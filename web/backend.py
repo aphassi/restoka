@@ -22,7 +22,7 @@ from database.database import make_engine, make_session_factory, session_scope
 from database.models import APPLICATION_EVENT_TYPE, ApprovalRequest, BusinessEvent, Conversation, Message, PurchaseOrder
 from database.neon import neon_tls, neon_url
 from database.stand import LEGACY_DATABASE, LOCAL_HOSTS, check_stand, is_clean_database, is_local_database
-from performance_profile import instrument_engine, timed
+from common.performance_profile import instrument_engine, timed
 from runtime.model import DEFAULT_MODE
 from web import services as web
 from web.chat_notices import confirmed_effect, journal_notices

@@ -18,6 +18,7 @@ from database.models import (
     Appointment, ApprovalRequest, BusinessEvent, ConsumptionRule, Inventory,
     Organization, OrganizationPolicy, PurchaseOrder, Supplier, SupplierOffer, Conversation, Message,
 )
+from evaluation.dataset_paths import VISIBLE_DATASET
 
 
 @dataclass(frozen=True)
@@ -203,8 +204,8 @@ def main() -> None:
 
     parser.add_argument("--case-id", required=True, help="For example R-001")
     parser.add_argument(
-        "--eval-file", default="eval_visible.json", type=Path,
-        help="Path to your existing eval_visible.json (not copied into the package)",
+        "--eval-file", default=VISIBLE_DATASET, type=Path,
+        help="Path to the evaluation dataset containing the requested case",
     )
     parser.add_argument(
         "--replace", action="store_true",

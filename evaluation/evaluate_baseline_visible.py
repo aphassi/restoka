@@ -13,10 +13,12 @@ from statistics import mean, median, quantiles
 if __package__:
     from .audit_budget_approvals import audit_case
     from .audit_daily_reviews import audit_review, parse_body, report_date_for
+    from .dataset_paths import VISIBLE_DATASET
     from .supplier_metrics import supplier_scores, summarize_supplier_scores
 else:
     from audit_budget_approvals import audit_case
     from audit_daily_reviews import audit_review, parse_body, report_date_for
+    from dataset_paths import VISIBLE_DATASET
     from supplier_metrics import supplier_scores, summarize_supplier_scores
 
 MISSING = object()
@@ -2264,7 +2266,7 @@ def summary_results(results):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--eval', default='eval_visible.json')
+    p.add_argument('--eval', type=Path, default=VISIBLE_DATASET)
     p.add_argument('--runs',default='harness_runs/baseline_visible_summary.json')
     p.add_argument('--output',default='harness_runs/baseline_evaluation.json')
     p.add_argument('--only')

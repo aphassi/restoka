@@ -21,7 +21,7 @@ from harness.evidence import state_metrics
 from harness.gateway import MockServices, ToolGateway
 from harness.trace import TraceCollector
 from tools.contracts import ToolError, ToolErrorCode, ToolResult
-import structured_logging
+from common import structured_logging
 
 
 @pytest.fixture(autouse=True)

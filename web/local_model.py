@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import gettempdir
 from zoneinfo import ZoneInfo
 
-from performance_profile import timed
+from common.performance_profile import timed
 from web.services import DataUnavailable
 
 

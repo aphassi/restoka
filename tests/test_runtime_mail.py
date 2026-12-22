@@ -99,7 +99,7 @@ def test_agent_mail_roundtrip_approval_review_and_web(integrated_chat, mail_env,
             return super().complete(**kwargs)
 
     background = InspectModel()
-    with patch("supplier_mail.smtplib.SMTP_SSL") as smtp, patch("supplier_mail.imaplib.IMAP4_SSL") as imap:
+    with patch("runtime.supplier_mail.smtplib.SMTP_SSL") as smtp, patch("runtime.supplier_mail.imaplib.IMAP4_SSL") as imap:
         send = smtp.return_value.__enter__.return_value.send_message
         box = imap.return_value.__enter__.return_value
         quote = UserMessage(request_id="quote-event", text="Запроси цену масла")
@@ -202,7 +202,7 @@ def test_mail_timeout_is_lookup_only_across_restart(runtime_db, mail_env):
     factory = make_session_factory(runtime_db)
     mail = configured_mail(factory, ORG)
     now = datetime.now(timezone.utc) - timedelta(seconds=5)
-    with patch("supplier_mail.smtplib.SMTP_SSL") as smtp, patch("supplier_mail.imaplib.IMAP4_SSL") as imap:
+    with patch("runtime.supplier_mail.smtplib.SMTP_SSL") as smtp, patch("runtime.supplier_mail.imaplib.IMAP4_SSL") as imap:
         send = smtp.return_value.__enter__.return_value.send_message
         send.side_effect = TimeoutError("test timeout")
         model = Model(call("send_supplier_message", supplier_id="local-supplier", text="Цена?",
@@ -252,7 +252,7 @@ def test_live_mail_limits_content_without_disabling_manager_review(runtime_db, m
     day = (now.astimezone(ZoneInfo("Europe/Moscow")).date() - timedelta(days=1)).isoformat()
     monkeypatch.setenv("RESTOKA_LLM_API_KEY", "synthetic-credential-for-dlp")
     supplier = "local-supplier"
-    with patch("supplier_mail.smtplib.SMTP_SSL") as smtp:
+    with patch("runtime.supplier_mail.smtplib.SMTP_SSL") as smtp:
         send = smtp.return_value.__enter__.return_value.send_message
         denied = Model(call("send_supplier_message", supplier_id=supplier, text="Проверьте цену.",
                             operation_id="staff-quote"), final)
@@ -282,7 +282,7 @@ def test_live_mail_limits_content_without_disabling_manager_review(runtime_db, m
 def test_mailru_preliminary_reply_cannot_block_a_later_authenticated_copy(runtime_db, mail_env, monkeypatch):
     from email.parser import BytesParser
     from email import policy
-    from supplier_mail import MAILRU_SENT_FOLDER
+    from runtime.supplier_mail import MAILRU_SENT_FOLDER
 
     for key, value in {
         "MAIL_ACCOUNT": "agent@mail.ru",
@@ -301,7 +301,7 @@ def test_mailru_preliminary_reply_cannot_block_a_later_authenticated_copy(runtim
         session.add(Inventory(organization_id=ORG, material="масло", quantity=1, as_of=now.date()))
     model = Model(call("send_supplier_message", supplier_id="local-supplier",
                        operation_id="mailru-quote", text="Уточните поставку масла."), final)
-    with patch("supplier_mail.smtplib.SMTP_SSL") as smtp, patch("supplier_mail.imaplib.IMAP4_SSL") as imap:
+    with patch("runtime.supplier_mail.smtplib.SMTP_SSL") as smtp, patch("runtime.supplier_mail.imaplib.IMAP4_SSL") as imap:
         send = smtp.return_value.__enter__.return_value.send_message
         box = imap.return_value.__enter__.return_value
         run(runtime_db, model, mail.services()).handle_user_message(
@@ -387,7 +387,7 @@ def test_preliminary_mail_needs_explicit_verification_before_order(runtime_db, m
                                  required_by=deadline.isoformat(), operation_id="draft-from-mail", idempotency_key="draft-from-mail")
             return super().complete(**kwargs)
 
-    with patch("supplier_mail.smtplib.SMTP_SSL") as smtp, patch("supplier_mail.imaplib.IMAP4_SSL") as imap:
+    with patch("runtime.supplier_mail.smtplib.SMTP_SSL") as smtp, patch("runtime.supplier_mail.imaplib.IMAP4_SSL") as imap:
         send = smtp.return_value.__enter__.return_value.send_message
         box = imap.return_value.__enter__.return_value
         model = Model(call("send_supplier_message", supplier_id="local-supplier",

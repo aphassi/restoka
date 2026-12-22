@@ -12,6 +12,7 @@ from sqlalchemy import select
 from database.database import session_scope
 from database.models import ApprovalRequest, PurchaseOrder as StoredOrder, SupplierOffer as StoredOffer
 from database.runtime import event_time
+from evaluation.dataset_paths import VISIBLE_DATASET
 from harness.contracts import ManagerDecision, RunConfig, RunResult, ScenarioEvent
 from harness.events import apply_event
 from harness.gateway import MockServices
@@ -247,7 +248,7 @@ def test_submitted_order_cannot_resubmit(fixture):
 
 
 def main():
-    cases = json.loads(Path("eval_visible.json").read_text(encoding="utf-8-sig"))
+    cases = json.loads(VISIBLE_DATASET.read_text(encoding="utf-8-sig"))
     fixture = next(case["fixture"] for case in cases if case["id"] == "R-029")
     tests = [
         ("Order status transitions with approval", test_status_transitions),

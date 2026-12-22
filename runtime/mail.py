@@ -17,8 +17,8 @@ from harness.gateway import ExternalServices
 from llm.clients import ModelClient
 from runtime.agent import ExecutionUnresolved, RequestConflict
 from runtime.mail_extraction import process_one
-from schemas import SupplierOffer as Offer
-from supplier_mail import MAILRU_SENT_FOLDER, SMTPChannel, mail_settings, parsed_offer, poll, required
+from common.schemas import SupplierOffer as Offer
+from runtime.supplier_mail import MAILRU_SENT_FOLDER, SMTPChannel, mail_settings, parsed_offer, poll, required
 from tools.actions import SubmissionReceipt, SupplierOfferPatch, _event_id, dispatch_order
 from tools.external import reconcile_message, send_supplier_message
 

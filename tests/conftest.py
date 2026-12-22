@@ -6,6 +6,8 @@ from zipfile import ZipFile
 
 import pytest
 
+from evaluation.dataset_paths import VISIBLE_DATASET
+
 
 @pytest.fixture(scope="session")
 def historical_beauty_studio(tmp_path_factory):
@@ -22,6 +24,5 @@ def purchase_fixture():
     """Use the same R-029 data as the three standalone test entry points."""
     if not os.environ.get("RESTOKA_DATABASE_URL"):
         pytest.skip("Requires the local PostgreSQL test database")
-    dataset = Path(__file__).resolve().parents[1] / "eval_visible.json"
-    cases = json.loads(dataset.read_text(encoding="utf-8-sig"))
+    cases = json.loads(VISIBLE_DATASET.read_text(encoding="utf-8-sig"))
     return next(case["fixture"] for case in cases if case["id"] == "R-029")

@@ -14,7 +14,7 @@ from typing_extensions import TypedDict
 
 from database.models import BusinessEvent
 from database.stock import closing_time, confirmed_stock, stock_state
-from schemas import Quantity, PurchaseOrder
+from common.schemas import Quantity, PurchaseOrder
 from . import queries
 from .contracts import ToolError, ToolErrorCode, ToolResult
 from .offer_terms import QUOTE_PREFIX, active_quote, quote_option

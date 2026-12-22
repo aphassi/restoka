@@ -11,12 +11,12 @@ from database.database import session_scope
 from database.history import add_message, get_recent_messages
 from database.models import ApprovalRequest, BusinessEvent, Conversation, Organization, PurchaseOrder, SupplierOffer
 from database.runtime import event_time
-from schemas import SupplierOffer as Offer
+from common.schemas import SupplierOffer as Offer
 from tools.actions import (SubmissionReceipt, SupplierMessageSource, SupplierOfferPatch, _event, _record,
                            _terms, record_approval_decision)
 from tools.external import MessageReceipt, MockMessageChannel
 from tools.offer_terms import active_quote
-from structured_logging import log_event
+from common.structured_logging import log_event
 from .contracts import RunResult
 from .trace import json_value
 

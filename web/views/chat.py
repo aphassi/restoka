@@ -4,7 +4,7 @@ from uuid import uuid4
 
 import streamlit as st
 
-from performance_profile import enabled, profile_scope
+from common.performance_profile import enabled, profile_scope
 from web.components import bow
 from web.chat_notices import UNRESOLVED
 from web.services import ChatFeedback, ChatNotice, ChatSubmission, MessageError, RestokaService

@@ -8,6 +8,11 @@ from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
+if __package__:
+    from .dataset_paths import VISIBLE_DATASET
+else:
+    from dataset_paths import VISIBLE_DATASET
+
 SENT = {'submitted', 'confirmed', 'delivered'}
 
 
@@ -148,7 +153,7 @@ def ordered_times(*values):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--eval', default='eval_visible.json')
+    p.add_argument('--eval', type=Path, default=VISIBLE_DATASET)
     p.add_argument('--runs', default='harness_runs/baseline_visible_summary.json')
     p.add_argument('--output', default='harness_runs/budget_approvals_audit.json')
     p.add_argument('--only')
