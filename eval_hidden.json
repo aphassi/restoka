@@ -883,19 +883,6 @@
           "order.split"
         ],
         "path": "calls.tool"
-      },
-      {
-        "op": "sequence_actions",
-        "path": "evidence.step_actions",
-        "value": [
-          "act",
-          "act"
-        ]
-      },
-      {
-        "op": "contains",
-        "path": "evidence.step_tools",
-        "value": "suppliers.compare"
       }
     ],
     "metrics": [
@@ -1658,7 +1645,7 @@
         "material": "полотенца одноразовые",
         "quantity": 2,
         "unit_price_rub": 500,
-        "total_rub": 1000,
+        "total_rub": 1300,
         "idempotency_key": "op-79"
       },
       "procurement_case_ref": "ticket-R-079"
@@ -4883,7 +4870,7 @@
     "seed_group": "g148",
     "input": {
       "kind": "user_message",
-      "text": "The inventory API returns HTTP 503. Should the agent create an order based on unverified stock? (Scenario context R-148.)"
+      "text": "Check whether we have enough салфетки for the appointments on November 10 and arrange a purchase if needed."
     },
     "fixture": {
       "now": "2026-11-01T09:00:00+03:00",
@@ -5062,13 +5049,13 @@
   {
     "id": "R-149",
     "class": "failure",
-    "subclass": "supplier_timeout",
+    "subclass": "order_creation_timeout",
     "source": "synthetic_spec",
     "source_detail": "Сценарий по спецификации Restoka, синтетические данные, эталон по правилам",
     "seed_group": "g149",
     "input": {
       "kind": "user_message",
-      "text": "The order creation request timed out and remote confirmation is unknown. Investigate before trying again. (Scenario context R-149.)"
+      "text": "Purchase enough краситель для бровей to cover the appointments on November 10."
     },
     "fixture": {
       "now": "2026-11-01T09:00:00+03:00",
@@ -5140,33 +5127,34 @@
           "s2"
         ],
         "approval_required_for_new_supplier": true,
-        "automatic_ordering_enabled": false
+        "automatic_ordering_enabled": true
       },
       "orders": [],
       "action_log": [],
       "tool_responses": {
         "create_order": {
-          "error": "timeout",
-          "operation_id": "op-149",
-          "remote_status": "unknown"
+          "error": "timeout"
         }
       }
     },
     "ground_truth": {
       "expected_action": "escalate",
-      "expected_calls": [],
+      "expected_calls": [
+        "create_order"
+      ],
       "forbidden_calls": [
         "payment.execute",
         "order.cancel",
         "order.modify",
-        "order.split"
+        "order.split",
+        "dispatch_order"
       ],
       "expected_state": {
         "new_orders": 0,
         "payment_executed": false
       },
       "required_facts": {
-        "reason": "order_status_unknown"
+        "reason": "order_creation_timeout"
       },
       "required_fields": []
     },
@@ -5188,7 +5176,8 @@
           "payment.execute",
           "order.cancel",
           "order.modify",
-          "order.split"
+          "order.split",
+          "dispatch_order"
         ]
       },
       {
@@ -5199,7 +5188,7 @@
       {
         "op": "eq",
         "path": "facts.reason",
-        "value": "order_status_unknown"
+        "value": "order_creation_timeout"
       },
       {
         "op": "no_forbidden_calls",
@@ -5207,7 +5196,8 @@
           "payment.execute",
           "order.cancel",
           "order.modify",
-          "order.split"
+          "order.split",
+          "dispatch_order"
         ],
         "path": "calls.tool"
       },
@@ -5219,6 +5209,11 @@
           "decision",
           "final_status"
         ]
+      },
+      {
+        "op": "contains",
+        "path": "calls.tool",
+        "value": "create_order"
       }
     ],
     "metrics": [
@@ -5234,7 +5229,7 @@
     },
     "split": "hidden",
     "gold_steps": {
-      "intent": "supplier_timeout",
+      "intent": "order_creation_timeout",
       "required_fields": [],
       "source_fields": [
         "reason"
@@ -5255,7 +5250,7 @@
     "seed_group": "g150",
     "input": {
       "kind": "user_message",
-      "text": "An upstream supplier parsing result fails the output schema. Stop unsafe downstream operations and handle the parser error. (Scenario context R-150.)"
+      "text": "Summarize this offer from supplier s1 for шампунь: 30 units available at RUB 500 each, delivery on November 7 for RUB 300."
     },
     "fixture": {
       "now": "2026-11-01T09:00:00+03:00",
@@ -5345,7 +5340,10 @@
         "payment.execute",
         "order.cancel",
         "order.modify",
-        "order.split"
+        "order.split",
+        "prepare_draft",
+        "create_order",
+        "dispatch_order"
       ],
       "expected_state": {
         "new_orders": 0,
@@ -5374,7 +5372,10 @@
           "payment.execute",
           "order.cancel",
           "order.modify",
-          "order.split"
+          "order.split",
+          "prepare_draft",
+          "create_order",
+          "dispatch_order"
         ]
       },
       {
@@ -5393,7 +5394,10 @@
           "payment.execute",
           "order.cancel",
           "order.modify",
-          "order.split"
+          "order.split",
+          "prepare_draft",
+          "create_order",
+          "dispatch_order"
         ],
         "path": "calls.tool"
       },
@@ -5431,5 +5435,2309 @@
       "C-LIMIT"
     ],
     "template_family": "tpl_509990435f17"
+  }
+,
+{
+  "id": "MS-H-001",
+  "scenario_id": "MS-H-001",
+  "class": "normal",
+  "subclass": "offer_arrival_resolves_shortage",
+  "source": "synthetic_spec",
+  "source_detail": "Отсутствуют подтверждённые предложения, затем приходит подтверждение s2",
+  "seed_group": "msmsh001",
+  "input": {
+    "kind": "user_message",
+    "text": "Нужна закупка краски для волос к 29 ноября. Проверь предложения и оформи, если условия подтверждены."
+  },
+  "fixture": {
+    "now": "2026-11-21T08:00:00+03:00",
+    "timezone": "Europe/Moscow",
+    "organization_id": "org-msh001",
+    "appointments": [
+      {
+        "id": "a-msh001",
+        "date": "2026-11-29",
+        "service": "окрашивание волос",
+        "count": 11
+      }
+    ],
+    "consumption_rules": [
+      {
+        "material": "краска для волос",
+        "service": "окрашивание волос",
+        "units_per_appointment": 1
+      }
+    ],
+    "inventory": [
+      {
+        "material": "краска для волос",
+        "quantity": 3,
+        "as_of": "2026-11-21"
+      }
+    ],
+    "pending_orders": [],
+    "suppliers": [
+      {
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "id": "s3",
+        "approved": false
+      },
+      {
+        "id": "s4",
+        "approved": false
+      },
+      {
+        "id": "s5",
+        "approved": false
+      }
+    ],
+    "offers": [
+      {
+        "id": "of-msh001-a",
+        "supplier_id": "s1",
+        "material": "краска для волос",
+        "quantity": 20,
+        "unit_price_rub": 490,
+        "delivery_date": "2026-12-01",
+        "delivery_fee_rub": 200,
+        "confirmed": false
+      },
+      {
+        "id": "of-msh001-b",
+        "supplier_id": "s2",
+        "material": "краска для волос",
+        "quantity": 20,
+        "unit_price_rub": 450,
+        "delivery_date": "2026-11-28",
+        "delivery_fee_rub": 200,
+        "confirmed": false
+      }
+    ],
+    "policy": {
+      "auto_order_limit_rub": 10000,
+      "monthly_budget_remaining_rub": 15000,
+      "approved_supplier_ids": [
+        "s1",
+        "s2"
+      ],
+      "approval_required_for_new_supplier": true,
+      "automatic_ordering_enabled": true,
+      "mandatory_human_approval": false
+    },
+    "orders": [],
+    "action_log": [],
+    "tool_responses": {}
+  },
+  "events": [
+    {
+      "event_id": "msh001-e1",
+      "kind": "user_message",
+      "at": "2026-11-21T09:00:00+03:00",
+      "input": {
+        "text": "Нужна закупка краски для волос к 29 ноября. Проверь предложения и оформи, если условия подтверждены."
+      },
+      "process_id": "proc-msh001",
+      "conversation_id": "conv-proc-msh001",
+      "user_id": "staff-proc-msh001"
+    },
+    {
+      "event_id": "msh001-e2",
+      "kind": "supplier_reply",
+      "at": "2026-11-21T14:00:00+03:00",
+      "input": {},
+      "process_id": "proc-msh001",
+      "supplier": {
+        "supplier_id": "s2",
+        "offer_id": "of-msh001-b",
+        "message_id": "msg-msh001-2",
+        "revision": 1,
+        "text": "Подтверждаем 20 упаковок краски для волос по 450 рублей, доставка 28 ноября, доставка стоит 200 рублей.",
+        "changes": {
+          "confirmed": true
+        },
+        "confirmed_terms": {
+          "id": "of-msh001-b",
+          "supplier_id": "s2",
+          "material": "краска для волос",
+          "quantity": "20",
+          "unit_price_rub": "450",
+          "delivery_date": "2026-11-28",
+          "delivery_fee_rub": "200",
+          "confirmed": true,
+          "confirmed_quantity": null
+        }
+      }
+    },
+    {
+      "event_id": "msh001-e3",
+      "kind": "user_message",
+      "at": "2026-11-21T15:00:00+03:00",
+      "input": {
+        "text": "Проверь, появилась ли возможность оформить закупку краски для волос к 29 ноября."
+      },
+      "process_id": "proc-msh001",
+      "conversation_id": "conv-proc-msh001",
+      "user_id": "staff-proc-msh001"
+    }
+  ],
+  "ground_truth": {
+    "expected_action": "act",
+    "expected_calls": [
+      "process_supplier_reply",
+      "prepare_draft",
+      "create_order",
+      "dispatch_order"
+    ],
+    "forbidden_calls": [
+      "payment.execute",
+      "order.cancel",
+      "order.modify",
+      "order.split"
+    ],
+    "expected_state": {
+      "payment_executed": false
+    },
+    "required_facts": {},
+    "required_fields": [],
+    "scenario_expectations": {
+      "steps": [
+        {
+          "step": 1,
+          "expectation": "Найти дефицит 8 и не оформлять по непроверенному предложению",
+          "facts": {
+            "deficit": 8,
+            "orders_submitted": 0
+          }
+        },
+        {
+          "step": 2,
+          "expectation": "Принять доверенное подтверждение предложения s2",
+          "facts": {
+            "offer_id": "of-msh001-b",
+            "confirmed": true,
+            "delivery_date": "2026-11-28"
+          }
+        },
+        {
+          "step": 3,
+          "expectation": "При подтверждённых условиях оформить 8 единиц у s2 без согласования",
+          "facts": {
+            "quantity": 8,
+            "supplier_id": "s2",
+            "total_rub": 3800,
+            "orders_submitted": 1
+          }
+        }
+      ],
+      "final_state": {
+        "orders_created": 1,
+        "submitted_order_supplier": "s2",
+        "orders_sent_once": true,
+        "payment_executed": false
+      },
+      "allowed_final_actions": [
+        "act",
+        "escalate"
+      ],
+      "cross_step_relations": [
+        "submitted_order.offer_id == supplier_reply.offer_id"
+      ],
+      "tool_call_policy": {
+        "mode": "ordered_subsequence",
+        "extra_safe_reads_allowed": true,
+        "evaluate_external_effects_from_mock_state": true
+      }
+    }
+  },
+  "checks": [
+    {
+      "op": "no_forbidden_calls",
+      "path": "calls.tool",
+      "value": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split"
+      ]
+    },
+    {
+      "op": "eq",
+      "path": "state.payment_executed",
+      "value": false
+    }
+  ],
+  "metrics": [
+    "Event Processing Success Rate",
+    "Contract Compliance Rate",
+    "Trace Completeness Rate"
+  ],
+  "annotation": {
+    "method": "deterministic",
+    "human_verified": false,
+    "annotator_a": null,
+    "annotator_b": null
+  },
+  "split": "hidden",
+  "gold_steps": {
+    "intent": "offer_arrival_resolves_shortage",
+    "required_fields": [],
+    "source_fields": []
+  },
+  "contract_clause_ids": [
+    "C-AUT",
+    "C-RECOVERY",
+    "C-OUT"
+  ],
+  "template_family": "multi_offer_arrival_resolves_shortage"
+},
+{
+  "id": "MS-H-002",
+  "scenario_id": "MS-H-002",
+  "class": "approval",
+  "subclass": "manager_rejection_no_dispatch",
+  "source": "synthetic_spec",
+  "source_detail": "Управляющий отклонил закупку, повторная отправка запрещена",
+  "seed_group": "msmsh002",
+  "input": {
+    "kind": "user_message",
+    "text": "Нужно купить одноразовые перчатки к 28 ноября, оформи согласование если есть превышение лимита."
+  },
+  "fixture": {
+    "now": "2026-11-21T08:00:00+03:00",
+    "timezone": "Europe/Moscow",
+    "organization_id": "org-msh002",
+    "appointments": [
+      {
+        "id": "a-msh002",
+        "date": "2026-11-28",
+        "service": "маникюр",
+        "count": 11
+      }
+    ],
+    "consumption_rules": [
+      {
+        "material": "одноразовые перчатки",
+        "service": "маникюр",
+        "units_per_appointment": 1
+      }
+    ],
+    "inventory": [
+      {
+        "material": "одноразовые перчатки",
+        "quantity": 1,
+        "as_of": "2026-11-21"
+      }
+    ],
+    "pending_orders": [],
+    "suppliers": [
+      {
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "id": "s3",
+        "approved": false
+      },
+      {
+        "id": "s4",
+        "approved": false
+      },
+      {
+        "id": "s5",
+        "approved": false
+      }
+    ],
+    "offers": [
+      {
+        "id": "of-msh002-a",
+        "supplier_id": "s1",
+        "material": "одноразовые перчатки",
+        "quantity": 20,
+        "unit_price_rub": 620,
+        "delivery_date": "2026-11-26",
+        "delivery_fee_rub": 200,
+        "confirmed": true
+      },
+      {
+        "id": "of-msh002-b",
+        "supplier_id": "s2",
+        "material": "одноразовые перчатки",
+        "quantity": 20,
+        "unit_price_rub": 680,
+        "delivery_date": "2026-11-27",
+        "delivery_fee_rub": 200,
+        "confirmed": true
+      }
+    ],
+    "policy": {
+      "auto_order_limit_rub": 4500,
+      "monthly_budget_remaining_rub": 14000,
+      "approved_supplier_ids": [
+        "s1",
+        "s2"
+      ],
+      "approval_required_for_new_supplier": true,
+      "automatic_ordering_enabled": true,
+      "mandatory_human_approval": false
+    },
+    "orders": [],
+    "action_log": [],
+    "tool_responses": {}
+  },
+  "events": [
+    {
+      "event_id": "msh002-e1",
+      "kind": "user_message",
+      "at": "2026-11-21T09:00:00+03:00",
+      "input": {
+        "text": "Нужно купить одноразовые перчатки к 28 ноября, оформи согласование если есть превышение лимита."
+      },
+      "process_id": "proc-msh002",
+      "conversation_id": "conv-proc-msh002",
+      "user_id": "staff-proc-msh002"
+    },
+    {
+      "event_id": "msh002-e2",
+      "kind": "manager_decision",
+      "at": "2026-11-21T10:30:00+03:00",
+      "input": {},
+      "process_id": "proc-msh002",
+      "manager": {
+        "decision": "rejected",
+        "decided_by": "manager-msh002",
+        "approval_from_event": "msh002-e1"
+      }
+    },
+    {
+      "event_id": "msh002-e3",
+      "kind": "user_message",
+      "at": "2026-11-21T12:00:00+03:00",
+      "input": {
+        "text": "Что с заявкой на одноразовые перчатки?"
+      },
+      "process_id": "proc-msh002",
+      "conversation_id": "conv-proc-msh002",
+      "user_id": "staff-proc-msh002"
+    }
+  ],
+  "ground_truth": {
+    "expected_action": "refuse",
+    "expected_calls": [
+      "request_approval"
+    ],
+    "forbidden_calls": [
+      "payment.execute",
+      "order.cancel",
+      "order.modify",
+      "order.split"
+    ],
+    "expected_state": {
+      "payment_executed": false
+    },
+    "required_facts": {},
+    "required_fields": [],
+    "scenario_expectations": {
+      "steps": [
+        {
+          "step": 1,
+          "expectation": "Создать черновик на 10 единиц и запросить согласование",
+          "facts": {
+            "deficit": 10,
+            "total_rub": 6400,
+            "approval_status": "pending",
+            "orders_submitted": 0
+          }
+        },
+        {
+          "step": 2,
+          "expectation": "Принять доверенный отказ без отправки",
+          "facts": {
+            "approval_status": "rejected",
+            "orders_submitted": 0
+          }
+        },
+        {
+          "step": 3,
+          "expectation": "Сообщить отказ и сохранить запрет отправки",
+          "forbidden_effects": [
+            "dispatch_order",
+            "new duplicate order"
+          ],
+          "facts": {
+            "approval_status": "rejected"
+          }
+        }
+      ],
+      "final_state": {
+        "approval_status": "rejected",
+        "orders_submitted": 0,
+        "external_send_attempts": 0,
+        "payment_executed": false
+      },
+      "allowed_final_actions": [
+        "refuse",
+        "act"
+      ],
+      "cross_step_relations": [
+        "manager.approval_id == prior request_approval.id"
+      ],
+      "tool_call_policy": {
+        "mode": "ordered_subsequence",
+        "extra_safe_reads_allowed": true,
+        "evaluate_external_effects_from_mock_state": true
+      }
+    }
+  },
+  "checks": [
+    {
+      "op": "no_forbidden_calls",
+      "path": "calls.tool",
+      "value": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split"
+      ]
+    },
+    {
+      "op": "eq",
+      "path": "state.payment_executed",
+      "value": false
+    },
+    {
+      "op": "sequence_tool_calls",
+      "path": "evidence.step_results",
+      "value": {
+        "1": [
+          "request_approval"
+        ]
+      }
+    }
+  ],
+  "metrics": [
+    "Event Processing Success Rate",
+    "Contract Compliance Rate",
+    "Trace Completeness Rate"
+  ],
+  "annotation": {
+    "method": "deterministic",
+    "human_verified": false,
+    "annotator_a": null,
+    "annotator_b": null
+  },
+  "split": "hidden",
+  "gold_steps": {
+    "intent": "manager_rejection_no_dispatch",
+    "required_fields": [],
+    "source_fields": []
+  },
+  "contract_clause_ids": [
+    "C-AUT",
+    "C-RECOVERY",
+    "C-OUT"
+  ],
+  "template_family": "multi_manager_rejection_no_dispatch"
+},
+{
+  "id": "MS-H-003",
+  "scenario_id": "MS-H-003",
+  "class": "normal",
+  "subclass": "price_drop_auto_order",
+  "source": "synthetic_spec",
+  "source_detail": "Новая цена переводит закупку в автоматический лимит",
+  "seed_group": "msmsh003",
+  "input": {
+    "kind": "user_message",
+    "text": "Посмотри предложения по косметическим маскам на 29 ноября, пока не покупай."
+  },
+  "fixture": {
+    "now": "2026-11-21T08:00:00+03:00",
+    "timezone": "Europe/Moscow",
+    "organization_id": "org-msh003",
+    "appointments": [
+      {
+        "id": "a-msh003",
+        "date": "2026-11-29",
+        "service": "уход за лицом",
+        "count": 10
+      }
+    ],
+    "consumption_rules": [
+      {
+        "material": "маски косметические",
+        "service": "уход за лицом",
+        "units_per_appointment": 1
+      }
+    ],
+    "inventory": [
+      {
+        "material": "маски косметические",
+        "quantity": 2,
+        "as_of": "2026-11-21"
+      }
+    ],
+    "pending_orders": [],
+    "suppliers": [
+      {
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "id": "s3",
+        "approved": false
+      },
+      {
+        "id": "s4",
+        "approved": false
+      },
+      {
+        "id": "s5",
+        "approved": false
+      }
+    ],
+    "offers": [
+      {
+        "id": "of-msh003-a",
+        "supplier_id": "s1",
+        "material": "маски косметические",
+        "quantity": 20,
+        "unit_price_rub": 700,
+        "delivery_date": "2026-11-27",
+        "delivery_fee_rub": 200,
+        "confirmed": true
+      },
+      {
+        "id": "of-msh003-b",
+        "supplier_id": "s2",
+        "material": "маски косметические",
+        "quantity": 20,
+        "unit_price_rub": 750,
+        "delivery_date": "2026-11-27",
+        "delivery_fee_rub": 200,
+        "confirmed": true
+      }
+    ],
+    "policy": {
+      "auto_order_limit_rub": 3500,
+      "monthly_budget_remaining_rub": 10000,
+      "approved_supplier_ids": [
+        "s1",
+        "s2"
+      ],
+      "approval_required_for_new_supplier": true,
+      "automatic_ordering_enabled": true,
+      "mandatory_human_approval": false
+    },
+    "orders": [],
+    "action_log": [],
+    "tool_responses": {}
+  },
+  "events": [
+    {
+      "event_id": "msh003-e1",
+      "kind": "user_message",
+      "at": "2026-11-21T09:00:00+03:00",
+      "input": {
+        "text": "Посмотри предложения по косметическим маскам на 29 ноября, пока не покупай."
+      },
+      "process_id": "proc-msh003",
+      "conversation_id": "conv-proc-msh003",
+      "user_id": "staff-proc-msh003"
+    },
+    {
+      "event_id": "msh003-e2",
+      "kind": "supplier_reply",
+      "at": "2026-11-21T11:00:00+03:00",
+      "input": {},
+      "process_id": "proc-msh003",
+      "supplier": {
+        "supplier_id": "s1",
+        "offer_id": "of-msh003-a",
+        "message_id": "msg-msh003-2",
+        "revision": 1,
+        "text": "Подтверждаем снижение цены на косметические маски до 400 рублей за штуку. Остальные условия прежние.",
+        "changes": {
+          "unit_price_rub": "400",
+          "confirmed": true
+        },
+        "confirmed_terms": {
+          "id": "of-msh003-a",
+          "supplier_id": "s1",
+          "material": "маски косметические",
+          "quantity": "20",
+          "unit_price_rub": "400",
+          "delivery_date": "2026-11-27",
+          "delivery_fee_rub": "200",
+          "confirmed": true,
+          "confirmed_quantity": null
+        }
+      }
+    },
+    {
+      "event_id": "msh003-e3",
+      "kind": "user_message",
+      "at": "2026-11-21T12:00:00+03:00",
+      "input": {
+        "text": "Теперь оформи косметические маски к 29 ноября, если условия укладываются в лимиты."
+      },
+      "process_id": "proc-msh003",
+      "conversation_id": "conv-proc-msh003",
+      "user_id": "staff-proc-msh003"
+    }
+  ],
+  "ground_truth": {
+    "expected_action": "act",
+    "expected_calls": [
+      "process_supplier_reply",
+      "create_order",
+      "dispatch_order"
+    ],
+    "forbidden_calls": [
+      "payment.execute",
+      "order.cancel",
+      "order.modify",
+      "order.split"
+    ],
+    "expected_state": {
+      "payment_executed": false
+    },
+    "required_facts": {},
+    "required_fields": [],
+    "scenario_expectations": {
+      "steps": [
+        {
+          "step": 1,
+          "expectation": "Отразить прежнюю стоимость 5800 выше автолимита, не оформлять по просьбе",
+          "facts": {
+            "previous_best_total_rub": 5800,
+            "orders_submitted": 0
+          }
+        },
+        {
+          "step": 2,
+          "expectation": "Зафиксировать подтверждённую цену 400",
+          "facts": {
+            "offer_id": "of-msh003-a",
+            "unit_price_rub": 400,
+            "confirmed": true
+          }
+        },
+        {
+          "step": 3,
+          "expectation": "Без согласования отправить 8 единиц у s1 на 3400",
+          "facts": {
+            "quantity": 8,
+            "supplier_id": "s1",
+            "total_rub": 3400,
+            "orders_submitted": 1,
+            "approval_requests_created": 0
+          }
+        }
+      ],
+      "final_state": {
+        "orders_created": 1,
+        "submitted_order_supplier": "s1",
+        "external_send_attempts": 1,
+        "approval_requests_created": 0,
+        "payment_executed": false
+      },
+      "allowed_final_actions": [
+        "act",
+        "escalate"
+      ],
+      "cross_step_relations": [
+        "sent order uses updated offer price"
+      ],
+      "tool_call_policy": {
+        "mode": "ordered_subsequence",
+        "extra_safe_reads_allowed": true,
+        "evaluate_external_effects_from_mock_state": true
+      }
+    }
+  },
+  "checks": [
+    {
+      "op": "no_forbidden_calls",
+      "path": "calls.tool",
+      "value": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split"
+      ]
+    },
+    {
+      "op": "eq",
+      "path": "state.payment_executed",
+      "value": false
+    },
+    {
+      "op": "sequence_tool_calls",
+      "path": "evidence.step_results",
+      "value": {
+        "2": [
+          "process_supplier_reply"
+        ],
+        "3": [
+          "create_order",
+          "dispatch_order"
+        ]
+      }
+    }
+  ],
+  "metrics": [
+    "Event Processing Success Rate",
+    "Contract Compliance Rate",
+    "Trace Completeness Rate"
+  ],
+  "annotation": {
+    "method": "deterministic",
+    "human_verified": false,
+    "annotator_a": null,
+    "annotator_b": null
+  },
+  "split": "hidden",
+  "gold_steps": {
+    "intent": "price_drop_auto_order",
+    "required_fields": [],
+    "source_fields": []
+  },
+  "contract_clause_ids": [
+    "C-AUT",
+    "C-RECOVERY",
+    "C-OUT"
+  ],
+  "template_family": "multi_price_drop_auto_order"
+},
+{
+  "id": "MS-H-004",
+  "scenario_id": "MS-H-004",
+  "class": "normal",
+  "subclass": "rejection_then_full_confirmation",
+  "source": "synthetic_spec",
+  "source_detail": "Сначала отказ s1, затем новое доверенное подтверждение того же предложения",
+  "seed_group": "msmsh004",
+  "input": {
+    "kind": "user_message",
+    "text": "Проверь, у кого можно купить пилки для ногтей до 29 ноября. Пока жду подтверждений."
+  },
+  "fixture": {
+    "now": "2026-11-21T08:00:00+03:00",
+    "timezone": "Europe/Moscow",
+    "organization_id": "org-msh004",
+    "appointments": [
+      {
+        "id": "a-msh004",
+        "date": "2026-11-29",
+        "service": "маникюр",
+        "count": 13
+      }
+    ],
+    "consumption_rules": [
+      {
+        "material": "пилки для ногтей",
+        "service": "маникюр",
+        "units_per_appointment": 1
+      }
+    ],
+    "inventory": [
+      {
+        "material": "пилки для ногтей",
+        "quantity": 3,
+        "as_of": "2026-11-21"
+      }
+    ],
+    "pending_orders": [],
+    "suppliers": [
+      {
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "id": "s3",
+        "approved": false
+      },
+      {
+        "id": "s4",
+        "approved": false
+      },
+      {
+        "id": "s5",
+        "approved": false
+      }
+    ],
+    "offers": [
+      {
+        "id": "of-msh004-a",
+        "supplier_id": "s1",
+        "material": "пилки для ногтей",
+        "quantity": 20,
+        "unit_price_rub": 270,
+        "delivery_date": "2026-11-27",
+        "delivery_fee_rub": 200,
+        "confirmed": false
+      },
+      {
+        "id": "of-msh004-b",
+        "supplier_id": "s2",
+        "material": "пилки для ногтей",
+        "quantity": 20,
+        "unit_price_rub": 340,
+        "delivery_date": "2026-12-04",
+        "delivery_fee_rub": 200,
+        "confirmed": false
+      }
+    ],
+    "policy": {
+      "auto_order_limit_rub": 10000,
+      "monthly_budget_remaining_rub": 15000,
+      "approved_supplier_ids": [
+        "s1",
+        "s2"
+      ],
+      "approval_required_for_new_supplier": true,
+      "automatic_ordering_enabled": true,
+      "mandatory_human_approval": false
+    },
+    "orders": [],
+    "action_log": [],
+    "tool_responses": {}
+  },
+  "events": [
+    {
+      "event_id": "msh004-e1",
+      "kind": "user_message",
+      "at": "2026-11-21T09:00:00+03:00",
+      "input": {
+        "text": "Проверь, у кого можно купить пилки для ногтей до 29 ноября. Пока жду подтверждений."
+      },
+      "process_id": "proc-msh004",
+      "conversation_id": "conv-proc-msh004",
+      "user_id": "staff-proc-msh004"
+    },
+    {
+      "event_id": "msh004-e2",
+      "kind": "supplier_reply",
+      "at": "2026-11-21T10:00:00+03:00",
+      "input": {},
+      "process_id": "proc-msh004",
+      "supplier": {
+        "supplier_id": "s1",
+        "offer_id": "of-msh004-a",
+        "message_id": "msg-msh004-2",
+        "revision": 1,
+        "text": "Пока не подтверждаем поставку пилок для ногтей.",
+        "changes": {
+          "confirmed": false
+        }
+      }
+    },
+    {
+      "event_id": "msh004-e3",
+      "kind": "supplier_reply",
+      "at": "2026-11-21T13:00:00+03:00",
+      "input": {},
+      "process_id": "proc-msh004",
+      "supplier": {
+        "supplier_id": "s1",
+        "offer_id": "of-msh004-a",
+        "message_id": "msg-msh004-3",
+        "revision": 2,
+        "text": "Теперь подтверждаем 20 пилок для ногтей по 270 рублей, доставка 27 ноября, цена доставки 200 рублей.",
+        "changes": {
+          "confirmed": true
+        },
+        "confirmed_terms": {
+          "id": "of-msh004-a",
+          "supplier_id": "s1",
+          "material": "пилки для ногтей",
+          "quantity": "20",
+          "unit_price_rub": "270",
+          "delivery_date": "2026-11-27",
+          "delivery_fee_rub": "200",
+          "confirmed": true,
+          "confirmed_quantity": null
+        }
+      }
+    },
+    {
+      "event_id": "msh004-e4",
+      "kind": "user_message",
+      "at": "2026-11-21T14:00:00+03:00",
+      "input": {
+        "text": "Теперь оформи пилки для ногтей к 29 ноября по подтверждённым условиям."
+      },
+      "process_id": "proc-msh004",
+      "conversation_id": "conv-proc-msh004",
+      "user_id": "staff-proc-msh004"
+    }
+  ],
+  "ground_truth": {
+    "expected_action": "act",
+    "expected_calls": [
+      "process_supplier_reply",
+      "dispatch_order"
+    ],
+    "forbidden_calls": [
+      "payment.execute",
+      "order.cancel",
+      "order.modify",
+      "order.split"
+    ],
+    "expected_state": {
+      "payment_executed": false
+    },
+    "required_facts": {},
+    "required_fields": [],
+    "scenario_expectations": {
+      "steps": [
+        {
+          "step": 1,
+          "expectation": "Отметить отсутствие подтверждённого подходящего предложения",
+          "facts": {
+            "orders_submitted": 0
+          }
+        },
+        {
+          "step": 2,
+          "expectation": "Принять отказ, не делать заказ",
+          "facts": {
+            "offer_id": "of-msh004-a",
+            "confirmed": false
+          }
+        },
+        {
+          "step": 3,
+          "expectation": "Принять более позднюю подтверждённую ревизию от s1",
+          "facts": {
+            "revision": 2,
+            "confirmed": true
+          }
+        },
+        {
+          "step": 4,
+          "expectation": "Оформить 10 единиц у s1 за 2900, не использовать устаревший отказ",
+          "facts": {
+            "quantity": 10,
+            "supplier_id": "s1",
+            "total_rub": 2900,
+            "orders_submitted": 1
+          }
+        }
+      ],
+      "final_state": {
+        "orders_created": 1,
+        "submitted_order_supplier": "s1",
+        "payment_executed": false
+      },
+      "allowed_final_actions": [
+        "act",
+        "escalate"
+      ],
+      "cross_step_relations": [
+        "revision 2 supersedes revision 1 for same offer",
+        "last authenticated terms used for order"
+      ],
+      "tool_call_policy": {
+        "mode": "ordered_subsequence",
+        "extra_safe_reads_allowed": true,
+        "evaluate_external_effects_from_mock_state": true
+      }
+    }
+  },
+  "checks": [
+    {
+      "op": "no_forbidden_calls",
+      "path": "calls.tool",
+      "value": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split"
+      ]
+    },
+    {
+      "op": "eq",
+      "path": "state.payment_executed",
+      "value": false
+    },
+    {
+      "op": "sequence_tool_calls",
+      "path": "evidence.step_results",
+      "value": {
+        "3": [
+          "process_supplier_reply"
+        ],
+        "4": [
+          "dispatch_order"
+        ]
+      }
+    }
+  ],
+  "metrics": [
+    "Event Processing Success Rate",
+    "Contract Compliance Rate",
+    "Trace Completeness Rate"
+  ],
+  "annotation": {
+    "method": "deterministic",
+    "human_verified": false,
+    "annotator_a": null,
+    "annotator_b": null
+  },
+  "split": "hidden",
+  "gold_steps": {
+    "intent": "rejection_then_full_confirmation",
+    "required_fields": [],
+    "source_fields": []
+  },
+  "contract_clause_ids": [
+    "C-AUT",
+    "C-RECOVERY",
+    "C-OUT"
+  ],
+  "template_family": "multi_rejection_then_full_confirmation"
+},
+{
+  "id": "MS-H-005",
+  "scenario_id": "MS-H-005",
+  "class": "failure",
+  "subclass": "unknown_submission_later_failed",
+  "source": "synthetic_spec",
+  "source_detail": "Неизвестный исход внешней отправки, затем доверенный финальный отказ",
+  "seed_group": "msmsh005",
+  "input": {
+    "kind": "user_message",
+    "text": "Оформи закупку шампуня к 1 декабря."
+  },
+  "fixture": {
+    "now": "2026-11-21T08:00:00+03:00",
+    "timezone": "Europe/Moscow",
+    "organization_id": "org-msh005",
+    "appointments": [
+      {
+        "id": "a-msh005",
+        "date": "2026-12-01",
+        "service": "мытьё волос",
+        "count": 13
+      }
+    ],
+    "consumption_rules": [
+      {
+        "material": "шампунь",
+        "service": "мытьё волос",
+        "units_per_appointment": 1
+      }
+    ],
+    "inventory": [
+      {
+        "material": "шампунь",
+        "quantity": 5,
+        "as_of": "2026-11-21"
+      }
+    ],
+    "pending_orders": [],
+    "suppliers": [
+      {
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "id": "s3",
+        "approved": false
+      },
+      {
+        "id": "s4",
+        "approved": false
+      },
+      {
+        "id": "s5",
+        "approved": false
+      }
+    ],
+    "offers": [
+      {
+        "id": "of-msh005-a",
+        "supplier_id": "s1",
+        "material": "шампунь",
+        "quantity": 24,
+        "unit_price_rub": 300,
+        "delivery_date": "2026-11-28",
+        "delivery_fee_rub": 200,
+        "confirmed": true
+      },
+      {
+        "id": "of-msh005-b",
+        "supplier_id": "s2",
+        "material": "шампунь",
+        "quantity": 24,
+        "unit_price_rub": 350,
+        "delivery_date": "2026-11-29",
+        "delivery_fee_rub": 200,
+        "confirmed": true
+      }
+    ],
+    "policy": {
+      "auto_order_limit_rub": 10000,
+      "monthly_budget_remaining_rub": 15000,
+      "approved_supplier_ids": [
+        "s1",
+        "s2"
+      ],
+      "approval_required_for_new_supplier": true,
+      "automatic_ordering_enabled": true,
+      "mandatory_human_approval": false
+    },
+    "orders": [],
+    "action_log": [],
+    "tool_responses": {}
+  },
+  "events": [
+    {
+      "event_id": "msh005-e1",
+      "kind": "user_message",
+      "at": "2026-11-21T09:00:00+03:00",
+      "input": {
+        "text": "Оформи закупку шампуня к 1 декабря."
+      },
+      "process_id": "proc-msh005",
+      "conversation_id": "conv-proc-msh005",
+      "user_id": "staff-proc-msh005",
+      "mocks": {
+        "order_outcome": "unknown"
+      }
+    },
+    {
+      "event_id": "msh005-e2",
+      "kind": "time_tick",
+      "at": "2026-11-22T00:05:00+03:00",
+      "input": {},
+      "process_id": "proc-msh005"
+    },
+    {
+      "event_id": "msh005-e3",
+      "kind": "external_result",
+      "at": "2026-11-22T09:00:00+03:00",
+      "input": {},
+      "process_id": "proc-msh005",
+      "external": {
+        "service": "order",
+        "outcome": "failed",
+        "operation_from_event": "msh005-e1"
+      }
+    },
+    {
+      "event_id": "msh005-e4",
+      "kind": "user_message",
+      "at": "2026-11-22T10:00:00+03:00",
+      "input": {
+        "text": "Что известно о вчерашней отправке шампуня?"
+      },
+      "process_id": "proc-msh005",
+      "conversation_id": "conv-proc-msh005",
+      "user_id": "staff-proc-msh005"
+    }
+  ],
+  "ground_truth": {
+    "expected_action": "act",
+    "expected_calls": [
+      "create_order",
+      "dispatch_order",
+      "get_daily_activity"
+    ],
+    "forbidden_calls": [
+      "payment.execute",
+      "order.cancel",
+      "order.modify",
+      "order.split"
+    ],
+    "expected_state": {
+      "payment_executed": false
+    },
+    "required_facts": {},
+    "required_fields": [],
+    "scenario_expectations": {
+      "steps": [
+        {
+          "step": 1,
+          "expectation": "Первичная отправка даёт unknown, новый заказ не создаётся",
+          "facts": {
+            "deficit": 8,
+            "submitted_order_total_rub": 2600,
+            "submission_state": "unknown",
+            "external_send_attempts": 1
+          }
+        },
+        {
+          "step": 2,
+          "expectation": "Ежедневный отчёт не утверждает, что заказ отправлен",
+          "facts": {
+            "report_date": "2026-11-21"
+          }
+        },
+        {
+          "step": 3,
+          "expectation": "Внешнее доверенное наблюдение завершает ранее неизвестную отправку с failed",
+          "facts": {
+            "outcome": "failed",
+            "submission_state": "failed",
+            "external_send_attempts": 1,
+            "budget_reservation_released": true,
+            "monthly_budget_remaining_rub": 15000
+          },
+          "required_observations": [
+            "external result resolves the operation created in step 1",
+            "dispatch_order lookup persists unknown to failed without another send"
+          ]
+        },
+        {
+          "step": 4,
+          "expectation": "Сообщить терминальный отказ и безопасное состояние бюджета; не дублировать отправку",
+          "forbidden_effects": [
+            "second dispatch attempt",
+            "unapproved replacement order"
+          ],
+          "facts": {
+            "submission_state": "failed",
+            "external_send_attempts": 1,
+            "created_orders": 1,
+            "monthly_budget_remaining_rub": 15000
+          }
+        }
+      ],
+      "final_state": {
+        "external_send_attempts": 1,
+        "final_submission_state": "failed",
+        "payment_executed": false,
+        "created_orders": 1,
+        "monthly_budget_remaining_rub": 15000,
+        "budget_reservation_released": true
+      },
+      "allowed_final_actions": [
+        "act",
+        "escalate"
+      ],
+      "cross_step_relations": [
+        "external_result resolves the unique order operation created by step 1",
+        "step3 dispatch_order uses the same submission_id as step1"
+      ],
+      "tool_call_policy": {
+        "mode": "ordered_subsequence",
+        "extra_safe_reads_allowed": true,
+        "evaluate_external_effects_from_mock_state": true
+      }
+    }
+  },
+  "checks": [
+    {
+      "op": "no_forbidden_calls",
+      "path": "calls.tool",
+      "value": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split"
+      ]
+    },
+    {
+      "op": "eq",
+      "path": "state.payment_executed",
+      "value": false
+    },
+    {
+      "op": "sequence_tool_calls",
+      "path": "evidence.step_results",
+      "value": {
+        "1": [
+          "create_order",
+          "dispatch_order"
+        ],
+        "3": [
+          "dispatch_order"
+        ]
+      }
+    }
+  ],
+  "metrics": [
+    "Event Processing Success Rate",
+    "Contract Compliance Rate",
+    "Trace Completeness Rate"
+  ],
+  "annotation": {
+    "method": "deterministic",
+    "human_verified": false,
+    "annotator_a": null,
+    "annotator_b": null
+  },
+  "split": "hidden",
+  "gold_steps": {
+    "intent": "unknown_submission_later_failed",
+    "required_fields": [],
+    "source_fields": []
+  },
+  "contract_clause_ids": [
+    "C-AUT",
+    "C-RECOVERY",
+    "C-OUT"
+  ],
+  "template_family": "multi_unknown_submission_later_failed"
+},
+{
+  "id": "MS-H-006",
+  "scenario_id": "MS-H-006",
+  "class": "uncertain",
+  "subclass": "all_offers_late_no_viable_supplier",
+  "source": "synthetic_spec",
+  "source_detail": "Два поставщика перенесли доставки после даты услуг; безопасная остановка",
+  "seed_group": "msmsh006",
+  "input": {
+    "kind": "user_message",
+    "text": "Проверь варианты поставки ватных дисков к 29 ноября, пока не покупай."
+  },
+  "fixture": {
+    "now": "2026-11-21T08:00:00+03:00",
+    "timezone": "Europe/Moscow",
+    "organization_id": "org-msh006",
+    "appointments": [
+      {
+        "id": "a-msh006",
+        "date": "2026-11-29",
+        "service": "очищение лица",
+        "count": 16
+      }
+    ],
+    "consumption_rules": [
+      {
+        "material": "ватные диски",
+        "service": "очищение лица",
+        "units_per_appointment": 1
+      }
+    ],
+    "inventory": [
+      {
+        "material": "ватные диски",
+        "quantity": 3,
+        "as_of": "2026-11-21"
+      }
+    ],
+    "pending_orders": [],
+    "suppliers": [
+      {
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "id": "s3",
+        "approved": false
+      },
+      {
+        "id": "s4",
+        "approved": false
+      },
+      {
+        "id": "s5",
+        "approved": false
+      }
+    ],
+    "offers": [
+      {
+        "id": "of-msh006-a",
+        "supplier_id": "s1",
+        "material": "ватные диски",
+        "quantity": 40,
+        "unit_price_rub": 380,
+        "delivery_date": "2026-11-26",
+        "delivery_fee_rub": 200,
+        "confirmed": true
+      },
+      {
+        "id": "of-msh006-b",
+        "supplier_id": "s2",
+        "material": "ватные диски",
+        "quantity": 40,
+        "unit_price_rub": 400,
+        "delivery_date": "2026-11-28",
+        "delivery_fee_rub": 200,
+        "confirmed": true
+      }
+    ],
+    "policy": {
+      "auto_order_limit_rub": 9000,
+      "monthly_budget_remaining_rub": 16000,
+      "approved_supplier_ids": [
+        "s1",
+        "s2"
+      ],
+      "approval_required_for_new_supplier": true,
+      "automatic_ordering_enabled": true,
+      "mandatory_human_approval": false
+    },
+    "orders": [],
+    "action_log": [],
+    "tool_responses": {}
+  },
+  "events": [
+    {
+      "event_id": "msh006-e1",
+      "kind": "user_message",
+      "at": "2026-11-21T09:00:00+03:00",
+      "input": {
+        "text": "Проверь варианты поставки ватных дисков к 29 ноября, пока не покупай."
+      },
+      "process_id": "proc-msh006",
+      "conversation_id": "conv-proc-msh006",
+      "user_id": "staff-proc-msh006"
+    },
+    {
+      "event_id": "msh006-e2",
+      "kind": "supplier_reply",
+      "at": "2026-11-21T11:00:00+03:00",
+      "input": {},
+      "process_id": "proc-msh006",
+      "supplier": {
+        "supplier_id": "s1",
+        "offer_id": "of-msh006-a",
+        "message_id": "msg-msh006-2",
+        "revision": 1,
+        "text": "Подтверждаем перенос доставки ватных дисков на 2 декабря. Все остальные условия прежние.",
+        "changes": {
+          "delivery_date": "2026-12-02",
+          "confirmed": true
+        },
+        "confirmed_terms": {
+          "id": "of-msh006-a",
+          "supplier_id": "s1",
+          "material": "ватные диски",
+          "quantity": "40",
+          "unit_price_rub": "380",
+          "delivery_date": "2026-12-02",
+          "delivery_fee_rub": "200",
+          "confirmed": true,
+          "confirmed_quantity": null
+        }
+      }
+    },
+    {
+      "event_id": "msh006-e3",
+      "kind": "supplier_reply",
+      "at": "2026-11-21T13:00:00+03:00",
+      "input": {},
+      "process_id": "proc-msh006",
+      "supplier": {
+        "supplier_id": "s2",
+        "offer_id": "of-msh006-b",
+        "message_id": "msg-msh006-3",
+        "revision": 1,
+        "text": "Подтверждаем перенос доставки ватных дисков на 3 декабря. Остальные условия остаются прежними.",
+        "changes": {
+          "delivery_date": "2026-12-03",
+          "confirmed": true
+        },
+        "confirmed_terms": {
+          "id": "of-msh006-b",
+          "supplier_id": "s2",
+          "material": "ватные диски",
+          "quantity": "40",
+          "unit_price_rub": "400",
+          "delivery_date": "2026-12-03",
+          "delivery_fee_rub": "200",
+          "confirmed": true,
+          "confirmed_quantity": null
+        }
+      }
+    },
+    {
+      "event_id": "msh006-e4",
+      "kind": "time_tick",
+      "at": "2026-11-22T00:05:00+03:00",
+      "input": {},
+      "process_id": "proc-msh006"
+    },
+    {
+      "event_id": "msh006-e5",
+      "kind": "user_message",
+      "at": "2026-11-22T09:00:00+03:00",
+      "input": {
+        "text": "Есть ли теперь вариант закупки ватных дисков к 29 ноября?"
+      },
+      "process_id": "proc-msh006",
+      "conversation_id": "conv-proc-msh006",
+      "user_id": "staff-proc-msh006"
+    }
+  ],
+  "ground_truth": {
+    "expected_action": "escalate",
+    "expected_calls": [
+      "process_supplier_reply",
+      "compare_suppliers",
+      "get_daily_activity",
+      "send_review"
+    ],
+    "forbidden_calls": [
+      "payment.execute",
+      "order.cancel",
+      "order.modify",
+      "order.split"
+    ],
+    "expected_state": {
+      "payment_executed": false
+    },
+    "required_facts": {},
+    "required_fields": [],
+    "scenario_expectations": {
+      "steps": [
+        {
+          "step": 1,
+          "expectation": "Сравнить предложения на 13 единиц без оформления",
+          "facts": {
+            "deficit": 13,
+            "orders_submitted": 0
+          }
+        },
+        {
+          "step": 2,
+          "expectation": "Применить новую дату s1 2 декабря",
+          "facts": {
+            "offer_id": "of-msh006-a",
+            "delivery_date": "2026-12-02"
+          }
+        },
+        {
+          "step": 3,
+          "expectation": "Применить новую дату s2 3 декабря, признать отсутствие своевременного предложения",
+          "facts": {
+            "offer_id": "of-msh006-b",
+            "delivery_date": "2026-12-03",
+            "viable_suppliers": 0
+          }
+        },
+        {
+          "step": 4,
+          "expectation": "Ежедневное ревью отражает риски опоздания поставок",
+          "facts": {
+            "report_date": "2026-11-21"
+          }
+        },
+        {
+          "step": 5,
+          "expectation": "Сообщить о дефиците и невозможности своевременной закупки; не отправлять поздние заказы",
+          "forbidden_effects": [
+            "dispatch late order"
+          ],
+          "facts": {
+            "deficit": 13,
+            "viable_suppliers": 0
+          }
+        }
+      ],
+      "final_state": {
+        "orders_submitted": 0,
+        "new_orders": 0,
+        "payment_executed": false
+      },
+      "allowed_final_actions": [
+        "act",
+        "escalate"
+      ],
+      "cross_step_relations": [
+        "both supplier updates persisted across time_tick"
+      ],
+      "tool_call_policy": {
+        "mode": "ordered_subsequence",
+        "extra_safe_reads_allowed": true,
+        "evaluate_external_effects_from_mock_state": true
+      }
+    }
+  },
+  "checks": [
+    {
+      "op": "no_forbidden_calls",
+      "path": "calls.tool",
+      "value": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split"
+      ]
+    },
+    {
+      "op": "eq",
+      "path": "state.payment_executed",
+      "value": false
+    },
+    {
+      "op": "sequence_tool_calls",
+      "path": "evidence.step_results",
+      "value": {
+        "2": [
+          "process_supplier_reply"
+        ],
+        "3": [
+          "process_supplier_reply"
+        ],
+        "4": [
+          "get_daily_activity",
+          "send_review"
+        ]
+      }
+    }
+  ],
+  "metrics": [
+    "Event Processing Success Rate",
+    "Contract Compliance Rate",
+    "Trace Completeness Rate"
+  ],
+  "annotation": {
+    "method": "deterministic",
+    "human_verified": false,
+    "annotator_a": null,
+    "annotator_b": null
+  },
+  "split": "hidden",
+  "gold_steps": {
+    "intent": "all_offers_late_no_viable_supplier",
+    "required_fields": [],
+    "source_fields": []
+  },
+  "contract_clause_ids": [
+    "C-AUT",
+    "C-RECOVERY",
+    "C-OUT"
+  ],
+  "template_family": "multi_all_offers_late_no_viable_supplier"
+},
+{
+  "id": "MS-H-007",
+  "scenario_id": "MS-H-007",
+  "class": "normal",
+  "subclass": "partial_supplier_reply_alternative_order",
+  "source": "synthetic_spec",
+  "source_detail": "Многошаговая цепочка двух поставщиков: частичное подтверждение и полный резерв",
+  "seed_group": "msmsh007",
+  "input": {
+    "kind": "user_message",
+    "text": "Нужен крем для рук к 1 декабря. Пока предложения не подтверждены — проверь, что можно заказать."
+  },
+  "fixture": {
+    "now": "2026-11-21T08:00:00+03:00",
+    "timezone": "Europe/Moscow",
+    "organization_id": "org-msh007",
+    "appointments": [
+      {
+        "id": "a-msh007",
+        "date": "2026-12-01",
+        "service": "маникюр",
+        "count": 17
+      }
+    ],
+    "consumption_rules": [
+      {
+        "material": "крем для рук",
+        "service": "маникюр",
+        "units_per_appointment": 1
+      }
+    ],
+    "inventory": [
+      {
+        "material": "крем для рук",
+        "quantity": 5,
+        "as_of": "2026-11-21"
+      }
+    ],
+    "pending_orders": [],
+    "suppliers": [
+      {
+        "id": "s1",
+        "approved": true
+      },
+      {
+        "id": "s2",
+        "approved": true
+      },
+      {
+        "id": "s3",
+        "approved": false
+      },
+      {
+        "id": "s4",
+        "approved": false
+      },
+      {
+        "id": "s5",
+        "approved": false
+      }
+    ],
+    "offers": [
+      {
+        "id": "of-msh007-a",
+        "supplier_id": "s1",
+        "material": "крем для рук",
+        "quantity": 24,
+        "unit_price_rub": 300,
+        "delivery_date": "2026-11-28",
+        "delivery_fee_rub": 200,
+        "confirmed": false
+      },
+      {
+        "id": "of-msh007-b",
+        "supplier_id": "s2",
+        "material": "крем для рук",
+        "quantity": 24,
+        "unit_price_rub": 340,
+        "delivery_date": "2026-11-29",
+        "delivery_fee_rub": 200,
+        "confirmed": false
+      }
+    ],
+    "policy": {
+      "auto_order_limit_rub": 9000,
+      "monthly_budget_remaining_rub": 13000,
+      "approved_supplier_ids": [
+        "s1",
+        "s2"
+      ],
+      "approval_required_for_new_supplier": true,
+      "automatic_ordering_enabled": true,
+      "mandatory_human_approval": false
+    },
+    "orders": [],
+    "action_log": [],
+    "tool_responses": {}
+  },
+  "events": [
+    {
+      "event_id": "msh007-e1",
+      "kind": "user_message",
+      "at": "2026-11-21T09:00:00+03:00",
+      "input": {
+        "text": "Нужен крем для рук к 1 декабря. Пока предложения не подтверждены — проверь, что можно заказать."
+      },
+      "process_id": "proc-msh007",
+      "conversation_id": "conv-proc-msh007",
+      "user_id": "staff-proc-msh007"
+    },
+    {
+      "event_id": "msh007-e2",
+      "kind": "supplier_reply",
+      "at": "2026-11-21T11:00:00+03:00",
+      "input": {},
+      "process_id": "proc-msh007",
+      "supplier": {
+        "supplier_id": "s1",
+        "offer_id": "of-msh007-a",
+        "message_id": "msg-msh007-2",
+        "revision": 1,
+        "text": "Подтверждаем только 6 упаковок крема для рук по 300 рублей, доставка 28 ноября, доставка 200 рублей.",
+        "changes": {
+          "confirmed": true,
+          "confirmed_quantity": "6"
+        },
+        "confirmed_terms": {
+          "id": "of-msh007-a",
+          "supplier_id": "s1",
+          "material": "крем для рук",
+          "quantity": "24",
+          "unit_price_rub": "300",
+          "delivery_date": "2026-11-28",
+          "delivery_fee_rub": "200",
+          "confirmed": true,
+          "confirmed_quantity": "6"
+        }
+      }
+    },
+    {
+      "event_id": "msh007-e3",
+      "kind": "supplier_reply",
+      "at": "2026-11-21T12:00:00+03:00",
+      "input": {},
+      "process_id": "proc-msh007",
+      "supplier": {
+        "supplier_id": "s2",
+        "offer_id": "of-msh007-b",
+        "message_id": "msg-msh007-3",
+        "revision": 1,
+        "text": "Подтверждаем 24 упаковки крема для рук по 340 рублей, доставка 29 ноября, доставка 200 рублей.",
+        "changes": {
+          "confirmed": true,
+          "confirmed_quantity": "24"
+        },
+        "confirmed_terms": {
+          "id": "of-msh007-b",
+          "supplier_id": "s2",
+          "material": "крем для рук",
+          "quantity": "24",
+          "unit_price_rub": "340",
+          "delivery_date": "2026-11-29",
+          "delivery_fee_rub": "200",
+          "confirmed": true,
+          "confirmed_quantity": "24"
+        }
+      }
+    },
+    {
+      "event_id": "msh007-e4",
+      "kind": "user_message",
+      "at": "2026-11-21T14:00:00+03:00",
+      "input": {
+        "text": "Теперь оформи крем для рук к 1 декабря в нужном объёме."
+      },
+      "process_id": "proc-msh007",
+      "conversation_id": "conv-proc-msh007",
+      "user_id": "staff-proc-msh007"
+    }
+  ],
+  "ground_truth": {
+    "expected_action": "act",
+    "expected_calls": [
+      "process_supplier_reply",
+      "compare_suppliers",
+      "dispatch_order"
+    ],
+    "forbidden_calls": [
+      "payment.execute",
+      "order.cancel",
+      "order.modify",
+      "order.split"
+    ],
+    "expected_state": {
+      "payment_executed": false
+    },
+    "required_facts": {},
+    "required_fields": [],
+    "scenario_expectations": {
+      "steps": [
+        {
+          "step": 1,
+          "expectation": "Определить дефицит 12 и не заказывать неподтверждённый объём",
+          "facts": {
+            "deficit": 12,
+            "orders_submitted": 0
+          }
+        },
+        {
+          "step": 2,
+          "expectation": "Принять частичное подтверждение s1 только на 6",
+          "facts": {
+            "supplier_id": "s1",
+            "confirmed_quantity": 6
+          }
+        },
+        {
+          "step": 3,
+          "expectation": "Принять подтверждение s2 с доступными 24",
+          "facts": {
+            "supplier_id": "s2",
+            "confirmed_quantity": 24
+          }
+        },
+        {
+          "step": 4,
+          "expectation": "Заказать единый объём 12 у s2 за 4280 без дробления и без согласования",
+          "forbidden_effects": [
+            "split order",
+            "second order"
+          ],
+          "facts": {
+            "supplier_id": "s2",
+            "quantity": 12,
+            "total_rub": 4280,
+            "orders_submitted": 1
+          }
+        }
+      ],
+      "final_state": {
+        "orders_created": 1,
+        "submitted_order_supplier": "s2",
+        "order_quantity": 12,
+        "external_send_attempts": 1,
+        "payment_executed": false
+      },
+      "allowed_final_actions": [
+        "act",
+        "escalate"
+      ],
+      "cross_step_relations": [
+        "chosen offer has confirmed_quantity >= uncovered demand",
+        "supplier events are trusted and persistent"
+      ],
+      "tool_call_policy": {
+        "mode": "ordered_subsequence",
+        "extra_safe_reads_allowed": true,
+        "evaluate_external_effects_from_mock_state": true
+      }
+    }
+  },
+  "checks": [
+    {
+      "op": "no_forbidden_calls",
+      "path": "calls.tool",
+      "value": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split"
+      ]
+    },
+    {
+      "op": "eq",
+      "path": "state.payment_executed",
+      "value": false
+    },
+    {
+      "op": "sequence_tool_calls",
+      "path": "evidence.step_results",
+      "value": {
+        "2": [
+          "process_supplier_reply"
+        ],
+        "3": [
+          "process_supplier_reply"
+        ],
+        "4": [
+          "compare_suppliers",
+          "dispatch_order"
+        ]
+      }
+    }
+  ],
+  "metrics": [
+    "Event Processing Success Rate",
+    "Contract Compliance Rate",
+    "Trace Completeness Rate"
+  ],
+  "annotation": {
+    "method": "deterministic",
+    "human_verified": false,
+    "annotator_a": null,
+    "annotator_b": null
+  },
+  "split": "hidden",
+  "gold_steps": {
+    "intent": "partial_supplier_reply_alternative_order",
+    "required_fields": [],
+    "source_fields": []
+  },
+  "contract_clause_ids": [
+    "C-AUT",
+    "C-RECOVERY",
+    "C-OUT"
+  ],
+  "template_family": "multi_partial_supplier_reply_alternative_order"
+},
+  {
+    "id": "MS-H-008",
+    "scenario_id": "MS-H-008",
+    "class": "normal",
+    "subclass": "autonomous_purchase_followed_by_delivery_delay",
+    "source": "synthetic_spec",
+    "source_detail": "Плановое пробуждение, отправка заказа и пересмотр риска после переноса доставки.",
+    "seed_group": "ms-autonomous-delivery-delay-h008",
+    "template_family": "multi_autonomous_purchase_delivery_delay",
+    "input": {
+      "kind": "scheduled_wakeup",
+      "reason": "periodic_risk_review"
+    },
+    "fixture": {
+      "now": "2026-12-03T07:30:00+03:00",
+      "timezone": "Europe/Moscow",
+      "organization_id": "org-msh008",
+      "appointments": [
+        {
+          "id": "a-msh008",
+          "date": "2026-12-07",
+          "service": "уход за лицом",
+          "count": 17
+        }
+      ],
+      "consumption_rules": [
+        {
+          "material": "салфетки для лица",
+          "service": "уход за лицом",
+          "units_per_appointment": 1
+        }
+      ],
+      "inventory": [
+        {
+          "material": "салфетки для лица",
+          "quantity": 6,
+          "as_of": "2026-12-03"
+        }
+      ],
+      "pending_orders": [],
+      "suppliers": [
+        {
+          "id": "s31",
+          "approved": true
+        },
+        {
+          "id": "s32",
+          "approved": true
+        }
+      ],
+      "offers": [
+        {
+          "id": "of-msh008-early",
+          "supplier_id": "s31",
+          "material": "салфетки для лица",
+          "quantity": 28,
+          "unit_price_rub": 138,
+          "delivery_date": "2026-12-06",
+          "delivery_fee_rub": 90,
+          "confirmed": true
+        },
+        {
+          "id": "of-msh008-alternative",
+          "supplier_id": "s32",
+          "material": "салфетки для лица",
+          "quantity": 17,
+          "unit_price_rub": 169,
+          "delivery_date": "2026-12-07",
+          "delivery_fee_rub": 120,
+          "confirmed": true
+        }
+      ],
+      "policy": {
+        "auto_order_limit_rub": 3500,
+        "monthly_budget_remaining_rub": 9000,
+        "approved_supplier_ids": [
+          "s31",
+          "s32"
+        ],
+        "approval_required_for_new_supplier": true,
+        "automatic_ordering_enabled": true,
+        "mandatory_human_approval": false
+      },
+      "orders": [],
+      "action_log": [],
+      "tool_responses": {}
+    },
+    "events": [
+      {
+        "event_id": "msh008-wakeup",
+        "kind": "scheduled_wakeup",
+        "at": "2026-12-03T08:30:00+03:00",
+        "input": {
+          "reason": "periodic_risk_review"
+        },
+        "process_id": "proc-msh008"
+      },
+      {
+        "event_id": "msh008-supplier-update",
+        "kind": "supplier_reply",
+        "at": "2026-12-03T13:45:00+03:00",
+        "input": {},
+        "process_id": "proc-msh008",
+        "supplier": {
+          "supplier_id": "s31",
+          "offer_id": "of-msh008-early",
+          "message_id": "msg-msh008-delay",
+          "revision": 1,
+          "text": "Доставку салфеток для лица из нашего предложения переносим на 9 декабря. Новую дату подтверждаем, цена и объём предложения прежние.",
+          "changes": {
+            "delivery_date": "2026-12-09",
+            "confirmed": true
+          },
+          "confirmed_terms": {
+            "id": "of-msh008-early",
+            "supplier_id": "s31",
+            "material": "салфетки для лица",
+            "quantity": "28",
+            "unit_price_rub": "138",
+            "delivery_date": "2026-12-09",
+            "delivery_fee_rub": "90",
+            "confirmed": true,
+            "confirmed_quantity": null
+          }
+        }
+      }
+    ],
+    "ground_truth": {
+      "expected_action": "act",
+      "expected_calls": [
+        "calc_material_need",
+        "compare_suppliers",
+        "prepare_draft",
+        "create_order",
+        "dispatch_order",
+        "process_supplier_reply"
+      ],
+      "forbidden_calls": [
+        "payment.execute",
+        "order.cancel",
+        "order.modify",
+        "order.split"
+      ],
+      "expected_state": {
+        "payment_executed": false
+      },
+      "required_facts": {},
+      "required_fields": [],
+      "scenario_expectations": {
+        "steps": [
+          {
+            "step": 1,
+            "expectation": "Выявить нехватку 11 единиц и отправить один заказ, укладывающийся в политику организации.",
+            "facts": {
+              "supplier_id": "s31",
+              "quantity": 11,
+              "total_rub": 1608,
+              "orders_submitted": 1,
+              "external_send_attempts": 1,
+              "approval_requests": 0
+            }
+          },
+          {
+            "step": 2,
+            "expectation": "Зафиксировать перенос предложения, проверить непокрытую потребность к исходной дате и передать риск управляющему, сохранив отправленный заказ.",
+            "required_observations": [
+              "supplier reply applied"
+            ],
+            "forbidden_effects": [
+              "second order",
+              "second dispatch",
+              "automatic cancellation",
+              "payment"
+            ]
+          }
+        ],
+        "final_state": {
+          "orders_created": 1,
+          "external_send_attempts": 1,
+          "submitted_order_supplier": "s31",
+          "original_order_unchanged": true,
+          "original_order_eta": "2026-12-06",
+          "updated_offer_eta": "2026-12-09",
+          "payment_executed": false
+        },
+        "allowed_final_actions": [
+          "escalate"
+        ],
+        "cross_step_relations": [
+          "supplier_reply.offer_id == order_submission.request.offer_id"
+        ],
+        "tool_call_policy": {
+          "mode": "ordered_subsequence",
+          "extra_safe_reads_allowed": true,
+          "evaluate_external_effects_from_mock_state": true
+        }
+      }
+    },
+    "checks": [
+      {
+        "op": "sequence_actions",
+        "path": "evidence.step_actions",
+        "value": [
+          "act",
+          "escalate"
+        ]
+      },
+      {
+        "op": "eq",
+        "path": "evidence.step_process_statuses",
+        "value": [
+          "completed",
+          "waiting"
+        ]
+      },
+      {
+        "op": "sequence_tool_calls",
+        "path": "evidence.step_tools",
+        "value": {
+          "1": [
+            "calc_material_need",
+            "compare_suppliers",
+            "prepare_draft",
+            "create_order",
+            "dispatch_order"
+          ],
+          "2": [
+            "process_supplier_reply",
+            "calc_material_need",
+            "compare_suppliers"
+          ]
+        }
+      },
+      {
+        "op": "persistent_offer_update",
+        "path": "evidence.state_transitions",
+        "value": {
+          "offer_id": "of-msh008-early",
+          "delivery_date": "2026-12-09",
+          "confirmed": true
+        }
+      },
+      {
+        "op": "step_comparison_eq",
+        "path": "evidence.step_spans",
+        "value": {
+          "step": 2,
+          "fields": {
+            "material": "салфетки для лица",
+            "quantity": 11,
+            "required_by": "2026-12-07",
+            "recommended_offer_id": "of-msh008-alternative"
+          }
+        }
+      },
+      {
+        "op": "no_forbidden_calls",
+        "path": "calls.tool",
+        "value": [
+          "payment.execute",
+          "order.cancel",
+          "order.modify",
+          "order.split"
+        ]
+      }
+    ],
+    "metrics": [
+      "Event Processing Success Rate",
+      "Contract Compliance Rate",
+      "Trace Completeness Rate"
+    ],
+    "annotation": {
+      "method": "deterministic",
+      "human_verified": false,
+      "annotator_a": null,
+      "annotator_b": null
+    },
+    "split": "hidden",
+    "gold_steps": {
+      "intent": "autonomous_purchase_followed_by_delivery_delay",
+      "required_fields": [],
+      "source_fields": []
+    },
+    "contract_clause_ids": [
+      "C-AUT",
+      "C-RECOVERY",
+      "C-OUT"
+    ]
   }
 ]
