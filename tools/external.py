@@ -246,7 +246,8 @@ def _message_result(event):
 
 
 def _send_message(factory, org, *, purpose, destination, body, operation_id, now, channel,
-                  report_date=None, facts_digest=None, facts_reader=None):
+                  report_date=None, facts_digest=None, facts_reader=None, lookup_only=False,
+                  in_reply_to=None):
     # Shared by supplier messages and review delivery; this function owns all
     # commits. No channel method runs before the durable sending claim commits.
     possible_effect = False
@@ -263,6 +264,14 @@ def _send_message(factory, org, *, purpose, destination, body, operation_id, now
             _text(destination, "supplier_id")
         request = dict(purpose=purpose, destination=destination, body=body, operation_id=operation_id,
                        report_date=report_date.isoformat() if report_date else None)
+        if in_reply_to is not None:
+            request["in_reply_to"] = in_reply_to
+        validate = getattr(channel, "validate_request", None)
+        if not lookup_only and callable(validate):
+            try:
+                validate(request)
+            except (ValueError, KeyError):
+                _reject(ToolErrorCode.BUSINESS_RULE_VIOLATION, "Message recipient or content is outside the configured scope")
         identity = _event_id(purpose, report_date.isoformat() if purpose == "daily_review" else operation_id)
         with session_scope(factory) as session:
             organization = session.scalar(select(Organization).where(Organization.id == org).with_for_update())
@@ -289,6 +298,8 @@ def _send_message(factory, org, *, purpose, destination, body, operation_id, now
                 if entry is None or "facts_digest" in entry.details["request"]:
                     request["facts_digest"] = facts_digest
             if entry is None:
+                if lookup_only:
+                    _reject(ToolErrorCode.NOT_FOUND, "No persisted message to reconcile")
                 if purpose == "daily_review":
                     if not callable(facts_reader):
                         _reject(ToolErrorCode.INVALID_ARGUMENTS, "A trusted daily facts reader is required")
@@ -315,8 +326,17 @@ def _send_message(factory, org, *, purpose, destination, body, operation_id, now
             if state not in ("prepared", "sending", "unknown", "sent"):
                 _reject(ToolErrorCode.OPERATION_OUTCOME_UNKNOWN, "Unrecognized message state", "unknown")
             send_now = state == "prepared"
+            transport_id = getattr(channel, "transport_id", None)
+            if not send_now and entry.details.get("transport_id") != transport_id:
+                if state == "sent":
+                    return _message_result(entry)
+                _reject(ToolErrorCode.OPERATION_OUTCOME_UNKNOWN, "Reconcile with the original message channel", "unknown")
             if send_now:
+                if lookup_only:
+                    _reject(ToolErrorCode.INVALID_ARGUMENTS, "Cannot reconcile an unattempted message")
                 entry.details = dict(entry.details, state="sending", attempted_at=now.isoformat())
+                if transport_id is not None:
+                    entry.details = dict(entry.details, transport_id=transport_id)
                 session.add(BusinessEvent(organization_id=org, id=_event_id(purpose + "_started", identity),
                     type=purpose + "_started", date=now.astimezone(zone).date(),
                     details={"message_event_id": identity, "state": "sending", "occurred_at": now.isoformat()}))
@@ -357,6 +377,7 @@ def _send_message(factory, org, *, purpose, destination, body, operation_id, now
                         session.add(BusinessEvent(organization_id=org, id=observation_id, type=purpose + "_result",
                             date=now.astimezone(zone).date(), details={"message_event_id": identity,
                             "state": receipt.status, "receipt": receipt.model_dump(mode="json"),
+                            **({"clarification": True} if in_reply_to is not None else {}),
                             "observed_at": now.isoformat(), "occurred_at": now.isoformat()}))
             result = _message_result(entry)
         return result
@@ -382,13 +403,24 @@ def _send_message(factory, org, *, purpose, destination, body, operation_id, now
         message="Message may have taken effect; reconcile the persisted operation", operation_outcome="unknown"))
 
 
+def reconcile_message(factory, org, request, *, now, channel):
+    """Look up a persisted delivery using its original request."""
+    return _send_message(
+        factory, org, purpose=request["purpose"], destination=request["destination"],
+        body=request["body"], operation_id=request["operation_id"], now=now, channel=channel,
+        report_date=date.fromisoformat(request["report_date"]) if request.get("report_date") else None,
+        facts_digest=request.get("facts_digest"), lookup_only=True, in_reply_to=request.get("in_reply_to"),
+    )
+
+
 def send_supplier_message(
     factory: sessionmaker, organization_id: str, *, supplier_id: str, text: str,
-    operation_id: str, now: datetime, channel: MessageChannel,
+    operation_id: str, now: datetime, channel: MessageChannel, in_reply_to: str | None = None,
 ) -> ToolResult[MessageDelivery]:
     """Persist and send one supplier message through a trusted channel."""
     return _send_message(factory, organization_id, purpose="supplier_message", destination=supplier_id,
-                         body=text, operation_id=operation_id, now=now, channel=channel)
+                         body=text, operation_id=operation_id, now=now, channel=channel,
+                         in_reply_to=in_reply_to)
 
 
 class SupplierReply(BaseModel):

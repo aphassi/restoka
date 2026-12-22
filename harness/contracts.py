@@ -24,13 +24,20 @@ class RunResult(BaseModel):
         return self
 
 
-class RunConfig(BaseModel):
+class ExecutionLimits(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    max_tool_calls: int = Field(default=30, gt=0)
+    max_steps: int = Field(default=50, gt=0)
+    read_timeout_seconds: float | None = Field(default=5.0, gt=0, allow_inf_nan=False)
+    external_timeout_seconds: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    request_timeout_seconds: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+
+
+class RunConfig(ExecutionLimits):
     model_config = ConfigDict(extra="forbid", frozen=True)
     eval_version: str = Field(min_length=1)
     runner_name: str = Field(min_length=1)
     output_dir: Path = Path("harness_runs")
-    max_tool_calls: int = Field(default=30, gt=0)
-    max_steps: int = Field(default=50, gt=0)
     model_version: str | None = None
     prompt_version: str | None = None
     mock_setup_version: str | None = None
@@ -42,9 +49,6 @@ class RunConfig(BaseModel):
     generation_parameters: dict[str, Any] = Field(default_factory=dict)
     scenario_max_tool_calls: int = Field(default=300, gt=0)
     scenario_max_steps: int = Field(default=500, gt=0)
-    read_timeout_seconds: float | None = Field(default=5.0, gt=0, allow_inf_nan=False)
-    external_timeout_seconds: float | None = Field(default=None, gt=0, allow_inf_nan=False)
-    request_timeout_seconds: float | None = Field(default=None, gt=0, allow_inf_nan=False)
     trace_free_text: bool = False
     legacy_single_step_request: bool = True
     record_replay: bool = False
@@ -77,6 +81,8 @@ class RunContext:
     state: Any = None
     history: Any = None
     scenario_settings: Any = None
+    user_id: str | None = None
+    role: str | None = None
 
     def step(self):
         """Declare a non-tool reasoning step; tool calls also consume one step."""
@@ -89,6 +95,7 @@ class Runner(Protocol):
 
 EventKind = Literal[
     "user_message", "manager_decision", "supplier_reply", "external_result", "time_tick", "scheduled_wakeup",
+    "salon_data_changed",
 ]
 
 

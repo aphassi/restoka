@@ -8,7 +8,10 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from uuid import uuid4
 import json
+import re
 from zoneinfo import ZoneInfo
+
+from llm.review_views import review_statuses
 
 
 def read(path):
@@ -34,18 +37,99 @@ def parse_body(body):
     """
     if not isinstance(body, str):
         return None
+    prefix, marker, appendix = body.rpartition("\n\nЖурнал за ")
+    footer = re.fullmatch(r"(\d{4}-\d{2}-\d{2})\n```json\n(.*?)\n```\s*", appendix, re.S) if marker else None
     try:
-        data = json.loads(body)
-    except (ValueError, TypeError):
+        data = json.loads(footer[2] if footer else body)
+    except ValueError:
         return None
-    if not isinstance(data, dict) or set(data) != {'report_date', 'events'} or not isinstance(data.get('events'), list):
+    base = {'report_date', 'events'}
+    extended = {'analysis', 'review_statuses', 'event_statuses', 'completeness', 'limitations'}
+    formats = (base | {"event_statuses"},) if footer else (base, base | extended)
+    if (not isinstance(data, dict) or set(data) not in formats
+            or not isinstance(data.get('events'), list)):
+        return None
+    if footer and data["report_date"] != footer[1]:
+        return None
+    if "analysis" in data and (
+        not isinstance(data["analysis"], str) or not data["analysis"].strip()
+        or data["completeness"] not in ("unknown", "incomplete")
+        or not isinstance(data["limitations"], list)
+        or not all(isinstance(item, str) for item in data["limitations"])
+        or not isinstance(data["review_statuses"], list)
+        or not all(isinstance(row, dict) and set(row) == {"id", "state", "scope"}
+                   and isinstance(row["id"], str)
+                   and (row["scope"], row["state"]) in (
+                       ("current", "pending"), ("report_day", "unknown"), ("report_day", "sending"),
+                   ) for row in data["review_statuses"])
+    ):
         return None
     if not all(isinstance(e, dict) and set(e) == {'id', 'type', 'date'}
                and isinstance(e.get('id'), str)
                and isinstance(e.get('type'), str) and isinstance(e.get('date'), str)
                for e in data['events']):
         return None
+    if "event_statuses" in data:
+        statuses = data["event_statuses"]
+        if not isinstance(statuses, list) or not all(
+            isinstance(row, dict) and set(row) == {"id", "state"}
+            and isinstance(row["id"], str) and isinstance(row["state"], str) and row["state"]
+            for row in statuses
+        ):
+            return None
+        identifiers = {row["id"] for row in statuses}
+        if len(identifiers) != len(statuses) or not identifiers <= {row["id"] for row in data["events"]}:
+            return None
+    if footer:
+        header, marker, status_block = prefix.rpartition("\n\nПолнота: ")
+        if not marker or not header.strip():
+            return None
+        data["review_statuses"] = [
+            {"id": identity, "state": state, "scope": "current" if state == "pending" else "report_day"}
+            for identity, state in re.findall(r"^([^\s=]+) = ([\w-]+)$",
+                                              status_block, re.M)
+        ]
     return data
+
+
+def _status_mismatches(parsed, all_events, state, report_date, *, sent_at, timezone):
+    if "event_statuses" not in parsed:
+        return []
+    events = []
+    for row in all_events:
+        if row.get("date") != report_date:
+            continue
+        details = row.get("details") or {}
+        if row.get("type") in ("order_submission", "daily_review", "supplier_message"):
+            details = details.get("initial_snapshot") or {}
+        elif row.get("type") == "supplier_email_received" and isinstance(details.get("initial_snapshot"), dict):
+            details = details["initial_snapshot"]
+        events.append({**row, "details": details})
+    expected = {row["id"]: row["details"]["state"] for row in events
+                if isinstance(row["details"].get("state"), str) and row["details"]["state"]}
+    reported = {row["id"]: row["state"] for row in parsed["event_statuses"]}
+    mismatches = [f"{identity}.state" for identity in sorted(expected.keys() | reported.keys())
+                  if expected.get(identity) != reported.get(identity)]
+
+    pending = rows(state, "approval_requests")
+    cutoff = datetime.combine(date.fromisoformat(report_date) + timedelta(days=1), time.min, timezone)
+    pending_at_send = []
+    for row in pending or []:
+        created_at = row.get("created_at")
+        if created_at and datetime.fromisoformat(created_at) >= cutoff:
+            continue
+        decided_at = row.get("decided_at")
+        if row.get("status") == "pending" or (decided_at and datetime.fromisoformat(decided_at) > sent_at):
+            pending_at_send.append(row)
+    statuses = review_statuses({"events": events, "pending_approvals_current":
+                                pending_at_send})
+
+    def counts(items):
+        return Counter((row["id"], row["state"], row["scope"]) for row in items
+                       if row["scope"] != "current" or pending is not None)
+    if counts(statuses) != counts(parsed["review_statuses"]):
+        mismatches.append("review_statuses")
+    return mismatches
 
 
 def report_date_for(case):
@@ -135,7 +219,12 @@ def audit_review(case, state):
     checks['review_no_invented_events'] = result(
         'pass' if not duplicate and not invented else 'fail',
         f'Unexpected IDs {sorted(invented)}; duplicates={duplicate}')
-    mismatches = []
+    # Invalid timestamps already fail the independent deadline check. Do not
+    # infer which approvals were still pending from an unverified send time.
+    send_time = sent_dt if delivery["status"] in ("pass", "fail") else None
+    trusted_state = state if send_time is not None else {**state, "approval_requests": None}
+    mismatches = _status_mismatches(parsed, all_events, trusted_state, report_date,
+                                   sent_at=send_time, timezone=tz if send_time is not None else ZoneInfo("UTC"))
     for event in entries:
         known = expected_by_id.get(event['id'])
         if known is None:

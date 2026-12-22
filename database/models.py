@@ -191,6 +191,10 @@ class PurchaseOrder(Base):
     eta: Mapped[date | None] = mapped_column(Date)
 
 
+APPLICATION_EVENT_TYPE = "application_event"
+STOCK_ID = "application:stock-confirmation"
+
+
 class BusinessEvent(Base):
     __tablename__ = "business_events"
 

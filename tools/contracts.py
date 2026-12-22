@@ -53,6 +53,7 @@ class ToolError(BaseModel):
     operation_id: _OperationId | None = None
     idempotency_key: _OperationId | None = None
     operation_outcome: Literal["not_started", "failed", "unknown"] = "unknown"
+    business_refusal: bool = Field(default=False, exclude=True)
 
 
 class ToolResult(BaseModel, Generic[T]):

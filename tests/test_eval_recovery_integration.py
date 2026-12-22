@@ -266,6 +266,44 @@ def test_comparison_runs_both_arms_with_the_same_dataset_and_evaluator(tmp_path,
     assert repeated["frozen_configuration"] == report["frozen_configuration"]
     assert repeated["repeat_variation"]["baseline"]["pass_rates"] == [1, 1]
 
+
+def test_three_arm_comparison_generates_only_after_deterministic_clarification(tmp_path, monkeypatch):
+    import sys
+
+    from evaluation import compare
+    from llm.clarification import CLARIFICATION_PROMPT
+
+    if not os.environ.get("RESTOKA_DATABASE_URL"):
+        pytest.skip("Requires the local PostgreSQL test database")
+    cases = [visible("R-001"), visible("R-001")]
+    unclear = cases[1]
+    unclear["id"] = "needs-clarification"
+    unclear["input"]["text"] = "Помоги, пожалуйста."
+    dataset = tmp_path / "visible.json"
+    dataset.write_text(json.dumps(cases), encoding="utf-8")
+    output = tmp_path / "comparison"
+    prompts = []
+
+    def fake_transport(request):
+        body = json.loads(request.content)
+        if body["messages"][0]["content"] == CLARIFICATION_PROMPT:
+            prompts.append(body)
+            assert "tools" not in body
+            reply = response(content="Какой вопрос вы хотите решить?")
+            reply["choices"][0]["finish_reason"] = "stop"
+            return Response(200, json=reply)
+        return Response(200, json=response(content=decision("refuse", "Нет.")))
+
+    monkeypatch.setattr(compare.ChatCompletionsClient, "from_env", lambda: _sdk_client(fake_transport))
+    monkeypatch.setattr(sys, "argv", ["compare", "--runner", "all", "--model", "scripted-local",
+                                       "--dataset", str(dataset), "--output-dir", str(output)])
+    assert compare.main() == 0
+    runs = {run["runner"]: run for run in read(output / "comparison.json")["runs"]}
+    assert set(runs) == {"baseline", "llm", "hybrid"}
+    assert runs["hybrid"]["scenarios_evaluated"] == 2
+    assert runs["hybrid"]["model_calls"] == len(prompts) == 1
+    assert runs["hybrid"]["event_routes"] == {"deterministic": 1, "generated": 1}
+
     variant = tmp_path / "variant"
     monkeypatch.setattr(sys, "argv", ["compare", "--output-dir", str(variant), "--dataset", str(dataset),
                                     "--runner", "llm", "--ablate-prompt-block", "calculation"])
@@ -338,7 +376,8 @@ def test_each_event_exports_one_trace_with_model_tool_and_state_evidence(run_eva
     metrics = summarize_telemetry(json.loads(span.to_json()) for span in spans)["by_runner"]["llm"]
     assert metrics["events"] == 2 and metrics["steps"]["samples"] == 2
     assert metrics["raw_finals_checked"] == metrics["raw_finals_schema_valid"] == 2
-    assert metrics["tool_errors"] == 1 and metrics["tool_calls"] == 1
+    assert metrics["tool_errors"] == 0 and metrics["tool_calls"] == 1
+    assert metrics["tool_business_refusals"] == 1
     assert metrics["context_tokens"]["estimated_input_tokens"]["samples"] == 3
     assert metrics["cost_usd_per_event"]["samples"] == 0 and metrics["events_with_unknown_cost"] == 2
     assert metrics["reported_cost_usd"] is None

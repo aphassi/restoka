@@ -7,6 +7,7 @@ from typing import Any
 
 from harness.trace import json_value
 from .context import _rows
+from .tool_views import verified_counts
 
 
 def _scalar(value: Any) -> str:
@@ -234,6 +235,7 @@ def _unverified_fact_fields(facts: dict[str, Any], snapshot: dict[str, Any],
                             tool_error_codes: set[str] | frozenset[str] = frozenset(),
                             offer_source_ids: set[str] | frozenset[str] = frozenset(),
                             observed_missing_fields: set[str] | frozenset[str] = frozenset(),
+                            verify_tool_counts: bool = False,
                             action: str | None = None) -> list[str]:
     """Возвращает названия полей, для которых нет подтверждения в данных.
 
@@ -266,6 +268,10 @@ def _unverified_fact_fields(facts: dict[str, Any], snapshot: dict[str, Any],
                 if id_field and row.get("id"):
                     pairs.update(((id_field, _scalar(row["id"])), (id_field + "s", _scalar(row["id"]))))
     for name, result in successful_tools:
+        if verify_tool_counts:
+            for field, value in verified_counts(name, result).items():
+                pairs.add((field, _scalar(value)))
+                pairs.add((f"{name}.{field}", _scalar(value)))
         for group, record, key, value in _fact_fields(json_value(result)):
             if value is None:
                 continue

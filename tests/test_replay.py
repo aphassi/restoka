@@ -48,6 +48,18 @@ def model_record(*, response=None, error_type=None):
         response=response, error_type=error_type)
 
 
+def test_prior_compact_tool_replay_keeps_full_daily_review(monkeypatch):
+    from evaluation.replay import _runner
+
+    monkeypatch.setattr("evaluation.replay.tokenizer_for_model", lambda _: len)
+    bundle = bundle_with([])
+    bundle.model.generation_parameters["tool_projection"] = "compact"
+    assert _runner(bundle).tool_projection == "compact"
+    assert _runner(bundle).effective_review_projection == "full"
+    bundle.model.generation_parameters["review_projection"] = "compact"
+    assert _runner(bundle).effective_review_projection == "compact"
+
+
 def test_recording_model_client_preserves_request_response_and_error():
     class Capture:
         def __init__(self): self.rows = []

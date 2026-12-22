@@ -1,6 +1,6 @@
 """Collect dated business facts and deliver explicitly dated daily reviews."""
 
-from datetime import date, datetime, time, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from typing import Any, Literal
 from hashlib import sha256
 import json
@@ -10,11 +10,15 @@ from pydantic import BaseModel, ConfigDict
 from sqlalchemy import select, or_, exists
 from sqlalchemy.orm import Session, sessionmaker
 
-from database.models import ApprovalRequest, BusinessEvent, Organization, PurchaseOrder as StoredOrder
+from database.models import APPLICATION_EVENT_TYPE, ApprovalRequest, BusinessEvent, Organization, PurchaseOrder as StoredOrder
+from database.runtime import current_event_time, event_time
+from database.stock import purchase_stock
 from schemas import PurchaseOrder
 from .contracts import ToolError, ToolErrorCode, ToolResult
-from .external import MessageDelivery, MockMessageChannel, _send_message
-from .queries import _read_only
+from .external import MessageChannel, MessageDelivery, _send_message
+from .planning import calc_material_need
+from .queries import _read_only, get_inventory
+from .review_summary import unresolved_start_ids
 
 __all__ = ["get_daily_activity", "send_review", "DailyActivity", "ReviewDelivery"]
 
@@ -43,6 +47,7 @@ class DailyActivity(BaseModel):
     facts_digest: str
     complete: bool
     limitations: list[str]
+    inventory_plan: dict[str, Any] | None = None
 
 
 class ReviewDelivery(MessageDelivery):
@@ -71,6 +76,50 @@ def _order_refs(details):
     return refs
 
 
+def _inventory_plan(session, organization_id, start, end):
+    inventory = get_inventory(session, organization_id)
+    if not inventory.ok and inventory.error.code != ToolErrorCode.MISSING_DATA:
+        return inventory
+    stocks = inventory.data if inventory.ok else []
+    plan = {
+        "date_from": start.isoformat(), "date_to": end.isoformat(), "shortages": [],
+        "stocks": [{"material": row["material"], "quantity": str(row["quantity"]),
+                    "as_of": row["as_of"].isoformat()} for row in stocks],
+    }
+    if not stocks:
+        return ToolResult(ok=True, data={**plan, "status": "no_stock"})
+    try:
+        now = current_event_time()
+    except ValueError:
+        now = datetime.now(UTC)
+    managed, stock_date = purchase_stock(session, organization_id, now)
+    if managed:
+        plan["managed_stock"] = True
+        if stock_date is None:
+            return ToolResult(ok=True, data={**plan, "status": "stock_confirmation_required"})
+    else:
+        dates = {row["as_of"] for row in stocks}
+        if len(dates) != 1:
+            return ToolResult(ok=True, data={**plan, "status": "mixed_stock_dates"})
+        stock_date = dates.pop()
+    if stock_date > start:
+        return ToolResult(ok=True, data={**plan, "status": "stock_newer_than_forecast"})
+    forecast = calc_material_need(session, organization_id, date_from=start, date_to=end, as_of=stock_date)
+    if not forecast.ok:
+        if forecast.error.code != ToolErrorCode.MISSING_DATA:
+            return forecast
+        return ToolResult(ok=True, data={**plan, "status": "missing_planning_data"})
+    shortages = [{
+        "material": row.material, "stock": str(row.inventory["quantity"]),
+        "required": str(row.required_quantity), "incoming": str(row.incoming_quantity),
+        "deficit": str(row.deficit), "first_shortage_date": row.first_shortage_date.isoformat()
+        if row.first_shortage_date else None,
+    } for row in forecast.data.materials if row.deficit > 0]
+    shortages.sort(key=lambda row: (row["first_shortage_date"] or "", row["material"]))
+    return ToolResult(ok=True, data={**plan, "status": "ok", "stock_date": stock_date.isoformat(),
+                                    "materials_with_demand": len(forecast.data.materials), "shortages": shortages})
+
+
 @_read_only
 def get_daily_activity(session: Session, organization_id: str, *, report_date: date) -> ToolResult[DailyActivity]:
     """Collect dated events and linked current records, stating historical gaps."""
@@ -83,11 +132,12 @@ def get_daily_activity(session: Session, organization_id: str, *, report_date: d
         zone = ZoneInfo(timezone_name)
         start = datetime.combine(report_date, time.min, zone)
         end = datetime.combine(report_date + timedelta(days=1), time.min, zone)
+        forecast_end = report_date + timedelta(days=7)
     except (ZoneInfoNotFoundError, ValueError, OverflowError):
         return _error(ToolErrorCode.MISSING_DATA, "Organization timezone or report date cannot be used")
     # Fetch the requested day and explicit gaps, not the entire event history.
     rows = session.execute(select(BusinessEvent.id, BusinessEvent.type, BusinessEvent.date, BusinessEvent.details)
-        .where(BusinessEvent.organization_id == organization_id,
+        .where(BusinessEvent.organization_id == organization_id, BusinessEvent.type != APPLICATION_EVENT_TYPE,
                or_(BusinessEvent.date == report_date, BusinessEvent.date.is_(None)))
         .order_by(BusinessEvent.id)).mappings().all()
     events, undated_events, linked, transitions = [], [], set(), []
@@ -107,6 +157,8 @@ def get_daily_activity(session: Session, organization_id: str, *, report_date: d
                 details["historical_state_unknown"] = True
             else:
                 details = snapshot
+        elif row["type"] == "supplier_email_received" and isinstance(details.get("initial_snapshot"), dict):
+            details = details["initial_snapshot"]
         linked.update(_order_refs(details))
         entry["details"] = details
         events.append(entry)
@@ -169,8 +221,11 @@ def get_daily_activity(session: Session, organization_id: str, *, report_date: d
     external = [e for e in events if e["type"].startswith(("order_submission", "supplier_message", "daily_review", "supplier_reply"))]
     errors = [e for e in events if e["type"] in ("error", "tool_error", "operation_failed")
               or e["details"].get("error") is not None or e["details"].get("state") in ("failed", "rejected")]
+    pending_starts = unresolved_start_ids(external)
     risks = [e for e in events if e["type"] in ("supplier_delay", "deficit_detected", "risk_detected")
-             or e["details"].get("risk") is not None or e["details"].get("state") in ("unknown", "sending")]
+             or e["details"].get("risk") is not None or e["details"].get("state") == "unknown"
+             or (e["details"].get("state") == "sending" and
+                 (not e["type"].endswith("_started") or e["id"] in pending_starts))]
     limitations = [
         "No authoritative closed-day execution ledger exists: total coverage cannot be proven.",
         "Only persisted errors and risks are included; rolled-back or unlogged failures are unknown.",
@@ -185,10 +240,13 @@ def get_daily_activity(session: Session, organization_id: str, *, report_date: d
     if legacy_decisions:
         limitations.append("Some approval decisions have trusted timestamps but no immutable decision event.")
     completeness = "incomplete" if undated_events or unattributed or mutable_gap or legacy_decisions else "unknown"
-    # Bind the report to historical evidence, not mutable current-state projections.
+    plan = _inventory_plan(session, organization_id, end.date(), forecast_end)
+    if not plan.ok:
+        return ToolResult(ok=False, error=plan.error)
+    # Bind the report to the dated journal and the forecast shown alongside it.
     evidence = dict(organization_id=organization_id, report_date=report_date.isoformat(), timezone=timezone_name,
                     events=events, approval_transitions=approval_transitions,
-                    undated_events=undated_events, limitations=limitations)
+                    undated_events=undated_events, limitations=limitations, inventory_plan=plan.data)
     digest = sha256(json.dumps(evidence, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
     return ToolResult[DailyActivity](ok=True, data=DailyActivity(
         organization_id=organization_id, report_date=report_date, timezone=timezone_name,
@@ -197,22 +255,26 @@ def get_daily_activity(session: Session, organization_id: str, *, report_date: d
         external_results=external, errors=errors, risks=risks,
         undated_event_ids=[e["id"] for e in undated_events], undated_events=undated_events,
         unattributed_order_ids=unattributed, complete=False, completeness=completeness,
-        facts_digest=digest, limitations=limitations,
+        facts_digest=digest, limitations=limitations, inventory_plan=plan.data,
     ))
 
 
 
 def send_review(
     factory: sessionmaker, organization_id: str, *, report_date: date, text: str,
-    operation_id: str, now: datetime, channel: MockMessageChannel, facts_digest: str | None = None,
+    operation_id: str, now: datetime, channel: MessageChannel, facts_digest: str | None = None,
 ) -> ToolResult[ReviewDelivery]:
     """Deliver supplied review text and compare receipt time with the local deadline."""
     if type(report_date) is not date:
         return _error(ToolErrorCode.INVALID_ARGUMENTS, "report_date must be an explicit date")
+    def facts_reader(session, org, *, report_date):
+        with event_time(now):
+            return get_daily_activity(session, org, report_date=report_date)
+
     # Validate the factory/time/organization through the shared delivery path.
     result = _send_message(factory, organization_id, purpose="daily_review", destination="manager",
                            body=text, operation_id=operation_id, now=now, channel=channel,
-                           report_date=report_date, facts_digest=facts_digest, facts_reader=get_daily_activity)
+                           report_date=report_date, facts_digest=facts_digest, facts_reader=facts_reader)
     if not result.ok:
         return result
     try:

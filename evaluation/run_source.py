@@ -10,6 +10,6 @@ def classify(runner, source=None, models=(), *, replay=False):
     synthetic = ("mock", "fake", "scripted", "synthetic", "stub", "test", "controlled_budget")
     if any(str(value).lower().startswith(synthetic) for value in (runner, source, *models)):
         return "synthetic"
-    if runner == "llm" and source == "real":
+    if runner in ("llm", "hybrid") and source == "real":
         return "real"
     return "unknown"

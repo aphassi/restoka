@@ -5,6 +5,9 @@
 `pyproject.toml`, `uv.lock` и `docker-compose.yml` находятся или создаются в этой папке.
 Python запускается на компьютере, а Docker Compose запускает только PostgreSQL 17.
 
+Для чистой базы Beauty Studio, Streamlit и планировщика с общей
+конфигурацией DeepSeek и почты используйте [инструкцию запуска](LIVE_SETUP.md).
+
 ## Что установить
 
 - `uv` и Python 3.12–3.14
@@ -338,7 +341,9 @@ uv run --locked python -m evaluation.run_llm_visible_one \
 fixture, события, фактические prompts/model requests/responses, tool arguments и
 business state; он имеет права `0600`, но всё равно считается чувствительным
 локальным артефактом. Не публикуйте и не прикладывайте его к Git, отчётам или
-Langfuse. `harness_runs/` и `harness_runs_llm/` уже исключены из Git.
+Langfuse. `.gitignore` исключает новые локальные результаты в
+`harness_runs/` и `harness_runs_llm/`. Исторические результаты,
+которые уже отслеживаются Git, и наборы предыдущих КТ сохраняются.
 
 Replay не использует обычный `RESTOKA_DATABASE_URL`. Добавьте в локальный `.env`
 отдельные `RESTOKA_REPLAY_DATABASE_URL` и случайный
@@ -406,7 +411,7 @@ python -m evaluation.run_kt4 --runner baseline --repeats 3 --output-dir harness_
 Скрипт передаёт в `evaluation.compare` для hidden метку `held-out`.
 При последовательном запуске обоих наборов с LLM он автоматически передаёт
 `--freeze-from` с отчётом из visible. Для отдельного `--split hidden` с
-`--runner llm` или `--runner both` укажите `--freeze-from путь/к/visible/comparison.json`
+`--runner llm`, `--runner both` или `--runner all` укажите `--freeze-from путь/к/visible/comparison.json`
 и те же параметры запуска. Подходит завершённый отчёт нового формата с
 `frozen_configuration`. Для кешированных токенов можно указать
 `--cached-input-price-per-million`.
@@ -415,6 +420,13 @@ python -m evaluation.run_kt4 --runner baseline --repeats 3 --output-dir harness_
 
 ```bash
 python -m evaluation.run_kt4 --runner both --repeats 3 --output-dir harness_runs/kt4_both
+```
+
+Для сравнения с детерминированным движком, который использует модель только
+для формулировки уточняющего вопроса:
+
+```bash
+python -m evaluation.run_kt4 --runner all --repeats 3 --output-dir harness_runs/kt4_three_arms
 ```
 
 Модель задаётся через `RESTOKA_LLM_MODEL` или `--model`. Можно передать

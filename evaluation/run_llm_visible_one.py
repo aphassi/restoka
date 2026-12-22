@@ -20,7 +20,7 @@ from harness.telemetry import initialize_telemetry
 from llm import ChatCompletionsClient, LLMRunner
 from llm.prompt_registry import load_prompt_manifest, prompt_block_hashes
 from llm.runner import PROMPT_VERSION
-from llm.tokens import ContextBudget, tokenizer_for_model, tokenizer_identity
+from llm.tokens import ContextBudget, default_input_token_reserve, tokenizer_for_model, tokenizer_identity
 from llm.prompts import PROMPT_BLOCKS
 from evaluation.model_faults import FinalOutputFault
 from evaluation.run_baseline_visible import adapt_case, configure_case_run
@@ -38,8 +38,11 @@ def add_llm_arguments(parser):
     )
     defaults = ContextBudget()
     parser.add_argument("--max-input-tokens", type=int, default=defaults.total)
+    parser.add_argument("--input-token-reserve", type=int, help="Запас оценки входа. Для DeepSeek по умолчанию 500.")
     parser.add_argument("--max-history-tokens", type=int, default=defaults.history)
     parser.add_argument("--max-state-tokens", type=int, default=defaults.business_state)
+    parser.add_argument("--context-projection", choices=("compact", "legacy"), default="compact")
+    parser.add_argument("--tool-projection", choices=("compact", "full"), default="compact")
     parser.add_argument("--max-tool-result-tokens", type=int, default=defaults.tool_results)
     parser.add_argument("--prompt-manifest", type=Path, help="Закреплённые версии блоков Langfuse")
     parser.add_argument("--record-replay", action="store_true",
@@ -92,15 +95,23 @@ def configure_llm(parser, args, config):
     # Fail before any scenario is run if its tokenizer cannot be loaded.
     tokenizer_for_model(args.model)
     model_client = RecordingModelClient(fault_client) if getattr(args, "record_replay", False) else fault_client
+    reserve = getattr(args, "input_token_reserve", None)
+    try:
+        budget = ContextBudget(args.max_input_tokens, args.max_history_tokens,
+                               args.max_state_tokens, args.max_tool_result_tokens,
+                               default_input_token_reserve(args.model) if reserve is None else reserve)
+    except ValueError as exc:
+        parser.error(str(exc))
     runner = LLMRunner(
         client=model_client,
         model=args.model,
         model_version=args.model_version or args.model,
         temperature=args.temperature,
         max_rounds=args.max_rounds,
-        context_budget=ContextBudget(args.max_input_tokens, args.max_history_tokens,
-                                     args.max_state_tokens, args.max_tool_result_tokens),
+        context_budget=budget,
         prompt_overrides=prompt_overrides,
+        context_projection=getattr(args, "context_projection", "compact"),
+        tool_projection=getattr(args, "tool_projection", "compact"),
         prompt_version=prompt_metadata["version"],
         input_price_per_million=input_rate,
         output_price_per_million=output_rate,
@@ -123,6 +134,8 @@ def configure_llm(parser, args, config):
             "run_source": source,
             "endpoint_sha256": sha256(endpoint.encode()).hexdigest() if endpoint else None,
             "max_rounds": runner.max_rounds,
+            "context_projection": runner.context_projection,
+            "tool_projection": runner.tool_projection,
             "context_budget_tokens": asdict(runner.context_budget),
             "tokenizer": tokenizer_identity(args.model),
             "max_completion_tokens": client.max_completion_tokens,

@@ -250,7 +250,8 @@ class ScenarioRunner:
                             history = HistoryAccess(factory, runtime.organization_id, event, trace) if event.conversation_id else None
                             context = RunContext(runtime.organization_id, event.at, runtime.timezone, gateway, trace,
                                 conversation_id=event.conversation_id, process_id=event.process_id,
-                                event_id=event.event_id, step_id=index, state=StateAccess(scoped, trace),
+                                event_id=event.event_id, step_id=index,
+                                state=StateAccess(scoped, trace, organization_id=runtime.organization_id),
                                 history=history, scenario_settings={})
 
                             event_data = copy.deepcopy(event.input)
@@ -416,6 +417,7 @@ class ScenarioRunner:
                     messages=[dict(operation_key=key[1], receipt=receipt.model_dump(mode="json"))
                               for key, receipt in mocks.message_channel.records.items()],
                     order_send_attempts=mocks.order_sender.send_attempts,
+                    order_send_calls=mocks.order_sender.send_calls,
                     message_send_attempts=mocks.message_channel.send_attempts)
                 private_record = safe_value(step_record)
                 private_record["result"] = safe_value(result, redact_free_text=False)

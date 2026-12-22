@@ -179,7 +179,8 @@ class TraceCollector:
             entry["result"] = data
             entry["telemetry_output"] = {key: data[key] for key in (
                 "duplicate", "replayed", "action", "process_status", "technical_status", "source",
-                "ok", "available", "critical", "step_id", "stage", "ttft_seconds", "context_window") if key in data}
+                "ok", "available", "critical", "step_id", "stage", "ttft_seconds", "context_window",
+                "tool", "raw_tool_result_tokens", "projected_tool_result_tokens") if key in data}
             if blocked:
                 code = "missing_data" if data.get("stage") == "supplier_comparison_required" else "business_rule_violation"
                 entry.update(status="error", error_code=code, tool_kind="blocked", executed=False,
@@ -225,6 +226,7 @@ def _annotate_span(span, entry, telemetry_input, central_links=None):
         "restoka.ttft_seconds": entry.get("ttft_seconds"),
         "restoka.duration_seconds": entry.get("reported_duration_seconds", entry["duration_seconds"]),
         "restoka.tool.kind": entry.get("tool_kind"),
+        "restoka.tool.outcome": entry.get("tool_outcome"),
         "restoka.tool.executed": entry.get("executed"),
         "restoka.tool.deadline_exceeded": entry.get("deadline_exceeded"),
         "restoka.tool.operation_outcome": entry.get("operation_outcome"),
@@ -282,13 +284,15 @@ _CENTRAL_KEYS = frozenset({
     "deadline_exceeded", "duplicate", "event_type", "executed", "finish_reason", "has_text",
     "affected_count", "argument_fields", "confirmed", "date_from", "date_to", "error_category",
     "error_code", "history_limited", "include_history", "item_count", "kind", "messages", "ok",
-    "operation_outcome", "quantity", "record_count", "report_date", "required_by", "revision", "status",
+    "operation_outcome", "tool_outcome", "quantity", "record_count", "report_date", "required_by", "revision", "status",
     "phase", "process_status", "processing_state", "prompt_sha256", "replayed", "role", "runner",
     "source", "stage", "state_changes", "step_id", "steps", "table", "technical_status", "tool_calls",
     "state_entity", "state_operation", "state_table_counts", "state_table_deltas", "tool",
     "transaction_outcome", "ttft_seconds", "verification_retry",
     "provider_http_status", "raw_final_schema_valid", "injected_final_fault", "verification_reason",
-    "context_window", "estimated_input_tokens", "history_tokens", "business_state_tokens", "tool_result_tokens",
+    "context_window", "estimated_input_tokens", "raw_estimated_input_tokens", "input_token_reserve",
+    "history_tokens", "business_state_tokens", "tool_result_tokens", "raw_tool_result_tokens",
+    "projected_tool_result_tokens",
     "history_messages_evicted", "history_turns_evicted", "limit_section",
     "read_attempts", "duration_seconds",
     "organizations", "appointments", "consumption_rules", "inventory", "suppliers", "supplier_offers",

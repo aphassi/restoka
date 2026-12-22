@@ -62,8 +62,14 @@ def tool_permissions(event: dict[str, Any], snapshot: dict[str, Any], *,
             # The approved intent may already be staged, for example after a retry.
             approved_ids = frozenset(row["id"] for row in submissions
                                      if row.get("id") and (row.get("details") or {}).get("order_id") == order)
-            return ToolPermissions(frozenset({"create_order"}), lookup_ids | approved_ids, order)
-    if kind == "scheduled_wakeup":
+            return ToolPermissions(frozenset({"create_order"}), approved_ids, order)
+        return ToolPermissions(frozenset(), frozenset())
+    if kind == "external_result":
+        matching = frozenset(row["id"] for row in submissions if row.get("id") in lookup_ids
+                             and (row.get("details") or {}).get("request", {}).get("operation_id")
+                             == data.get("operation_id"))
+        return ToolPermissions(frozenset(), matching if data.get("service") == "order" else frozenset())
+    if kind in ("scheduled_wakeup", "salon_data_changed"):
         policies = _rows(snapshot, "organization_policies")
         automatic = len(policies) == 1 and policies[0].get("automatic_ordering_enabled") is True
         writes = frozenset({"prepare_draft", "create_order"}) if automatic else frozenset()

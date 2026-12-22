@@ -20,6 +20,7 @@ from typing import get_type_hints
 
 from pydantic import BaseModel, ConfigDict, create_model
 
+from performance_profile import timed
 from database.database import session_scope
 from database.runtime import event_time
 from replay.runtime import record_gateway_tool
@@ -33,10 +34,17 @@ from .trace import error_category, json_value, safe_value
 
 
 @dataclass
-class MockServices:
+class ExternalServices:
+    order_sender: actions.OrderSender
+    message_channel: external.MessageChannel
+    supplier_inbox: external.MockSupplierInbox = field(default_factory=external.MockSupplierInbox)
+    organization_id: str | None = None
+
+
+@dataclass
+class MockServices(ExternalServices):
     order_sender: external.MockOrderSender = field(default_factory=external.MockOrderSender)
     message_channel: external.MockMessageChannel = field(default_factory=external.MockMessageChannel)
-    supplier_inbox: external.MockSupplierInbox = field(default_factory=external.MockSupplierInbox)
 
 
 # Manager decision journaling and raw verifier-based offer writes are not LLM tools.
@@ -139,7 +147,7 @@ class ScenarioBudget:
     steps: int = 0
 
 TRUSTED = {"session", "factory", "organization_id", "now", "sender", "channel", "inbox",
-           "verify_source", "source", "verify_submission"}
+           "verify_source", "source", "verify_submission", "in_reply_to"}
 
 
 def _argument_model(fn):
@@ -155,12 +163,18 @@ def failure(code, message, outcome="not_started"):
     return ToolResult(ok=False, error=ToolError(code=code, message=message, operation_outcome=outcome))
 
 class ToolGateway:
-    def __init__(self, factory, runtime, mocks, trace, config, *, budget=None):
+    def __init__(self, factory, runtime, mocks, trace, config, *, budget=None, purchase_as_of: date | None = None,
+                 report_date: date | None = None, allow_live_actions: bool = True):
         self._factory = factory
         self._organization_id, self._now = runtime.organization_id, runtime.now
+        self._purchase_as_of = purchase_as_of
+        self._report_date = report_date
+        self._allow_live_actions = allow_live_actions
         self.trace, self.config = trace, config
         self.calls = self.steps = 0
         self.budget = budget or ScenarioBudget()
+        self._budget_steps = getattr(config, "scenario_max_steps", config.max_steps)
+        self._budget_calls = getattr(config, "scenario_max_tool_calls", config.max_tool_calls)
         self.started = perf_counter()
         self.timed_out = False
         self.limit_exceeded = False
@@ -179,6 +193,23 @@ class ToolGateway:
     def schemas(self):
         return {name: model.model_json_schema() for name, model in ARGUMENTS.items()}
 
+    def can_send_supplier_message(self, arguments):
+        with _TRUSTED_STATE_LOCK:
+            _, services = _TRUSTED_STATE.get(self, ({}, None))
+        if services is None or not self._allow_live_actions:
+            return False
+        channel = services.message_channel
+        if not callable(getattr(channel, "send", None)) or not callable(getattr(channel, "lookup", None)):
+            return False
+        validate = getattr(channel, "validate_request", None)
+        if callable(validate):
+            try:
+                validate({"purpose": "supplier_message", "destination": arguments["supplier_id"],
+                          "body": arguments["text"]})
+            except (KeyError, ValueError):
+                return False
+        return True
+
     def step(self):
         with self._lock:
             if self.closed:
@@ -189,13 +220,14 @@ class ToolGateway:
                 self.timed_out = True
                 raise RunDeadlineExceeded("Request deadline reached")
             
-            if self.steps >= self.config.max_steps or self.budget.steps >= self.config.scenario_max_steps:
+            if self.steps >= self.config.max_steps or self.budget.steps >= self._budget_steps:
                 self.limit_exceeded = True
                 raise StepLimitExceeded("Step limit reached")
             
             self.steps += 1
             self.budget.steps += 1
 
+    @timed("agent.tool_gateway")
     def call(self, name, arguments=None, *, tool_call_id=None):
         # Side effects keep their synchronous transaction and reconciliation path.
         tool_name = name if isinstance(name, str) and name in ARGUMENTS else "invalid_tool"
@@ -226,9 +258,12 @@ class ToolGateway:
             operation_outcome = None if result.ok else result.error.operation_outcome
             code = None if result.ok else result.error.code.value
             category = error_category(code, "tool")
+            outcome = ("ok" if result.ok else "limit" if self.limit_exceeded else
+                       "business_refusal" if result.error.business_refusal or category in ("policy_block", "data")
+                       else "technical_error")
             span.update(tool_kind=kind, executed=self.executed,
                         deadline_exceeded=late_external or read_timeout,
-                        operation_outcome=operation_outcome)
+                        operation_outcome=operation_outcome, tool_outcome=outcome)
             if not result.ok:
                 if result.error.code == E.APPROVAL_REQUIRED:
                     self.trace.event("approval_wait", tool=name)
@@ -243,6 +278,7 @@ class ToolGateway:
                 "ok": result.ok, "executed": self.executed, "deadline_exceeded": late_external or read_timeout,
                 "status": "ok" if result.ok else "error", "error_code": code,
                 "error_category": category, "operation_outcome": operation_outcome,
+                "tool_outcome": outcome,
                 "data_fields": sorted(serialized) if isinstance(serialized, dict) else [],
                 "item_count": _record_count(result.data),
             }
@@ -253,7 +289,7 @@ class ToolGateway:
                 span["business_ids"] = {k: safe_value(arguments[k]) for k in
                     ("operation_id", "idempotency_key", "submission_id", "order_id", "message_id") if k in arguments}
                 
-            event = ("tool.completed" if result.ok else "tool.blocked" if category == "policy_block"
+            event = ("tool.completed" if result.ok else "tool.business_refusal" if outcome == "business_refusal"
                      else "tool.timeout" if category == "timeout" else "tool.failed")
             log_event(event, severity=20 if result.ok else 30, run_id=self.trace.run_id,
                       component="tool_gateway", operation=tool_name, error_code=code,
@@ -393,7 +429,7 @@ class ToolGateway:
         if self.closed:
             return failure(E.INVALID_ARGUMENTS, "Run is closed")
         
-        if self.calls >= self.config.max_tool_calls or self.budget.calls >= self.config.scenario_max_tool_calls:
+        if self.calls >= self.config.max_tool_calls or self.budget.calls >= self._budget_calls:
             self.limit_exceeded = True
             return failure(E.BUSINESS_RULE_VIOLATION, "Harness tool call limit reached")
         
@@ -448,10 +484,16 @@ class ToolGateway:
             responses = copy.deepcopy(responses)
         if mocks is None:
             return failure(E.INVALID_ARGUMENTS, "Run is closed")
+        if name in EXTERNAL_TOOLS and mocks.organization_id is not None and not self._allow_live_actions:
+            return failure(E.BUSINESS_RULE_VIOLATION, "Live external actions require a manager")
         if "inbox" in signature(fn).parameters:
             kwargs["inbox"] = mocks.supplier_inbox
         if name == "dispatch_order":
             kwargs["sender"] = mocks.order_sender
+        if name == "send_review" and self._report_date is not None and kwargs["report_date"] != self._report_date:
+            return failure(E.INVALID_ARGUMENTS, "Review date must match the trusted tick")
+        if self._purchase_as_of is not None and name in ("create_order", "dispatch_order"):
+            kwargs["as_of"] = self._purchase_as_of
         if "channel" in signature(fn).parameters:
             kwargs.update(channel=mocks.message_channel, now=self._now)
 
@@ -464,9 +506,6 @@ class ToolGateway:
         timeout_after_commit = name == "create_order" and error == "timeout" and spec.get("after_commit") is True
         remote_unknown = spec.get("remote_status") == "unknown" or error == "unknown"
         uncertain = remote_unknown or error == "timeout"
-        sender_old = mocks.order_sender.outcome
-        channel_old = (mocks.message_channel.status, mocks.message_channel.delivered_at)
-
         if error and kind == "local_write" and not timeout_after_commit:
             code = E.OPERATION_OUTCOME_UNKNOWN if remote_unknown else E.TIMEOUT if error == "timeout" else E.EXTERNAL_SERVICE_ERROR
             return failure(code, "Injected scenario failure", "unknown" if remote_unknown else "not_started")
@@ -474,16 +513,23 @@ class ToolGateway:
         if error and kind == "external" and not uncertain:
             return failure(E.EXTERNAL_SERVICE_ERROR, "Injected service unavailability")
         
+        sender_old = channel_old = None
         try:
             if name == "dispatch_order" and (uncertain or "outcome" in spec):
+                if not isinstance(mocks.order_sender, external.MockOrderSender):
+                    return failure(E.INVALID_ARGUMENTS, "Scenario overrides require a simulated sender")
                 outcome = "unknown" if uncertain else spec["outcome"]
                 actions.SubmissionReceipt(submission_id="configuration", outcome=outcome)
+                sender_old = mocks.order_sender.outcome
                 mocks.order_sender.outcome = outcome
 
             if name in ("send_supplier_message", "send_review") and (uncertain or "status" in spec):
+                if not isinstance(mocks.message_channel, external.MockMessageChannel):
+                    return failure(E.INVALID_ARGUMENTS, "Scenario overrides require a simulated channel")
                 status = "unknown" if uncertain else spec["status"]
                 delivered = datetime.fromisoformat(spec["delivered_at"]) if spec.get("delivered_at") else None
                 checked = external.MockMessageChannel(status, delivered_at=delivered)
+                channel_old = (mocks.message_channel.status, mocks.message_channel.delivered_at)
                 mocks.message_channel.status, mocks.message_channel.delivered_at = checked.status, checked.delivered_at
 
             with event_time(self._now), trusted_tool_responses(responses):
@@ -520,8 +566,10 @@ class ToolGateway:
             return failure(E.OPERATION_OUTCOME_UNKNOWN, "External operation requires reconciliation", "unknown")
         
         finally:
-            mocks.order_sender.outcome = sender_old
-            mocks.message_channel.status, mocks.message_channel.delivered_at = channel_old
+            if sender_old is not None:
+                mocks.order_sender.outcome = sender_old
+            if channel_old is not None:
+                mocks.message_channel.status, mocks.message_channel.delivered_at = channel_old
 
 
 def _tool_input(kind, argument_fields, arguments):

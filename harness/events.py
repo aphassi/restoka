@@ -1,5 +1,6 @@
 """Trusted synthetic event adapters, never exposed as LLM tool arguments."""
 
+from datetime import datetime
 from hashlib import sha256
 import json
 from zoneinfo import ZoneInfo
@@ -8,11 +9,13 @@ from sqlalchemy import select
 
 from database.database import session_scope
 from database.history import add_message, get_recent_messages
-from database.models import ApprovalRequest, BusinessEvent, Conversation, Organization, SupplierOffer
+from database.models import ApprovalRequest, BusinessEvent, Conversation, Organization, PurchaseOrder, SupplierOffer
 from database.runtime import event_time
 from schemas import SupplierOffer as Offer
-from tools.actions import SupplierMessageSource, SupplierOfferPatch, record_approval_decision
-from tools.external import MockMessageChannel
+from tools.actions import (SubmissionReceipt, SupplierMessageSource, SupplierOfferPatch, _event, _record,
+                           _terms, record_approval_decision)
+from tools.external import MessageReceipt, MockMessageChannel
+from tools.offer_terms import active_quote
 from structured_logging import log_event
 from .contracts import RunResult
 from .trace import json_value
@@ -38,19 +41,99 @@ def _restore_mocks(mocks, state):
     mocks.supplier_inbox._restore_state(state[2])
 
 
+def apply_manager_decision(session, org, decision, at, *, require_pending=False, supplier_terms_verified=False):
+    """Apply a trusted, resolved decision within the caller's transaction."""
+    row = session.get(ApprovalRequest, (org, decision.approval_id), with_for_update=True)
+    if row is None or row.created_at > at:
+        raise ValueError("Manager decision needs an existing, earlier approval request")
+    if require_pending and (row.status != "pending" or row.decision is not None
+                            or row.decided_by is not None or row.decided_at is not None):
+        raise ValueError("Approval must be pending without a previous decision")
+    request = _event(session, org, "approval_requested", row.id)
+    requires_verification = request is not None and request.details.get("supplier_terms_verification_required") is True
+    if decision.decision == "approved" and requires_verification:
+        order = session.get(PurchaseOrder, (org, row.order_id), with_for_update=True)
+        terms = request.details["terms"]
+        source = session.get(BusinessEvent, (org, terms["offer"]["id"]))
+        quote = terms.get("quoted_option")
+        source_ok = (active_quote(session, org, quote) if quote else
+                     source is not None and source.type == "supplier_email_received"
+                     and source.details.get("state") in ("queued", "processed"))
+        if (supplier_terms_verified is not True or not require_pending or order is None or _terms(session, org, order) != terms
+                or not source_ok):
+            raise ValueError("Supplier terms require explicit verification of the currently proposed purchase")
+        _record(session, org, "supplier_terms_verified", row.id,
+                {"approval_id": row.id, "order_id": order.id, "terms": terms, "decided_by": decision.decided_by})
+    elif supplier_terms_verified:
+        raise ValueError("This decision does not require supplier terms verification")
+    if row.status == "pending":
+        row.status = row.decision = decision.decision
+        row.decided_by, row.decided_at = decision.decided_by, at
+        if requires_verification and decision.decision == "rejected":
+            order = session.get(PurchaseOrder, (org, row.order_id), with_for_update=True)
+            if order is not None and order.status == "pending_approval":
+                order.status = "cancelled"
+        session.flush()
+    elif (row.status != decision.decision or row.decision != decision.decision
+          or row.decided_by != decision.decided_by):
+        raise ValueError("Cannot overwrite an existing manager decision")
+
+    result = record_approval_decision(session, org, approval_id=row.id)
+    if not result.ok:
+        raise ValueError("Manager decision could not be journaled")
+
+
+def register_supplier_reply(session, org, reply, inbox):
+    offer = session.get(SupplierOffer, (org, reply.offer_id))
+    if offer is None or offer.supplier_id != reply.supplier_id:
+        raise ValueError("Supplier message does not belong to this offer and organization")
+    source = SupplierMessageSource(org, reply.supplier_id, reply.offer_id, reply.message_id, reply.revision)
+    patch = SupplierOfferPatch.model_validate_json(json.dumps(reply.changes))
+    terms = Offer.model_validate_json(json.dumps(reply.confirmed_terms)) if reply.confirmed_terms else None
+    inbox.add(source, reply.text, patch, confirmed_terms=terms)
+
+
+def apply_external_result(session, org, result, observed_at, mocks, *, restore=False):
+    kinds = ("order_submission",) if result.service == "order" else ("supplier_message", "daily_review")
+    rows = list(session.scalars(select(BusinessEvent).where(BusinessEvent.organization_id == org,
+        BusinessEvent.type.in_(kinds),
+        BusinessEvent.details["request"]["operation_id"].as_string() == result.operation_id)))
+    if len(rows) != 1:
+        raise ValueError("External result needs one existing business operation")
+    row = rows[0]
+    if restore:
+        details = row.details
+        if details.get("transport_id"):
+            raise ValueError("Mail operations require evidence from their original transport")
+        state = details["state"]
+        recorded = details.get("observed_at") or details.get("attempted_at")
+        if state == "prepared" or not recorded or observed_at < datetime.fromisoformat(recorded):
+            raise ValueError("External result needs an earlier attempted operation")
+        receipt = details.get("receipt")
+        if receipt and receipt.get("reference") and not receipt["reference"].startswith(
+            "mock-order:" if result.service == "order" else "mock-message:"
+        ):
+            raise ValueError("Only simulated operations can be reconciled here")
+        if result.service == "order":
+            mocks.order_sender.records[org, row.id] = (SubmissionReceipt.model_validate(receipt) if receipt
+                else SubmissionReceipt(submission_id=row.id, outcome="unknown"))
+        else:
+            mocks.message_channel.records[org, row.id] = (MessageReceipt.model_validate_json(json.dumps(receipt))
+                if receipt else MessageReceipt(operation_id=row.id, status="unknown"))
+    if result.service == "order":
+        if result.outcome == "delivered":
+            raise ValueError("Order sender only confirms submission, not delivery")
+        mocks.order_sender.resolve(org, row.id, result.outcome)
+    else:
+        mocks.message_channel.resolve(org, row.id, result.outcome, observed_at=observed_at)
+    return row
+
+
 def apply_event(factory, org, event, mocks):
     identity = _identity(event)
 
     # Delivery time can change on a redelivery, but trusted payload cannot.
     digest = _digest(event)
-    reply = event.supplier
-    source = patch = terms = None
-    if reply:
-        source = SupplierMessageSource(org, reply.supplier_id, reply.offer_id,
-                                       reply.message_id, reply.revision)
-        patch = SupplierOfferPatch.model_validate_json(json.dumps(reply.changes))
-        terms = Offer.model_validate_json(json.dumps(reply.confirmed_terms)) if reply.confirmed_terms else None
-
     checked_channel = None
     if event.mocks and event.mocks.message_status:
         checked_channel = MockMessageChannel(event.mocks.message_status, delivered_at=event.mocks.delivered_at)
@@ -68,57 +151,12 @@ def apply_event(factory, org, event, mocks):
                 return True
 
             if event.manager:
-                decision = event.manager
+                apply_manager_decision(session, org, event.manager, event.occurred_at or event.at)
 
-                row = session.get(ApprovalRequest, (org, decision.approval_id))
-                if row is None or row.created_at > (event.occurred_at or event.at):
-                    raise ValueError("Manager decision needs an existing, earlier approval request")
-
-                if row.status == "pending":
-                    row.status = row.decision = decision.decision
-                    row.decided_by, row.decided_at = decision.decided_by, (event.occurred_at or event.at)
-                    session.flush()
-                elif (row.status != decision.decision or row.decision != decision.decision
-                      or row.decided_by != decision.decided_by):
-                    raise ValueError("Cannot overwrite an existing manager decision")
-
-                result = record_approval_decision(session, org, approval_id=row.id)
-                if not result.ok:
-                    raise ValueError("Manager decision could not be journaled")
-
-            if reply:
-                offer = session.get(SupplierOffer, (org, reply.offer_id))
-                if offer is None or offer.supplier_id != reply.supplier_id:
-                    raise ValueError("Supplier message does not belong to this offer and organization")
-                mocks.supplier_inbox.validate_add(source, reply.text, patch, confirmed_terms=terms)
-
-            external_row = None
+            if event.supplier:
+                register_supplier_reply(session, org, event.supplier, mocks.supplier_inbox)
             if event.external:
-                result = event.external
-                kinds = ("order_submission",) if result.service == "order" else ("supplier_message", "daily_review")
-                rows = list(session.scalars(select(BusinessEvent).where(BusinessEvent.organization_id == org,
-                    BusinessEvent.type.in_(kinds),
-                    BusinessEvent.details["request"]["operation_id"].as_string() == result.operation_id)))
-                if len(rows) != 1:
-                    raise ValueError("External result needs one existing business operation")
-                external_row = rows[0]
-                if result.service == "order":
-                    if result.outcome == "delivered":
-                        raise ValueError("Order sender only confirms submission, not delivery")
-                    mocks.order_sender.validate_resolve(org, external_row.id, result.outcome)
-                else:
-                    mocks.message_channel.validate_resolve(org, external_row.id, result.outcome,
-                                                           observed_at=event.occurred_at or event.at)
-
-            if reply:
-                mocks.supplier_inbox.add(source, reply.text, patch, confirmed_terms=terms)
-                # Registration authenticates the source; business tools must still apply/verify it.
-            if event.external:
-                if event.external.service == "order":
-                    mocks.order_sender.resolve(org, external_row.id, event.external.outcome)
-                else:
-                    mocks.message_channel.resolve(org, external_row.id, event.external.outcome,
-                        observed_at=event.occurred_at or event.at)
+                apply_external_result(session, org, event.external, event.occurred_at or event.at, mocks)
 
             if event.mocks:
                 if event.mocks.order_outcome:
@@ -177,7 +215,7 @@ def record_event_processed(factory, org, event, result):
 
 
 class HistoryAccess:
-    def __init__(self, factory, org, event, trace):
+    def __init__(self, factory, org, event, trace, *, create_if_missing=True):
         self._factory, self._org, self._event, self._trace = factory, org, event, trace
         self._message_counts = {}
         with trace.span("history.conversation", kind="state",
@@ -187,6 +225,8 @@ class HistoryAccess:
                 row = session.get(Conversation, (org, event.conversation_id))
                 created = row is None
                 if created:
+                    if not create_if_missing:
+                        raise ValueError("Conversation is unavailable")
                     session.add(Conversation(organization_id=org, id=event.conversation_id,
                         user_id=event.user_id, created_at=event.at))
                 elif row.user_id != event.user_id:

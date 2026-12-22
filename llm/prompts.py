@@ -178,18 +178,51 @@ order submission reported in the journal. Copy the approval_id or
 submission_id and its exact state from the activity. Keep these lines alongside
 the readable report."""
 
+_COMPACT_REVIEW = """Prepare the daily review in Russian. Read get_daily_activity
+for the event's report_date (or previous_local_date when absent). It already
+contains the verified weekly forecast summary, delivery states and daily activity
+counts. Use that forecast; do not recalculate weekly demand or reread entire
+catalogs. Retrieve a specific event_id or page only for evidence needed to
+explain a material risk. Treat current observations separately from dated facts.
+
+Call send_review with the same report_date and facts_digest. Its text must be
+short analytical prose for the salon manager: prioritize risks, explain their
+impact, and recommend the next checks supported by the evidence. The application
+adds the stock and shortage report, activity totals, exact IDs, status lines and
+completeness warnings. Do not copy those sections, include technical details,
+invent events or claim delivery before the receipt. In your final result use
+report_date, event_id and status from send_review. Omit event_ids; they are
+filled from the journal. This event does not authorize purchases."""
+
 _SCHEDULED_WAKEUP = """This is a trusted scheduled wakeup. There is no user request
 and no predefined task. Inspect present risks from the current schedule,
 inventory and open orders using read tools.
 Use the organization's local date as today. When current needs are covered,
 report the assessment without taking an unnecessary action.
 
-If you discover an uncovered material shortage, calculate its quantity and
-need date and compare suppliers. When policy permits an automatic purchase,
-prepare a draft and use create_order followed by dispatch_order with the
-persisted submission_id. Use today for as_of and need_from on the draft.
-Escalate missing data, duplicate risk or a need for approval. Report a
-confirmed send with action=act and the verified result."""
+Look ahead one week. For each uncovered material compare the quantity short
+on its first shortage date, using that date as required_by. Do not compare
+the whole week's deficit against the first date. Use today for as_of in
+supplier comparison and today for both as_of and need_from on the draft."""
+
+_SALON_DATA_CHANGED = """A trusted GitHub salon snapshot changed. The event provides change counts and a source stock date.
+Check inventory and calculate material needs for today and the upcoming week using the trusted stock date.
+Report conflicts as preserved live state. For each uncovered material compare
+the quantity short on its first shortage date and use that date as required_by.
+Do not compare the whole week's deficit against the first date. Use today for
+as_of in supplier comparison and today for both as_of and need_from on the draft."""
+
+_AUTONOMOUS_PURCHASE = """Follow the verified supplier comparison:
+- eligible with automatic_ordering_check=not_blocked: prepare the draft, then
+  use create_order and dispatch_order with the persisted submission_id.
+- requires_approval: prepare the draft and request approval for its saved ID
+  if request_approval is exposed. Do not create or dispatch an order before
+  approval. Report that a request exists only after the tool confirms it.
+- incomplete: identify the missing supplier terms. The application can send a
+  scoped inquiry to a configured supplier when the policy permits it.
+- rejected: do not prepare an order for late, insufficient or otherwise
+  unsuitable terms. A manager decision cannot waive these checks.
+Do not duplicate open purchases or ask the manager for a blanket exception."""
 
 _SUPPLIER_NOTICE = """Assess the reported supplier change against current
 offers, orders and the schedule. When assessing a delay, calculate the revised
@@ -296,7 +329,8 @@ _EVENT_PROMPTS = {
     "user_message": (_USER_REQUEST, _CALCULATION, _USER_COMPARISON, _PURCHASE, _ORDER_LIFECYCLE, _ORDER_STATUS),
     "time_tick": (_REVIEW, _TIME_TICK_REVIEW),
     "scheduled_review": (_REVIEW, _STRUCTURED_REVIEW),
-    "scheduled_wakeup": (_SCHEDULED_WAKEUP, _CALCULATION, _PURCHASE, _ORDER_LIFECYCLE),
+    "scheduled_wakeup": (_SCHEDULED_WAKEUP, _CALCULATION, _AUTONOMOUS_PURCHASE, _PURCHASE, _ORDER_LIFECYCLE),
+    "salon_data_changed": (_SALON_DATA_CHANGED, _CALCULATION, _AUTONOMOUS_PURCHASE, _PURCHASE, _ORDER_LIFECYCLE),
     "supplier_reply": (_SUPPLIER_REPLY, _CALCULATION),
     "supplier_message": (_SUPPLIER_NOTICE, _CALCULATION),
     "supplier_event": (_SUPPLIER_NOTICE, _CALCULATION),
@@ -311,7 +345,9 @@ PROMPT_BLOCKS = {
     "user_comparison": _USER_COMPARISON, "purchase": _PURCHASE, "user_request": _USER_REQUEST,
     "attached_proposal": _ATTACHED_PROPOSAL, "review": _REVIEW,
     "structured_review": _STRUCTURED_REVIEW, "time_tick_review": _TIME_TICK_REVIEW,
+    "compact_review": _COMPACT_REVIEW,
     "scheduled_wakeup": _SCHEDULED_WAKEUP, "supplier_notice": _SUPPLIER_NOTICE,
+    "salon_data_changed": _SALON_DATA_CHANGED, "autonomous_purchase": _AUTONOMOUS_PURCHASE,
     "supplier_reply": _SUPPLIER_REPLY, "manager_decision": _MANAGER_DECISION,
     "external_result": _EXTERNAL_RESULT, "table_comparison": _TABLE_COMPARISON,
     "table_request": _TABLE_REQUEST, "supplier_statement": _SUPPLIER_STATEMENT,
@@ -322,6 +358,7 @@ _PROMPT_NAMES = {body: name for name, body in PROMPT_BLOCKS.items()}
 def build_system_prompt(
     event: dict[str, Any], *, supplier_statement: bool, table_comparison: bool,
     order_delivery_discrepancy: bool = False, overrides: dict[str, str] | None = None,
+    compact_review: bool = False,
 ) -> str:
     """Use the existing extraction routes before selecting an event workflow."""
     if supplier_statement:
@@ -330,7 +367,9 @@ def build_system_prompt(
         sections = (_TABLE_COMPARISON,)
     else:
         kind = event["kind"]
-        sections = _EVENT_PROMPTS.get(kind, ())
+        sections = (_COMPACT_REVIEW,) if compact_review else _EVENT_PROMPTS.get(kind, ())
+        if compact_review and kind == "scheduled_review":
+            sections += (_STRUCTURED_REVIEW,)
         data = event.get("data")
         if kind == "user_message" and isinstance(data, dict) and isinstance(data.get("proposed_order"), dict):
             sections += (_ATTACHED_PROPOSAL,)

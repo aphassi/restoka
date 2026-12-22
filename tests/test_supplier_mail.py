@@ -6,6 +6,7 @@ from sqlalchemy import create_engine, select
 
 import supplier_mail as mail
 from database.models import Base
+from llm.review_views import compose_review
 
 
 def test_mail_roundtrip(monkeypatch):
@@ -40,7 +41,8 @@ def test_mail_roundtrip(monkeypatch):
     with patch("supplier_mail.imaplib.IMAP4_SSL") as imap:
         box = imap.return_value.__enter__.return_value
         box.select.return_value = ("OK", [])
-        box.uid.side_effect = [("OK", [b"1"]), ("OK", [(b"", reply.as_bytes())])] * 2
+        box.uid.side_effect = [("OK", [b"1"]), ("OK", [(b"", reply.as_bytes())]),
+                               ("OK", [(b"", reply.as_bytes())])] * 2
         for _ in range(2):
             mail.poll(factory, "org", "me@test.org", "secret", {"sup@test.org": "sup"})
     with mail.session_scope(factory) as s:
@@ -51,6 +53,23 @@ def test_mail_roundtrip(monkeypatch):
     with mail.session_scope(factory) as s:
         offer = s.scalars(select(mail.SupplierOffer)).one()
         assert offer.quantity == 10 and offer.unit_price_rub == 250 and not offer.confirmed
+
+
+def test_daily_review_email_keeps_manager_summary_and_omits_audit_appendix(monkeypatch):
+    monkeypatch.setenv("SMTP_HOST", "smtp.test")
+    channel = mail.SMTPChannel("me@test.org", "secret", {}, manager="manager@test.org")
+    activity = {"report_date": "2026-12-19", "events": [], "pending_approvals_current": [],
+                "errors": [], "risks": [], "completeness": "unknown", "limitations": ["technical"],
+                "inventory_plan": {"status": "no_stock", "stocks": [], "shortages": []}}
+    body = compose_review(activity, "Модель прислала технический текст.", structured=False)
+    request = {"purpose": "daily_review", "destination": "manager", "body": body, "report_date": "2026-12-19"}
+    with patch("supplier_mail.smtplib.SMTP_SSL") as smtp:
+        receipt = channel.send("org", "review", request, mail.datetime(2026, 12, 20, tzinfo=mail.timezone.utc))
+        message = smtp.return_value.__enter__.return_value.send_message.call_args.args[0]
+    assert receipt.reference == channel.reference("org", "review", request)
+    text = message.get_content()
+    assert "Остатки и дефицит" in text and "Полнота отчёта не подтверждена" in text
+    assert "technical" not in text and "Журнал за" not in text and "```" not in text
 
 
 def test_mail_cli(monkeypatch, capsys):
@@ -115,9 +134,10 @@ def test_mail_cli(monkeypatch, capsys):
         with patch("supplier_mail.imaplib.IMAP4_SSL") as imap:
             box = imap.return_value.__enter__.return_value
             box.select.return_value = ("OK", [])
-            box.uid.return_value = ("OK", [b"1"])
+            box.uid.return_value = ("OK", [b""])
             assert mail.json.loads(cli("check-sent", "timeout"))["state"] == "unknown"
-            box.uid.side_effect = [("OK", [b"1"]), ("OK", [(b"", reply.as_bytes())])] * 2
+            box.uid.side_effect = [("OK", [b"1"]), ("OK", [(b"", reply.as_bytes())]),
+                               ("OK", [(b"", reply.as_bytes())])] * 2
             key = cli("poll").strip()
             assert key.startswith("mail-") and cli("poll") == ""
             assert key in cli("review")
@@ -128,7 +148,8 @@ def test_mail_cli(monkeypatch, capsys):
             assert key in str(report["facts"]["comparison"])
             reply.replace_header("Message-ID", "<two@test.org>")
             reply.set_content("Уточним позднее")
-            box.uid.side_effect = [("OK", [b"2"]), ("OK", [(b"", reply.as_bytes())])]
+            box.uid.side_effect = [("OK", [b"2"]), ("OK", [(b"", reply.as_bytes())]),
+                                   ("OK", [(b"", reply.as_bytes())])]
             pending = cli("poll").strip()
             with pytest.raises(ValueError):
                 cli("accept", pending)
@@ -141,3 +162,116 @@ def test_mail_cli(monkeypatch, capsys):
             with engine.begin() as conn:
                 conn.execute(DropSchema(schema, cascade=True))
         engine.dispose()
+
+
+def test_mailru_authentication_requires_exact_trusted_header_and_both_mailboxes():
+    address = "vendor@mail.ru"
+    trusted = "exim-f-known"
+    valid = f"{trusted}; auth=pass smtp.auth={address} smtp.mailfrom={address}"
+    cases = [
+        ([valid], True),
+        ([valid.replace("known", "similar")], False),
+        ([valid.replace("auth=pass", "auth=fail")], False),
+        ([valid.replace("smtp.auth=vendor", "smtp.auth=another")], False),
+        ([valid.replace("smtp.mailfrom=vendor", "smtp.mailfrom=another")], False),
+        ([valid.replace(" smtp.mailfrom=vendor@mail.ru", "")], False),
+        ([valid + "; auth=fail"], False),
+        ([valid, valid], False),
+        ([valid, "mxs.mail.ru; dmarc=pass header.from=mail.ru"], False),
+        (["mxs.mail.ru; dmarc=pass header.from=mail.ru"], False),
+    ]
+    for headers, expected in cases:
+        msg = EmailMessage()
+        for header in headers:
+            msg["Authentication-Results"] = header
+        assert mail.authenticated_sender(msg, address, "mxs.mail.ru", smtp_auth_ids=(trusted,)) is expected
+    assert not mail.authenticated_sender(msg, "someone@outside.test", "mxs.mail.ru", smtp_auth_ids=(trusted,))
+
+
+def test_mailru_inbox_searches_size_and_skips_bodies_without_reply(monkeypatch):
+    from unittest.mock import call
+
+    monkeypatch.setenv("IMAP_HOST", "imap.mail.ru")
+    valid_headers = (b"From: vendor@mail.ru\r\nMessage-ID: <a@mail.ru>\r\n"
+                     b"In-Reply-To: <parent@mail.ru>\r\n\r\n")
+    no_reply = valid_headers.replace(b"In-Reply-To: <parent@mail.ru>\r\n", b"")
+    foreign = valid_headers.replace(b"vendor@mail.ru", b"outsider@mail.ru")
+    good = valid_headers + b"body"
+    oversize = valid_headers + b"x" * mail.MAX_INBOX_MESSAGE_BYTES
+    fetch_calls = []
+
+    def imap_command(command, *args):
+        if command == "search":
+            if args != (None, "SMALLER", "2097153"):
+                return "NO", [b"Unsupported search criterion"]
+            return "OK", [b"1 2 3 4"]
+        assert command == "fetch"
+        uid, fields = args
+        fetch_calls.append((uid, fields))
+        if fields == mail._INBOX_HEADERS:
+            return "OK", [(b"IMAP literal", {b"1": no_reply, b"2": foreign, b"3": valid_headers,
+                                             b"4": valid_headers}[uid])]
+        assert fields == "(BODY.PEEK[]<0.2097153>)"
+        return "OK", [(b"IMAP literal", {b"3": oversize, b"4": good}[uid])]
+
+    with patch("supplier_mail.imaplib.IMAP4_SSL") as imap, patch("supplier_mail.ingest") as ingest:
+        box = imap.return_value.__enter__.return_value
+        box.select.return_value = ("OK", [])
+        box.uid.side_effect = imap_command
+        ingest.return_value = None
+        engine = create_engine("sqlite://")
+        try:
+            mail.poll(mail.make_session_factory(engine), "org", "agent@mail.ru", "fake",
+                      {"vendor@mail.ru": "supplier"}, authserv_id="mxs.mail.ru",
+                      transport_id="transport", trust_headers=False)
+        finally:
+            engine.dispose()
+        ingest.assert_called_once()
+        assert ingest.call_args.args[3] == good
+        assert ingest.call_args.kwargs["trust_headers"] is False
+        assert ingest.call_args.kwargs["transport_id"] == "transport"
+        assert box.select.call_args == call("INBOX", readonly=True)
+    assert fetch_calls == [
+        (b"1", mail._INBOX_HEADERS), (b"2", mail._INBOX_HEADERS),
+        (b"3", mail._INBOX_HEADERS), (b"3", "(BODY.PEEK[]<0.2097153>)"),
+        (b"4", mail._INBOX_HEADERS), (b"4", "(BODY.PEEK[]<0.2097153>)"),
+    ]
+
+
+def test_sent_uses_all_and_exact_headers_and_keeps_duplicates_unknown(monkeypatch):
+    from datetime import datetime, timezone
+
+    monkeypatch.setenv("IMAP_HOST", "imap.mail.ru")
+    monkeypatch.setenv("SMTP_HOST", "smtp.mail.ru")
+    channel = mail.SMTPChannel("agent@mail.ru", "fake", {"sup": "vendor@mail.ru"},
+                               sent_folder=mail.MAILRU_SENT_FOLDER)
+    request = {"destination": "sup", "purpose": "supplier_message", "body": "Цена?"}
+    now = datetime(2026, 12, 20, tzinfo=timezone.utc)
+    reference = channel.reference("org", "key", request)
+
+    def headers(message_id):
+        return (f"Message-ID: {message_id}\r\nFrom: agent@mail.ru\r\nTo: vendor@mail.ru\r\n"
+                "Date: Sat, 19 Dec 2026 10:00:00 +0000\r\n\r\n").encode()
+
+    def lookup(first, second):
+        with patch("supplier_mail.imaplib.IMAP4_SSL") as imap:
+            box = imap.return_value.__enter__.return_value
+            box.select.return_value = ("OK", [])
+
+            def search(command, *args):
+                if command == "search":
+                    assert args == (None, "ALL")
+                    return "OK", [b"1 2"]
+                assert command == "fetch" and args[1] == mail._SENT_HEADERS
+                return "OK", [(b"IMAP literal", first if args[0] == b"1" else second)]
+
+            box.uid.side_effect = search
+            receipt = channel.lookup("org", "key", request, now)
+            box.select.assert_called_once_with(mail.MAILRU_SENT_FOLDER, readonly=True)
+            return receipt
+
+    similar = headers(reference[:-1] + ".other>")
+    receipt = lookup(similar, headers(reference))
+    assert receipt.status == "sent" and receipt.delivered_at is None
+    assert lookup(headers(reference), headers(reference)).status == "unknown"
+    assert lookup(similar, headers(reference).replace(b"vendor@", b"other@")).status == "unknown"

@@ -8,6 +8,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from .compare import RUNNER_ARMS
+
 SPLITS = {"visible": "visible", "hidden": "held-out"}
 
 
@@ -15,7 +17,7 @@ def summarize(path, split, runner, repeats):
     report = json.loads(path.read_text(encoding="utf-8"))
     data = Path(f"eval_{split}.json").read_bytes()
     ids = Counter(case["id"] for case in json.loads(data.decode("utf-8-sig")))
-    arms = ["baseline", "llm"] if runner == "both" else [runner]
+    arms = RUNNER_ARMS[runner]
     expected = {(i, arm) for i in range(1, repeats + 1) for arm in arms}
     runs = report["runs"]
     if (report["dataset_sha256"] != sha256(data).hexdigest()
@@ -38,6 +40,12 @@ def summarize(path, split, runner, repeats):
                 "duration_p50_seconds", "duration_p95_seconds", "model_calls",
             )},
             "passed": sum(r["all_verified_pass"] for r in results),
+            "passed_with_verified_contract": sum(r["all_verified_pass"] and r.get("contract_status") == "pass"
+                                                 for r in results),
+            "contract_status_counts": dict(Counter(r.get("contract_status", "unverified") for r in results)),
+            "known_cost_usd": run.get("known_cost_usd"),
+            "calls_without_cost": run.get("calls_without_cost"),
+            **({"event_routes": run["event_routes"]} if "event_routes" in run else {}),
             "technical_status": dict(Counter(r["technical_status"] for r in results)),
         })
     return {
@@ -51,14 +59,14 @@ def summarize(path, split, runner, repeats):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runner", choices=("baseline", "llm", "both"), default="baseline")
+    parser.add_argument("--runner", choices=RUNNER_ARMS, default="baseline")
     parser.add_argument("--split", choices=(*SPLITS, "all"), default="all")
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--freeze-from", type=Path, help="Завершённый visible/comparison.json для отдельного запуска hidden")
     parser.add_argument("--summary-only", action="store_true")
     model_options = ("model", "model-version", "temperature", "input-price-per-million",
-                     "output-price-per-million", "cached-input-price-per-million", "prompt-manifest")
+                     "output-price-per-million", "cached-input-price-per-million", "prompt-manifest", "input-token-reserve")
     for option in model_options:
         parser.add_argument("--" + option)
     args = parser.parse_args()
@@ -71,7 +79,7 @@ def main():
         if separate_hidden and not args.freeze_from:
             parser.error("Для отдельного hidden-прогона LLM укажите --freeze-from с visible/comparison.json")
         if args.freeze_from and (not separate_hidden or not args.freeze_from.is_file()):
-            parser.error("--freeze-from требует существующий отчёт и --split hidden с --runner llm или both")
+            parser.error("--freeze-from требует существующий отчёт и --split hidden с --runner llm, both или all")
         if root.exists():
             parser.error("Укажите новую папку или используйте --summary-only")
         for split in splits:

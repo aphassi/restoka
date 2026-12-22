@@ -16,7 +16,7 @@ from inspect import signature
 from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
-from sqlalchemy import or_, select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
@@ -24,6 +24,7 @@ from database.database import session_scope
 from typing_extensions import TypedDict
 from structured_logging import log_event
 
+from database.stock import purchase_stock
 from database.runtime import current_event_time, event_date, event_time
 from database.models import (
     ApprovalRequest, BusinessEvent, Organization, OrganizationPolicy, PurchaseOrder as StoredOrder,
@@ -31,7 +32,8 @@ from database.models import (
 )
 from schemas import Money, Quantity, PurchaseOrder, SupplierOffer
 from .contracts import ToolError, ToolErrorCode, ToolResult
-from .planning import calc_material_need, compare_suppliers
+from .offer_terms import QUOTE_PREFIX, quote_option
+from .planning import SUPPLIER_TERMS_UNVERIFIED, calc_material_need, compare_suppliers
 from .queries import SupplierOfferRow, get_supplier_offers
 
 __all__ = ["prepare_draft", "create_order", "dispatch_order", "request_approval", "record_approval_decision",
@@ -152,8 +154,11 @@ def _terms(session, org, order):
     draft = _draft_event(session, org, order)
     offer = _locked(session, StoredOffer, org, draft["request"]["offer_id"])
 
-    return {"order": _order_data(order).model_dump(mode="json") | {"status": None},
-            "offer": _offer_snapshot(offer)}
+    terms = {"order": _order_data(order).model_dump(mode="json") | {"status": None},
+             "offer": _offer_snapshot(offer)}
+    if offer.id.startswith(QUOTE_PREFIX):
+        terms["quoted_option"] = quote_option(session, org, offer.id)
+    return terms
 
 
 def _submission_for_order(session, org, order_id):
@@ -305,7 +310,17 @@ def _checked_offer(session, org, offer_id, material, quantity, as_of, required_b
     return candidate
 
 
-def _duplicates(session, org, material, exclude=None, *, need_from=None, required_by=None):
+def _duplicates(session, org, material, exclude=None, *, need_from=None, required_by=None, quote_group=None):
+    if quote_group is not None:
+        conflicting = session.scalar(select(StoredOrder.id).join(BusinessEvent, and_(
+            BusinessEvent.organization_id == StoredOrder.organization_id,
+            BusinessEvent.type == "order_draft_prepared",
+            BusinessEvent.details["result"]["id"].as_string() == StoredOrder.id,
+        )).where(StoredOrder.organization_id == org, StoredOrder.id != exclude,
+                 StoredOrder.status.not_in(("cancelled", "canceled")),
+                 BusinessEvent.details["quoted_option"]["group"].as_string() == quote_group).limit(1))
+        if conflicting is not None:
+            _reject(ToolErrorCode.DUPLICATE_OPERATION, "An alternative from this quote already has an order")
     rows = session.scalars(select(StoredOrder).where(
         StoredOrder.organization_id == org,
         or_(StoredOrder.material == material, StoredOrder.material.is_(None)),
@@ -334,10 +349,16 @@ def _duplicates(session, org, material, exclude=None, *, need_from=None, require
 
 
 def _check_need(session, org, material, quantity, as_of, need_from, required_by):
+    try:
+        managed, stock_day = purchase_stock(session, org)
+    except ValueError as exc:
+        _reject(ToolErrorCode.MISSING_DATA, str(exc))
+    if managed and stock_day is None:
+        _reject(ToolErrorCode.MISSING_DATA, "Current stock ledger requires confirmation")
     if need_from is None:
         return
 
-    result = calc_material_need(session, org, material=material, as_of=as_of,
+    result = calc_material_need(session, org, material=material, as_of=stock_day or as_of,
                                 date_from=need_from, date_to=required_by)
 
     if not result.ok:
@@ -396,7 +417,9 @@ def prepare_draft(
 
     _check_need(session, organization_id, material, quantity, as_of, need_from, required_by)
     candidate = _checked_offer(session, organization_id, offer_id, material, quantity, as_of, required_by)
-    _duplicates(session, organization_id, material, need_from=need_from, required_by=required_by)
+    quote = quote_option(session, organization_id, offer_id) if offer_id.startswith(QUOTE_PREFIX) else None
+    _duplicates(session, organization_id, material, need_from=need_from, required_by=required_by,
+                quote_group=quote["group"] if quote else None)
 
     order = StoredOrder(
         organization_id=organization_id, id=str(uuid4()), operation_id=operation_id,
@@ -409,9 +432,21 @@ def prepare_draft(
     session.add(order)
     result = _order_data(order)
 
-    _record(session, organization_id, "order_draft_prepared", order.id,
+    draft = _record(session, organization_id, "order_draft_prepared", order.id,
             {"request": request, "result": result.model_dump(mode="json"),
+             **({"quoted_option": quote} if quote else {}),
              "offer": _offer_snapshot(_locked(session, StoredOffer, organization_id, offer_id))})
+
+    if SUPPLIER_TERMS_UNVERIFIED in candidate.approval_reasons:
+        session.flush()
+        approval = request_approval(session, organization_id, request_id=f"terms-{order.id}",
+            order_id=order.id, reason=("Сверьте выбранный вариант, цену и доставку с поставщиком перед отправкой заказа."
+                                     if quote else
+                                     "Отправитель письма не подтверждён. Сверьте условия с поставщиком перед отправкой заказа."))
+        if not approval.ok:
+            raise _Rejected(approval.error.code, approval.error.message)
+        result = _order_data(order)
+        draft.details = dict(draft.details, result=result.model_dump(mode="json"))
 
     return ToolResult[PurchaseOrder](ok=True, data=result)
 
@@ -482,7 +517,8 @@ def _validate_submission(session, org, order, offer_id, as_of, required_by):
     candidate = _checked_offer(session, org, offer_id, order.material, order.quantity, as_of, required_by)
     current = _terms(session, org, order)
 
-    if not _same_terms(order, candidate, order.quantity) or current["offer"] != draft["offer"]:
+    if (not _same_terms(order, candidate, order.quantity) or current["offer"] != draft["offer"]
+            or current.get("quoted_option") != draft.get("quoted_option")):
         _reject(ToolErrorCode.BUSINESS_RULE_VIOLATION, "Offer terms changed; the draft and approval must be reviewed")
     
     start = draft["request"].get("need_from")
@@ -490,27 +526,37 @@ def _validate_submission(session, org, order, offer_id, as_of, required_by):
     _check_need(session, org, order.material, order.quantity, as_of,
                 date.fromisoformat(start) if start else None, required_by)
     _duplicates(session, org, order.material, exclude=order.id,
-                need_from=date.fromisoformat(start) if start else None, required_by=required_by)
+                need_from=date.fromisoformat(start) if start else None, required_by=required_by,
+                quote_group=(current.get("quoted_option") or {}).get("group"))
 
     approvals = session.scalars(select(ApprovalRequest).where(
         ApprovalRequest.organization_id == org, ApprovalRequest.order_id == order.id,
     ).with_for_update().execution_options(populate_existing=True)).all()
 
-    approved = False
+    verified_approval_ids = []
     for approval in approvals:
         if approval.status == "rejected" or approval.decision == "rejected":
             _reject(ToolErrorCode.BUSINESS_RULE_VIOLATION, "Manager rejected this purchase")
         snapshot = _event(session, org, "approval_requested", approval.id)
         if (approval.status == "approved" and approval.decision == "approved"
                 and isinstance(approval.decided_by, str) and approval.decided_by.strip()
-                and approval.decided_at is not None and approval.decided_at >= approval.created_at
+                and approval.decided_at is not None
+                and approval.created_at <= approval.decided_at <= current_event_time()
                 and snapshot is not None and snapshot.details.get("terms") == current):
-            approved = True
+            verified_approval_ids.append(approval.id)
         else:
             _reject(ToolErrorCode.APPROVAL_REQUIRED, "Approval is pending, incomplete or not bound to current terms")
-    if (candidate.approval_required or order.status == "pending_approval"
-            or candidate.automatic_ordering_check != "not_blocked") and not approved:
+    approval_required = (candidate.approval_required or order.status == "pending_approval"
+                         or candidate.automatic_ordering_check != "not_blocked")
+    if approval_required and not verified_approval_ids:
         _reject(ToolErrorCode.APPROVAL_REQUIRED, "A trusted manager decision on these purchase terms is required")
+    if SUPPLIER_TERMS_UNVERIFIED in candidate.approval_reasons and not any(
+        (evidence := _event(session, org, "supplier_terms_verified", approval_id)) is not None
+        and evidence.details.get("terms") == current
+        for approval_id in verified_approval_ids
+    ):
+        _reject(ToolErrorCode.APPROVAL_REQUIRED, "Supplier terms require explicit manager verification")
+    return bool(approval_required), verified_approval_ids
 
 
 @_write
@@ -551,13 +597,15 @@ def request_approval(
             
             terms = _terms(session, organization_id, order)
             draft = _draft_event(session, organization_id, order)
-            if terms["offer"] != draft["offer"]:
+            if terms["offer"] != draft["offer"] or terms.get("quoted_option") != draft.get("quoted_option"):
                 _reject(ToolErrorCode.BUSINESS_RULE_VIOLATION, "Offer changed since draft preparation")
 
             order.status = "pending_approval"
         
         event = _record(session, organization_id, "approval_requested", request_id,
                         {"terms": terms if order_id is not None else None, "order_id": order_id,
+                         **({"supplier_terms_verification_required": True} if order_id is not None
+                            and terms["offer"]["id"].startswith(("mail-preview-", QUOTE_PREFIX)) else {}),
                          "approval_id": request_id, "state": "pending", "reason": reason,
                          "order": _order_data(order).model_dump(mode="json") if order_id is not None else None})
     
@@ -747,10 +795,14 @@ def dispatch_order(
                 _reject(ToolErrorCode.OPERATION_OUTCOME_UNKNOWN, "Unrecognized submission state; reconcile manually", "unknown")
             
             send_now = state == "prepared"
+            transport_id = getattr(sender, "transport_id", None)
+            if not send_now and details.get("transport_id") != transport_id:
+                _reject(ToolErrorCode.OPERATION_OUTCOME_UNKNOWN, "Reconcile with the original order channel", "unknown")
             if send_now:
                 request = details["request"]
-                _validate_submission(session, organization_id, order, request["offer_id"], as_of,
-                                     date.fromisoformat(request["required_by"]))
+                approval_required, approval_ids = _validate_submission(
+                    session, organization_id, order, request["offer_id"], as_of,
+                    date.fromisoformat(request["required_by"]))
             
                 if _terms(session, organization_id, order) != details["terms"]:
                     _reject(ToolErrorCode.BUSINESS_RULE_VIOLATION, "Purchase terms changed since submission was staged")
@@ -758,12 +810,27 @@ def dispatch_order(
                 policy = session.scalar(select(OrganizationPolicy).where(
                     OrganizationPolicy.organization_id == organization_id).with_for_update()
                     .execution_options(populate_existing=True))
-                policy.monthly_budget_remaining_rub -= order.total_rub
+                budget_before = policy.monthly_budget_remaining_rub
+                if budget_before is None or not 0 <= order.total_rub <= budget_before:
+                    _reject(ToolErrorCode.BUSINESS_RULE_VIOLATION, "Insufficient budget for reservation")
+                policy.monthly_budget_remaining_rub = budget_before - order.total_rub
             
                 details.update(state="sending", reserved_rub=format(order.total_rub, "f"), attempted_at=now.isoformat())
+                if transport_id is not None:
+                    details["transport_id"] = transport_id
             
                 _record(session, organization_id, "order_submission_started", submission_id,
                         {"submission_id": submission_id, "order_id": order.id, "state": "sending",
+                         "purchase_contract": {
+                             "budget_before_rub": format(budget_before, "f"),
+                             "budget_after_rub": format(policy.monthly_budget_remaining_rub, "f"),
+                             "auto_order_limit_rub": format(policy.auto_order_limit_rub, "f"),
+                             "automatic_ordering_enabled": policy.automatic_ordering_enabled,
+                             "mandatory_human_approval": policy.mandatory_human_approval,
+                             "approval_required_for_new_supplier": policy.approval_required_for_new_supplier,
+                             "approval_required": approval_required, "verified_approval_ids": approval_ids,
+                             "attempted_at": now.isoformat(),
+                         },
                          "order": _order_data(order).model_dump(mode="json")})
             
                 payload = _order_data(order).model_copy(update={
@@ -829,6 +896,7 @@ def dispatch_order(
                     result = ToolResult(ok=False, error=ToolError(
                         code=ToolErrorCode.EXTERNAL_SERVICE_ERROR,
                         message="Supplier refused the order" if receipt.outcome == "rejected" else "External operation failed without sending",
+                        business_refusal=receipt.outcome == "rejected",
                         operation_outcome="failed"))
             
                 else:

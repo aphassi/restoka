@@ -1,6 +1,7 @@
 """Public deterministic baseline entry point."""
 
 from dataclasses import dataclass
+from typing import Callable
 
 from harness.contracts import RunResult
 from .parsing import normalize_request, parse_command
@@ -11,6 +12,7 @@ from .workflows import BaselineWorkflows
 @dataclass(frozen=True)
 class BaselineRunner:
     planning_horizon_days: int = 14
+    clarify_user_request: Callable | None = None
 
     def __post_init__(self):
         if type(self.planning_horizon_days) is not int or self.planning_horizon_days < 1:
@@ -48,4 +50,7 @@ class BaselineRunner:
             return workflows.no_purchase()
         if parsed.intent == "unsupported_table":
             return workflows.unsupported_table()
-        return RunResult(action="clarify", text=clarify_intent(parsed.ambiguous_intents))
+        fallback = RunResult(action="clarify", text=clarify_intent(parsed.ambiguous_intents))
+        if self.clarify_user_request is not None and normalized.kind == "user_message" and normalized.text.strip():
+            return self.clarify_user_request(context, normalized.text, fallback)
+        return fallback

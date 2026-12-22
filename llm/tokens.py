@@ -7,8 +7,14 @@ from os import getenv
 from pathlib import Path
 
 
+DEEPSEEK_MODEL = "deepseek-v4.1-flash-1017"
 DEEPSEEK_TOKENIZER_REPO = "deepseek-ai/DeepSeek-V4.1-Flash-1017"
 DEEPSEEK_TOKENIZER_REVISION = "08c8657f02291e11b6f6b63e0e16014f8e748518"
+
+
+def default_input_token_reserve(model):
+    # Rounded up from the P95 residual in the full visible control series.
+    return 500 if model == DEEPSEEK_MODEL else 0
 
 
 @dataclass(frozen=True)
@@ -17,10 +23,14 @@ class ContextBudget:
     history: int = 4_000
     business_state: int = 6_000
     tool_results: int = 10_000
+    input_reserve: int = 0
 
     def __post_init__(self):
-        if any(type(n) is not int or n < 1 for n in vars(self).values()):
+        if any(type(n) is not int or n < 1
+               for n in (self.total, self.history, self.business_state, self.tool_results)):
             raise ValueError("Context budgets must be positive token counts")
+        if type(self.input_reserve) is not int or not 0 <= self.input_reserve < self.total:
+            raise ValueError("Input reserve must be nonnegative and smaller than the total budget")
 
 
 def tokenizer_for_model(model):
@@ -30,14 +40,14 @@ def tokenizer_for_model(model):
 def tokenizer_identity(model):
     if path := getenv("RESTOKA_TOKENIZER_PATH"):
         return {"sha256": sha256(Path(path).read_bytes()).hexdigest()}
-    if model == "deepseek-v4.1-flash-1017":
+    if model == DEEPSEEK_MODEL:
         return {"repository": DEEPSEEK_TOKENIZER_REPO, "revision": DEEPSEEK_TOKENIZER_REVISION}
     return {"encoding": "o200k_base", "estimated": True}
 
 
 @lru_cache(maxsize=8)
 def _load_tokenizer(model, path):
-    if path or model == "deepseek-v4.1-flash-1017":
+    if path or model == DEEPSEEK_MODEL:
         from tokenizers import Tokenizer
 
         if path is None:

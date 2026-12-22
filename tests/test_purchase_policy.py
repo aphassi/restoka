@@ -15,9 +15,11 @@ from database.database import make_engine, make_session_factory, session_scope
 from database.load_fixture import load_fixture
 from database.models import Base, OrganizationPolicy, PurchaseOrder as StoredOrder
 from database.runtime import event_time
+from evaluation.audit_budget_approvals import audit_case
 from tools.actions import prepare_draft, create_order, dispatch_order, request_approval
 from tools.external import MockOrderSender
 from harness.contracts import ManagerDecision, ScenarioEvent
+from harness.evidence import business_changes, snapshot
 from harness.events import apply_event
 from harness.gateway import MockServices
 
@@ -96,6 +98,7 @@ def submitted_orders(factory, org):
 
 def test_allowed(fixture):
     with isolated_fixture(fixture) as (factory, org, now):
+        initial = snapshot(factory.kw["bind"], organization_id=org)
         draft = draft_order(factory, org, now, tag="allowed")
         assert draft.status == "draft" and draft.total_rub == Decimal("1300")
         plan = require_ok(stage_order(factory, org, now, draft.id, tag="allowed"), "create_order")
@@ -111,6 +114,16 @@ def test_allowed(fixture):
                                                  sender=sender, as_of=AS_OF), "repeat dispatch_order")
         assert repeated.id == sent.id and sender.send_attempts == 1
         assert remaining_budget(factory, org) == Decimal("28700")
+        final = snapshot(factory.kw["bind"], organization_id=org)
+        record = {"changes": business_changes(initial, final), "database_state": final,
+                  "step_results": [{"mock_state": {"order_send_calls": sender.send_calls}}]}
+        assert audit_case({}, record)["status"] == "pass"
+        started = next(row["details"] for row in record["changes"]["external_observations"]
+                       if row["type"] == "order_submission_started")
+        journal = started.pop("purchase_contract")
+        assert audit_case({}, record)["status"] == "unverified"
+        started["purchase_contract"] = {**journal, "budget_after_rub": "30000"}
+        assert audit_case({}, record)["status"] == "fail"
         print("  submitted once; budget 30000 -> 28700; repeat is idempotent")
 
 
@@ -157,6 +170,7 @@ def test_approval(fixture):
     scenario = copy.deepcopy(fixture)
     scenario["policy"]["mandatory_human_approval"] = True
     with isolated_fixture(scenario) as (factory, org, now):
+        initial = snapshot(factory.kw["bind"], organization_id=org)
         draft = draft_order(factory, org, now, tag="approved")
         require_blocked(stage_order(factory, org, now, draft.id, tag="approved"),
                         "mandatory approval not yet granted")
@@ -187,6 +201,13 @@ def test_approval(fixture):
                                              sender=sender, as_of=AS_OF), "approved dispatch")
         assert sent.status == "submitted" and sender.send_attempts == 1
         assert remaining_budget(factory, org) == Decimal("28700")
+        final = snapshot(factory.kw["bind"], organization_id=org)
+        record = {"changes": business_changes(initial, final), "database_state": final,
+                  "step_results": [{"mock_state": {"order_send_calls": sender.send_calls}}]}
+        assert audit_case({}, record)["status"] == "pass"
+        request = next(row for row in final["approval_requests"]["rows"] if row["id"] == approval["id"])
+        request["decided_at"] = (later + timedelta(minutes=1)).isoformat()
+        assert audit_case({}, record)["status"] == "fail"
         print("  pending blocked; trusted manager decision accepted; submitted once")
 
 

@@ -6,6 +6,7 @@ import json
 from math import fsum
 from pathlib import Path
 from evaluation.run_source import classify
+from harness.trace import error_category
 from statistics import mean, median, quantiles
 
 
@@ -20,11 +21,26 @@ def _payload(attributes, name):
     return json.loads(attributes.get(f"restoka.{name}") or "{}") or {}
 
 
+def tool_outcome(attributes):
+    if attributes.get("restoka.tool.kind") == "blocked":
+        return "blocked"
+    if attributes.get("restoka.status") != "error":
+        return "ok"
+    if outcome := attributes.get("restoka.tool.outcome"):
+        return outcome
+    code = attributes.get("restoka.error_code")
+    # Older exports did not distinguish a gateway limit from a policy denial.
+    if not code or (code == "business_rule_violation" and attributes.get("restoka.tool.executed") is not True):
+        return "unclassified_error"
+    category = attributes.get("restoka.error_category") or error_category(code, "tool")
+    return "business_refusal" if category in ("policy_block", "data") else "technical_error"
+
+
 def _runner_summary(traces):
     counts = defaultdict(int)
     provider_errors = Counter()
     latency, ttft, steps, known_event_costs, windows, reported_costs = [], [], [], [], [], []
-    input_token_deltas = []
+    input_token_deltas, raw_input_token_deltas = [], []
     event_count = len(traces)
     for root, spans in traces:
         output = _payload(root, "output")
@@ -55,12 +71,12 @@ def _runner_summary(traces):
                     measured = attributes.get("gen_ai.usage.input_tokens")
                     if type(estimate) is int and type(measured) is int:
                         input_token_deltas.append(measured - estimate)
+                        raw = window.get("raw_estimated_input_tokens")
+                        raw_input_token_deltas.append(measured - (raw if type(raw) is int else estimate))
             elif span_kind == "tool":
-                if attributes.get("restoka.tool.kind") == "blocked":
-                    counts["tool_blocked"] += 1
-                else:
-                    counts["tool"] += 1
-                    counts["tool_error"] += attributes.get("restoka.status") == "error"
+                outcome = tool_outcome(attributes)
+                counts[f"tool_{outcome}"] += 1
+                counts["tool"] += outcome != "blocked"
             elif name == "context.limit":
                 counts["context_limit"] += 1
         if None not in event_costs:
@@ -79,15 +95,21 @@ def _runner_summary(traces):
         "raw_final_schema_validity_rate": counts["valid_finals"] / counts["raw_finals"] if counts["raw_finals"] else None,
         "injected_final_faults": counts["injected_final_faults"],
         "technical_error_rate": counts["technical_error"] / counts["statuses"] if counts["statuses"] else None,
-        "tool_calls": counts["tool"], "tool_errors": counts["tool_error"], "tool_blocked_before_gateway": counts["tool_blocked"],
-        "tool_error_rate": counts["tool_error"] / counts["tool"] if counts["tool"] else None,
+        "tool_calls": counts["tool"], "tool_errors": counts["tool_technical_error"],
+        "tool_error_rate": counts["tool_technical_error"] / counts["tool"] if counts["tool"] else None,
+        "tool_business_refusals": counts["tool_business_refusal"],
+        "tool_limit_refusals": counts["tool_limit"],
+        "tool_unclassified_errors": counts["tool_unclassified_error"],
+        "tool_blocked_before_gateway": counts["tool_blocked"],
         "reported_cost_usd": fsum(reported_costs) if reported_costs or not ttft else None,
         "cost_usd_per_event": _distribution(known_event_costs),
         "events_with_unknown_cost": event_count - len(known_event_costs),
         "context_limit_events": counts["context_limit"],
         "context_calls_with_eviction": sum((window.get("history_turns_evicted") or 0) > 0 for window in windows),
         "input_tokens_above_estimate": sum(delta > 0 for delta in input_token_deltas),
+        "input_tokens_above_raw_estimate": sum(delta > 0 for delta in raw_input_token_deltas),
         "input_token_estimate_delta": _distribution(input_token_deltas),
+        "raw_input_token_estimate_delta": _distribution(raw_input_token_deltas),
         "context_tokens": {field: _distribution([window.get(field) for window in windows])
                            for field in ("estimated_input_tokens", "history_tokens", "business_state_tokens", "tool_result_tokens")},
     }

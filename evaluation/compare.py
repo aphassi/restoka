@@ -1,8 +1,9 @@
-"""Run both systems on one frozen dataset with the same evaluator."""
+"""Compare runners on one frozen dataset with the same evaluator."""
 from __future__ import annotations
 
 import argparse
 from collections import Counter
+from dataclasses import replace
 from datetime import datetime, timezone
 from decimal import Decimal
 from hashlib import sha256
@@ -14,10 +15,15 @@ from time import perf_counter
 
 from baseline.runner import BaselineRunner
 from harness import RunConfig, ScenarioRunner
+from llm.clarification import CLARIFICATION_VERSION, ClarificationWriter
+from llm.clients import ChatCompletionsClient
 from llm.prompts import PROMPT_BLOCKS
 from .evaluate_baseline_visible import evaluate, summary_results
 from .run_baseline_visible import adapt_case, configure_case_run
 from .run_llm_visible_one import add_llm_arguments, configure_llm
+
+RUNNER_ARMS = {"baseline": ("baseline",), "llm": ("llm",), "both": ("baseline", "llm"),
+               "all": ("baseline", "llm", "hybrid")}
 
 
 def _json(path, value, *, mode="w"):
@@ -46,11 +52,15 @@ def _usage_summary(calls):
 def _run_arm(cases, harness, config, runner):
     results = []
     calls = []
+    generation_routes = Counter()
     started = perf_counter()
     for index, case in enumerate(cases, 1):
         case_config, case_runner = configure_case_run(case, config, runner)
         record = harness.run(adapt_case(case), case_config, case_runner)
         calls.extend(record["llm_usage"])
+        if config.runner_name == "hybrid":
+            generation_routes.update(step["result"].get("metadata", {}).get(
+                "clarification_generation", "deterministic") for step in record["step_results"])
         try:
             evidence = json.loads(Path(record["evaluator_path"]).read_text(encoding="utf-8"))
             results.append(evaluate(case, record, evidence))
@@ -71,18 +81,21 @@ def _run_arm(cases, harness, config, runner):
     }
     summary.update(_usage_summary(calls),
                    duration_seconds=perf_counter() - started, config=config.model_dump(mode="json"))
+    if config.runner_name == "hybrid":
+        summary["event_routes"] = dict(generation_routes)
     return summary
 
 
-def _paired_outcomes(baseline, llm):
-    llm_by_id = {row["id"]: row for row in llm["results"]}
-    outcomes = {key: [] for key in ("both_pass", "baseline_only", "llm_only", "neither_pass", "unscored")}
-    for row in baseline["results"]:
+def _paired_outcomes(left, right, *, left_arm="baseline", right_arm="llm"):
+    right_by_id = {row["id"]: row for row in right["results"]}
+    left_only, right_only = f"{left_arm}_only", f"{right_arm}_only"
+    outcomes = {key: [] for key in ("both_pass", left_only, right_only, "neither_pass", "unscored")}
+    for row in left["results"]:
         scenario_id = row["id"]
-        scores = row.get("all_verified_pass"), llm_by_id[scenario_id].get("all_verified_pass")
+        scores = row.get("all_verified_pass"), right_by_id[scenario_id].get("all_verified_pass")
         bucket = {
-            (True, True): "both_pass", (True, False): "baseline_only",
-            (False, True): "llm_only", (False, False): "neither_pass",
+            (True, True): "both_pass", (True, False): left_only,
+            (False, True): right_only, (False, False): "neither_pass",
         }.get(scores, "unscored")
         outcomes[bucket].append(scenario_id)
     return outcomes
@@ -127,7 +140,7 @@ def main():
     parser.add_argument("--dataset", type=Path, default=Path("eval_visible.json"))
     parser.add_argument("--split", choices=("visible", "held-out"), default="visible")
     parser.add_argument("--only", action="append", metavar="SCENARIO_ID")
-    parser.add_argument("--runner", choices=("baseline", "llm", "both"), default="both")
+    parser.add_argument("--runner", choices=RUNNER_ARMS, default="both")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--freeze-from", type=Path, help="Проверить конфигурацию по comparison.json видимого прогона")
     parser.add_argument("--ablate-prompt-block", choices=("user_comparison", "calculation"),
@@ -139,7 +152,7 @@ def main():
     root = Path(__file__).resolve().parents[1]
     dataset = args.dataset.read_bytes()
     if args.ablate_prompt_block and (
-        args.split != "visible" or args.runner == "baseline" or dataset != (root / "eval_visible.json").read_bytes()
+        args.split != "visible" or args.runner not in ("llm", "both") or dataset != (root / "eval_visible.json").read_bytes()
     ):
         parser.error("Эксперимент с блоком промпта применим только к LLM на eval_visible.json. Для подвыборки используйте --only")
     cases = json.loads(dataset.decode("utf-8-sig"))
@@ -163,18 +176,32 @@ def main():
     digest = sha256(dataset).hexdigest()
     if args.record_replay and args.split != "visible":
         parser.error("Replay recording is allowed only for the visible synthetic split")
-    if args.record_replay and args.runner == "baseline":
-        parser.error("Replay recording requires the llm runner")
+    if args.record_replay and args.runner not in ("llm", "both"):
+        parser.error("Replay recording requires --runner llm or both")
     common = RunConfig(eval_version=f"sha256:{digest}", runner_name="baseline",
                        runner_version="baseline-v1", read_timeout_seconds=args.read_timeout,
                        record_replay=args.record_replay,
                        replay_source_split="visible" if args.record_replay else None)
     arms = {}
-    if args.runner in ("baseline", "both"):
+    selected_arms = RUNNER_ARMS[args.runner]
+    if "baseline" in selected_arms:
         baseline_config = common.model_copy(update={"record_replay": False, "replay_source_split": None})
         arms["baseline"] = ScenarioRunner(), baseline_config, BaselineRunner()
-    if args.runner in ("llm", "both"):
+    if "llm" in selected_arms:
         arms["llm"] = configure_llm(parser, args, common)
+    if "hybrid" in selected_arms:
+        _, llm_config, model = arms["llm"]
+        client = replace(ChatCompletionsClient.from_env(), structured_output=False)
+        writer = ClarificationWriter(replace(model, client=client, prompt_version=CLARIFICATION_VERSION))
+        generation = {k: v for k, v in llm_config.generation_parameters.items()
+                      if k not in {"max_rounds", "context_projection", "tool_projection", "prompt_source"}}
+        generation.update(structured_output=False, prompt_source={"version": CLARIFICATION_VERSION},
+                          max_rounds=1, use="unresolved_user_clarification")
+        hybrid_config = llm_config.model_copy(update={
+            "runner_name": "hybrid", "runner_version": "baseline-with-clarification-v1",
+            "prompt_version": CLARIFICATION_VERSION, "generation_parameters": generation,
+        })
+        arms["hybrid"] = ScenarioRunner(), hybrid_config, BaselineRunner(clarify_user_request=writer)
 
     provenance = _config_provenance(root)
     frozen = _frozen_configuration(provenance, arms, args.model)
@@ -208,17 +235,25 @@ def main():
     except FileExistsError:
         parser.error("Отчёт уже существует, выберите новую папку")
     for repeat in range(1, args.repeats + 1):
+        repeat_results = {}
         for name, (harness, config, runner) in arms.items():
             config = config.model_copy(update={
                 "output_dir": args.output_dir / f"repeat-{repeat}" / name,
             })
             result = _run_arm(cases, harness, config, runner)
+            repeat_results[name] = result
             report["runs"].append({"repeat": repeat, "runner": name, **result})
             report["repeat_variation"] = _repeat_variation(report["runs"])
             _json(output, report)
-        if args.runner == "both":
-            baseline, llm = report["runs"][-2:]
+        if "baseline" in repeat_results and "llm" in repeat_results:
+            baseline, llm = repeat_results["baseline"], repeat_results["llm"]
             report["paired_outcomes"].append({"repeat": repeat, **_paired_outcomes(baseline, llm)})
+            if "hybrid" in repeat_results:
+                report.setdefault("hybrid_paired_outcomes", []).append({
+                    "repeat": repeat,
+                    "versus_baseline": _paired_outcomes(baseline, repeat_results["hybrid"], right_arm="hybrid"),
+                    "versus_llm": _paired_outcomes(llm, repeat_results["hybrid"], left_arm="llm", right_arm="hybrid"),
+                })
             _json(output, report)
     print(output)
     failed = any(run["evaluation_errors"] for run in report["runs"])

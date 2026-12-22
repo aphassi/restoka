@@ -2,8 +2,19 @@
 import json
 import os
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
+
+
+@pytest.fixture(scope="session")
+def historical_beauty_studio(tmp_path_factory):
+    """Keep the 19 December regression and projection inputs independent of live source refreshes."""
+    target = tmp_path_factory.mktemp("beauty-studio-2026-12-19")
+    archive = Path(__file__).parent / "fixtures" / "beauty_studio_2026-12-19.zip"
+    with ZipFile(archive) as source:
+        source.extractall(target)
+    return target
 
 
 @pytest.fixture(name="fixture")

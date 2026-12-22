@@ -3,19 +3,24 @@ Planning reads data without changing orders, approvals or inventory.
 """
 
 from collections import defaultdict
-from datetime import date
+from datetime import date, datetime, timedelta
 from decimal import Decimal, localcontext
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, TypeAdapter, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 from typing_extensions import TypedDict
 
+from database.models import BusinessEvent
+from database.stock import closing_time, confirmed_stock, stock_state
 from schemas import Quantity, PurchaseOrder
 from . import queries
 from .contracts import ToolError, ToolErrorCode, ToolResult
+from .offer_terms import QUOTE_PREFIX, active_quote, quote_option
 
 __all__ = ["calc_material_need", "compare_suppliers"]
+SUPPLIER_TERMS_UNVERIFIED = "supplier_terms_unverified"
 
 
 class ConsumptionSource(TypedDict):
@@ -83,6 +88,7 @@ class ComparedOffer(BaseModel):
     commercial_suitability: Literal["eligible", "incomplete", "rejected"]
     automatic_ordering_check: Literal["not_blocked", "blocked", "unknown"]
     automatic_ordering_reasons: list[str]
+    quoted_terms: dict | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class SupplierComparison(BaseModel):
@@ -129,11 +135,18 @@ def calc_material_need(
     if not _valid_period(as_of, date_from):
         return _error(ToolErrorCode.INVALID_ARGUMENTS, "as_of must be a date no later than date_from")
 
+    confirmation = confirmed_stock(session, organization_id, stock_state(session, organization_id))
+    uses_confirmed_ledger = confirmation is not None and confirmation["stock_as_of"] == as_of.isoformat()
+    forecast_start = as_of
+    if uses_confirmed_ledger and datetime.fromisoformat(confirmation["confirmed_at"]).time() >= closing_time():
+        # A closing count already includes movements on the observed day.
+        forecast_start += timedelta(days=1)
+
     # Forecast consumption before the requested period to avoid spending the
     # same observed stock twice when planning a later window.
     appointments = queries.get_appointments(
-        session, organization_id, date_from=as_of, date_to=date_to,
-    )
+        session, organization_id, date_from=forecast_start, date_to=date_to,
+    ) if forecast_start <= date_to else ToolResult(ok=True, data=[])
     if not appointments.ok:
         return ToolResult(ok=False, error=appointments.error)
     
@@ -199,7 +212,7 @@ def calc_material_need(
         context.prec = 64
         for name, service_rules in sorted(rules_by_material.items()):
             stock = stocks.get(name)
-            if stock is None or stock["as_of"] != as_of:
+            if stock is None or (not uses_confirmed_ledger and stock["as_of"] != as_of):
                 return _error(ToolErrorCode.MISSING_DATA, f"Inventory for {name} must be observed on as_of")
             
             consumption, by_day = [], defaultdict(Decimal)
@@ -229,7 +242,7 @@ def calc_material_need(
                     return _error(ToolErrorCode.MISSING_DATA,
                                   f"Existing order {order.id} lacks quantity or delivery date")
             
-                if order.eta < as_of:
+                if order.eta < forecast_start:
                     reason = "overdue_delivery_requires_verification"
                 elif order.eta > last_use:
                     reason = "delivery_after_last_use"
@@ -286,6 +299,19 @@ def calc_material_need(
     ))
 
 
+def _preliminary_offers(session, org, offers):
+    keys = [offer["id"] for offer in offers if offer["id"].startswith("mail-preview-")]
+    if not keys:
+        return set()
+    return set(session.scalars(select(BusinessEvent.id).where(
+        BusinessEvent.organization_id == org, BusinessEvent.id.in_(keys),
+        BusinessEvent.type == "supplier_email_received",
+        BusinessEvent.details["sender_verified"].as_boolean().is_(False),
+        BusinessEvent.details["state"].as_string().in_(("queued", "processed")),
+        BusinessEvent.details["callback"]["offer_id"].as_string() == BusinessEvent.id,
+    )))
+
+
 def compare_suppliers(
     session: Session, organization_id: str, *, material: str,
     quantity: Decimal, as_of: date, required_by: date,
@@ -317,13 +343,34 @@ def compare_suppliers(
         return ToolResult(ok=False, error=policy_result.error)
 
     policy = policy_result.data
+    preliminary = _preliminary_offers(session, organization_id, offers.data)
     compared = []
     with localcontext() as context:
         context.prec = 64
         for offer in offers.data:
             incomplete, rejected, approval = [], [], []
             available = None
-            if not offer["confirmed"]:
+            quote = None
+            if offer["id"].startswith(QUOTE_PREFIX):
+                quote = quote_option(session, organization_id, offer["id"])
+                def matches_money(field):
+                    return offer[field] == (Decimal(quote[field]) if quote[field] is not None else None)
+
+                if (quote is None or not active_quote(session, organization_id, quote)
+                        or quote["material"] != offer["material"] or quote["supplier_id"] != offer["supplier_id"]
+                        or Decimal(quote["quantity"]) != offer["quantity"] or offer["delivery_date"] is None
+                        or quote["delivery_date"] != offer["delivery_date"].isoformat()
+                        or not matches_money("unit_price_rub") or not matches_money("delivery_fee_rub")):
+                    rejected.append("preliminary_offer_unavailable")
+                else:
+                    approval.append(SUPPLIER_TERMS_UNVERIFIED)
+                    if quote["fixed"] and quantity != Decimal(quote["quantity"]):
+                        rejected.append("fixed_lot_quantity_mismatch")
+            elif offer["id"] in preliminary:
+                approval.append(SUPPLIER_TERMS_UNVERIFIED)
+            elif offer["id"].startswith("mail-preview-"):
+                rejected.append("preliminary_offer_unavailable")
+            elif not offer["confirmed"]:
                 incomplete.append("offer_not_confirmed")
             else:
                 available = (offer["confirmed_quantity"] if offer["confirmed_quantity"] is not None
@@ -333,7 +380,15 @@ def compare_suppliers(
             
             if offer["quantity"] < quantity:
                 rejected.append("insufficient_available_quantity")
+            elif offer["id"].startswith("mail-") and not offer["id"].startswith(QUOTE_PREFIX):
+                source = session.get(BusinessEvent, (organization_id, offer["id"]))
+                if (source is not None and source.type == "supplier_email_received"
+                        and source.details.get("transport_id") and source.details.get("divisibility_verified") is not True
+                        and offer["quantity"] != quantity):
+                    rejected.append("fixed_lot_quantity_mismatch")
             for field in ("unit_price_rub", "delivery_fee_rub", "delivery_date"):
+                if field == "unit_price_rub" and quote and quote["lot_total_rub"] is not None:
+                    continue
                 if offer[field] is None:
                     incomplete.append("unknown_" + field)
             
@@ -344,14 +399,18 @@ def compare_suppliers(
                     rejected.append("late_delivery")
             
             total = None
-            if offer["unit_price_rub"] is not None and offer["delivery_fee_rub"] is not None:
+            if quote and quote["lot_total_rub"] is not None and offer["delivery_fee_rub"] is not None:
+                total = Decimal(quote["lot_total_rub"]) + offer["delivery_fee_rub"]
+            elif offer["unit_price_rub"] is not None and offer["delivery_fee_rub"] is not None:
                 total = quantity * offer["unit_price_rub"] + offer["delivery_fee_rub"]
+            if total is not None:
                 if total != total.quantize(Decimal("0.01")):
                     incomplete.append("total_requires_rounding_policy")
                 if total >= Decimal("100000000000000"):
                     rejected.append("total_exceeds_order_storage_precision")
 
-            commercial_suitability = "rejected" if rejected else "incomplete" if incomplete else "eligible"
+            commercial_suitability = ("rejected" if rejected else "incomplete"
+                                      if incomplete or SUPPLIER_TERMS_UNVERIFIED in approval else "eligible")
             missing_policy = [field for field in (
                 "auto_order_limit_rub", "monthly_budget_remaining_rub", "mandatory_human_approval",
                 "automatic_ordering_enabled",
@@ -404,6 +463,8 @@ def compare_suppliers(
                 approval_required=approval_required, approval_reasons=approval,
                 missing_policy_fields=missing_policy, commercial_suitability=commercial_suitability,
                 automatic_ordering_check=automatic_check, automatic_ordering_reasons=automatic_reasons,
+                quoted_terms={key: quote[key] for key in ("quantity", "unit", "fixed", "lot_total_rub", "group")}
+                if quote else None,
             ))
 
     priorities = {"eligible": 0, "requires_approval": 1, "incomplete": 2, "rejected": 3}

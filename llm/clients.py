@@ -40,6 +40,8 @@ class ChatCompletionsClient:
     max_retries: int = 1
     structured_output: bool = False
     sdk: OpenAI | None = field(default=None, repr=False, compare=False)
+    json_object: bool = False
+    reasoning_effort: str | None = None
 
     def __post_init__(self):
         if not self.api_key.strip():
@@ -76,6 +78,8 @@ class ChatCompletionsClient:
             "model": model, "messages": messages, "temperature": temperature,
             "max_completion_tokens": self.max_completion_tokens,
         }
+        if self.reasoning_effort is not None:
+            payload["reasoning_effort"] = self.reasoning_effort
         if tools:
             payload.update(tools=tools, tool_choice="auto")
         if response_format := self.response_format:
@@ -124,4 +128,6 @@ class ChatCompletionsClient:
 
     @property
     def response_format(self) -> dict[str, Any] | None:
+        if self.json_object:
+            return {"type": "json_object"}
         return FinalDecision.response_format() if self.structured_output else None

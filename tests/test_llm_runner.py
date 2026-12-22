@@ -473,6 +473,19 @@ def test_truncated_model_envelope_retries_without_executing_partial_calls():
     assert [entry["error_code"] for entry in ctx.trace.llm] == [None, "invalid_response_envelope", None]
 
 
+def test_scheduled_wakeup_records_truncation_and_blocks_partial_tools():
+    call = {"id": "partial", "type": "function", "function": {
+        "name": "get_pending_orders", "arguments": "{}"}}
+    partial = response(calls=[call])
+    partial["choices"][0]["finish_reason"] = "length"
+    client = ScriptedClient([partial, partial])
+    ctx = Context(State(snapshot()))
+    result = LLMRunner(client, model="fake", model_version="test").run({"kind": "scheduled_wakeup"}, ctx)
+    assert result.technical_status == "error"
+    assert result.metadata["technical_reason"] == "truncated_response"
+    assert len(client.calls) == 2 and not ctx.tools.calls
+
+
 def test_unknown_operation_never_reuses_model_success_claim():
     class UnknownTools(Tools):
         def __init__(self):
@@ -1418,6 +1431,50 @@ def test_time_tick_uses_local_date_and_exposes_persisted_submission_id():
     }]
 
 
+def test_compact_projection_preserves_links_without_slicing_or_mutating_state():
+    from copy import deepcopy
+    from llm.context import model_business_context
+
+    state = snapshot()
+    state["supplier_offers"]["rows"].extend(
+        {"id": f"zz-{i:04d}", "supplier_id": "unrelated", "material": "другой материал"}
+        for i in range(2500)
+    )
+    state["approval_requests"] = {"rows": [{"id": "approval-1", "order_id": "order-1",
+                                           "status": "approved", "decision": "approved"}]}
+    state["business_events"]["rows"].extend([
+        {"id": "draft-1", "type": "order_draft_prepared", "details": {
+            "result": {"id": "order-1"}, "request": {"offer_id": "offer-1"},
+        }},
+        {"id": "submission-1", "type": "order_submission", "details": {
+            "order_id": "order-1", "state": "unknown", "request": {"offer_id": "offer-1", "operation_id": "op-1"},
+        }},
+    ])
+    before = deepcopy(state)
+    request = {"kind": "user_message", "data": {"text": "Какие материалы есть в салоне?"}}
+    compact = model_business_context(state, request, [])
+    assert "supplier_offers" not in compact
+    assert not compact["purchase_orders"]
+    assert compact["unresolved_external_operations"][0]["submission_id"] == "submission-1"
+    sources = (
+        ("user_message", {"text": "А что дальше?"}, [{"role": "assistant", "content": "Проверим order-1."}]),
+        ("manager_decision", {"approval_id": "approval-1"}, []),
+        ("supplier_reply", {"offer_id": "offer-1", "supplier_id": "s1"}, []),
+        ("external_result", {"operation_id": "op-1"}, []),
+    )
+    for kind, data, previous in sources:
+        view = model_business_context(state, {"kind": kind, "data": data}, previous)
+        assert [row["id"] for row in view["purchase_orders"]] == ["order-1"]
+        assert [row["id"] for row in view["supplier_offers"]] == ["offer-1"]
+        assert view["approval_requests"][0]["decision"] == "approved"
+        assert view["unresolved_external_operations"][0]["submission_id"] == "submission-1"
+    for kind in ("scheduled_wakeup", "time_tick", "scheduled_review"):
+        view = model_business_context(state, {"kind": kind, "data": {}}, [])
+        assert "supplier_offers" not in view
+        assert "purchase_orders" not in view
+    assert state == before
+
+
 def test_order_aliases_use_current_state_for_one_order_read_by_a_tool():
     from llm.runner import _unverified_fact_fields
 
@@ -1771,6 +1828,26 @@ def test_context_limit_discards_old_turn_without_splitting_tool_call_and_result(
     window = context.trace.llm[0]["observation"]["input"]["context_window"]
     assert window["history_turns_evicted"] == 1 and window["history_messages_evicted"] == 4
     assert 0 < window["history_tokens"] <= 250
+
+
+def test_input_reserve_changes_preflight_limit_without_changing_provider_usage():
+    model = ScriptedClient([response(content=decision("clarify", "Какой заказ?"), prompt_tokens=900)])
+    context = Context(State(snapshot()))
+    runner = LLMRunner(model, model="fake", model_version="test", token_counter=len,
+                       context_budget=ContextBudget(total=50_000, input_reserve=500))
+    result = runner.run({"text": "Есть обновления?"}, context)
+
+    assert result.technical_status == "completed"
+    call = context.trace.llm[0]
+    window = call["observation"]["input"]["context_window"]
+    assert call["input_tokens"] == 900
+    assert window["estimated_input_tokens"] - window["raw_estimated_input_tokens"] == 500
+
+    blocked_model = ScriptedClient([])
+    blocked = LLMRunner(blocked_model, model="fake", model_version="test", token_counter=len,
+                        context_budget=ContextBudget(total=window["estimated_input_tokens"] - 1, input_reserve=500))
+    assert blocked.run({"text": "Есть обновления?"}, Context(State(snapshot()))).technical_status == "limit_exceeded"
+    assert not blocked_model.calls
 
 
 def test_new_draft_after_supplier_update_requires_current_comparison_for_its_scope():

@@ -1,15 +1,25 @@
 """Observed state and deltas only; no expected outcomes or scoring."""
 
 from sqlalchemy import select
-from database.models import Base
+from database.models import APPLICATION_EVENT_TYPE, Base
 from .trace import json_value
 
-def snapshot(engine, *, include_history=True):
+def snapshot(engine, *, include_history=True, organization_id=None):
     with engine.connect() as conn:
-        return {table.name: {"count": len(rows), "rows": json_value(rows)}
-                for table in Base.metadata.sorted_tables if include_history or table.name not in ("conversations", "messages")
-                for rows in [[dict(row) for row in conn.execute(
-                    select(table).order_by(*table.primary_key.columns)).mappings()]]}
+        state = {}
+        for table in Base.metadata.sorted_tables:
+            if not include_history and table.name in ("conversations", "messages"):
+                continue
+            query = select(table).order_by(*table.primary_key.columns)
+            if organization_id is not None:
+                # Fail closed for any future table that has no organization ownership.
+                owner = table.c.id if table.name == "organizations" else table.c.organization_id
+                query = query.where(owner == organization_id)
+            if table.name == "business_events":
+                query = query.where(table.c.type != APPLICATION_EVENT_TYPE)
+            rows = [dict(row) for row in conn.execute(query).mappings()]
+            state[table.name] = {"count": len(rows), "rows": json_value(rows)}
+        return state
 
 def business_changes(before, after):
     def rows(state, table):
@@ -79,15 +89,18 @@ def state_metrics(before, after):
 
 
 class StateAccess:
-    def __init__(self, engine, trace):
+    def __init__(self, engine, trace, *, organization_id):
+        if not isinstance(organization_id, str) or not organization_id.strip():
+            raise ValueError("StateAccess requires a trusted organization")
         self._engine, self._trace = engine, trace
+        self._organization_id = organization_id
 
     def load(self):
         with self._trace.span("state.read", kind="state",
                               telemetry_input={"source": "postgresql", "include_history": False}) as observed:
             observed.update(state_operation="read", state_entity="business_state",
                             transaction_outcome="not_applicable")
-            state = snapshot(self._engine, include_history=False)
+            state = snapshot(self._engine, include_history=False, organization_id=self._organization_id)
             counts = {table: info["count"] for table, info in state.items()}
             observed.update(record_count=sum(counts.values()))
             observed["telemetry_output"] = {

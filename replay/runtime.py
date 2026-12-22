@@ -99,6 +99,9 @@ class RecordingSession:
         self.interactions: list[ModelInteraction | ToolInteraction] = []
         root = Path(__file__).resolve().parents[1]
         generation = copy.deepcopy(run_config.get("generation_parameters") or {})
+        generation["context_projection"] = runner.context_projection
+        generation["tool_projection"] = runner.tool_projection
+        generation["review_projection"] = runner.effective_review_projection
         if response_format := getattr(runner.client, "response_format", None):
             generation["response_format"] = copy.deepcopy(response_format)
         budget = asdict(runner.context_budget)

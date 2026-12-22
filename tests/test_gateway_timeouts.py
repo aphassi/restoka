@@ -17,6 +17,16 @@ from tools import queries
 from tools.contracts import ToolErrorCode, ToolResult
 
 
+def assert_connection_returned(engine, query_finished, timeout=1.5):
+    # The tool signals inside its finally block. The worker still has to roll
+    # back and close its session before SQLAlchemy returns the connection.
+    deadline = perf_counter() + timeout
+    assert query_finished.wait(timeout), "cancelled SQL query did not exit"
+    while engine.pool.checkedout() and perf_counter() < deadline:
+        Event().wait(min(0.01, max(0, deadline - perf_counter())))
+    assert engine.pool.checkedout() == 0, "SQL worker did not return its connection"
+
+
 @pytest.fixture
 def postgres_gateway(tmp_path):
     if not os.environ.get("RESTOKA_DATABASE_URL"):
@@ -76,8 +86,7 @@ def test_read_timeout_cancels_sql_releases_connection_and_recovers(postgres_gate
         assert timed_out.error.operation_outcome == "failed"
         assert elapsed < 1.5
 
-        assert finished.wait(1.5), "cancelled SQL worker did not finish"
-        assert engine.pool.checkedout() == 0
+        assert_connection_returned(engine, finished)
         assert gateway.call("get_inventory", {}).ok
 
         database_error = gateway.call("get_inventory", {"material": "broken"})
@@ -109,8 +118,7 @@ def test_remaining_request_deadline_limits_read(postgres_gateway, monkeypatch):
         assert not result.ok
         assert result.error.code == ToolErrorCode.TIMEOUT
         assert elapsed < 1.5
-        assert finished.wait(1.5)
-        assert engine.pool.checkedout() == 0
+        assert_connection_returned(engine, finished)
     finally:
         gateway.close()
 

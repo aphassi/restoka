@@ -289,7 +289,22 @@ def test_telemetry_summary_excludes_replay_trace_and_supports_separate_analysis(
     replay_metrics = summarize_telemetry([*ordinary, *replay], include_replay=True)
     all_metrics = replay_metrics["by_runner"]["llm"]
     assert all_metrics["events"] == 2
-    assert all_metrics["tool_errors"] == 1
+    assert all_metrics["tool_errors"] == 0
+    assert all_metrics["tool_unclassified_errors"] == 1
+
+
+def test_tool_outcomes_separate_business_refusals_limits_and_technical_failures():
+    from evaluation.telemetry_summary import _runner_summary
+
+    spans = [("tool.call", {"restoka.span.kind": "tool", "restoka.status": "error",
+                            "restoka.tool.kind": "external", "restoka.tool.outcome": outcome})
+             for outcome in ("technical_error", "business_refusal", "limit")]
+    spans.append(("tool.call", {"restoka.span.kind": "tool", "restoka.status": "error",
+                                "restoka.tool.kind": "blocked"}))
+    metrics = _runner_summary([({}, spans)])
+    assert metrics["tool_calls"] == 3
+    assert metrics["tool_errors"] == metrics["tool_business_refusals"] == metrics["tool_limit_refusals"] == 1
+    assert metrics["tool_blocked_before_gateway"] == 1
 
 
 def test_state_metrics_are_snapshot_gauges_and_event_deltas():

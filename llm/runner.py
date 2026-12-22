@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from contextlib import nullcontext
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
@@ -22,6 +23,7 @@ from harness.contracts import RunResult, StepLimitExceeded, RunDeadlineExceeded
 from harness.trace import json_value
 from tools.contracts import ToolError, ToolErrorCode, ToolResult
 from tools.runtime import READ_UNAVAILABLE_CODES
+from .autonomous import approval_arguments, dated_comparisons, first_shortages, operation_key, supplier_inquiries
 from .clients import ModelClient, ModelProviderError, ModelTimeoutError
 from .decision import FinalDecision
 from .context import (
@@ -30,15 +32,18 @@ from .context import (
     approved_draft_context,
     build_model_messages,
     business_context,
-    fit_model_context,
+    model_business_context,
     order_offer_discrepancies,
+    fit_model_context,
     partial_order_coverage,
 )
 from .offer_table import compare_offer_table
 from .permissions import ToolPermissions, is_read_only, may_have_written, tool_permissions
 from .prompts import build_system_prompt
-from .tokens import ContextBudget, tokenizer_for_model
+from .tokens import ContextBudget, count_json_tokens, default_input_token_reserve, tokenizer_for_model
 from .tool_descriptions import model_tools
+from .tool_views import PAGED_TOOLS, REVIEW_TOOLS, enable_pages, present, presentation_args, project_history, retire_pages
+from .review_views import compose_review
 from .verification import (
     _confirmed_submission_facts,
     _include_offer_sources,
@@ -57,7 +62,7 @@ from .verification import (
 from replay.errors import ReplayAbort
 from replay.runtime import record_gateway_tool
 
-PROMPT_VERSION = "restoka-llm-instructions-48"
+PROMPT_VERSION = "restoka-llm-instructions-50"
 
 _PROPOSAL_RESTRICTION_TEXT = {
     "auto_limit_exceeded": "Указанная сумма превышает лимит автоматической закупки. Требуется согласование.",
@@ -163,11 +168,11 @@ def _supplier_update_result(event: dict[str, Any], snapshot: dict[str, Any],
                      metadata={"recovery": "verified_supplier_update"})
 
 
-def _tool_message_result(result: Any, *, coverage: dict[str, Any] | None = None) -> str:
+def _tool_message_payload(result: Any, *, coverage: dict[str, Any] | None = None) -> dict[str, Any]:
     payload = json_value(result)
     if coverage is not None:
         payload["data"]["order_coverage"] = coverage
-    return json.dumps(payload, ensure_ascii=False, allow_nan=False)
+    return payload
 
 
 def _record_blocked_tool(trace: Any, name: str, stage: str, *, critical: bool = False,
@@ -391,14 +396,31 @@ class LLMRunner:
     temperature: float = 0.0
     prompt_version: str = PROMPT_VERSION
     max_rounds: int = 12
-    context_budget: ContextBudget = ContextBudget()
+    context_budget: ContextBudget | None = None
     prompt_overrides: dict[str, str] = field(default_factory=dict)
     max_verification_retries: int = 1
     input_price_per_million: Decimal | None = None
     output_price_per_million: Decimal | None = None
     cached_input_price_per_million: Decimal | None = None
+    token_counter: Callable[[str], int] | None = field(default=None, repr=False)
+    context_projection: Literal["compact", "legacy"] = "compact"
+    tool_projection: Literal["compact", "full"] = "compact"
+    review_projection: Literal["compact", "full"] | None = None
+
+    @property
+    def effective_review_projection(self) -> str:
+        return self.review_projection or self.tool_projection
 
     def __post_init__(self):
+        if self.context_budget is None:
+            object.__setattr__(self, "context_budget",
+                               ContextBudget(input_reserve=default_input_token_reserve(self.model)))
+        if self.context_projection not in ("compact", "legacy"):
+            raise ValueError("Unsupported business context projection")
+        if self.tool_projection not in ("compact", "full"):
+            raise ValueError("Unsupported tool result projection")
+        if self.review_projection not in (None, "compact", "full"):
+            raise ValueError("Unsupported review projection")
         if not self.model or not self.model_version or not self.prompt_version or self.max_rounds < 1:
             raise ValueError("Model, version, prompt version and positive max_rounds are required")
         if not 0 <= self.temperature <= 2:
@@ -490,7 +512,6 @@ class _EventRun:
         if self.snapshot is None:
             raise _RunComplete(RunResult(technical_status="error", process_status="error",
                              text="No trusted business state source"))
-        self.view = business_context(self.snapshot)
         previous = []
         self.history_limited = False
         recovering_writes = False
@@ -507,8 +528,21 @@ class _EventRun:
             previous = [m.to_api() for m in recovered.data.messages]
             self.history_limited = recovered.data.omitted_partial_group
         self.event = _request_payload(request, context)
-        self.scheduled_wakeup = self.event["kind"] == "scheduled_wakeup"
-        model_event = {**self.event, "data": {}} if self.scheduled_wakeup else self.event
+        self.preliminary_reply = (self.event["kind"] == "supplier_reply"
+                                  and self.event["data"].get("preliminary") is True)
+        compact = runner.context_projection == "compact"
+        self.review_event = self.event["kind"] in ("time_tick", "scheduled_review")
+        self.project_review = runner.effective_review_projection == "compact" and self.review_event
+        self.view = (model_business_context(self.snapshot, self.event, previous, compact_review=self.project_review)
+                     if compact
+                     else business_context(self.snapshot))
+        self.scheduled_wakeup = self.event["kind"] in ("scheduled_wakeup", "salon_data_changed")
+        model_event = {**self.event, "data": {}} if self.event["kind"] == "scheduled_wakeup" else self.event
+        settings = getattr(context, "scenario_settings", None) or {}
+        self.managed_stock = self.scheduled_wakeup and settings.get("stock_managed", False)
+        self.stock_as_of = stock_as_of = settings.get("stock_as_of")
+        if self.managed_stock:
+            model_event = {**model_event, "data": {**model_event["data"], "stock_as_of": stock_as_of}}
         self.event_text = json.dumps(json_value(model_event), ensure_ascii=False, allow_nan=False)
         self.runner._record_history(context, ChatMessage(role="user", content=self.event_text))
         self.supplier_statement = _supplier_statement(self.event)
@@ -519,6 +553,10 @@ class _EventRun:
         if self.proposal_restriction:
             self.view["proposed_order_policy_reason"] = self.proposal_restriction
         self.permissions = tool_permissions(self.event, self.snapshot, recovering_writes=recovering_writes)
+        if self.preliminary_reply and not recovering_writes:
+            self.permissions = ToolPermissions(self.permissions.writes | {"prepare_draft"}, frozenset())
+        if self.managed_stock and stock_as_of is None:
+            self.permissions = ToolPermissions(frozenset(), self.permissions.dispatch_ids)
         if self.proposal_restriction:
             self.permissions = ToolPermissions(frozenset(), frozenset())
         if self.permissions.approved_order:
@@ -529,9 +567,48 @@ class _EventRun:
             self.event,
             supplier_statement=bool(self.supplier_statement),
             table_comparison=bool(self.table_comparison),
-            order_delivery_discrepancy=bool(self.view["order_offer_discrepancies"]),
+            order_delivery_discrepancy=bool(self.view.get("order_offer_discrepancies")),
             overrides=self.runner.prompt_overrides,
+            compact_review=self.project_review,
         )
+        if self.managed_stock:
+            system_prompt += (
+                "\n\nFor calc_material_need use the trusted stock_as_of from the event and "
+                "today for date_from. For compare_suppliers and purchase operations use today's "
+                "commercial as_of and today's need_from. Without a trusted stock date, report "
+                "that the ledger requires confirmation and do not propose an automatic purchase. "
+                "On missing data do not repeat a draft until materially different evidence is available."
+            )
+        if self.preliminary_reply:
+            system_prompt += (
+                "\n\nThis reply contains unverified commercial terms. Save them only as unconfirmed via "
+                "process_supplier_reply. If current stock and scheduled demand establish an uncovered shortage, "
+                "compare suppliers. If this particular offer is suitable and worth selecting, call prepare_draft "
+                "with today's need_from and as_of. That tool creates a manager approval for explicit supplier "
+                "terms verification. Report the draft as pending. Do not send an order or treat the terms as confirmed."
+            )
+            if settings.get("stock_managed"):
+                system_prompt += (f" Use {stock_as_of} as calc_material_need.as_of." if stock_as_of else
+                                  " There is no current confirmed stock snapshot. Save and compare terms only.")
+        if settings.get("live_mail"):
+            mail_scope = ("the verified need in the trusted autonomous event" if self.scheduled_wakeup
+                          else "the manager's purchasing request")
+            system_prompt += (
+                f"\n\nFor outbound supplier mail, first establish {mail_scope}. "
+                "Ask only for terms or clarifications for that purchase. Keep the letter useful and "
+                "specific, with only the recipient's relevant facts. Do not copy internal budgets, "
+                "other suppliers' offers or contacts, credentials, or appointment and client data. "
+                "Mail quote options from one reply are alternatives. When terms need clarification, "
+                "use the verified supplier and ask for the missing price, lot size, or delivery terms "
+                f"only within {mail_scope}. Never prorate a fixed lot. "
+                "Use the order workflow to place or change a binding order. For an explicitly requested "
+                "daily review to the manager, use only the trusted journal for the requested date."
+            )
+        if compact and self.event["kind"] == "user_message" and not (self.supplier_statement or self.table_comparison):
+            system_prompt += (
+                "\n\nThe business snapshot contains selected records. Missing entries do not mean "
+                "no stock, orders, or offers exist. Read current records with the relevant tools."
+            )
         model_event_text = self.event_text
         if self.supplier_statement:
             # This extraction measures the terms stated in the current quotation.
@@ -540,12 +617,29 @@ class _EventRun:
                 model_event_text = json.dumps(
                     {**self.event, "data": {"supplier_statement": self.supplier_statement}},
                     ensure_ascii=False, allow_nan=False)
+        self.project_tools = runner.tool_projection == "compact" and (not self.review_event or self.project_review)
+        self.review_event_ids = None
+        if self.project_tools or self.project_review:
+            project_history(previous, include_review=self.project_review)
         self.messages, self.history_end = build_model_messages(
             system_prompt, context, self.event["kind"], model_event_text, self.view, previous, self.history_limited)
         self.specifications = model_tools(context.tools.schemas)
+        self.tool_summaries = {}
+        if self.project_tools:
+            enable_pages(self.specifications)
+            self.messages[0]["content"] += (
+                "\n\nTool pages and summaries can be partial. Use the reported counts for totals "
+                "and next_offset with the same filters for further rows. Never report a page as a "
+                "complete list. If details_evicted is true, retrieve a specific page or narrow the scope. "
+                "Supplier rankings and deficit counts use all matching data, regardless of the visible page."
+            )
+        if self.project_review:
+            enable_pages(self.specifications, review_only=True)
         self.staged_submission_ids: set[str] = set()
         self.uncertain_effects = set()
         self.successful_tools: list[tuple[str, Any]] = []
+        self.autonomous_drafts: dict[str, dict[str, Any]] = {}
+        self.incomplete_drafts: set[str] = set()
         self.delivery_review: dict[str, Any] | None = None
         self.delivery_review_comparison_start = 0
         self.tool_error_codes: set[str] = set()
@@ -566,7 +660,7 @@ class _EventRun:
         context = self.context
         if self.model_requests == self.runner.max_rounds:
             raise _RunComplete(RunResult(technical_status="limit_exceeded", process_status="error",
-                                         text="LLM round limit reached"))
+                                         text="LLM round limit reached", metadata={"technical_reason": "model_round_limit"}))
         self.model_requests += 1
         review = self._delivery_review_candidate()
         available_tools = []
@@ -576,19 +670,25 @@ class _EventRun:
                 name = spec["function"]["name"]
                 if self.read_only_repair and not is_read_only(name):
                     continue
-                if self.permissions.expose(name, self.staged_submission_ids) or (review and name == "request_approval"):
+                if (self.permissions.expose(name, self.staged_submission_ids)
+                        or name == "request_approval" and (review or self.autonomous_drafts)):
                     available_tools.append(spec)
         context_window = {}
+        counter = self.runner.token_counter or tokenizer_for_model(self.runner.model)
+        response_format = getattr(self.runner.client, "response_format", None)
+        if self.tool_summaries:
+            retire_pages(self.messages, self.history_end, self.tool_summaries, available_tools,
+                         response_format, self.runner.context_budget, counter)
         history_window = fit_model_context(
             self.messages, available_tools, view=self.view, history_end=self.history_end,
             history_limited=self.history_limited, budget=self.runner.context_budget,
-            count_tokens=tokenizer_for_model(self.runner.model), metrics=context_window,
-            response_format=getattr(self.runner.client, "response_format", None))
+            count_tokens=counter, metrics=context_window, response_format=response_format)
         if history_window is None:
             if hasattr(context.trace, "event"):
                 context.trace.event("context.limit", context_window=context_window)
             raise _RunComplete(RunResult(technical_status="limit_exceeded", process_status="error",
-                             text="Model context exceeds configured size limit"))
+                             text="Model context exceeds configured size limit",
+                             metadata={"technical_reason": "context_limit"}))
         self.history_end, self.history_limited = history_window
         context.step()  # Общий предел шагов; это не требование NUM=1.
         self.call_input = {"attempt": self.model_requests, "messages": len(self.messages),
@@ -627,6 +727,7 @@ class _EventRun:
             raise _RunComplete(RunResult(technical_status="timeout" if timed_out else "error",
                              process_status="error", text="Model provider timeout" if timed_out else "Model provider failure"))
         duration = perf_counter() - started
+        truncated = False
         metrics = response.get("_restoka_metrics") if isinstance(response, dict) else None
         if isinstance(metrics, dict) and metrics.get("streamed") and hasattr(context.trace, "event"):
             context.trace.event("llm.stream", ttft_seconds=metrics.get("ttft_seconds"),
@@ -636,10 +737,12 @@ class _EventRun:
             if not isinstance(assistant, dict):
                 raise ValueError("Invalid assistant message")
             if response["choices"][0].get("finish_reason") in ("length", "max_tokens"):
+                truncated = True
                 _record_rejected_batch(context.trace, assistant.get("tool_calls"), "truncated_response")
                 raise ValueError("Truncated model response")
         except (KeyError, IndexError, TypeError, ValueError):
-            self._record_call(response, duration, error_code="invalid_response_envelope")
+            error_code = "truncated_response" if self.scheduled_wakeup and truncated else "invalid_response_envelope"
+            self._record_call(response, duration, error_code=error_code)
             if not self.envelope_retry_used and self.model_requests < self.runner.max_rounds:
                 self.envelope_retry_used = True
                 self.messages.append({"role": "user", "content":
@@ -647,7 +750,8 @@ class _EventRun:
                     "Продолжи с последнего подтверждённого шага. Ответь кратко."})
                 return "ask_model"
             raise _RunComplete(RunResult(technical_status="error", process_status="error",
-                             text="Invalid or truncated model response"))
+                             text="Invalid or truncated model response",
+                             metadata={"technical_reason": error_code} if self.scheduled_wakeup else {}))
         calls = assistant.get("tool_calls") or []
         if calls and self.verification_retries and not self.read_only_repair:
             _record_rejected_batch(context.trace, calls, "final_verification")
@@ -749,6 +853,153 @@ class _EventRun:
             return coverage
         return None
 
+    def _preliminary_draft_allowed(self, args):
+        if not self._wakeup_order_allowed("prepare_draft", args) or args.get("offer_id") != self.event["data"]["offer_id"]:
+            return False
+        if not any(name == "process_supplier_reply" and isinstance(data, dict) and data.get("id") == args["offer_id"]
+                   for name, data in self.successful_tools):
+            return False
+        comparison = _current_supplier_comparison(self.successful_tools)
+        return bool(comparison and all(comparison.get(key) == args.get(key)
+                                      for key in ("material", "as_of", "required_by")) and any(
+            item.get("offer", {}).get("id") == args["offer_id"] and item.get("suitability") == "requires_approval"
+            and "supplier_terms_unverified" in item.get("approval_reasons", [])
+            for item in comparison.get("offers", [])
+        ))
+
+    def _autonomous_evidence(self):
+        today = self.context.now.astimezone(ZoneInfo(self.context.timezone)).date().isoformat()
+        needs = first_shortages(self.successful_tools, today, self.stock_as_of or today)
+        return today, needs, dated_comparisons(self.successful_tools, today, needs)
+
+    def _autonomous_candidate(self, args):
+        _, _, comparisons = self._autonomous_evidence()
+        comparison = comparisons.get(args.get("material")) if isinstance(args.get("material"), str) else None
+        if comparison is None or comparison["required_by"] != args.get("required_by"):
+            return None
+        try:
+            same_quantity = Decimal(comparison["quantity"]) == Decimal(args.get("quantity"))
+        except (ArithmeticError, TypeError, ValueError):
+            return None
+        if same_quantity:
+            return next((candidate for candidate in comparison["offers"]
+                         if candidate["offer"]["id"] == args.get("offer_id")
+                         and candidate["suitability"] == "requires_approval"), None)
+        return None
+
+    def _autonomous_draft_key(self, args):
+        return operation_key("draft", self.event["event_id"], args["material"], args["required_by"], args["offer_id"])
+
+    def _track_autonomous_draft(self, args, order):
+        candidate = self._autonomous_candidate(args)
+        if (candidate and args["operation_id"] == self._autonomous_draft_key(args)
+                and not any(row.get("id") == order["id"] for row in _rows(self.snapshot, "purchase_orders"))):
+            self.autonomous_drafts[order["id"]] = approval_arguments(order["id"], candidate)
+
+    @staticmethod
+    def _autonomous_pending(snapshot, order_ids):
+        pending = [row for row in _rows(snapshot, "approval_requests")
+                   if row.get("order_id") in order_ids and row.get("status") == "pending"]
+        if not pending:
+            return None
+        facts = {"approval_status": "pending", "approval_ids": [row["id"] for row in pending]}
+        if len(pending) == 1:
+            facts.update(approval_id=pending[0]["id"], order_id=pending[0]["order_id"])
+        text = ("Заявка на согласование создана. Ожидается решение управляющей."
+                if len(pending) == 1 else "Заявки на согласование созданы. Ожидается решение управляющей.")
+        return RunResult(action="escalate", process_status="waiting", text=text, facts=facts,
+                         metadata={"autonomous_status": "awaiting_approval"})
+
+    def _autonomous_followup(self, decision, snapshot):
+        if not self.scheduled_wakeup:
+            return None
+        if pending := self._autonomous_pending(snapshot, self.autonomous_drafts):
+            return pending
+        if decision is not None and decision.action == "refuse":
+            return None
+        for name, result in self.successful_tools:
+            if name in ("dispatch_order", "create_order"):
+                return None
+        today, needs, comparisons = self._autonomous_evidence()
+        if not needs and not self.autonomous_drafts:
+            if any(name == "compare_suppliers" and (data["outcome"] != "offers_found" or any(
+                row["suitability"] == "requires_approval" for row in data["offers"]
+            )) for name, data in self.successful_tools):
+                return RunResult(action="escalate", process_status="waiting",
+                                 text="Нужно сверить объём потребности и дату дефицита. "
+                                      "Заявка на согласование не создана.",
+                                 facts={"reason": "autonomous_need_not_verified"})
+            return None
+        policies = _rows(snapshot, "organization_policies")
+        if (self.permissions.expose("prepare_draft", set()) and len(policies) == 1
+                and policies[0].get("automatic_ordering_enabled") is True):
+            gateway = self.context.tools
+            for args in self.autonomous_drafts.values():
+                gateway.call("request_approval", args)
+            if pending := self._autonomous_pending(self.context.state.load(), self.autonomous_drafts):
+                return pending
+            if not self.autonomous_drafts and decision is not None:
+                # Only a verified first shortage and a matching ranked offer can
+                # trigger a local fallback. Sending an order stays model-driven.
+                for comparison in comparisons.values():
+                    candidate = next((row for row in comparison["offers"]
+                                      if row["offer"]["id"] == comparison["recommended_offer_id"]
+                                      and row["suitability"] == "requires_approval"), None)
+                    if candidate is None:
+                        continue
+                    material, due = comparison["material"], comparison["required_by"]
+                    offer_id = candidate["offer"]["id"]
+                    args = {"material": material, "quantity": comparison["quantity"], "offer_id": offer_id,
+                            "required_by": due, "need_from": today, "as_of": today}
+                    args["operation_id"] = args["idempotency_key"] = self._autonomous_draft_key(args)
+                    draft = gateway.call("prepare_draft", args)
+                    if not draft.ok:
+                        continue
+                    self._track_autonomous_draft(args, json_value(draft.data))
+                    if pending := self._autonomous_pending(self.context.state.load(), self.autonomous_drafts):
+                        return pending
+                    if approval := self.autonomous_drafts.get(draft.data.id):
+                        gateway.call("request_approval", approval)
+                        if pending := self._autonomous_pending(self.context.state.load(), self.autonomous_drafts):
+                            return pending
+                    break
+                if not self.autonomous_drafts:
+                    inquiry = self._autonomous_inquiry(comparisons, snapshot)
+                    if inquiry is not None:
+                        return inquiry
+        no_offer = comparisons and all(data["outcome"] != "offers_found" for data in comparisons.values())
+        text = ("По проверенным срокам и объёму подходящего предложения нет."
+                if no_offer else "Выявлена нехватка материалов. Проверьте сроки и условия закупки.")
+        return RunResult(action="escalate", process_status="waiting",
+                         text=f"{text} Заявка на согласование не создана.",
+                         facts={"reason": "autonomous_procurement_needs_review"})
+
+    def _autonomous_inquiry(self, comparisons, snapshot):
+        gateway = self.context.tools
+        if not callable(getattr(gateway, "can_send_supplier_message", None)):
+            return None
+        open_materials = {row.get("material") for row in _rows(snapshot, "purchase_orders")
+                          if row.get("status") not in ("cancelled", "canceled", "delivered")}
+        for material, comparison in comparisons.items():
+            if material in open_materials or None in open_materials:
+                continue
+            for args in supplier_inquiries(comparison):
+                if not gateway.can_send_supplier_message(args):
+                    continue
+                result = gateway.call("send_supplier_message", args)
+                if result.ok and result.data.status in ("sent", "delivered"):
+                    return RunResult(action="escalate", process_status="waiting",
+                                     text="Поставщику отправлен запрос условий. Ожидается ответ. "
+                                          "Заявка на согласование не создана.",
+                                     facts={"supplier_id": args["supplier_id"], "message_event_id": result.data.event_id},
+                                     metadata={"autonomous_status": "awaiting_supplier"})
+                # The persisted delivery operation owns reconciliation. Do not
+                # try a second supplier if this attempt may have taken effect.
+                return RunResult(action="escalate", process_status="waiting",
+                                 text="Отправка запроса условий не подтверждена. Требуется проверка.",
+                                 facts={"reason": "supplier_message_unconfirmed"})
+        return None
+
     def execute_tools(self) -> RunResult | None:
         context = self.context
         blocked_result = None
@@ -761,13 +1012,34 @@ class _EventRun:
             except (TypeError, ValueError):
                 args = call.function.arguments  # Gateway фиксирует некорректные попытки.
             name = call.function.name
+            view_options = {}
+            project_result = self.project_review if name in REVIEW_TOOLS else self.project_tools
+            if project_result:
+                args, view_options = presentation_args(name, args)
+            review_ids = None
             reviewing_delivery = (name == "request_approval" and review is not None and isinstance(args, dict)
                                   and "order_id" in args and args["order_id"] is None
                                   and args.get("request_id") == review["review_request_id"])
+            autonomous_approval = (self.autonomous_drafts.get(args["order_id"])
+                                   if name == "request_approval" and isinstance(args, dict)
+                                   and isinstance(args.get("order_id"), str) else None)
             coverage = None
             operation_key = (name, str(args.get("submission_id") or args.get("operation_id") or "")
                              if isinstance(args, dict) else "")
-            if blocked_result is not None:
+            draft_args = None
+            if self.managed_stock and name == "prepare_draft" and isinstance(args, dict):
+                draft_args = json.dumps({k: v for k, v in args.items()
+                                         if k not in ("operation_id", "idempotency_key")}, sort_keys=True)
+            if draft_args is not None and draft_args in self.incomplete_drafts and blocked_result is None:
+                blocked_stage = "draft_evidence_unchanged"
+                _record_blocked_tool(context.trace, name, blocked_stage, tool_call_id=call.id)
+                tool_result = ToolResult(ok=False, error=ToolError(
+                    code=ToolErrorCode.MISSING_DATA, message="Draft blocked until new evidence is available",
+                    operation_outcome="not_started"))
+                blocked_result = RunResult(action="escalate", process_status="waiting",
+                    text="Для черновика не хватает подтверждённых данных. Проверьте остатки и условия поставщика.",
+                    facts={"reason": "draft_evidence_unchanged"})
+            elif blocked_result is not None:
                 blocked_stage = "failed_previous_tool"
                 _record_blocked_tool(context.trace, name, "failed_previous_tool",
                                      tool_call_id=call.id)
@@ -777,7 +1049,8 @@ class _EventRun:
                     operation_outcome="not_started"))
             elif (self.supplier_statement or self.table_comparison
                   or self.read_only_repair and not is_read_only(name)
-                  or not self.permissions.allows(name, args, self.staged_submission_ids) and not reviewing_delivery):
+                  or not self.permissions.allows(name, args, self.staged_submission_ids)
+                  and not (reviewing_delivery or autonomous_approval)):
                 blocked_stage = "permission_denied"
                 _record_blocked_tool(context.trace, name, "permission_denied",
                                      critical=may_have_written(name), tool_call_id=call.id)
@@ -785,8 +1058,9 @@ class _EventRun:
                     code=ToolErrorCode.BUSINESS_RULE_VIOLATION,
                     message="This tool operation is not available in the current workflow state",
                     operation_outcome="not_started"))
-            elif (self.scheduled_wakeup and name in {"prepare_draft", "create_order"}
-                  and not self._wakeup_order_allowed(name, args)):
+            elif ((self.scheduled_wakeup and name in {"prepare_draft", "create_order"}
+                   and not self._wakeup_order_allowed(name, args))
+                  or (self.preliminary_reply and name == "prepare_draft" and not self._preliminary_draft_allowed(args))):
                 blocked_stage = "wakeup_scope_required"
                 _record_blocked_tool(context.trace, name, "wakeup_scope_required", critical=True,
                                      tool_call_id=call.id)
@@ -806,12 +1080,34 @@ class _EventRun:
                             "quantity, as_of and required_by before preparing the draft.",
                     operation_outcome="not_started"))
             else:
-                if name == "send_review" and self.event["kind"] == "scheduled_review":
-                    args = _scheduled_review_arguments(args, self.successful_tools)
+                if autonomous_approval:
+                    args = autonomous_approval
+                if self.scheduled_wakeup and name == "prepare_draft" and self._autonomous_candidate(args):
+                    identity = self._autonomous_draft_key(args)
+                    args = {**args, "operation_id": identity, "idempotency_key": identity}
+                if name == "send_review" and isinstance(args, dict):
+                    activity = next((data for source, data in reversed(self.successful_tools)
+                                     if source == "get_daily_activity" and isinstance(data, dict)
+                                     and data.get("report_date") == args.get("report_date")
+                                     and data.get("facts_digest") == args.get("facts_digest")
+                                     and "pending_approvals_current" in data), None)
+                    if (activity is not None and (self.project_review or activity.get("inventory_plan") is not None)
+                            and isinstance(args.get("text"), str) and args["text"].strip()):
+                        args = {**args, "text": compose_review(
+                            activity, args["text"], structured=self.event["kind"] == "scheduled_review",
+                        )}
+                        review_ids = [item["id"] for item in activity["events"]]
+                    elif self.project_review and "text" in args:
+                        # Do not let the gateway send an appendix-less report.
+                        args = {key: value for key, value in args.items() if key != "text"}
+                    elif self.event["kind"] == "scheduled_review":
+                        args = _scheduled_review_arguments(args, self.successful_tools)
                 called_gateway = True
                 tool_result = context.tools.call(name, args, tool_call_id=call.id)
                 required_field = _REQUIRED_TOOL_FIELDS.get(name)
                 if tool_result.ok:
+                    if review_ids is not None:
+                        self.review_event_ids = review_ids
                     if required_field is not None:
                         self.missing_tool_fields.discard(required_field)
                     self.uncertain_effects.discard(operation_key)
@@ -832,6 +1128,21 @@ class _EventRun:
                         self.delivery_review = None
                         review = None
                     self.successful_tools.append((name, data))
+                    if self.scheduled_wakeup and name == "prepare_draft":
+                        self._track_autonomous_draft(args, data)
+                    if (name == "prepare_draft" and isinstance(args, dict)
+                            and str(args.get("offer_id", "")).startswith(("mail-preview-", "mail-option-"))
+                            and isinstance(data, dict) and data.get("status") == "pending_approval"):
+                        approval_id = f"terms-{data['id']}"
+                        if any(row.get("id") == approval_id and row.get("status") == "pending"
+                               for row in _rows(context.state.load(), "approval_requests")):
+                            blocked_result = RunResult(action="escalate", process_status="waiting",
+                                text="Заявка создана. Перед отправкой заказа управляющей нужно сверить условия с поставщиком.",
+                                facts={"order_id": data["id"], "approval_id": approval_id,
+                                       "approval_status": "pending", "reason": "supplier_terms_unverified"},
+                                metadata={"autonomous_status": "awaiting_approval"} if self.scheduled_wakeup else {})
+                    if may_have_written(name):
+                        self.incomplete_drafts.clear()
                     if name == "create_order" and isinstance(data, dict):
                         submission_id = data.get("submission_id")
                         if isinstance(submission_id, str):
@@ -839,6 +1150,8 @@ class _EventRun:
                 elif tool_result.error:
                     error = tool_result.error
                     self.tool_error_codes.add(error.code.value)
+                    if draft_args is not None and error.code == ToolErrorCode.MISSING_DATA:
+                        self.incomplete_drafts.add(draft_args)
                     if required_field is not None and error.code == ToolErrorCode.MISSING_DATA:
                         self.missing_tool_fields.add(required_field)
                     if error.operation_outcome == "unknown":
@@ -863,10 +1176,25 @@ class _EventRun:
                 record_gateway_tool(name=name, tool_kind="blocked", arguments=args,
                     tool_call_id=call.id, result=tool_result, executed=False,
                     blocked_stage=blocked_stage, fault=None)
-            content = _tool_message_result(tool_result, coverage=coverage)
+            raw_payload = _tool_message_payload(tool_result, coverage=coverage)
+            content = json.dumps(raw_payload, ensure_ascii=False, allow_nan=False)
             tool_msg = ChatMessage(role="tool", tool_call_id=call.id, content=content)
             self.runner._record_history(context, tool_msg)
-            self.messages.append(tool_msg.to_api())
+            prompt_message = tool_msg.to_api()
+            if project_result and tool_result.ok:
+                payload, summary = present(name, raw_payload, dated_need=self.scheduled_wakeup, **view_options)
+                if payload is not raw_payload:
+                    prompt_message["content"] = json.dumps(payload, ensure_ascii=False, allow_nan=False)
+                if summary is not None:
+                    self.tool_summaries[id(prompt_message)] = json.dumps(summary, ensure_ascii=False, allow_nan=False)
+            if self.review_event and name in PAGED_TOOLS | REVIEW_TOOLS and hasattr(context.trace, "event"):
+                counter = self.runner.token_counter or tokenizer_for_model(self.runner.model)
+                projected_tokens = count_json_tokens([prompt_message], counter)
+                raw_tokens = (projected_tokens if prompt_message["content"] == content
+                              else count_json_tokens([{**prompt_message, "content": content}], counter))
+                context.trace.event("review.tool_projection", tool=name,
+                                    raw_tool_result_tokens=raw_tokens, projected_tool_result_tokens=projected_tokens)
+            self.messages.append(prompt_message)
         if blocked_result is not None:
             self.runner._record_history(context, ChatMessage(role="assistant", content=blocked_result.text))
             return blocked_result
@@ -902,6 +1230,12 @@ class _EventRun:
                 statement_facts = SupplierStatementFacts.model_validate_json(json.dumps(decision.facts))
         except ValidationError:
             decision = None
+        if self.scheduled_wakeup:
+            followup = self._autonomous_followup(decision, context.state.load())
+            if followup is not None:
+                self._record_call(response, duration)
+                self.runner._record_history(context, ChatMessage(role="assistant", content=followup.text))
+                return followup
         if decision is None:
             error_code = "missing_final_decision" if final_content is None else "invalid_final_json"
             self._record_call(response, duration, error_code=error_code)
@@ -967,6 +1301,7 @@ class _EventRun:
             facts, current_snapshot, self.successful_tools, initial_snapshot=self.snapshot,
             approval_reason=approval_reason, tool_error_codes=self.tool_error_codes,
             offer_source_ids=offer_sources, observed_missing_fields=self.missing_tool_fields,
+            verify_tool_counts=self.project_tools or self.project_review,
             action=decision.action)
         missing_action_evidence = decision.action == "act" and not self.successful_tools
         unsafe_action = _unsafe_action_claim(decision.text, facts, self.successful_tools, current_snapshot)
@@ -1022,7 +1357,9 @@ class _EventRun:
             receipt = _review_receipt_facts(self.successful_tools)
             if receipt:
                 facts["review_delivery"] = receipt
-        discrepancies = business_context(current_snapshot)["order_offer_discrepancies"]
+                if self.review_event_ids is not None:
+                    facts["event_ids"] = self.review_event_ids
+        discrepancies = order_offer_discrepancies(current_snapshot)
         if discrepancies:
             facts["order_offer_discrepancies"] = discrepancies
         text = decision.text

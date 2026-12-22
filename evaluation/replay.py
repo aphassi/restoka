@@ -63,6 +63,9 @@ def _runner(bundle):
         temperature=model.temperature, prompt_version=model.prompt_version,
         max_rounds=model.max_rounds, context_budget=ContextBudget(**model.context_budget),
         prompt_overrides=model.prompt_blocks,
+        context_projection=model.generation_parameters.get("context_projection", "legacy"),
+        tool_projection=model.generation_parameters.get("tool_projection", "full"),
+        review_projection=model.generation_parameters.get("review_projection", "full"),
         input_price_per_million=(Decimal(model.input_price_per_million)
                                  if model.input_price_per_million is not None else None),
         output_price_per_million=(Decimal(model.output_price_per_million)

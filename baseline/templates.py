@@ -2,6 +2,8 @@
 
 from typing import Any
 
+from tools.review_summary import render_manager_review
+
 
 def clarify_intent(options: tuple[str, ...] = ()) -> str:
     if options:
@@ -43,6 +45,8 @@ def supplier_clarification(reasons: list[str], material: str | None = None, *,
 
 def render_daily_review(activity: Any) -> str:
     data = activity.model_dump(mode="json") if hasattr(activity, "model_dump") else dict(activity)
+    if data.get("inventory_plan") is not None:
+        return render_manager_review(data)
     lines = [
         f"Ежедневный отчёт за {data['report_date']}",
         f"События: {len(data.get('events', []))}",
