@@ -316,8 +316,20 @@ RESTOKA_OTEL_OUTPUT="$trace_run/otel.jsonl" uv run --locked --extra langfuse pyt
 - `baseline/`, `harness/`, `tools/`, `database/` — реализация;
 - `evaluation/` — скрипты прогона и оценки;
 - `tests/` — интеграционные тесты;
-- `harness_runs/` — результаты и трассировки;
+- `harness_runs/` и `harness_runs_llm/` — локальные результаты и трассировки, которые создаются при запуске;
 - `reports/kt3/` — итоговый снимок и архивные отчёты.
+
+### Исходные файлы прежних прогонов
+
+Опубликованные сводки и снимки наборов находятся в [reports/](../reports/).
+Для проверки деталей прежних прогонов откройте
+[архивный коммит](https://github.com/aphassi/restoka/tree/e8a5ee33393d4fd41f77b660a477b87a6849ae4c),
+где есть каталоги `harness_runs/` и `harness_runs_llm/`. Если понадобится
+локальная копия вместе с кодом той версии, из полного клона выполните:
+
+```bash
+git worktree add --detach ../restoka-archived-runs e8a5ee33393d4fd41f77b660a477b87a6849ae4c
+```
 
 ## Execution replay сохранённого LLM eval-прогона
 
@@ -341,9 +353,9 @@ uv run --locked python -m evaluation.run_llm_visible_one \
 fixture, события, фактические prompts/model requests/responses, tool arguments и
 business state; он имеет права `0600`, но всё равно считается чувствительным
 локальным артефактом. Не публикуйте и не прикладывайте его к Git, отчётам или
-Langfuse. `.gitignore` исключает новые локальные результаты в
-`harness_runs/` и `harness_runs_llm/`. Исторические результаты,
-которые уже отслеживаются Git, и наборы предыдущих КТ сохраняются.
+Langfuse. `.gitignore` исключает локальные результаты в
+`harness_runs/` и `harness_runs_llm/`. Сводки прошлых оценок доступны
+в [reports/](../reports/).
 
 Replay не использует обычный `RESTOKA_DATABASE_URL`. Добавьте в локальный `.env`
 отдельные `RESTOKA_REPLAY_DATABASE_URL` и случайный
