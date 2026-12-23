@@ -8,18 +8,6 @@ Restoka помогает управляющим салонов и других �
 
 Откройте [Restoka в браузере](https://restoka.streamlit.app). В демо доступны чат, ревью, история действий и согласования на синтетических данных.
 
-### Локальный запуск
-
-Из корня репозитория выполните команды с установленным [uv](https://docs.astral.sh/uv/getting-started/installation/).
-
-```bash
-uv sync --locked --extra dashboard
-RESTOKA_WEB_DATA_MODE=demo uv run --locked --extra dashboard --no-sync \
-  python -m streamlit run web/app.py --server.address localhost --server.port 8511
-```
-
-После запуска откройте [localhost:8511](http://localhost:8511). Для сквозного запуска с PostgreSQL и планировщиком используйте [инструкцию локального стенда](docs/live-setup.md).
-
 ## Где что лежит
 
 | Папка | Содержимое |
