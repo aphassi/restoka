@@ -2,9 +2,13 @@
 
 Restoka помогает управляющим салонов и других сервисных бизнесов заранее замечать нехватку расходников. Агент сверяет записи клиентов, нормы расхода и остатки, сравнивает предложения поставщиков и показывает, какие закупки нужно согласовать.
 
-[Презентация](presentation/defense_plan.html) · [Архитектура и контракт](docs/design.md) · [Итоговый отчёт КТ4](reports/kt4/feedback_rerun_20261220.md)
+[Открыть демо Restoka](https://restoka.streamlit.app) · [Презентация](presentation/defense_plan.html) · [Архитектура и контракт](docs/design.md) · [Итоговый отчёт КТ4](reports/kt4/feedback_rerun_20261220.md)
 
-## Запустить демо
+## Демо
+
+Откройте [Restoka в браузере](https://restoka.streamlit.app). В демо доступны чат, ревью, история действий и согласования на синтетических данных.
+
+### Локальный запуск
 
 Из корня репозитория выполните команды с установленным [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
@@ -14,7 +18,7 @@ RESTOKA_WEB_DATA_MODE=demo uv run --locked --extra dashboard --no-sync \
   python -m streamlit run web/app.py --server.address localhost --server.port 8511
 ```
 
-Откройте **localhost:8511**. В демо доступны чат, ревью, история действий и согласования на синтетических данных. Для сквозного запуска с PostgreSQL и планировщиком используйте [инструкцию локального стенда](docs/live-setup.md).
+После запуска откройте [localhost:8511](http://localhost:8511). Для сквозного запуска с PostgreSQL и планировщиком используйте [инструкцию локального стенда](docs/live-setup.md).
 
 ## Где что лежит
 
