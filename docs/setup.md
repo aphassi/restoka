@@ -1,8 +1,8 @@
 # Локальный запуск Restoka
 
-Передаваемая папка `kt3` является корнем проекта. Все команды ниже выполняются
-из неё. Виртуальное окружение `.venv`, локальный `.env`, рабочие модули,
-`pyproject.toml`, `uv.lock` и `docker-compose.yml` находятся или создаются в этой папке.
+Выполняйте команды из корня репозитория Restoka, где лежат
+`pyproject.toml`, `uv.lock` и `docker-compose.yml`. В этой же папке
+создаются виртуальное окружение `.venv` и локальный файл `.env`.
 Python запускается на компьютере, а Docker Compose запускает только PostgreSQL 17.
 
 Для чистой базы Beauty Studio, Streamlit и планировщика с общей
@@ -19,8 +19,7 @@ Docker Desktop управляет контейнерами. Docker Compose чи�
 
 ## Первоначальная настройка
 
-Распакуйте переданную папку и откройте терминал в её корне — там, где находятся
-`README.md`, `pyproject.toml` и `docker-compose.yml`.
+Клонируйте репозиторий или распакуйте архив проекта и откройте терминал в корне.
 
 ### macOS / Linux / WSL (Bash или Zsh)
 
@@ -67,7 +66,7 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ## Запуск PostgreSQL
 
 Запустите Docker Desktop и дождитесь его готовности. Следующие команды для обеих
-систем выполняются из корня переданной папки:
+систем выполняются из корня репозитория:
 
 ```text
 docker compose up -d
@@ -82,9 +81,9 @@ docker compose ps
 docker compose exec postgres sh -c 'pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```
 
-В Docker Desktop откройте раздел **Containers**, найдите проект `kt3`, раскройте
-его и проверьте, что контейнер сервиса `postgres` запущен и отмечен как healthy.
-При ошибке используйте `docker compose logs postgres` из корня переданной папки.
+В Docker Desktop в разделе **Containers** найдите контейнер сервиса `postgres`
+и проверьте, что он запущен и отмечен как healthy.
+При ошибке выполните `docker compose logs postgres` из корня репозитория.
 
 ## Переменные для Python
 
@@ -92,7 +91,7 @@ Compose сам читает локальный `.env`. Обычный Python э�
 переменные нужно загрузить в текущий терминал. `PYTHONPATH` указывает Python, где
 находятся пакеты `database`, `tools`, `harness` и `baseline`.
 
-На macOS / Linux / WSL выполните из корня переданной папки:
+На macOS / Linux / WSL выполните из корня репозитория:
 
 ```bash
 set -a
@@ -101,7 +100,7 @@ set +a
 export PYTHONPATH="$PWD"
 ```
 
-В PowerShell выполните из корня переданной папки:
+В PowerShell выполните из корня репозитория:
 
 ```powershell
 Get-Content .env | ForEach-Object {
@@ -120,7 +119,7 @@ $env:PYTHONPATH = (Get-Location).Path
 ## Создание таблиц
 
 После запуска PostgreSQL, активации `.venv` и загрузки переменных выполните из
-корня переданной папки:
+корня репозитория:
 
 ```text
 python -m database.create_tables
