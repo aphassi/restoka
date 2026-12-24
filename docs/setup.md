@@ -110,7 +110,7 @@ Get-Content .env | ForEach-Object {
         [Environment]::SetEnvironmentVariable($name, $value, 'Process')
     }
 }
-$env:RESTOKA_DATABASE_URL = "postgresql+psycopg://$($env:POSTGRES_USER):$($env:POSTGRES_PASSWORD)@localhost:$($env:POSTGRES_PORT)/$($env:POSTGRES_DB)"
+$env:RESTOKA_DATABASE_URL = "postgresql+psycopg://$($env:POSTGRES_USER):$($env:POSTGRES_PASSWORD)@127.0.0.1:$($env:POSTGRES_PORT)/$($env:POSTGRES_DB)"
 $env:PYTHONPATH = (Get-Location).Path
 ```
 
@@ -458,15 +458,16 @@ python -m evaluation.run_kt4 --runner baseline --repeats 3 --output-dir harness_
 
 ## Дашборд КТ4
 
-Запуск из корня restoka_draft с Python 3.12 и uv:
+Сохранённые результаты доступны в [итоговом отчёте КТ4](../reports/kt4/feedback_rerun_20261220.md).
+Для интерактивного просмотра запустите дашборд из корня репозитория:
 
 ```bash
-uv run --locked --extra dashboard python -m streamlit run dashboard/app.py --server.address localhost
+uv run --locked --extra dashboard python -m streamlit run dashboard/app.py --server.address 127.0.0.1
 ```
 
-Откройте http://localhost:8501. Для просмотра сохранённых данных PostgreSQL
-и ключ модели не нужны. По умолчанию открывается «КТ4 · серия 48» из
-`reports/kt4/full_deepseek_48.json`. Для этого режима достаточно командного отчёта.
+Streamlit выведет адрес дашборда в терминале. Для просмотра сохранённых
+данных достаточно командного отчёта. По умолчанию открывается «КТ4 · серия 48» из
+`reports/kt4/full_deepseek_48.json`.
 Квантили E2E и TTFT показаны по повторам, отказы и эскалации — по событиям.
 
 ### Прямой расчёт из OpenTelemetry

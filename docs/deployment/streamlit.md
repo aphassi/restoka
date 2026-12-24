@@ -1,5 +1,7 @@
 # Restoka в Streamlit Community Cloud
 
+Демоверсию можно открыть в браузере. [Демо Restoka](https://restoka.streamlit.app)
+
 Демоверсия запускается из `web/app.py`. Достаточно зависимостей из [web/requirements.txt](../../web/requirements.txt). Cloud выбирает этот файл рядом с точкой входа, поэтому корневой `uv.lock` остаётся доступен для локальной разработки с бэкендом и dashboard КТ-4. [Правила выбора зависимостей](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies)
 
 ## Развёртывание
@@ -20,13 +22,13 @@ Streamlit 1.68.0 читает конфигурацию рядом с точко�
 
 ```bash
 PYTHONPATH="$PWD" uv run --locked --extra dashboard --no-sync --directory web \
-  python -m streamlit run app.py --server.address localhost --server.port 8511
+  python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8511
 ```
 
 Для проверки в отдельном окружении Python 3.13 установите зависимости из `web/requirements.txt`, затем из корня запустите:
 
 ```bash
-streamlit run web/app.py --server.address localhost
+streamlit run web/app.py --server.address 127.0.0.1
 ```
 
 ### Локальный режим PostgreSQL

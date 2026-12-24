@@ -19,7 +19,7 @@ def make_engine(database_url: str | None = None, **engine_options: object) -> En
     if not url:
         raise RuntimeError(
             "No PostgreSQL URL provided. Set RESTOKA_DATABASE_URL or pass "
-            "database_url='postgresql+psycopg://user:password@localhost:5432/restoka_eval'."
+            "database_url='postgresql+psycopg://user:password@127.0.0.1:5432/restoka_eval'."
         )
 
     parsed_url = make_url(url)
